@@ -78,7 +78,7 @@ colcon test && colcon test-result --verbose   # tests and lint
 
 Without ROS, run `python scripts/check_logic.py` and `python scripts/demo_combined.py` from this folder. The demo passes synthetic camera and LiDAR measurements through the actual session and MQTT serialization code.
 
-How to run each package, and the test steps for the real robot, are in the package READMEs: [`lidar_person_tracker`](ros2_ws/src/lidar_person_tracker/README.md), [`walk_session`](ros2_ws/src/walk_session/README.md) (also starts a whole session, and RViz to watch it) and [`session_reporter`](ros2_ws/src/session_reporter/README.md). The dashboard runs in Docker: see [`dashboard/`](dashboard/README.md). The offline video prototype has its own [README](walk_analysis_with_camera/README.md).
+How to run each package, and the test steps for the real robot, are in the package READMEs: [`lidar_person_tracker`](ros2_ws/src/lidar_person_tracker/README.md), [`walk_session`](ros2_ws/src/walk_session/README.md) (also starts a whole session, and RViz to watch it), [`session_reporter`](ros2_ws/src/session_reporter/README.md) and [`drive_guard`](ros2_ws/src/drive_guard/README.md), which runs on the robot. The dashboard runs in Docker: see [`dashboard/`](dashboard/README.md). The offline video prototype has its own [README](walk_analysis_with_camera/README.md).
 
 ## Hardware
 
@@ -106,6 +106,7 @@ To be added.
 │   ├── gait_interfaces/         # Messages shared by our nodes
 │   ├── lidar_person_tracker/    # Finds the walker in the LiDAR scan
 │   ├── walk_session/            # Walks, stops and spoken cues
-│   └── session_reporter/        # Sends the results to the dashboard
+│   ├── session_reporter/        # Sends the results to the dashboard
+│   └── drive_guard/             # On the robot: stops it when the commands stop
 └── walk_analysis_with_camera/   # Gait and cadence analysis from video
 ```

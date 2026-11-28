@@ -1,6 +1,6 @@
 # Architecture
 
-Status: target design for the final proof of concept, revised on 2026-11-19 after a project session with the professors. Built so far, in [`ros2_ws/`](../ros2_ws/) and [`dashboard/`](../dashboard/): the LiDAR tracker, walks, stops, spoken stop cue, walk summaries, dashboard, and RViz view. On 2026-11-28 the camera streaming core, ROS adapter, session comparison, and Grafana camera fields were added; their logic tests pass without ROS, while the combined ROS runtime still needs hardware validation. The [runtime guide](../ros2_ws/README.md) describes the shared environment and launch. Driving-mode LiDAR tracking was checked on one recording ([ADR 5](decisions/0005-follow-the-walker-with-the-odometry.md)); session logic still needs changes before driving comparisons. Clips and the remaining components below are planned. Decisions are recorded in [`decisions/`](decisions/).
+Status: target design for the final proof of concept, revised on 2026-11-19 after a project session with the professors. Built so far, in [`ros2_ws/`](../ros2_ws/) and [`dashboard/`](../dashboard/): the LiDAR tracker, walks, stops, spoken stop cue, walk summaries, dashboard, and RViz view. On 2026-11-28 the camera streaming core, ROS adapter, session comparison, and Grafana camera fields were added; their logic tests pass without ROS, while the combined ROS runtime still needs hardware validation. The [runtime guide](../ros2_ws/README.md) describes the shared environment and launch. Driving-mode LiDAR tracking was checked on one recording ([ADR 5](decisions/0005-follow-the-walker-with-the-odometry.md)); session logic still needs changes before driving comparisons. The guard on the robot that stops it when the speed commands stop ([ADR 6](decisions/0006-a-guard-on-the-robot-stops-it.md)) is checked in the VM, not yet on the real robot. Clips and the remaining components below are planned. Decisions are recorded in [`decisions/`](decisions/).
 
 ## Overview
 
@@ -49,6 +49,7 @@ The robot gives two outputs:
 | Component | Package | Role |
 | --- | --- | --- |
 | Robot drivers | `turtlebot3_bringup` (existing) | `/scan`, `/odom`, `/cmd_vel`, TF |
+| Drive guard | `drive_guard` (ours, built) | Passes the speed commands on to the driver; stops the robot when they stop arriving, when the LiDAR scans stop, or before something in the way; caps the speed ([ADR 6](decisions/0006-a-guard-on-the-robot-stops-it.md)) |
 | Camera driver | `usb_cam` (existing) | Compressed frames from the USB webcam |
 | Audio | `audio_cues` (ours, planned) | Speaks the feedback texts with offline text-to-speech ([ADR 2](decisions/0002-what-runs-on-robot-and-laptop.md)) |
 
@@ -70,7 +71,7 @@ Our message types live in the `gait_interfaces` package.
 
 ## ROS 2 interfaces
 
-Built: `/scan`, `/odom`, `/person/state`, the relearn service, `/session/walk_summary`, `/session/cue`, and the RViz outputs. Implemented camera interfaces: `/gait/steps`, `/gait/state`, `/gait/health`, plus optional camera fields in `WalkSummary`; these await combined ROS/hardware validation. The remaining planned interfaces are marked below.
+Built: `/scan`, `/odom`, `/person/state`, the relearn service, `/session/walk_summary`, `/session/cue`, `/drive_guard/cmd_vel`, `/cmd_vel`, and the RViz outputs. Implemented camera interfaces: `/gait/steps`, `/gait/state`, `/gait/health`, plus optional camera fields in `WalkSummary`; these await combined ROS/hardware validation. The remaining planned interfaces are marked below.
 
 | Topic / action | Type | From → to | Content |
 | --- | --- | --- | --- |
@@ -88,7 +89,8 @@ Built: `/scan`, `/odom`, `/person/state`, the relearn service, `/session/walk_su
 | `/lidar_person_tracker/markers` | `visualization_msgs/MarkerArray` | `lidar_person_tracker` → RViz | The watched strip and the walker's points, to watch a session |
 | `/lidar_person_tracker/panel`, `/walk_session/panel` | `rviz_2d_overlay_msgs/OverlayText` | `lidar_person_tracker`, `walk_session` → RViz | Text panels: what the tracker sees, and the walk in progress |
 | `/tf_static`: `base_scan` → `walking_path` | `tf2_msgs/TFMessage` | `lidar_person_tracker` → RViz | The LiDAR's frame turned so that x runs along the path, for drawing |
-| `/cmd_vel` | `geometry_msgs/TwistStamped` | `walker_follower` → `turtlebot3_bringup` | Speed commands while following (stage 2) |
+| `/drive_guard/cmd_vel` | `geometry_msgs/TwistStamped` | `walker_follower`, teleop, later Nav2 → `drive_guard` | Speed commands for the robot (stage 2) |
+| `/cmd_vel` | `geometry_msgs/TwistStamped` | `drive_guard` → `turtlebot3_bringup` | The same commands, guarded |
 | `navigate_to_pose` | `nav2_msgs/action/NavigateToPose` | `walk_session` → Nav2 | Start of the path, and back (later) |
 
 ## MQTT interface
@@ -148,7 +150,7 @@ The work is split by sensor so that both team members can work independently. Th
 
 | Part | Owner | Packages |
 | --- | --- | --- |
-| LiDAR, driving, session logic and dashboard | Leonid Pomortsev | `lidar_person_tracker`, `walker_follower`, `walk_session`, Nav2 setup and map, `session_reporter`, dashboard stack |
+| LiDAR, driving, session logic and dashboard | Leonid Pomortsev | `lidar_person_tracker`, `walker_follower`, `drive_guard`, `walk_session`, Nav2 setup and map, `session_reporter`, dashboard stack |
 | Camera and audio | Matin Mahmoudzadeh | camera mount, `usb_cam` setup, `gait_monitor`, `audio_cues` |
 | To agree | | `clip_recorder` |
 
@@ -156,8 +158,9 @@ The work is split by sensor so that both team members can work independently. Th
 
 - The robot drives only beside the walking path, never in the walking line, and keeps its distance to the person.
 - The TurtleBot3 speed limits are not raised without a separate decision. Once Nav2 is added, it avoids obstacles on the way to the start of the path.
-- The robot stops when it loses the person, sees two people, or when anything comes closer than a safety distance, to be set in tests. While driving, the tracker cannot tell a second person right next to the walker apart ([ADR 5](decisions/0005-follow-the-walker-with-the-odometry.md)); the safety distance has to cover that.
-- The TurtleBot3 driver keeps the last speed command when commands stop arriving: it has no timeout. Checked in its code and on the real robot on 2026-11-27, when a stop sent from the laptop got lost over Wi-Fi and the robot drove on. A stop sent over Wi-Fi is therefore not enough: a check on the robot itself has to stop it when the follower's commands stop arriving.
+- The robot stops when it loses the person (`walker_follower`), or when anything is nearer than a safety distance in the direction it drives (`drive_guard`; 0.35 m to start with, set in tests). While driving, the tracker cannot tell a second person right next to the walker apart ([ADR 5](decisions/0005-follow-the-walker-with-the-odometry.md)); the safety distance has to cover that.
+- The TurtleBot3 driver keeps the last speed command when commands stop arriving: it has no timeout. Checked in its code and on the real robot on 2026-11-27, when a stop sent from the laptop got lost over Wi-Fi and the robot drove on. So `drive_guard` runs on the robot and stops it when the commands or the scans stop for 0.5 s, and before anything nearer than 0.35 m in the direction it drives ([ADR 6](decisions/0006-a-guard-on-the-robot-stops-it.md)). Every speed command goes through it, teleop included.
+- While the robot drives, a person stays next to it, ready to switch it off: the guard does not cover its own crash.
 - The robot gives no physical support and is not a clinical device.
 - Video stays on the laptop, on the local network. Messages carry an anonymised ID, never a name.
 

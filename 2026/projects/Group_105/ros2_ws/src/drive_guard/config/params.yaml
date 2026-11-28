@@ -1,0 +1,17 @@
+drive_guard:
+  ros__parameters:
+    # Stop when no command has come for this long, or no scan (then the
+    # guard cannot see what is in the way).
+    command_timeout_s: 0.5
+    scan_timeout_s: 0.5
+
+    # Caps. 0.22 m/s is the TurtleBot3 Burger's own limit; never raise it here.
+    max_linear_mps: 0.22
+    max_angular_rps: 1.0
+
+    # Stop when something is nearer than stop_distance_m ahead of or behind
+    # the LiDAR, in the direction the robot drives, on a strip of
+    # 2 x half_width_m. Points nearer than ignore_within_m are the robot itself.
+    stop_distance_m: 0.35
+    half_width_m: 0.15
+    ignore_within_m: 0.12

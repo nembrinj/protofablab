@@ -1,0 +1,77 @@
+# drive_guard
+
+Runs on the robot, between the speed commands and the TurtleBot3 driver. It passes the commands on, and stops the robot by itself when they stop arriving, when the LiDAR scans stop, or before something in the way. The TurtleBot3 driver keeps the last command it got, so a stop sent over Wi-Fi is not enough ([ADR 6](../../../docs/decisions/0006-a-guard-on-the-robot-stops-it.md)).
+
+| | Name | Type |
+| --- | --- | --- |
+| Reads | `/drive_guard/cmd_vel` | `geometry_msgs/TwistStamped`, the commands for the robot |
+| Reads | `/scan` | `sensor_msgs/LaserScan` |
+| Publishes | `/cmd_vel` | `geometry_msgs/TwistStamped`, to `turtlebot3_bringup` |
+
+- `drive_guard/guard.py`: the logic, without ROS.
+- `drive_guard/guard_node.py`: the ROS 2 node around it.
+- `config/params.yaml`: all parameters, with their meaning.
+- `launch/guard.launch.py`: the node with its parameters.
+
+## What it does
+
+| Situation (default settings) | What reaches the wheels |
+| --- | --- |
+| A command arrives | The command, at once |
+| No command for 0.5 s | Stop |
+| No scan for 0.5 s, or none yet | Stop: the guard cannot see what is in the way |
+| Driving forward, something nearer than 0.35 m ahead of the LiDAR, on a strip 0.3 m wide | No forward speed; turning still works. Backing away works. |
+| The same behind, driving backward | No backward speed |
+| Faster than 0.22 m/s, or turning faster than 1 rad/s | The limit instead |
+| The guard is stopped: Ctrl+C, a kill, a dropped ssh session | Stop, then the guard ends |
+
+It sends a command to the driver for each command it gets, and on its own only when what may reach the wheels changes: one stop when the commands stop, so it does not keep sending stops while nothing drives the robot. It takes only the newest command and does not ask for lost ones again, so after a Wi-Fi stall no old command arrives late. Times are taken on the robot when a message arrives; the clocks of the robot and the laptop do not matter.
+
+Points nearer than 0.12 m are taken to be the robot itself. The LDS-02 measures nothing nearer than about 0.16 m, and only in its scan plane.
+
+The log says why it stopped: `Stopped: no command for 0.5 s`, `Stopped: no scan`, `Stopped: something 0.30 m ahead`, `Limited: over the speed limit`, and `Commands pass unchanged again` once they do.
+
+## Run, on the robot
+
+Build it in a workspace on the robot. It only needs `rclpy`, `geometry_msgs` and `sensor_msgs`, which the TurtleBot3 packages already need:
+
+```bash
+mkdir -p ~/group105_ws/src     # once; copy this package into src/
+cd ~/group105_ws && colcon build --packages-select drive_guard
+```
+
+Then, next to `ros2 launch turtlebot3_bringup robot.launch.py`:
+
+```bash
+source ~/group105_ws/install/setup.bash
+ros2 launch drive_guard guard.launch.py
+```
+
+Every speed command then goes to `/drive_guard/cmd_vel`. `walker_follower` sends there. For teleop:
+
+```bash
+ros2 run turtlebot3_teleop teleop_keyboard --ros-args -r cmd_vel:=/drive_guard/cmd_vel
+```
+
+Anything that still publishes on `/cmd_vel` directly bypasses the guard.
+
+## Tests
+
+`colcon test --packages-select drive_guard` runs the tests and the lint. The tests use made-up commands and scans.
+
+Without ROS, from this folder: `PYTHONPATH=. python3 -m pytest test/test_guard.py` (needs `pytest`).
+
+Checked in the VM on 2026-11-28 (another `ROS_DOMAIN_ID`, scans from a recording, commands from `ros2 topic pub`): the stop came 0.52 s after the last command; 0.5 m/s came out as 0.22 m/s; a hang-up (`SIGHUP`, as when ssh drops) and a kill (`SIGTERM`) each sent a stop before the guard ended.
+
+## Manual test on the real robot
+
+Setup: `turtlebot3_bringup` and the guard running on the robot, as above. A second person next to the robot, ready to switch it off. Steps 1–4 with the robot on a box, its wheels in the air.
+
+1. Start the guard. Expected: `Passing /drive_guard/cmd_vel on to /cmd_vel`.
+2. Start teleop through the guard on the laptop and press `w` a few times. Expected: the wheels turn.
+3. While they turn, end teleop with `kill -9` from another terminal, so it cannot send its own stop. Expected: the wheels stop within about half a second; `Stopped: no command for 0.5 s`.
+4. Drive again, then press Ctrl+C in the guard's terminal. Expected: the wheels stop; `Guard stopped, robot stopped`. Again, closing the ssh window of the guard instead. Expected: the wheels stop.
+5. On the floor, drive slowly (0.1 m/s) towards a wall. Expected: the robot stops about 0.35 m from the LiDAR to the wall, with `Stopped: something ... ahead`; `x` (backward) still moves it away. The same backward, towards a wall behind it.
+6. Drive along a wall 0.3–0.5 m to the side, and past a person standing 1 m beside the robot. Expected: no stop.
+7. With the camera mount on the robot, drive forward and backward in open space. Expected: no stop. If the mount stops it, note the distance in the log and raise `ignore_within_m`.
+8. Measure how far the robot rolls after `Stopped: something ... ahead` at 0.2 m/s, to set `stop_distance_m`.

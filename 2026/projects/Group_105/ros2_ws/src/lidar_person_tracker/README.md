@@ -95,7 +95,7 @@ Setup: robot parked 1 to 3 m from a straight walking line of at least 5 m, facin
 
 ### Driving mode
 
-Setup: as above, with the camera side of the robot towards the path (`facing_angle_rad`), the mode switched with `ros2 param set /lidar_person_tracker mode driving` while the robot is parked, and `ros2 run turtlebot3_teleop teleop_keyboard` to drive the robot slowly along the path, beside the walker, with the default speed limits.
+Setup: as above, with the camera side of the robot towards the path (`facing_angle_rad`), the mode switched with `ros2 param set /lidar_person_tracker mode driving` while the robot is parked, [`drive_guard`](../drive_guard/README.md) running on the robot, and `ros2 run turtlebot3_teleop teleop_keyboard --ros-args -r cmd_vel:=/drive_guard/cmd_vel` to drive the robot slowly along the path, beside the walker, with the default speed limits.
 
 1. Before the walker comes, drive the robot 20 cm forward. Expected: a warning that the robot has moved, and `detected: false`. Call `relearn_background` with the path clear.
 2. With the robot parked, let the walker walk in front of it. Expected: "Following the walker".

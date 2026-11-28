@@ -1,0 +1,42 @@
+# 6. A guard on the robot stops it when the commands stop
+
+- Status: accepted
+- Date: 2026-11-28
+
+## Context
+
+In stage 2 the robot drives beside the walker ([ADR 1](0001-robot-drives-beside-the-walker.md)). The driving control runs on the laptop and sends speed commands over Wi-Fi ([ADR 2](0002-what-runs-on-robot-and-laptop.md)).
+
+The TurtleBot3 driver keeps the last speed command it got, with no time limit. On 2026-11-27 in the lab, a stop sent from the laptop got lost over Wi-Fi and the robot drove on for about 7 m, until its driver was stopped by hand. The lab network failed twice that day. Nav2, planned for driving to the start of the path, would send its commands over the same Wi-Fi.
+
+## Decision
+
+A small node of ours, `drive_guard`, runs on the robot, between the commands and the driver. Every speed command for the robot goes to `/drive_guard/cmd_vel`; the guard passes it on to `/cmd_vel`, the driver's topic. It sends a stop by itself:
+
+| Situation | What the guard does |
+| --- | --- |
+| No command for 0.5 s | Stops the robot |
+| No LiDAR scan for 0.5 s | Stops the robot: it cannot see what is in the way |
+| Something nearer than 0.35 m ahead of the LiDAR, on a strip 0.3 m wide, while driving forward | Stops forward driving; backing away and turning on the spot still work |
+| The same behind, while driving backward | Stops backward driving |
+| Faster than 0.22 m/s, or turning faster than 1 rad/s | Passes on the limit instead |
+| Stopped with Ctrl+C, a kill, or a dropped ssh session | Sends a stop before it ends |
+
+The scans come from the LiDAR on the same robot, so the obstacle stop does not depend on the Wi-Fi either. The guard uses only the newest command, and lost ones are not sent again, so after a Wi-Fi stall no old command arrives late. Its times are taken on the robot when a message arrives, so the clocks of the robot and the laptop do not matter.
+
+## Consequences
+
+- A Wi-Fi stall of more than 0.5 s stops the robot. In the first driving recording, a stall of 2.5 s also made the tracker lose the walker; the session then needs the robot parked and the room learned again. If stalls are frequent in the lab, the tracker and the follower can move to the robot as they are: they are ordinary nodes.
+- The guard is one more thing to start on the robot, and its package must be built there. It only needs `rclpy`, `geometry_msgs` and `sensor_msgs`, which the robot already has.
+- If the guard is not running, nothing drives the robot through it: the commands go nowhere. Teleop must be pointed at `/drive_guard/cmd_vel` too. Anything that still publishes on `/cmd_vel` directly bypasses the guard.
+- If the guard itself dies without its own stop (`kill -9`, a crash of Python), the driver keeps the last command. A person stays next to the robot while it drives, ready to switch it off.
+- The LDS-02 sees nothing nearer than about 0.16 m, and nothing below or above its scan plane: a low step or a table top are not seen.
+- The stop distance and the strip are first guesses: at 0.2 m/s the robot needs about 0.1 m to stop (one scan, then about 0.3 s and 4 cm of rolling, measured on 2026-11-27). They are set in tests on the real robot, as is whether the camera mount shows in the scan (points nearer than 0.12 m are taken to be the robot itself).
+
+## Alternatives considered
+
+- **The follower sends a stop when it ends**: it does, but that stop crosses the same Wi-Fi; this is what got lost on 2026-11-27.
+- **`twist_mux` on the robot**: stops an input after a timeout, but is one more package to install on the robot, and the obstacle stop would still need a node of our own.
+- **Run the tracker and the follower on the robot**: no Wi-Fi in the driving at all, but our packages would have to be built on the robot and copied there for every change, and they are harder to watch and tune there. Kept for later, if Wi-Fi stalls keep breaking the following.
+- **Add a time limit to the TurtleBot3 driver**: a change to someone else's code, which has to be kept up with every update of the driver.
+- **Nav2's collision monitor**: needs Nav2 running on the laptop, over the same Wi-Fi.
