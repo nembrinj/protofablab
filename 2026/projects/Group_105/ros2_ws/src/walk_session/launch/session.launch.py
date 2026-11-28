@@ -2,6 +2,8 @@
 Everything on one processing computer: tracker, camera, session, reporter, speaker.
 
 With rviz:=true, RViz shows the scan and what the tracker and the session see.
+With follow:=true, the tracker follows the walker in driving mode, and walker_follower
+drives the robot beside them, through drive_guard on the robot.
 """
 
 from pathlib import Path
@@ -11,7 +13,7 @@ from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
 from launch.conditions import IfCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
-from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
+from launch.substitutions import LaunchConfiguration, PathJoinSubstitution, PythonExpression
 from launch_ros.actions import Node
 from launch_ros.parameter_descriptions import ParameterValue
 from launch_ros.substitutions import FindPackageShare
@@ -25,6 +27,9 @@ def generate_launch_description():
     session_params = str(share('walk_session') / 'config' / 'params.yaml')
     reporter_params = str(share('session_reporter') / 'config' / 'params.yaml')
     rviz_config = str(share('walk_session') / 'rviz' / 'session.rviz')
+    follower_params = str(share('walker_follower') / 'config' / 'params.yaml')
+    follow = LaunchConfiguration('follow')
+    facing_angle_rad = ParameterValue(LaunchConfiguration('facing_angle_rad'), value_type=float)
     # Given to each node, not with SetParameter: that makes the values of the
     # params.yaml files win over the launch arguments, without an error.
     sim_time = {'use_sim_time': ParameterValue(
@@ -55,6 +60,10 @@ def generate_launch_description():
         DeclareLaunchArgument(
             'facing_angle_rad', default_value='0.0',
             description='direction of the walking path in the scan, for the tracker'),
+        DeclareLaunchArgument(
+            'follow', default_value='false',
+            description='drive the robot beside the walker; needs drive_guard on the robot '
+                        'and the path at its side (facing_angle_rad 1.5708 or -1.5708)'),
         IncludeLaunchDescription(
             # Looked up only with the camera, so that the LiDAR runs without it.
             PythonLaunchDescriptionSource(PathJoinSubstitution(
@@ -75,7 +84,16 @@ def generate_launch_description():
                 'facing_angle_rad': LaunchConfiguration('facing_angle_rad'),
                 'zone_half_length_m': LaunchConfiguration('zone_half_length_m'),
                 'use_sim_time': LaunchConfiguration('use_sim_time'),
+                'mode': PythonExpression(["'driving' if '", follow, "' == 'true' else 'static'"]),
             }.items()),
+        Node(
+            package='walker_follower',
+            executable='follower_node',
+            name='walker_follower',
+            parameters=[follower_params, sim_time, {'facing_angle_rad': facing_angle_rad}],
+            output='screen',
+            condition=IfCondition(follow),
+        ),
         Node(
             package='walk_session',
             executable='session_node',

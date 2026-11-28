@@ -23,6 +23,9 @@ def generate_launch_description():
         DeclareLaunchArgument(
             'use_sim_time', default_value='false',
             description='take the time from /clock, for a replay with ros2 bag play --clock'),
+        DeclareLaunchArgument(
+            'mode', default_value='static',
+            description='static with the robot parked, driving when it drives beside the walker'),
         Node(
             package='lidar_person_tracker',
             executable='tracker_node',
@@ -34,6 +37,7 @@ def generate_launch_description():
                     LaunchConfiguration('zone_half_length_m'), value_type=float),
                 'use_sim_time': ParameterValue(
                     LaunchConfiguration('use_sim_time'), value_type=bool),
+                'mode': LaunchConfiguration('mode'),
             }],
             output='screen',
         ),

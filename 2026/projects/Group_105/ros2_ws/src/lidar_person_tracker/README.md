@@ -12,7 +12,7 @@ Finds a walking person in the LiDAR scans and publishes where they are along the
 | Publishes | `/tf_static`: the scan's frame → `walking_path` | `tf2_msgs/TFMessage`, for RViz |
 | Service | `/lidar_person_tracker/relearn_background` | `std_srvs/srv/Trigger` |
 
-The node publishes nothing on `/person/state` while it learns the empty room: for the first 15 scans (about 2 s) it remembers how far away the walls and furniture are in each direction. This is not a map of the room (no SLAM), only one remembered scan to compare with. Position and speed are `NaN` unless exactly one person is on the path.
+The node publishes nothing on `/person/state` while it learns the empty room: for the first 15 scans (about 2 s) it remembers how far away the walls and furniture are in each direction. This is not a map of the room (no SLAM), only one remembered scan to compare with. Position and speed are `NaN` unless exactly one person is on the path. `following` is true while the tracker follows the walker in driving mode; [`walker_follower`](../walker_follower/README.md) drives the robot only then.
 
 `steps` counts the walker's steps since the empty room was learned. Take the difference between two messages to get the steps in between. It does not go up while nobody or two people are on the path, and steps while turning on the spot are mostly not counted.
 
@@ -34,7 +34,7 @@ The robot must face the walking path, and the path must be clear for the first 2
 
 ## Modes
 
-The `mode` setting chooses how the walker is found. It can also be changed while the node runs: `ros2 param set /lidar_person_tracker mode driving`. The other settings are read at start-up only; the node refuses to change them while it runs.
+The `mode` setting chooses how the walker is found. Set it at start-up with `mode:=driving` on the launch command, or change it while the node runs: `ros2 param set /lidar_person_tracker mode driving`. The other settings are read at start-up only; the node refuses to change them while it runs.
 
 | Mode | Robot | How the walker is found |
 | --- | --- | --- |

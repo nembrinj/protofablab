@@ -1,18 +1,17 @@
 lidar_person_tracker:
   ros__parameters:
-    # static: the robot stays parked. driving: the walker is found while the
-    # robot is parked, then followed with the odometry while it drives.
-    # Can be changed while the node runs: ros2 param set /lidar_person_tracker mode driving
-    mode: "static"
+    # Set with launch arguments, which would win over a value here:
+    # - mode:=static: the robot stays parked. mode:=driving: the walker is found
+    #   while the robot is parked, then followed with the odometry while it drives.
+    #   Can be changed while the node runs: ros2 param set /lidar_person_tracker mode driving
+    # - zone_half_length_m:=2.5: how far along the line, each side of the robot
+    # - facing_angle_rad:=3.14159: the direction of the path in the scan (0 is
+    #   the robot's front)
 
     # The strip of floor that is watched, seen from the LiDAR.
     # The defaults watch from 0.5 m to 3.5 m in front of the robot.
     path_distance_m: 2.0        # from the robot to the middle of the strip
     corridor_half_width_m: 1.5  # from the middle of the strip to its near and far edge
-    # Set with launch arguments, which would win over a value here:
-    # - zone_half_length_m:=2.5: how far along the line, each side of the robot
-    # - facing_angle_rad:=3.14159: the direction of the path in the scan (0 is
-    #   the robot's front)
 
     # Learning the empty room.
     background_scans: 15        # scans to learn from (about 2 s at 9 scans per second)

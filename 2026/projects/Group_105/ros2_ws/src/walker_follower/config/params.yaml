@@ -1,0 +1,19 @@
+walker_follower:
+  ros__parameters:
+    # facing_angle_rad, the direction of the path in the scan, comes from the
+    # launch argument, the same as for the tracker: facing_angle_rad:=1.5708
+    # with the path on the robot's left, -1.5708 on its right.
+
+    # Where the robot keeps itself: lead_m ahead of the walker, in the
+    # direction they walk. Its speed along the path is the walker's speed
+    # plus gap_gain_per_s times how far the walker is from that place.
+    lead_m: 0.3
+    gap_gain_per_s: 0.5
+
+    # Below the robot's own limit of 0.22 m/s; never above it.
+    max_speed_mps: 0.2
+    max_accel_mps2: 0.4
+
+    walking_speed_mps: 0.1      # faster than this, the walker walks, and the robot starts
+    unseen_stop_s: 0.5          # walker not seen for this long: stop
+    state_timeout_s: 0.5        # no message from the tracker for this long: stop

@@ -1,6 +1,6 @@
 # Architecture
 
-Status: target design for the final proof of concept, revised on 2026-11-19 after a project session with the professors. Built so far, in [`ros2_ws/`](../ros2_ws/) and [`dashboard/`](../dashboard/): the LiDAR tracker, walks, stops, spoken stop cue, walk summaries, dashboard, and RViz view. On 2026-11-28 the camera streaming core, ROS adapter, session comparison, and Grafana camera fields were added; their logic tests pass without ROS, while the combined ROS runtime still needs hardware validation. The [runtime guide](../ros2_ws/README.md) describes the shared environment and launch. Driving-mode LiDAR tracking was checked on one recording ([ADR 5](decisions/0005-follow-the-walker-with-the-odometry.md)); session logic still needs changes before driving comparisons. The guard on the robot that stops it when the speed commands stop ([ADR 6](decisions/0006-a-guard-on-the-robot-stops-it.md)) is checked in the VM, not yet on the real robot. Clips and the remaining components below are planned. Decisions are recorded in [`decisions/`](decisions/).
+Status: target design for the final proof of concept, revised on 2026-11-19 after a project session with the professors. Built so far, in [`ros2_ws/`](../ros2_ws/) and [`dashboard/`](../dashboard/): the LiDAR tracker, walks, stops, spoken stop cue, walk summaries, dashboard, and RViz view. On 2026-11-28 the camera streaming core, ROS adapter, session comparison, and Grafana camera fields were added; their logic tests pass without ROS, while the combined ROS runtime still needs hardware validation. The [runtime guide](../ros2_ws/README.md) describes the shared environment and launch. Driving-mode LiDAR tracking was checked on one recording ([ADR 5](decisions/0005-follow-the-walker-with-the-odometry.md)); session logic still needs changes before driving comparisons. A first walker follower, and the guard on the robot that stops it when the speed commands stop ([ADR 6](decisions/0006-a-guard-on-the-robot-stops-it.md)), are checked on replays and in the VM, not yet on the real robot. Clips and the remaining components below are planned. Decisions are recorded in [`decisions/`](decisions/).
 
 ## Overview
 
@@ -62,7 +62,7 @@ The robot gives two outputs:
 | Session manager | `walk_session` (ours, built; camera integration needs ROS validation) | LiDAR defines walks and stops; camera events are compared over the same moving interval, with coverage and optional pause on camera loss. Flagged moments remain planned |
 | Cue speaker | `walk_session` (ours, built, stand-in) | Speaks the cues on the laptop until `audio_cues` speaks them on the robot |
 | Clip recorder | `clip_recorder` (ours, planned) | Records the camera stream during the session and cuts a clip for each flagged moment |
-| Walker follower | `walker_follower` (ours, planned, stage 2) | Drives beside the walker: matches their speed, keeps the gap and the side distance, stops when the walker is lost |
+| Walker follower | `walker_follower` (ours, built, stage 2) | Drives beside the walker, a little ahead: matches their speed, keeps the gap, stops when the walker is lost. Drives straight only; the side distance is not kept yet |
 | Navigation | `turtlebot3_navigation2`, SLAM (existing, later) | Map of the room, driving to the start of the path |
 | MQTT bridge | `session_reporter` (ours, built for walks) | Walk, moment and session summaries as JSON on MQTT |
 | Dashboard stack | Docker Compose in [`dashboard/`](../dashboard/) (built; clip web server planned) | Mosquitto, Telegraf, InfluxDB, Grafana, and a web server for the clips ([ADR 3](decisions/0003-mqtt-and-grafana-dashboard.md)) |
@@ -76,8 +76,8 @@ Built: `/scan`, `/odom`, `/person/state`, the relearn service, `/session/walk_su
 | Topic / action | Type | From → to | Content |
 | --- | --- | --- | --- |
 | `/scan` | `sensor_msgs/LaserScan` | `turtlebot3_bringup` → `lidar_person_tracker`, Nav2 | LiDAR distances |
-| `/odom` | `nav_msgs/Odometry` | `turtlebot3_bringup` → `lidar_person_tracker`, `walker_follower` | Where the robot is, from its wheel turns |
-| `/person/state` | `gait_interfaces/PersonState` | `lidar_person_tracker` → `walk_session`, `walker_follower` | Person detected, number of people, position along the path from the robot, walking speed over the floor, steps |
+| `/odom` | `nav_msgs/Odometry` | `turtlebot3_bringup` → `lidar_person_tracker` | Where the robot is, from its wheel turns |
+| `/person/state` | `gait_interfaces/PersonState` | `lidar_person_tracker` → `walk_session`, `walker_follower` | Person detected, number of people, position along the path from the robot, walking speed over the floor, steps, and whether the walker is followed with the odometry (driving mode) |
 | `/lidar_person_tracker/relearn_background` | `std_srvs/srv/Trigger` | `walk_session` → `lidar_person_tracker` | Learn the empty room again; called after the robot has parked |
 | `/camera/image_raw/compressed` | `sensor_msgs/CompressedImage` | `usb_cam` → `gait_monitor`, `clip_recorder` | MJPEG frames, camera timestamps |
 | `/gait/steps` | `gait_interfaces/StepEvent` | `gait_monitor` → `walk_session` | Acquisition time of the ankle-lift peak, detector run/event IDs, anatomical foot, signal prominence (not probability), algorithm |

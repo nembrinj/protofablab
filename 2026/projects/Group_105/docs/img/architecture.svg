@@ -172,5 +172,5 @@
   <text class="sub" x="1038" y="868" font-size="16">to agree</text>
   <rect class="existing" x="1150" y="850" width="36" height="24" rx="5"/>
   <text class="sub" x="1198" y="868" font-size="16">existing software</text>
-  <text class="note" x="800" y="905" text-anchor="middle">Stage 1: the robot is parked, so walker_follower is not used. Nav2 comes later. Built: lidar_person_tracker, walk_session, session_reporter, drive_guard (not yet on the robot).</text>
+  <text class="note" x="800" y="905" text-anchor="middle">Built: lidar_person_tracker, walk_session (LiDAR only), session_reporter, the dashboard without clips; walker_follower and drive_guard, not yet on the robot. Nav2 comes later.</text>
 </svg>

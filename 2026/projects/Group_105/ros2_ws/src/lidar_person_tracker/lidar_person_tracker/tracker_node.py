@@ -133,6 +133,7 @@ class TrackerNode(Node):
         state.position_m = estimate.position_m
         state.speed_mps = estimate.speed_mps
         state.steps = estimate.steps
+        state.following = estimate.following
         self._publisher.publish(state)
 
     def _publish_frame(self, scan_frame):

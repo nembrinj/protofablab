@@ -1,0 +1,178 @@
+"""
+Checks of the follower on made-up tracker messages.
+
+A simple model of the robot and the walker on the path: the robot drives at
+the speed it is asked for, at once, and the tracker sees the walker exactly.
+They show that the logic works, not how well it drives the real robot.
+"""
+
+import math
+
+import pytest
+from walker_follower.follower import (BESIDE, FollowerConfig, NOT_FOLLOWING, Seen, UNSEEN,
+                                      WAITING, WalkerFollower)
+
+PERIOD_S = 0.11  # one tracker message per scan, about 9 per second
+LEFT = math.pi / 2  # the path on the robot's left: driving forward goes to negative positions
+LEAD_M = FollowerConfig().lead_m
+
+
+class Path:
+    """The robot and the walker along the path, over the floor, and the follower between them."""
+
+    def __init__(self, walker_m=0.0, facing_angle_rad=LEFT, config=None):
+        config = config or FollowerConfig(facing_angle_rad=facing_angle_rad)
+        self.follower = WalkerFollower(config)
+        self.forward_along = -math.sin(config.facing_angle_rad)
+        self.time_s = 0.0
+        self.robot_m = 0.0
+        self.walker_m = walker_m
+        self.drives = []
+
+    def walk(self, speed_mps, duration_s, seen=True, following=True):
+        for _ in range(round(duration_s / PERIOD_S)):
+            self.time_s += PERIOD_S
+            self.walker_m += speed_mps * PERIOD_S
+            position = self.walker_m - self.robot_m if seen else math.nan
+            drive = self.follower.update(Seen(self.time_s, following, 1 if seen else 0,
+                                              position, speed_mps if seen else math.nan))
+            self.robot_m += drive.speed_mps * self.forward_along * PERIOD_S
+            self.drives.append(drive)
+
+    @property
+    def gap_m(self):
+        """Where the walker is along the path, from the robot."""
+        return self.walker_m - self.robot_m
+
+    @property
+    def last(self):
+        return self.drives[-1]
+
+
+def test_stands_still_until_the_walker_walks():
+    path = Path()
+    path.walk(0.0, 3.0)
+    assert all(drive.speed_mps == 0 and drive.state == WAITING for drive in path.drives)
+
+
+def test_keeps_beside_the_walker_a_little_ahead():
+    path = Path()
+    path.walk(-0.15, 15.0)  # along the robot's front
+    assert path.last.state == BESIDE
+    assert path.last.speed_mps == pytest.approx(0.15, abs=0.01)
+    assert path.gap_m == pytest.approx(LEAD_M, abs=0.05)  # behind the robot
+
+
+def test_drives_backward_for_a_walker_walking_the_other_way():
+    path = Path()
+    path.walk(0.15, 15.0)
+    assert path.last.speed_mps == pytest.approx(-0.15, abs=0.01)
+    assert path.gap_m == pytest.approx(-LEAD_M, abs=0.05)
+
+
+def test_path_on_the_right():
+    path = Path(facing_angle_rad=-math.pi / 2)
+    path.walk(0.15, 15.0)  # with the path on the right, positive is ahead of the robot
+    assert path.last.speed_mps == pytest.approx(0.15, abs=0.01)
+    assert path.gap_m == pytest.approx(-LEAD_M, abs=0.05)
+
+
+def test_gets_ahead_again_after_the_walker_turns():
+    path = Path()
+    path.walk(-0.15, 15.0)
+    path.walk(0.0, 1.0)
+    path.walk(0.15, 5.0)
+    assert path.last.speed_mps == pytest.approx(-0.2)  # catching up, at its top speed
+    path.walk(0.15, 25.0)
+    assert path.last.speed_mps == pytest.approx(-0.15, abs=0.01)
+    assert path.gap_m == pytest.approx(-LEAD_M, abs=0.05)
+
+
+def test_comes_to_a_stop_ahead_of_a_walker_who_stops():
+    path = Path()
+    path.walk(-0.15, 10.0)
+    path.walk(0.0, 15.0)
+    assert path.last.speed_mps == pytest.approx(0.0, abs=0.01)
+    assert path.gap_m == pytest.approx(LEAD_M, abs=0.05)
+
+
+def test_never_faster_than_the_limit():
+    path = Path()
+    path.walk(-0.4, 10.0)
+    assert max(abs(drive.speed_mps) for drive in path.drives) == pytest.approx(0.2)
+    assert path.gap_m < -2  # the walker is far ahead of the robot
+
+
+def test_speeds_up_smoothly():
+    path = Path()
+    path.walk(-0.15, 5.0)
+    speeds = [0.0] + [drive.speed_mps for drive in path.drives]
+    assert max(abs(b - a) for a, b in zip(speeds, speeds[1:])) <= 0.4 * PERIOD_S + 1e-9
+
+
+def test_keeps_its_speed_while_the_walker_is_not_seen_for_a_moment():
+    path = Path()
+    path.walk(-0.15, 10.0)
+    speed = path.last.speed_mps
+    path.walk(-0.15, 0.33, seen=False)
+    assert all(drive.speed_mps == speed for drive in path.drives[-3:])
+
+
+def test_stops_when_the_walker_is_not_seen_for_longer():
+    path = Path()
+    path.walk(-0.15, 10.0)
+    path.walk(-0.15, 0.66, seen=False)
+    assert path.last.speed_mps == 0
+    assert path.last.state == UNSEEN
+
+
+def test_stops_at_once_when_the_walker_is_lost():
+    path = Path()
+    path.walk(-0.15, 10.0)
+    path.walk(-0.15, 0.11, seen=False, following=False)
+    assert path.last.speed_mps == 0
+    assert path.last.state == NOT_FOLLOWING
+
+
+def test_waits_again_for_the_walker_after_losing_them():
+    path = Path()
+    path.walk(-0.15, 10.0)
+    path.walk(0.0, 0.11, following=False)
+    path.walk(0.0, 2.0)
+    assert path.last.state == WAITING
+    assert path.last.speed_mps == 0
+
+
+def test_does_not_drive_without_the_walker_speed():
+    follower = WalkerFollower()
+    drive = follower.update(Seen(0.0, True, 1, 1.0, math.nan))
+    assert drive == follower.update(Seen(0.1, True, 1, 1.0, math.nan))
+    assert drive.speed_mps == 0 and drive.state == WAITING
+
+
+def test_a_replay_that_starts_again_starts_from_standing():
+    path = Path()
+    path.walk(-0.15, 10.0)
+    drive = path.follower.update(Seen(0.0, True, 1, 0.0, 0.0))
+    assert drive.speed_mps == 0 and drive.state == WAITING
+
+
+def test_stop_stands_still():
+    path = Path()
+    path.walk(-0.15, 10.0)
+    path.follower.stop()
+    path.walk(-0.15, 0.11, seen=False)
+    assert path.last.speed_mps == 0
+
+
+@pytest.mark.parametrize('settings', [
+    {'facing_angle_rad': 0.0},  # path in front of the robot
+    {'facing_angle_rad': math.pi},  # behind it
+    {'facing_angle_rad': math.nan},
+    {'lead_m': 0.0},
+    {'max_speed_mps': -0.1},
+    {'unseen_stop_s': math.inf},
+])
+def test_wrong_settings_are_refused(settings):
+    with pytest.raises(ValueError):
+        FollowerConfig(**settings)
