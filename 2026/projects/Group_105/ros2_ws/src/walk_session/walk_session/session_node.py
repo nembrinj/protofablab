@@ -15,8 +15,8 @@ from rclpy.node import Node
 from rviz_2d_overlay_msgs.msg import OverlayText
 from std_msgs.msg import ColorRGBA, String
 from walk_session import view
-from walk_session.session import Seen, SessionConfig, WalkSession
 from walk_session.camera import CameraFrame, CameraHistory, CameraStep
+from walk_session.session import Seen, SessionConfig, WalkSession
 
 
 class SessionNode(Node):
