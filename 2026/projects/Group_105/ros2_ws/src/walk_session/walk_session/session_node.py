@@ -74,7 +74,8 @@ class SessionNode(Node):
             self._camera.reset()
             self._pending.clear()
         self._last_person_stamp = stamp_s
-        seen = Seen(stamp_s, state.people_count, state.position_m, state.speed_mps, state.steps)
+        seen = Seen(stamp_s, state.people_count, state.position_m, state.speed_mps, state.steps,
+                    state.following)
         if self._require_camera and not self._camera_ready():
             self._pause_camera()
             return

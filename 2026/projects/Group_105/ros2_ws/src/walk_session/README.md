@@ -31,13 +31,14 @@ A walk is one way along the path. With the robot parked, the LiDAR only sees the
 | Walk starts | One person moves faster than 0.3 m/s the same way for 1 s |
 | Walk ends | The person moves the other way for 1 s: the walk ends where they turned. Or the person is not seen for 2 s: they left the zone. |
 | Stop | During a walk: slower than 0.15 m/s, and no new step, for 3 s. Spoken once: "Take your time, start again when ready". |
-| Not measured | Two people were seen during the walk, or the walker was lost nearer than 1.8 m to the middle of the zone, not at its edge |
+| Not measured | Two people were seen during the walk, or the walker was lost nearer than 1.8 m to the middle of the zone, not at its edge. While the robot drives beside them, always when they are lost: so the last walk of a session is measured only if they turn round at its end |
 
 The numbers of a walk:
 
 - duration: from start to end, stops included;
 - steps: the difference in the tracker's step count;
 - steps per minute and speed: over the time the walker moved (faster than 0.15 m/s), so stops, short pauses and turning on the spot do not lower them;
+- distance, for the speed: with the robot parked, from where the walker is along the path. While the robot drives beside them (`following` in `PersonState`), that hardly changes, so their speed over the floor is added up instead;
 - stops.
 
 The session ID is the time the node started, on the laptop's clock. The times inside the session come from the scans, so a recording can be replayed. When the node stops during a walk, that walk is not sent, and the node says so.
@@ -79,6 +80,18 @@ The recordings of 2026-11-12, replayed through the whole launch file, with the d
 | `walk_test2` | 4 measured | Walk 1: walked in, stood still for 5 s (one stop, spoken), walked on. Walks 2 to 4: 86–96 steps per minute, 0.63–0.80 m/s |
 | `walk_test4` | 4 measured | A slow walk: 49–78 steps per minute, 0.35–0.60 m/s, one stop in walk 3 |
 | `walk_test3` | 2 measured, 2 not measured | Not measured: a second person walked in. From 72 s on, short moves and pauses of 1–3 s, which make one long walk without a stop |
+
+## Distance beside the driving robot (2026-11-30)
+
+The first driving recording (2026-11-27, robot driving from 14 s), through the tracker in driving mode and the session, with the walk and stop speeds lowered to 0.1 and 0.05 m/s, over the 24 s the walker was followed:
+
+| | |
+| --- | --- |
+| Added-up distance against the walker's position from the odometry | 0.11 m apart at the end, at most 0.31 m on the way: the speed is fitted over 1 s, so it lags when they walk fast |
+| Walk along the robot's front | 2.14 m; from the odometry 2.1 m |
+| Turn before it | Noticed several seconds late: the walker then walked at about 0.12 m/s, close to the 0.1 m/s |
+
+With the default speeds there are no walks at the robot's speed. They are set from recordings of slow walks.
 
 ## Manual test on the real robot
 

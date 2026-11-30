@@ -3,7 +3,8 @@ Follow a walking session from what the LiDAR tracker says about the walker.
 
 A walk is one way along the path. With the robot parked, the LiDAR sees only
 the part of the path in front of it, so a walk is the part of one way that it
-saw.
+saw. While the robot drives beside the walker, they stay about where they are
+from it: how far they walked comes from their speed over the floor.
 
 - Walk starts: one person moves faster than walk_speed_mps the same way for
   walk_start_s.
@@ -12,7 +13,7 @@ saw.
   seen for lost_s, because they left the zone.
 - Stop: during a walk, slower than stop_speed_mps, and no new step, for stop_s.
 - Not measured: two people were seen during the walk, or the walker was lost
-  in the middle of the zone.
+  in the middle of the zone, or while the robot drove beside them.
 
 Steps per minute and speed are over the time the walker moved (faster than
 stop_speed_mps), so stops, pauses and turning on the spot do not lower them.
@@ -52,9 +53,10 @@ class Seen:
 
     stamp_s: float
     people_count: int
-    position_m: float
-    speed_mps: float
+    position_m: float  # along the path, from the robot
+    speed_mps: float  # along the path, over the floor
     steps: int
+    following: bool = False  # the robot may drive beside them
 
 
 @dataclass(frozen=True)
@@ -110,7 +112,7 @@ class _Mark:
     """A moment of the session: when, where, and the steps and moving time so far."""
 
     stamp_s: float
-    position_m: float
+    position_m: float  # along the path, on the floor
     steps: int
     moving_s: float
 
@@ -141,6 +143,7 @@ class WalkSession:
         self._moving_s = 0.0  # since the session started
         self._moving = None  # (direction, _Mark of when it started moving that way)
         self._last_seen = None  # _Mark of the last message with one person
+        self._following = False  # as in the last message
         self._walk = None
 
     @property
@@ -162,6 +165,7 @@ class WalkSession:
         self._moving = None
         self._last_seen = None
         self._last_stamp_s = None
+        self._following = False
 
     def update(self, seen):
         """Take one tracker message and return an Update; raise ValueError on a bad one."""
@@ -172,6 +176,11 @@ class WalkSession:
             raise ValueError('the time went back')
         self._last_stamp_s = seen.stamp_s
         self._count_steps(seen.steps)
+        if self._following and not seen.following and self._walk:
+            # Lost beside the driving robot: where they are from now on has
+            # nothing to do with how far they had walked.
+            self._walk.measured = False
+        self._following = seen.following
         if seen.people_count != 1:
             return self._not_one_person(seen)
 
@@ -179,7 +188,7 @@ class WalkSession:
                 and abs(seen.speed_mps) >= self._config.stop_speed_mps:
             # A long gap between messages is not counted as moving.
             self._moving_s += min(seen.stamp_s - last_stamp_s, self._config.lost_s)
-        now = _Mark(seen.stamp_s, seen.position_m, self._steps, self._moving_s)
+        now = _Mark(seen.stamp_s, self._on_the_floor(seen), self._steps, self._moving_s)
         self._last_seen = now
         self._follow_movement(seen.speed_mps, now)
 
@@ -194,6 +203,16 @@ class WalkSession:
         if walk.direction * (now.position_m - walk.furthest.position_m) > 0:
             walk.furthest = now
         return Update(stopped=self._follow_stops(seen.speed_mps, now))
+
+    def _on_the_floor(self, seen):
+        last = self._last_seen
+        if not seen.following or last is None:
+            return seen.position_m  # the robot stands
+        if not math.isfinite(seen.speed_mps):
+            return last.position_m
+        # A long gap between messages is not counted as walked.
+        return last.position_m + seen.speed_mps * min(seen.stamp_s - last.stamp_s,
+                                                      self._config.lost_s)
 
     def _count_steps(self, tracker_steps):
         if self._tracker_steps is not None:

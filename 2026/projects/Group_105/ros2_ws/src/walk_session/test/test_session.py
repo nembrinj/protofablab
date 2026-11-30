@@ -12,8 +12,10 @@ STEPS_PER_S = 1.8
 class Walker:
     """Sends what the tracker would say about one person, one message per scan."""
 
-    def __init__(self, position_m=0.0, config=None):
+    def __init__(self, position_m=0.0, config=None, followed=False):
         self.session = WalkSession(config)
+        # The robot drives beside them: from the robot, they stay where they are.
+        self.followed = followed
         self.time_s = 0.0
         self.position_m = position_m
         self.steps = 0.0
@@ -21,7 +23,8 @@ class Walker:
 
     def walk(self, speed_mps, duration_s, steps_per_s=STEPS_PER_S):
         for _ in range(round(duration_s / PERIOD_S)):
-            self.position_m += speed_mps * PERIOD_S
+            if not self.followed:
+                self.position_m += speed_mps * PERIOD_S
             self.steps += steps_per_s * PERIOD_S
             self.send(1, speed_mps)
 
@@ -36,7 +39,8 @@ class Walker:
         self.time_s += PERIOD_S
         position_m = self.position_m if people == 1 else math.nan
         self.updates.append(self.session.update(
-            Seen(self.time_s, people, position_m, speed_mps, math.floor(self.steps))))
+            Seen(self.time_s, people, position_m, speed_mps, math.floor(self.steps),
+                 self.followed)))
 
     @property
     def walks(self):
@@ -185,6 +189,82 @@ def test_a_short_loss_does_not_end_the_walk():
     walker.away(3.0)
     [walk] = walker.walks
     assert walk.measured
+
+
+# The robot drives at most 0.22 m/s, so the walker walks slowly beside it.
+SLOW = SessionConfig(walk_speed_mps=0.1, stop_speed_mps=0.05)
+
+
+def test_walks_there_and_back_beside_the_driving_robot():
+    walker = Walker(position_m=0.3, config=SLOW, followed=True)
+    walker.walk(-0.15, 20.0)
+    walker.stand(2.0)
+    walker.walk(0.15, 20.0)
+    walker.stand(2.0)
+    walker.walk(-0.15, 3.0)
+    there, back = walker.walks
+    assert there.measured and back.measured
+    assert there.distance_m == pytest.approx(-3.0, abs=0.1)
+    assert back.distance_m == pytest.approx(3.0, abs=0.1)
+    assert there.speed_mps == pytest.approx(0.15, abs=0.01)
+    assert back.speed_mps == pytest.approx(0.15, abs=0.01)
+
+
+def test_unseen_for_a_moment_beside_the_driving_robot():
+    walker = Walker(position_m=0.3, config=SLOW, followed=True)
+    walker.walk(-0.15, 10.0)
+    walker.away(0.5)
+    walker.walk(-0.15, 10.0)
+    walker.walk(0.15, 3.0)
+    [walk] = walker.walks
+    assert walk.measured
+    assert walk.distance_m == pytest.approx(-3.0, abs=0.15)
+
+
+def test_speed_not_known_yet_beside_the_driving_robot():
+    walker = Walker(position_m=0.3, config=SLOW, followed=True)
+    for _ in range(3):
+        walker.send(1, math.nan)
+    walker.walk(-0.15, 10.0)
+    walker.walk(0.15, 3.0)
+    [walk] = walker.walks
+    assert walk.distance_m == pytest.approx(-1.5, abs=0.1)
+
+
+def test_a_followed_walker_who_is_lost_is_not_measured():
+    # However far they are from the robot: it has no zone to leave while it drives.
+    walker = Walker(position_m=2.2, config=SLOW, followed=True)
+    walker.walk(-0.15, 10.0)
+    walker.away(1.0)
+    walker.followed = False  # the tracker gave up
+    walker.away(2.0)
+    [walk] = walker.walks
+    assert not walk.measured
+    assert walk.distance_m == pytest.approx(-1.5, abs=0.1)
+
+
+def test_found_again_from_the_parked_robot_is_not_measured():
+    walker = Walker(position_m=0.3, config=SLOW, followed=True)
+    walker.walk(-0.15, 10.0)
+    walker.followed = False
+    walker.walk(-0.15, 10.0)
+    walker.walk(0.15, 3.0)
+    [walk] = walker.walks
+    assert not walk.measured
+
+
+def test_losing_one_walk_does_not_mark_the_next():
+    walker = Walker(position_m=0.3, config=SLOW, followed=True)
+    walker.walk(-0.15, 10.0)
+    walker.followed = False
+    walker.away(4.0)
+    walker.followed = True
+    walker.walk(-0.15, 10.0)
+    walker.walk(0.15, 3.0)
+    lost, found = walker.walks
+    assert not lost.measured
+    assert found.measured
+    assert found.distance_m == pytest.approx(-1.5, abs=0.1)
 
 
 def test_steps_go_on_when_the_tracker_counts_again_from_zero():
