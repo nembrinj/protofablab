@@ -69,6 +69,7 @@ class SessionNode(Node):
         self._last_state = self.get_clock().now()
         stamp_s = state.header.stamp.sec + state.header.stamp.nanosec * 1e-9
         if self._last_person_stamp is not None and stamp_s < self._last_person_stamp:
+            self.get_logger().error('Walk in progress dropped: the time went back')
             self._session.forget_walk()
             self._camera.reset()
             self._pending.clear()
