@@ -74,6 +74,7 @@ def generate_launch_description():
                 'model': LaunchConfiguration('camera_model'),
                 'model_dir': LaunchConfiguration('model_dir'),
                 'image_topic': LaunchConfiguration('image_topic'),
+                'use_sim_time': LaunchConfiguration('use_sim_time'),
             }.items(),
             condition=IfCondition(LaunchConfiguration('with_camera')),
         ),

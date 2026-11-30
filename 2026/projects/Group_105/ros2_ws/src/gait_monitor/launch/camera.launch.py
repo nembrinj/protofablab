@@ -8,6 +8,7 @@ from launch.actions import DeclareLaunchArgument
 from launch.conditions import IfCondition
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
+from launch_ros.parameter_descriptions import ParameterValue
 
 
 def generate_launch_description():
@@ -19,6 +20,7 @@ def generate_launch_description():
         DeclareLaunchArgument('model', default_value='lite'),
         DeclareLaunchArgument('model_dir', description='absolute path to downloaded models'),
         DeclareLaunchArgument('image_topic', default_value='/camera/image_raw/compressed'),
+        DeclareLaunchArgument('use_sim_time', default_value='false'),
         Node(
             package='usb_cam', executable='usb_cam_node_exe', name='usb_cam',
             namespace='camera', parameters=[params, {
@@ -30,5 +32,7 @@ def generate_launch_description():
             parameters=[params, {
                 'model': LaunchConfiguration('model'),
                 'model_dir': LaunchConfiguration('model_dir'),
-                'image_topic': LaunchConfiguration('image_topic')}], output='screen'),
+                'image_topic': LaunchConfiguration('image_topic'),
+                'use_sim_time': ParameterValue(
+                    LaunchConfiguration('use_sim_time'), value_type=bool)}], output='screen'),
     ])
