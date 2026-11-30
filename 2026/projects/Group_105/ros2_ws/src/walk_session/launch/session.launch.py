@@ -11,9 +11,10 @@ from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
 from launch.conditions import IfCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
-from launch.substitutions import LaunchConfiguration
+from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
 from launch_ros.actions import Node, SetParameter
 from launch_ros.parameter_descriptions import ParameterValue
+from launch_ros.substitutions import FindPackageShare
 
 
 def share(package):
@@ -51,8 +52,9 @@ def generate_launch_description():
             'facing_angle_rad', default_value='0.0',
             description='direction of the walking path in the scan, for the tracker'),
         IncludeLaunchDescription(
-            PythonLaunchDescriptionSource(
-                str(share('gait_monitor') / 'launch' / 'camera.launch.py')),
+            # Looked up only with the camera, so that the LiDAR runs without it.
+            PythonLaunchDescriptionSource(PathJoinSubstitution(
+                [FindPackageShare('gait_monitor'), 'launch', 'camera.launch.py'])),
             launch_arguments={
                 'start_camera': LaunchConfiguration('start_camera'),
                 'camera_device': LaunchConfiguration('camera_device'),
