@@ -826,7 +826,7 @@
           {
             "matcher": {
               "id": "byName",
-              "options": "Steps per minute"
+              "options": "LiDAR steps per minute"
             },
             "properties": [
               {
