@@ -92,12 +92,34 @@ must be inside the observed zone so an ordinary exit is not marked as a loss in
 the middle. Use `facing_angle_rad:=...` to align the LiDAR with the path. These
 options preserve the original defaults when omitted.
 
-For the camera plugged into the robot, run `usb_cam` there with namespace
-`camera` and the driver settings from `gait_monitor/config/params.yaml`, plus
-`image_transport_plugins`. Use the same launch on the processing computer with
-`start_camera:=false`. Check that `/camera/image_raw/compressed` exists. Override
-`image_topic:=...` if the robot uses another topic name. Stop the experimental
-HTTP camera server before starting a ROS driver on that device.
+For a camera plugged into the robot, copy
+`ros2_ws/src/gait_monitor/config/params.yaml` to the robot as `~/gait-camera.yaml`.
+The robot needs its TurtleBot bringup, `usb_cam` and `image_transport_plugins`.
+Stop any other process using the camera, then run this on the robot in a sourced
+ROS terminal:
+
+```bash
+ros2 run usb_cam usb_cam_node_exe --ros-args \
+  -r __ns:=/camera -r __node:=usb_cam \
+  --params-file "$HOME/gait-camera.yaml" -p video_device:=/dev/video0
+```
+
+On the processing computer confirm `ros2 topic hz /camera/image_raw/compressed`
+reports frames, then run this from `Group_105`:
+
+```bash
+ros2 launch walk_session session.launch.py \
+  with_camera:=true start_camera:=false camera_preview:=true \
+  model_dir:="$PWD/walk_analysis_with_camera/models" \
+  broker_host:=localhost speak_on_laptop:=false
+```
+
+Open the **Live camera skeleton** panel in Grafana or open
+<http://127.0.0.1:8766/live.mjpg> in a browser on the processing computer.
+The preview uses the camera node's existing inference and stays on that computer.
+See live LiDAR measurements with `ros2 topic echo /person/state`. Grafana's
+walk summary and cadence chart update after each completed walk. Override
+`image_topic:=...` when the robot publishes the camera under a different name.
 
 The original LiDAR-only launch still works with `with_camera:=false` (the default).
 For observation and comparison, camera loss leaves LiDAR running and marks the

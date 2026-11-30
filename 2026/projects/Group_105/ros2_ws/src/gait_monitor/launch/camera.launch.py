@@ -16,6 +16,7 @@ def generate_launch_description():
     params = str(Path(get_package_share_directory('gait_monitor')) / 'config' / 'params.yaml')
     return LaunchDescription([
         DeclareLaunchArgument('start_camera', default_value='false'),
+        DeclareLaunchArgument('preview', default_value='false'),
         DeclareLaunchArgument('camera_device', default_value='/dev/video0'),
         DeclareLaunchArgument('model', default_value='lite'),
         DeclareLaunchArgument('model_dir', description='absolute path to downloaded models'),
@@ -33,6 +34,7 @@ def generate_launch_description():
                 'model': LaunchConfiguration('model'),
                 'model_dir': LaunchConfiguration('model_dir'),
                 'image_topic': LaunchConfiguration('image_topic'),
+                'preview': ParameterValue(LaunchConfiguration('preview'), value_type=bool),
                 'use_sim_time': ParameterValue(
                     LaunchConfiguration('use_sim_time'), value_type=bool)}], output='screen'),
     ])

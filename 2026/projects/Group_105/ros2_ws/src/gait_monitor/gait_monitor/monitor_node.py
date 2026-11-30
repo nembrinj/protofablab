@@ -17,6 +17,7 @@ from walk_analysis.pose_models import MODEL_SPECS, PoseDetector
 from walk_analysis.streaming import StreamConfig
 
 from gait_monitor.pipeline import PosePipeline
+from gait_monitor.preview import PORT, PosePreview
 from gait_monitor.worker import LatestFrameWorker
 
 
@@ -47,10 +48,18 @@ class MonitorNode(Node):
         self._status = 'waiting'
         self._last_result = time.monotonic()
         self._last_frame = time.monotonic()
+        self._preview = None
+        if self.declare_parameter('preview', False).value:
+            try:
+                self._preview = PosePreview(self._timeout, config.min_visibility)
+                self.get_logger().info(f'Live pose preview at http://127.0.0.1:{PORT}/live.mjpg')
+            except OSError as error:
+                self.get_logger().warn(f'Could not start the camera preview: {error}')
         self._pipeline = PosePipeline(
             lambda: PoseDetector(model, model_dir),
             lambda data: cv2.imdecode(np.frombuffer(data, np.uint8), cv2.IMREAD_COLOR),
             config,
+            preview=self._preview.submit if self._preview is not None else None,
         )
         self._worker = LatestFrameWorker(self._pipeline, self._pipeline.close)
         self.create_subscription(
@@ -118,6 +127,8 @@ class MonitorNode(Node):
     def destroy_node(self):
         if not self._worker.stop():
             self.get_logger().warn('Inference has not returned; terminating worker with process')
+        if self._preview is not None:
+            self._preview.close()
         super().destroy_node()
 
 
