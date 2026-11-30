@@ -13,7 +13,7 @@ walk-analysis = "walk_analysis.__main__:main"
 walk-analysis-live = "walk_analysis.live:main"
 
 [project.optional-dependencies]
-experiment = ["ipykernel>=6.29,<7", "matplotlib>=3.9,<4", "yt-dlp[default]", "deno>=2", "imageio-ffmpeg>=0.6", "pytest>=8,<10"]
+experiment = ["ipykernel>=6.29,<7", "yt-dlp[default]", "deno>=2", "imageio-ffmpeg>=0.6", "pytest>=8,<10"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

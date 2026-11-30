@@ -1,3 +1,4 @@
 mediapipe==1.1.1
+matplotlib>=3.9,<4
 numpy>=1.26,<3
 opencv-python-headless>=4.10,<5

@@ -15,9 +15,9 @@ source /opt/ros/jazzy/setup.bash
 /usr/bin/python3 -c 'import sys; assert sys.version_info[:2] == (3, 12), "Use Ubuntu 24.04 Python 3.12"'
 /usr/bin/python3 -m venv --system-site-packages "$project_root/.venv-ros"
 source "$project_root/.venv-ros/bin/activate"
-# Installing colcon here makes generated Python entry points use this same venv.
 python -m pip install -e "$project_root/walk_analysis_with_camera" colcon-common-extensions
 cd "$project_root/ros2_ws"
 rosdep install --from-paths src --ignore-src -y
-"$project_root/.venv-ros/bin/colcon" build --symlink-install
+# Use this interpreter even when colcon was already installed by apt.
+python "$(command -v colcon)" build --symlink-install
 echo 'Build complete. Follow ros2_ws/README.md to source the environment and start a session.'

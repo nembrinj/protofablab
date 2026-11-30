@@ -3,7 +3,7 @@ import argparse
 from io import BytesIO
 from pathlib import Path
 from urllib.request import urlopen
-from zipfile import ZipFile
+from zipfile import ZipFile, is_zipfile
 
 from .paths import MODEL_PATH
 from .pose_models import MODEL_SPECS, MP_NAMES, YOLOX_SPEC
@@ -25,7 +25,7 @@ def _download(spec, destination):
             content = archive.read(names[0])  # Do not extract arbitrary archive paths.
     if destination.suffix == '.tflite' and content[4:8] != b'TFL3':
         raise ValueError('Server returned an invalid TFLite model (possibly an HTML download page)')
-    if destination.suffix in ('.pt', '.task') and not content.startswith(b'PK'):
+    if destination.suffix in ('.pt', '.task') and not is_zipfile(BytesIO(content)):
         raise ValueError('Server returned an invalid model bundle')
     temporary = destination.with_suffix(destination.suffix + '.tmp')
     temporary.write_bytes(content)
