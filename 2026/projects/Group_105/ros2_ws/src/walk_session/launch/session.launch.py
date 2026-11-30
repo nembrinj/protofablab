@@ -12,7 +12,7 @@ from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
 from launch.conditions import IfCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
-from launch_ros.actions import Node, SetParameter
+from launch_ros.actions import Node
 from launch_ros.parameter_descriptions import ParameterValue
 from launch_ros.substitutions import FindPackageShare
 
@@ -25,10 +25,14 @@ def generate_launch_description():
     session_params = str(share('walk_session') / 'config' / 'params.yaml')
     reporter_params = str(share('session_reporter') / 'config' / 'params.yaml')
     rviz_config = str(share('walk_session') / 'rviz' / 'session.rviz')
+    # Given to each node, not with SetParameter: that makes the values of the
+    # params.yaml files win over the launch arguments, without an error.
+    sim_time = {'use_sim_time': ParameterValue(
+        LaunchConfiguration('use_sim_time'), value_type=bool)}
     return LaunchDescription([
-        DeclareLaunchArgument('use_sim_time', default_value='false'),
-        SetParameter('use_sim_time', ParameterValue(
-            LaunchConfiguration('use_sim_time'), value_type=bool)),
+        DeclareLaunchArgument(
+            'use_sim_time', default_value='false',
+            description='take the time from /clock, for a replay with ros2 bag play --clock'),
         DeclareLaunchArgument('with_camera', default_value='false'),
         DeclareLaunchArgument('require_camera', default_value='false'),
         DeclareLaunchArgument('camera_min_coverage', default_value='0.9'),
@@ -70,12 +74,13 @@ def generate_launch_description():
             launch_arguments={
                 'facing_angle_rad': LaunchConfiguration('facing_angle_rad'),
                 'zone_half_length_m': LaunchConfiguration('zone_half_length_m'),
+                'use_sim_time': LaunchConfiguration('use_sim_time'),
             }.items()),
         Node(
             package='walk_session',
             executable='session_node',
             name='walk_session',
-            parameters=[session_params, {
+            parameters=[session_params, sim_time, {
                 'camera_enabled': ParameterValue(
                     LaunchConfiguration('with_camera'), value_type=bool),
                 'require_camera': ParameterValue(
@@ -91,7 +96,7 @@ def generate_launch_description():
             package='walk_session',
             executable='cue_speaker',
             name='cue_speaker',
-            parameters=[session_params],
+            parameters=[session_params, sim_time],
             output='screen',
             condition=IfCondition(LaunchConfiguration('speak_on_laptop')),
         ),
@@ -99,13 +104,15 @@ def generate_launch_description():
             package='session_reporter',
             executable='reporter_node',
             name='session_reporter',
-            parameters=[reporter_params, {'broker_host': LaunchConfiguration('broker_host')}],
+            parameters=[reporter_params, sim_time,
+                        {'broker_host': LaunchConfiguration('broker_host')}],
             output='screen',
         ),
         Node(
             package='rviz2',
             executable='rviz2',
             arguments=['-d', rviz_config],
+            parameters=[sim_time],
             condition=IfCondition(LaunchConfiguration('rviz')),
         ),
     ])

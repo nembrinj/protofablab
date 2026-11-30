@@ -20,6 +20,9 @@ def generate_launch_description():
             'facing_angle_rad', default_value='0.0',
             description='direction of the walking path in the scan, counter-clockwise from '
                         "the robot's front; 3.14159 when the path is behind it"),
+        DeclareLaunchArgument(
+            'use_sim_time', default_value='false',
+            description='take the time from /clock, for a replay with ros2 bag play --clock'),
         Node(
             package='lidar_person_tracker',
             executable='tracker_node',
@@ -29,6 +32,8 @@ def generate_launch_description():
                     LaunchConfiguration('facing_angle_rad'), value_type=float),
                 'zone_half_length_m': ParameterValue(
                     LaunchConfiguration('zone_half_length_m'), value_type=float),
+                'use_sim_time': ParameterValue(
+                    LaunchConfiguration('use_sim_time'), value_type=bool),
             }],
             output='screen',
         ),

@@ -13,14 +13,16 @@ walk_session:
     # Not seen for lost_s ends the walk. Lost nearer than zone_edge_m to the
     # middle of the zone: the walker was lost, and the walk is not measured.
     lost_s: 2.0
-    zone_edge_m: 1.8
 
     state_timeout_s: 2.0        # warn when no walker state arrives for this long
-    camera_enabled: false      # set by with_camera in the launch file
-    require_camera: false      # true pauses/drops an open walk when legs are unavailable
     camera_wait_s: 1.0          # accept delayed peak confirmations before finalizing a walk
     camera_timeout_s: 2.0
-    camera_min_coverage: 0.9    # fraction of moving time with usable camera legs
+
+    # Set with launch arguments, which would win over a value here:
+    # - zone_edge_m:=1.8 (see lost_s)
+    # - with_camera:=false: compare the walks with the camera
+    # - require_camera:=false: true pauses/drops an open walk when legs are unavailable
+    # - camera_min_coverage:=0.9: fraction of moving time with usable camera legs
 
 cue_speaker:
   ros__parameters:
