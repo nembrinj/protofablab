@@ -63,18 +63,50 @@ A webcam on the robot streams video to a laptop. The robot's LiDAR finds where t
 
 ## Build and test
 
-The ROS 2 packages are in [`ros2_ws/`](ros2_ws/) and need ROS 2 Jazzy on Ubuntu 24.04. The [combined runtime guide](ros2_ws/README.md) covers camera and LiDAR processing in one environment, a local or robot webcam, and the Grafana comparison panels.
+The ROS 2 packages are in [`ros2_ws/`](ros2_ws/) and need ROS 2 Jazzy on Ubuntu 24.04. Which build depends on what runs on the computer:
+
+| What runs | Build |
+| --- | --- |
+| LiDAR, session, dashboard, driving beside the walker, driving to the spot, simulation | Without the camera, below |
+| The camera as well (`with_camera:=true`) | With the camera, below: the pose model needs Python packages that ROS does not bring, so they get an environment of their own |
+
+Built without the camera, `gait_monitor` starts but processes no images: `No module named 'mediapipe'`.
+
+The [combined runtime guide](ros2_ws/README.md) covers camera and LiDAR processing in one environment, a local or robot webcam, and the Grafana comparison panels.
 
 The [camera and LiDAR integration analysis](docs/camera-lidar-integration.md) describes the existing camera code, the ROS interfaces to add, and the proposed migration and validation steps.
+
+### Without the camera
+
+```bash
+source /opt/ros/jazzy/setup.bash
+cd ros2_ws
+rosdep install --from-paths src --ignore-src -y   # once, after rosdep update: libraries the packages need
+colcon build --symlink-install
+source install/setup.bash
+```
+
+`rosdep install` also installs Nav2, Cartographer and Gazebo, for `drive_to_spot` and `walk_simulation`; a computer that runs neither does not need them, and the build does not either.
+
+### With the camera
 
 ```bash
 bash scripts/setup_ros.sh
 source /opt/ros/jazzy/setup.bash
 source .venv-ros/bin/activate
 source ros2_ws/install/setup.bash
-cd ros2_ws
-colcon test && colcon test-result --verbose   # tests and lint
 ```
+
+Needs `python3-venv`, and `rosdep` set up. Where `colcon` is installed as an Ubuntu package, the script stops before building, because pip then does not put a second one in the environment. Finish its last step by hand, with the environment active: `cd ros2_ws && python -m colcon build --symlink-install`. If `import mediapipe` fails with a `numpy` error, a newer `numpy` in `~/.local` is in the way: `export PYTHONNOUSERSITE=1`.
+
+### Tests
+
+```bash
+cd ros2_ws
+colcon test; colcon test-result --verbose   # tests and lint
+```
+
+`colcon test` reports `gait_monitor` and `walk_analysis` as failed, because it finds no tests in them; `check_logic.py` runs theirs.
 
 Without ROS, run `python scripts/check_logic.py` and `python scripts/demo_combined.py` from this folder. The demo passes synthetic camera and LiDAR measurements through the actual session and MQTT serialization code.
 
@@ -105,11 +137,15 @@ To be added.
 ├── ros2_ws/src/
 │   ├── gait_interfaces/         # Messages shared by our nodes
 │   ├── lidar_person_tracker/    # Finds the walker in the LiDAR scan
+│   ├── gait_monitor/            # Steps from the camera
 │   ├── walk_session/            # Walks, stops and spoken cues
 │   ├── session_reporter/        # Sends the results to the dashboard
 │   ├── walker_follower/         # Drives the robot beside the walker
 │   ├── drive_guard/             # On the robot: stops it when the commands stop
 │   ├── drive_to_spot/           # Maps a room and drives to a spot in it, with Nav2
-│   └── walk_simulation/         # Gazebo: the robot and a walking person
+│   ├── walk_simulation/         # Gazebo: the robot and a walking person
+│   └── walk_analysis            # Link to walk_analysis_with_camera/
+├── scripts/                     # Setup with the camera, checks without ROS
+├── 3d_camera_stand/             # 3D-printed camera mount
 └── walk_analysis_with_camera/   # Gait and cadence analysis from video
 ```

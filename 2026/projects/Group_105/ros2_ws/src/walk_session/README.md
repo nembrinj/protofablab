@@ -19,7 +19,7 @@ pause behavior, and Grafana fields. LiDAR still defines the walks and stop cues.
 - `walk_session/view.py`: the panel's text, without ROS.
 - `walk_session/cue_speaker.py`: speaks `/session/cue` on the laptop, until `audio_cues` speaks it on the robot.
 - `config/params.yaml`: all parameters, with their meaning.
-- `launch/session.launch.py`: the whole laptop side of a session, LiDAR only: `lidar_person_tracker`, this node, `cue_speaker` and `session_reporter`; RViz with `rviz:=true`; [`walker_follower`](../walker_follower/README.md) with `follow:=true`.
+- `launch/session.launch.py`: the whole laptop side of a session: `lidar_person_tracker`, this node, `cue_speaker` and `session_reporter`; RViz with `rviz:=true`; [`walker_follower`](../walker_follower/README.md) with `follow:=true`; `gait_monitor` with `with_camera:=true`.
 - `rviz/session.rviz`: the RViz layout.
 
 ## Walks and stops
