@@ -1,0 +1,18 @@
+"""Install camera runtime, launch files, and parameters."""
+
+from glob import glob
+from setuptools import find_packages, setup
+
+setup(
+    name='gait_monitor', version='0.1.0', packages=find_packages(exclude=['test']),
+    data_files=[
+        ('share/ament_index/resource_index/packages', ['resource/gait_monitor']),
+        ('share/gait_monitor', ['package.xml']),
+        ('share/gait_monitor/config', glob('config/*.yaml')),
+        ('share/gait_monitor/launch', glob('launch/*.launch.py')),
+    ],
+    install_requires=['setuptools'], zip_safe=True,
+    maintainer='Group 105', maintainer_email='group105@example.invalid',
+    description='Camera pose and streaming gait measurements', license='Apache-2.0',
+    entry_points={'console_scripts': ['monitor_node = gait_monitor.monitor_node:main']},
+)

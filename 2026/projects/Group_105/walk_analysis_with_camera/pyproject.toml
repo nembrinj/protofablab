@@ -3,17 +3,21 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "walk-analysis"
+name = "walk_analysis"
 version = "0.1.0"
-description = "Offline pose tracking and experimental step counting"
+description = "Shared offline and streaming walking analysis for Group 105"
 requires-python = ">=3.12"
 dynamic = ["dependencies"]
 
 [project.scripts]
 walk-analysis = "walk_analysis.__main__:main"
+walk-analysis-live = "walk_analysis.live:main"
+
+[project.optional-dependencies]
+experiment = ["ipykernel>=6.29,<7", "matplotlib>=3.9,<4", "yt-dlp[default]", "deno>=2", "imageio-ffmpeg>=0.6", "pytest>=8,<10"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.dynamic]
-dependencies = {file = ["requirements.txt"]}
+dependencies = {file = ["requirements-runtime.txt"]}

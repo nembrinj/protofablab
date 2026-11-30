@@ -1,0 +1,24 @@
+gait_monitor:
+  ros__parameters:
+    model: lite
+    model_dir: ""  # required: absolute directory containing downloaded model files
+    image_topic: /camera/image_raw/compressed
+    camera_timeout_s: 2.0
+    min_visibility: 0.5
+    min_prominence: 0.006
+    confirmation_s: 0.05
+    min_same_foot_s: 0.4
+    min_step_s: 0.18
+    max_gap_s: 0.25
+    cadence_window_s: 6.0
+    cadence_timeout_s: 2.5
+
+/camera/usb_cam:
+  ros__parameters:
+    video_device: /dev/video0
+    image_width: 640
+    image_height: 480
+    framerate: 15.0
+    pixel_format: mjpeg2rgb
+    io_method: mmap
+    frame_id: camera_optical_frame

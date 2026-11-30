@@ -14,6 +14,9 @@ def generate_launch_description():
     params = Path(get_package_share_directory('lidar_person_tracker')) / 'config' / 'params.yaml'
     return LaunchDescription([
         DeclareLaunchArgument(
+            'zone_half_length_m', default_value='2.5',
+            description='half of the observed path length; align with the camera view'),
+        DeclareLaunchArgument(
             'facing_angle_rad', default_value='0.0',
             description='direction of the walking path in the scan, counter-clockwise from '
                         "the robot's front; 3.14159 when the path is behind it"),
@@ -21,8 +24,12 @@ def generate_launch_description():
             package='lidar_person_tracker',
             executable='tracker_node',
             name='lidar_person_tracker',
-            parameters=[str(params), {'facing_angle_rad': ParameterValue(
-                LaunchConfiguration('facing_angle_rad'), value_type=float)}],
+            parameters=[str(params), {
+                'facing_angle_rad': ParameterValue(
+                    LaunchConfiguration('facing_angle_rad'), value_type=float),
+                'zone_half_length_m': ParameterValue(
+                    LaunchConfiguration('zone_half_length_m'), value_type=float),
+            }],
             output='screen',
         ),
     ])

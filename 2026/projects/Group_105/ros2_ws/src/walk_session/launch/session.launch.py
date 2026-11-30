@@ -1,5 +1,5 @@
 """
-Everything on the laptop side of a session, LiDAR only: tracker, session, reporter, speaker.
+Everything on one processing computer: tracker, camera, session, reporter, speaker.
 
 With rviz:=true, RViz shows the scan and what the tracker and the session see.
 """
@@ -12,7 +12,8 @@ from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
 from launch.conditions import IfCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration
-from launch_ros.actions import Node
+from launch_ros.actions import Node, SetParameter
+from launch_ros.parameter_descriptions import ParameterValue
 
 
 def share(package):
@@ -24,6 +25,19 @@ def generate_launch_description():
     reporter_params = str(share('session_reporter') / 'config' / 'params.yaml')
     rviz_config = str(share('walk_session') / 'rviz' / 'session.rviz')
     return LaunchDescription([
+        DeclareLaunchArgument('use_sim_time', default_value='false'),
+        SetParameter('use_sim_time', ParameterValue(
+            LaunchConfiguration('use_sim_time'), value_type=bool)),
+        DeclareLaunchArgument('with_camera', default_value='false'),
+        DeclareLaunchArgument('require_camera', default_value='false'),
+        DeclareLaunchArgument('camera_min_coverage', default_value='0.9'),
+        DeclareLaunchArgument('zone_half_length_m', default_value='2.5'),
+        DeclareLaunchArgument('zone_edge_m', default_value='1.8'),
+        DeclareLaunchArgument('start_camera', default_value='false'),
+        DeclareLaunchArgument('camera_device', default_value='/dev/video0'),
+        DeclareLaunchArgument('camera_model', default_value='lite'),
+        DeclareLaunchArgument('model_dir', default_value=''),
+        DeclareLaunchArgument('image_topic', default_value='/camera/image_raw/compressed'),
         DeclareLaunchArgument(
             'broker_host', default_value='localhost',
             description='computer that runs the dashboard and its MQTT broker'),
@@ -38,14 +52,37 @@ def generate_launch_description():
             description='direction of the walking path in the scan, for the tracker'),
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(
+                str(share('gait_monitor') / 'launch' / 'camera.launch.py')),
+            launch_arguments={
+                'start_camera': LaunchConfiguration('start_camera'),
+                'camera_device': LaunchConfiguration('camera_device'),
+                'model': LaunchConfiguration('camera_model'),
+                'model_dir': LaunchConfiguration('model_dir'),
+                'image_topic': LaunchConfiguration('image_topic'),
+            }.items(),
+            condition=IfCondition(LaunchConfiguration('with_camera')),
+        ),
+        IncludeLaunchDescription(
+            PythonLaunchDescriptionSource(
                 str(share('lidar_person_tracker') / 'launch' / 'tracker.launch.py')),
             launch_arguments={
-                'facing_angle_rad': LaunchConfiguration('facing_angle_rad')}.items()),
+                'facing_angle_rad': LaunchConfiguration('facing_angle_rad'),
+                'zone_half_length_m': LaunchConfiguration('zone_half_length_m'),
+            }.items()),
         Node(
             package='walk_session',
             executable='session_node',
             name='walk_session',
-            parameters=[session_params],
+            parameters=[session_params, {
+                'camera_enabled': ParameterValue(
+                    LaunchConfiguration('with_camera'), value_type=bool),
+                'require_camera': ParameterValue(
+                    LaunchConfiguration('require_camera'), value_type=bool),
+                'camera_min_coverage': ParameterValue(
+                    LaunchConfiguration('camera_min_coverage'), value_type=float),
+                'zone_edge_m': ParameterValue(
+                    LaunchConfiguration('zone_edge_m'), value_type=float),
+            }],
             output='screen',
         ),
         Node(

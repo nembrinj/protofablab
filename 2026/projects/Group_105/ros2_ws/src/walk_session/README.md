@@ -2,6 +2,11 @@
 
 Follows a walking session from what the LiDAR tracker says about the walker: when a walk starts and ends, when the walker stops, and the numbers of each walk. When the walker stops, it sends a sentence to speak.
 
+Camera comparison is now optional in the same launch: add `with_camera:=true`
+and `model_dir:=/absolute/path/to/models`. See the [combined runtime guide](../../README.md)
+for the shared Python environment, local webcam option, camera coverage rules,
+pause behavior, and Grafana fields. LiDAR still defines the walks and stop cues.
+
 | | Name | Type |
 | --- | --- | --- |
 | Reads | `/person/state` | `gait_interfaces/PersonState` |

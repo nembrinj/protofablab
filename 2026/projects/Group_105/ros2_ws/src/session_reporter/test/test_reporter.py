@@ -30,6 +30,25 @@ def test_unknown_numbers_are_left_out():
     assert payload['steps'] == 7
 
 
+def test_camera_values_are_kept_separate_from_lidar_values():
+    payload = json.loads(walk_payload(summary(
+        camera_valid=True, camera_steps=6, camera_cadence_spm=81.234,
+        camera_coverage=0.98765, camera_model='lite', camera_algorithm='ankle_lift_v1')))
+    assert payload['steps'] == 7
+    assert payload['camera_steps'] == 6
+    assert payload['camera_cadence_spm'] == 81.2
+    assert payload['camera_coverage'] == 0.988
+
+
+def test_missing_camera_measurement_is_not_reported_as_zero_steps():
+    payload = json.loads(walk_payload(summary(
+        camera_valid=False, camera_steps=0, camera_cadence_spm=math.nan,
+        camera_coverage=0.0, camera_model='', camera_algorithm='')))
+    assert payload['camera_valid'] is False
+    assert 'camera_steps' not in payload
+    assert 'camera_cadence_spm' not in payload
+
+
 def test_walk_topic():
     assert walk_topic('p01') == 'rehab/p01/walk'
 

@@ -6,3 +6,4 @@ matplotlib>=3.9,<4
 yt-dlp[default]
 deno>=2
 imageio-ffmpeg>=0.6
+pytest>=8,<10

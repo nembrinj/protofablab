@@ -1,6 +1,9 @@
 # Walking video experiment
 
 A Python experiment for walking analysis and lower-body pose model comparison.
+The same library now also supplies the streaming counter for the ROS 2 camera
+package. See the [combined runtime guide](../ros2_ws/README.md) to run camera,
+LiDAR, session logic, and reporting together on one processing computer.
 The offline workflow estimates step candidates and cadence and exports an annotated
 video. The live workflow streams a USB webcam through your computer's browser to
 Python in the devcontainer and compares eight pretrained pose model options.
@@ -283,6 +286,11 @@ separate backup if you need them after moving or recreating the workspace.
 
 ## Dependencies and checks
 
+The package installs runtime dependencies from `requirements-runtime.txt`.
+For the notebook, plots, and download tools outside the existing devcontainer,
+install the experiment extras with `python -m pip install -e '.[experiment]'`.
+The original `requirements.txt` still installs the full experimental environment.
+
 The container uses Python 3.12. `requirements.txt` specifies MediaPipe and the Python
 dependencies. The Dockerfile installs native OpenGL/EGL/GLES, GLib, and audio
 libraries. After changing dependencies or the Dockerfile, run
@@ -294,7 +302,7 @@ To install Python dependency changes into the current container:
 python -m pip install --no-build-isolation -e .
 python -m pip check
 python -m walk_analysis check
-python -m unittest discover -s tests -v
+python -m pytest tests -q
 ```
 
 Tests cover alternating feet whose average cancels out, stationary signals,

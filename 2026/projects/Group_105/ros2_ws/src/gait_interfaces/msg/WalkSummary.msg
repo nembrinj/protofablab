@@ -10,3 +10,13 @@ uint32 steps            # steps counted during the walk
 float32 cadence_spm     # steps per minute while walking, stops left out; NaN when unknown
 float32 speed_mps       # distance along the path per second while walking, stops left out; NaN when unknown
 uint32 stops            # how many times the walker stopped during the walk
+
+# Exact source-time interval used for both sensors, (start_time_s, end_time_s].
+float64 start_time_s
+float64 end_time_s
+bool camera_valid        # enough moving-time coverage, one model/run, one walker
+uint32 camera_steps      # only valid when camera_valid is true
+float32 camera_cadence_spm  # camera_steps / the same moving time as LiDAR; NaN if invalid
+float32 camera_coverage   # fraction of LiDAR moving time covered by usable camera legs
+string camera_model
+string camera_algorithm

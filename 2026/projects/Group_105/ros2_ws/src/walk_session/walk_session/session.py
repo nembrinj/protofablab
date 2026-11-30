@@ -68,6 +68,8 @@ class Walk:
     steps: int
     distance_m: float  # along the path, from where the walk started to where it ended
     stops: int
+    start_time_s: float
+    end_time_s: float
 
     @property
     def cadence_spm(self):
@@ -267,4 +269,6 @@ class WalkSession:
             steps=end.steps - walk.start.steps,
             distance_m=end.position_m - walk.start.position_m,
             stops=walk.stops,
+            start_time_s=walk.start.stamp_s,
+            end_time_s=end.stamp_s,
         )

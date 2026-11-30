@@ -1,6 +1,6 @@
 # Architecture
 
-Status: target design for the final proof of concept, revised on 2026-11-19 after a project session with the professors. Built so far, in [`ros2_ws/`](../ros2_ws/) and [`dashboard/`](../dashboard/): the LiDAR person tracker (position, speed and steps of the walker; for a driving robot checked on one recording, [ADR 5](decisions/0005-follow-the-walker-with-the-odometry.md)), and a first session loop with the LiDAR only (walks, stops, the spoken stop cue, and each walk's numbers on the dashboard), which can be watched in RViz. Also the offline camera prototype in [`walk_analysis_with_camera/`](../walk_analysis_with_camera/). Everything else is planned. Decisions are recorded in [`decisions/`](decisions/).
+Status: target design for the final proof of concept, revised on 2026-11-19 after a project session with the professors. Built so far, in [`ros2_ws/`](../ros2_ws/) and [`dashboard/`](../dashboard/): the LiDAR tracker, walks, stops, spoken stop cue, walk summaries, dashboard, and RViz view. On 2026-11-28 the camera streaming core, ROS adapter, session comparison, and Grafana camera fields were added; their logic tests pass without ROS, while the combined ROS runtime still needs hardware validation. The [runtime guide](../ros2_ws/README.md) describes the shared environment and launch. Driving-mode LiDAR tracking was checked on one recording ([ADR 5](decisions/0005-follow-the-walker-with-the-odometry.md)); session logic still needs changes before driving comparisons. Clips and the remaining components below are planned. Decisions are recorded in [`decisions/`](decisions/).
 
 ## Overview
 
@@ -57,8 +57,8 @@ The robot gives two outputs:
 | Component | Package | Role |
 | --- | --- | --- |
 | LiDAR person tracker | `lidar_person_tracker` (ours, built) | Number of people, position along the path, walking speed, steps. Two modes, chosen by hand: static, robot parked, compares each scan with the empty room ([ADR 4](decisions/0004-find-the-walker-against-the-empty-room.md)); driving, follows the walker's points from scan to scan with the odometry, leaving out the points of the empty room ([ADR 5](decisions/0005-follow-the-walker-with-the-odometry.md)); checked on one recording |
-| Gait monitor | `gait_monitor` (ours, planned) | Pose estimation per frame: are the legs in the picture, and steps from the video as a second opinion. Reuses `walk_analysis` |
-| Session manager | `walk_session` (ours, built with the LiDAR only) | Session flow, feedback rules, flagged moments, walk summaries. Built: walks, stops, the stop cue, walk summaries, and a view of the session in RViz |
+| Gait monitor | `gait_monitor` (ours, implemented; ROS/hardware validation pending) | Reuses `walk_analysis` pose adapters and a causal ankle-lift counter; reports usable legs, timestamped candidates, cadence, and health |
+| Session manager | `walk_session` (ours, built; camera integration needs ROS validation) | LiDAR defines walks and stops; camera events are compared over the same moving interval, with coverage and optional pause on camera loss. Flagged moments remain planned |
 | Cue speaker | `walk_session` (ours, built, stand-in) | Speaks the cues on the laptop until `audio_cues` speaks them on the robot |
 | Clip recorder | `clip_recorder` (ours, planned) | Records the camera stream during the session and cuts a clip for each flagged moment |
 | Walker follower | `walker_follower` (ours, planned, stage 2) | Drives beside the walker: matches their speed, keeps the gap and the side distance, stops when the walker is lost |
@@ -70,7 +70,7 @@ Our message types live in the `gait_interfaces` package.
 
 ## ROS 2 interfaces
 
-Built: `/scan`, `/odom`, `/person/state`, the relearn service, `/session/walk_summary`, `/session/cue`, and the markers, panels and `walking_path` frame for RViz. The rest is planned; the topics marked *to agree* connect to Matin's part and are agreed with him first.
+Built: `/scan`, `/odom`, `/person/state`, the relearn service, `/session/walk_summary`, `/session/cue`, and the RViz outputs. Implemented camera interfaces: `/gait/steps`, `/gait/state`, `/gait/health`, plus optional camera fields in `WalkSummary`; these await combined ROS/hardware validation. The remaining planned interfaces are marked below.
 
 | Topic / action | Type | From → to | Content |
 | --- | --- | --- | --- |
@@ -79,8 +79,9 @@ Built: `/scan`, `/odom`, `/person/state`, the relearn service, `/session/walk_su
 | `/person/state` | `gait_interfaces/PersonState` | `lidar_person_tracker` → `walk_session`, `walker_follower` | Person detected, number of people, position along the path from the robot, walking speed over the floor, steps |
 | `/lidar_person_tracker/relearn_background` | `std_srvs/srv/Trigger` | `walk_session` → `lidar_person_tracker` | Learn the empty room again; called after the robot has parked |
 | `/camera/image_raw/compressed` | `sensor_msgs/CompressedImage` | `usb_cam` → `gait_monitor`, `clip_recorder` | MJPEG frames, camera timestamps |
-| `/gait/steps` | `gait_interfaces/StepEvent` | `gait_monitor` → `walk_session` | *To agree*: time and confidence of each step seen by the camera |
-| `/gait/state` | `gait_interfaces/GaitState` | `gait_monitor` → `walk_session` | *To agree*: legs in the picture, steps per minute |
+| `/gait/steps` | `gait_interfaces/StepEvent` | `gait_monitor` → `walk_session` | Acquisition time of the ankle-lift peak, detector run/event IDs, anatomical foot, signal prominence (not probability), algorithm |
+| `/gait/state` | `gait_interfaces/GaitState` | `gait_monitor` → `walk_session` | Acquisition time, run, model, algorithm, pose/leg quality, count and rolling cadence |
+| `/gait/health` | `std_msgs/String` | `gait_monitor` → diagnostics | Waiting, usable, no pose, unusable legs, stale timestamp, error, or timeout |
 | `/session/moment` | `gait_interfaces/Moment` | `walk_session` → `clip_recorder`, `session_reporter` | Time, what happened, the numbers, the note |
 | `/session/walk_summary` | `gait_interfaces/WalkSummary` | `walk_session` → `session_reporter` | Per walk: measured or not, duration, steps, steps per minute, stops, speed |
 | `/session/cue` | `std_msgs/String` | `walk_session` → `audio_cues`; for now the stand-in `cue_speaker` | *To agree*: text to speak |
@@ -101,6 +102,12 @@ Broker: Mosquitto on the laptop, port 1883, local network only. Payloads are JSO
 | `rehab/<patient_id>/session` | End of session | `session_id`, `walks`, `mean_cadence_spm`, `cadence_drift_spm` (last walk minus first), `total_stops`, `moments` |
 
 Built: the walk messages. Each walk is stored at the time it reaches the broker, on the laptop's clock. `patient_id` is an anonymised ID, never a name.
+
+Walk JSON now also carries `camera_valid`, `camera_coverage`, model and algorithm,
+and, when valid, `camera_steps` and `camera_cadence_spm`. Camera counts use the
+LiDAR walk's source-time interval and moving duration; missing camera numbers are
+omitted. The original fields retain their LiDAR meaning. Moment/session messages
+and clip URLs remain planned.
 
 ## Measurements
 

@@ -63,15 +63,20 @@ A webcam on the robot streams video to a laptop. The robot's LiDAR finds where t
 
 ## Build and test
 
-The ROS 2 packages are in [`ros2_ws/`](ros2_ws/) and need ROS 2 Jazzy on Ubuntu 24.04.
+The ROS 2 packages are in [`ros2_ws/`](ros2_ws/) and need ROS 2 Jazzy on Ubuntu 24.04. The [combined runtime guide](ros2_ws/README.md) covers camera and LiDAR processing in one environment, a local or robot webcam, and the Grafana comparison panels.
+
+The [camera and LiDAR integration analysis](docs/camera-lidar-integration.md) describes the existing camera code, the ROS interfaces to add, and the proposed migration and validation steps.
 
 ```bash
+bash scripts/setup_ros.sh
+source /opt/ros/jazzy/setup.bash
+source .venv-ros/bin/activate
+source ros2_ws/install/setup.bash
 cd ros2_ws
-rosdep install --from-paths src --ignore-src -y   # once, after rosdep update: libraries the packages need
-colcon build --symlink-install
-source install/setup.bash
 colcon test && colcon test-result --verbose   # tests and lint
 ```
+
+Without ROS, run `python scripts/check_logic.py` and `python scripts/demo_combined.py` from this folder. The demo passes synthetic camera and LiDAR measurements through the actual session and MQTT serialization code.
 
 How to run each package, and the test steps for the real robot, are in the package READMEs: [`lidar_person_tracker`](ros2_ws/src/lidar_person_tracker/README.md), [`walk_session`](ros2_ws/src/walk_session/README.md) (also starts a whole session, and RViz to watch it) and [`session_reporter`](ros2_ws/src/session_reporter/README.md). The dashboard runs in Docker: see [`dashboard/`](dashboard/README.md). The offline video prototype has its own [README](walk_analysis_with_camera/README.md).
 

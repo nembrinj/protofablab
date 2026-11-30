@@ -32,6 +32,8 @@ A walk is one way along the path; a session is one sitting, with many walks. Pic
 
 Steps per minute and speed are means over the measured walks, with stops left out. A walk appears a few seconds after it ends, and the page refreshes every 10 s. A new session appears in the Session menu after the page is reloaded.
 
+The walk table also shows camera validity, steps, cadence, coverage, model, and algorithm when the camera pipeline is enabled. The camera/LiDAR comparison chart uses only walks with both valid measurements. Camera cadence uses the same moving duration as the LiDAR summary; missing camera measurements appear as gaps. After updating this stack, recreate Telegraf and Grafana with `docker compose up -d --force-recreate telegraf grafana` to reload their configuration.
+
 Each walk is stored at the time it reaches the broker, on the clock of this computer, so a wrong clock on the robot does not move the walks in time.
 
 ## Send a test walk

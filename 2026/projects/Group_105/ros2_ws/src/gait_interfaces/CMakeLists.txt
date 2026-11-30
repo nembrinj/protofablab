@@ -8,6 +8,8 @@ find_package(std_msgs REQUIRED)
 rosidl_generate_interfaces(${PROJECT_NAME}
   "msg/PersonState.msg"
   "msg/WalkSummary.msg"
+  "msg/StepEvent.msg"
+  "msg/GaitState.msg"
   DEPENDENCIES std_msgs
 )
 

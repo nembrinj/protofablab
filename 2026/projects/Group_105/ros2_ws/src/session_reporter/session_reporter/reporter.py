@@ -30,6 +30,16 @@ def walk_payload(summary):
         'speed_mps': round(summary.speed_mps, 2),
         'stops': summary.stops,
     }
+    if hasattr(summary, 'camera_valid'):
+        values.update(camera_valid=summary.camera_valid,
+                      camera_coverage=round(summary.camera_coverage, 3))
+        if summary.camera_model:
+            values['camera_model'] = summary.camera_model
+        if summary.camera_algorithm:
+            values['camera_algorithm'] = summary.camera_algorithm
+        if summary.camera_valid:
+            values['camera_steps'] = summary.camera_steps
+            values['camera_cadence_spm'] = round(summary.camera_cadence_spm, 1)
     # JSON has no NaN, and the dashboard shows a missing number as a gap.
     return json.dumps({name: value for name, value in values.items()
                        if not (isinstance(value, float) and not math.isfinite(value))})
