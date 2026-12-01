@@ -22,14 +22,16 @@ Runs on the robot, between the speed commands and the TurtleBot3 driver. It pass
 | No scan for 0.5 s, or none yet | Stop: the guard cannot see what is in the way |
 | Driving forward, something nearer than 0.35 m ahead of the LiDAR, on a strip 0.3 m wide | No forward speed; turning still works. Backing away works. |
 | The same behind, driving backward | No backward speed |
+| Driving forward, and the scan does not show the way ahead: a gap wider than 30° without readings, within 70° of straight ahead | No forward speed, the same as above. Something has come too near for the LiDAR, or nothing sends its light back |
+| The same behind, driving backward | No backward speed |
 | Faster than 0.22 m/s, or turning faster than 1 rad/s | The limit instead |
 | The guard is stopped: Ctrl+C, a kill, a dropped ssh session | Stop, then the guard ends |
 
 It sends a command to the driver for each command it gets, and on its own only when what may reach the wheels changes: one stop when the commands stop, so it does not keep sending stops while nothing drives the robot. It takes only the newest command and does not ask for lost ones again, so after a Wi-Fi stall no old command arrives late. Times are taken on the robot when a message arrives; the clocks of the robot and the laptop do not matter.
 
-Points nearer than 0.12 m are taken to be the robot itself. The LDS-02 measures nothing nearer than about 0.16 m, and only in its scan plane.
+Points nearer than 0.12 m are taken to be the robot itself. The LDS-02 measures nothing nearer than about 0.16 m, and only in its scan plane. In the recording of 2026-11-27, with something pushed against the robot, the readings ahead went 0.33 m, 0.19 m, 0.16 m, and then there were none, in a gap of 43–64°: so a wide gap counts as blocked. A leg in trousers (10 cm) leaves 35° or more; the widest gap in our other recordings was 25°. Two limits: something narrower than about 8 cm, such as a table leg, can still vanish when it comes that near; and where nothing sends the light back over 30° (glass, black surfaces, a hall larger than the LiDAR's reach) the robot does not drive.
 
-The log says why it stopped: `Stopped: no command for 0.5 s`, `Stopped: no scan`, `Stopped: something 0.30 m ahead`, `Limited: over the speed limit`, and `Commands pass unchanged again` once they do.
+The log says why it stopped: `Stopped: no command for 0.5 s`, `Stopped: no scan`, `Stopped: something ahead, 0.30 m`, `Stopped: cannot see ahead`, `Limited: over the speed limit`, and `Commands pass unchanged again` once they do.
 
 ## Run, on the robot
 
@@ -71,7 +73,8 @@ Setup: `turtlebot3_bringup` and the guard running on the robot, as above. A seco
 2. Start teleop through the guard on the laptop and press `w` a few times. Expected: the wheels turn.
 3. While they turn, end teleop with `kill -9` from another terminal, so it cannot send its own stop. Expected: the wheels stop within about half a second; `Stopped: no command for 0.5 s`.
 4. Drive again, then press Ctrl+C in the guard's terminal. Expected: the wheels stop; `Guard stopped, robot stopped`. Again, closing the ssh window of the guard instead. Expected: the wheels stop.
-5. On the floor, drive slowly (0.1 m/s) towards a wall. Expected: the robot stops about 0.35 m from the LiDAR to the wall, with `Stopped: something ... ahead`; `x` (backward) still moves it away. The same backward, towards a wall behind it.
+5. On the floor, drive slowly (0.1 m/s) towards a wall. Expected: the robot stops about 0.35 m from the LiDAR to the wall, with `Stopped: something ahead, ... m`; `x` (backward) still moves it away. The same backward, towards a wall behind it.
 6. Drive along a wall 0.3–0.5 m to the side, and past a person standing 1 m beside the robot. Expected: no stop.
-7. With the camera mount on the robot, drive forward and backward in open space. Expected: no stop. If the mount stops it, note the distance in the log and raise `ignore_within_m`.
-8. Measure how far the robot rolls after `Stopped: something ... ahead` at 0.2 m/s, to set `stop_distance_m`.
+7. With the camera mount on the robot, drive forward and backward in open space. Expected: no stop. If it stops with `something ...`, the mount shows in the scan: note the distance in the log and raise `ignore_within_m`. If with `cannot see ...`, the mount hides that direction: it has to be moved out of the scan plane.
+8. Measure how far the robot rolls after `Stopped: something ahead` at 0.2 m/s, to set `stop_distance_m`.
+9. Drive at a box until the robot stops, keep pressing `w`, and push the box up to the robot, to about 10 cm. Expected: the robot stays stopped the whole time; the log goes from `something ahead` to `cannot see ahead`. Pull the box away. Expected: it drives on. Again with your legs instead of the box: one leg, then one foot on each side of its line. Wheels in the air for the first try.
