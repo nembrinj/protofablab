@@ -13,7 +13,7 @@ from dataclasses import dataclass
 import math
 
 KEEP_S = 2.0  # how much odometry is kept
-MAX_GAP_S = 0.25  # no pose is given further than this from an odometry message
+MAX_GAP_S = 0.25  # no pose is given further than this before the first or after the last message
 
 
 @dataclass(frozen=True)

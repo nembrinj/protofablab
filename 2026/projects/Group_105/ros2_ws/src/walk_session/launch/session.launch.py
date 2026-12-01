@@ -85,7 +85,9 @@ def generate_launch_description():
                 'facing_angle_rad': LaunchConfiguration('facing_angle_rad'),
                 'zone_half_length_m': LaunchConfiguration('zone_half_length_m'),
                 'use_sim_time': LaunchConfiguration('use_sim_time'),
-                'mode': PythonExpression(["'driving' if '", follow, "' == 'true' else 'static'"]),
+                # The values that IfCondition takes as true, for walker_follower below.
+                'mode': PythonExpression(
+                    ["'driving' if '", follow, "'.lower() in ('true', '1') else 'static'"]),
             }.items()),
         Node(
             package='walker_follower',

@@ -454,6 +454,15 @@ def test_a_parked_robot_in_driving_mode_finds_the_walker_again():
     assert all(estimate.people_count == 1 and estimate.following for estimate in back)
 
 
+def test_the_walker_is_lost_when_the_time_goes_back():
+    # A recording started again: the walker of the first run must not be kept.
+    robot = driving_robot()
+    walk_beside(robot, start_m=-1.0, speed_mps=0.8, duration_s=2.0)
+    robot.time_s -= 30.0
+    assert not walk_beside(robot, start_m=0.6, speed_mps=0.8, duration_s=0.3,
+                           walker=False)[-1].following
+
+
 def test_the_walker_must_be_found_before_the_robot_drives():
     robot = driving_robot()
     walk_beside(robot, start_m=0.0, speed_mps=0.8, duration_s=1.0, walker=False)

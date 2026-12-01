@@ -65,11 +65,10 @@ class Report:
 
         states = np.array(self._states) if self._states else np.empty((0, 2))
         if len(states):
-            # The tracker's position is positive to the left of the path's
-            # direction seen from the robot: the walker behind is positive.
+            # The tracker's position is positive to the left when facing the path,
+            # and the robot stands at y < 0: positive is towards -x, wherever it faces.
             real = np.interp(states[:, 0], times, lidar_x - walker[:, 0])
-            off = np.abs(states[:, 1] - real * np.sign(np.cos(
-                np.interp(states[:, 0], times, yaw))))
+            off = np.abs(states[:, 1] - real)
 
         reports = []
         for name in dict.fromkeys(names):

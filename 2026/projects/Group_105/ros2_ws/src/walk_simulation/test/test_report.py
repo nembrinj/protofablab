@@ -36,6 +36,17 @@ def test_tracker_error():
     assert run(position_error=-0.1)[0].tracker_off_m == pytest.approx(0.1)
 
 
+def test_tracker_error_with_the_robot_turned_round():
+    # The path is then on its right; the tracker's position keeps its sign.
+    report = Report()
+    for tick in range(101):
+        time_s = tick * 0.1
+        report.add_walker(time_s, -0.4, 0.0, 'stands')
+        report.add_robot(time_s, -LIDAR_BEHIND_M, -1.3, math.pi)
+        report.add_state(time_s, 0.4)
+    assert report.legs()[0].tracker_off_m == pytest.approx(0.0, abs=1e-6)
+
+
 def test_walker_not_seen():
     walks = run(seen=False)[0]
     assert math.isnan(walks.tracker_off_m)

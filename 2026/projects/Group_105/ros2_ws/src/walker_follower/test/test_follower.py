@@ -126,6 +126,28 @@ def test_stops_when_the_walker_is_not_seen_for_longer():
     assert path.last.state == UNSEEN
 
 
+def test_starts_from_standing_when_the_walker_is_seen_again():
+    path = Path()
+    path.walk(-0.15, 10.0)
+    path.walk(-0.15, 0.66, seen=False)
+    path.walk(-0.15, 0.11)
+    assert 0 < path.last.speed_mps <= 0.4 * PERIOD_S + 1e-9
+
+
+def test_a_long_gap_between_messages_does_not_allow_a_jump_in_speed():
+    path = Path()
+    path.walk(-0.15, 10.0)
+    path.follower.stop()
+    drive = path.follower.update(Seen(path.time_s + 5.0, True, 1, 0.0, -0.15))
+    assert 0 < drive.speed_mps <= 0.4 * 0.25 + 1e-9
+
+
+def test_a_slow_shift_of_a_standing_walker_does_not_start_the_robot():
+    path = Path()
+    path.walk(-0.09, 3.0)
+    assert all(drive.speed_mps == 0 and drive.state == WAITING for drive in path.drives)
+
+
 def test_stops_at_once_when_the_walker_is_lost():
     path = Path()
     path.walk(-0.15, 10.0)
@@ -169,6 +191,7 @@ def test_stop_stands_still():
     {'facing_angle_rad': 0.0},  # path in front of the robot
     {'facing_angle_rad': math.pi},  # behind it
     {'facing_angle_rad': math.nan},
+    {'facing_angle_rad': LEFT + math.radians(12)},  # not along the robot's side
     {'lead_m': 0.0},
     {'max_speed_mps': -0.1},
     {'unseen_stop_s': math.inf},

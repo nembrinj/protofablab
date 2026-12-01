@@ -1,4 +1,4 @@
-# The follower's manual test on the real robot (walker_follower README), steps 2-7.
+# The follower's manual test on the real robot (walker_follower README), steps 2-5 and 7.
 # The path runs along x at y = 0. The robot starts at x = -2.6, y = -1.3, facing +x,
 # with the path on its left. The walker starts out of its sight, behind the wall with
 # the door, so that the tracker can learn the empty room.

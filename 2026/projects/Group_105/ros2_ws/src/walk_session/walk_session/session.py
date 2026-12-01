@@ -22,7 +22,7 @@ The times come from the scans, so a recording can be replayed at any speed.
 This module has no ROS imports, so it can be tested without ROS.
 """
 
-from dataclasses import dataclass
+from dataclasses import dataclass, fields
 import math
 
 
@@ -38,11 +38,10 @@ class SessionConfig:
     zone_edge_m: float = 1.8
 
     def __post_init__(self):
-        for name in ['walk_speed_mps', 'walk_start_s', 'stop_speed_mps', 'stop_s', 'lost_s',
-                     'zone_edge_m']:
-            value = getattr(self, name)
+        for field in fields(self):
+            value = getattr(self, field.name)
             if not math.isfinite(value) or value <= 0:
-                raise ValueError(f'{name} must be a positive number, got {value}')
+                raise ValueError(f'{field.name} must be a positive number, got {value}')
         if self.stop_speed_mps > self.walk_speed_mps:
             raise ValueError('stop_speed_mps must not be faster than walk_speed_mps')
 

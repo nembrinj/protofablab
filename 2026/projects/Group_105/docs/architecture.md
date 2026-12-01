@@ -82,7 +82,7 @@ Built: `/scan`, `/odom`, `/person/state`, the relearn service, `/session/walk_su
 | `/scan` | `sensor_msgs/LaserScan` | `turtlebot3_bringup` → `lidar_person_tracker`, Nav2 | LiDAR distances |
 | `/odom` | `nav_msgs/Odometry` | `turtlebot3_bringup` → `lidar_person_tracker`, Nav2 | Where the robot is, from its wheel turns |
 | `/person/state` | `gait_interfaces/PersonState` | `lidar_person_tracker` → `walk_session`, `walker_follower` | Person detected, number of people, position along the path from the robot, walking speed over the floor, steps, and whether the walker is followed with the odometry (driving mode) |
-| `/lidar_person_tracker/relearn_background` | `std_srvs/srv/Trigger` | `walk_session` → `lidar_person_tracker` | Learn the empty room again; called after the robot has parked |
+| `/lidar_person_tracker/relearn_background` | `std_srvs/srv/Trigger` | by hand (from `walk_session` later) → `lidar_person_tracker` | Learn the empty room again; called after the robot has parked |
 | `/camera/image_raw/compressed` | `sensor_msgs/CompressedImage` | `usb_cam` → `gait_monitor`, `clip_recorder` | MJPEG frames, camera timestamps |
 | `/gait/steps` | `gait_interfaces/StepEvent` | `gait_monitor` → `walk_session` | Acquisition time of the ankle-lift peak, detector run/event IDs, anatomical foot, signal prominence (not probability), algorithm |
 | `/gait/state` | `gait_interfaces/GaitState` | `gait_monitor` → `walk_session` | Acquisition time, run, model, algorithm, pose/leg quality, count and rolling cadence |

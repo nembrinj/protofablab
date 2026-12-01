@@ -37,8 +37,9 @@ def test_small_wobbles_are_not_steps():
 
 
 def test_a_spread_wider_than_two_feet_is_skipped():
-    spreads = [0.1, 0.4, 0.6, 1.5, 0.6, 0.3, 0.1]
-    assert count(spreads, walking(len(spreads))).steps == 1
+    # Counted as a step if the wide spread were not skipped.
+    spreads = [0.1, 0.15, 1.5, 0.15, 0.1]
+    assert count(spreads, walking(len(spreads))).steps == 0
 
 
 def test_update_says_when_a_step_is_counted():

@@ -7,18 +7,21 @@ when the commands stop arriving.
 """
 
 from dataclasses import fields
+import math
 import signal
 import time
 
 from gait_interfaces.msg import PersonState
 from geometry_msgs.msg import TwistStamped
 import rclpy
+from rclpy.clock import Clock, ClockType
 from rclpy.node import Node
 from rclpy.signals import SignalHandlerOptions
 from walker_follower.follower import (BESIDE, FollowerConfig, NOT_FOLLOWING, Seen, UNSEEN,
                                       WAITING, WalkerFollower)
 
 CHECK_PERIOD_S = 0.1
+STOP_SIGNALS = (signal.SIGINT, signal.SIGTERM, signal.SIGHUP)
 
 STATE_LOGS = {
     NOT_FOLLOWING: 'the tracker does not follow the walker',
@@ -38,6 +41,9 @@ class FollowerNode(Node):
             for field in fields(FollowerConfig)
         })
         self._state_timeout_s = self.declare_parameter('state_timeout_s', 0.5).value
+        if not math.isfinite(self._state_timeout_s) or self._state_timeout_s <= 0:
+            raise ValueError(
+                f'state_timeout_s must be a positive number, got {self._state_timeout_s}')
         self._follower = WalkerFollower(config)
         self._state = None
         self._sent_mps = None  # the last speed sent
@@ -45,7 +51,9 @@ class FollowerNode(Node):
 
         self._publisher = self.create_publisher(TwistStamped, '/drive_guard/cmd_vel', 10)
         self.create_subscription(PersonState, '/person/state', self._on_state, 10)
-        self.create_timer(CHECK_PERIOD_S, self._check_states)
+        # Steady, as the times it checks: it also runs when the other clock stands still.
+        self.create_timer(CHECK_PERIOD_S, self._check_states,
+                          clock=Clock(clock_type=ClockType.STEADY_TIME))
         self.get_logger().info('Sending speed commands to /drive_guard/cmd_vel')
 
     def _on_state(self, state):
@@ -79,6 +87,7 @@ class FollowerNode(Node):
         if silent_s > self._state_timeout_s and self._sent_mps not in (None, 0.0):
             self._follower.stop()
             self._send(0.0)
+            self._state = None  # so that the log says when it drives on
             self.get_logger().warn(f'Stopped: no walker state for {silent_s:.1f} s')
 
     def _send(self, speed_mps):
@@ -93,6 +102,10 @@ class FollowerNode(Node):
 
 
 def _raise_interrupt(*_):
+    # Only the first signal may interrupt: the next must not cancel the stop
+    # that the first one leads to.
+    for number in STOP_SIGNALS:
+        signal.signal(number, signal.SIG_IGN)
     raise KeyboardInterrupt
 
 
@@ -100,7 +113,7 @@ def main(args=None):
     # The node handles the signals itself, so that it can still send a stop
     # before it ends. The guard on the robot stops it too, if that stop is lost.
     rclpy.init(args=args, signal_handler_options=SignalHandlerOptions.NO)
-    for number in (signal.SIGTERM, signal.SIGHUP):
+    for number in STOP_SIGNALS:
         signal.signal(number, _raise_interrupt)
     node = FollowerNode()
     try:

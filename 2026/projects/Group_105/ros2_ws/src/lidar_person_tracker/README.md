@@ -64,7 +64,7 @@ The RViz layout comes with `walk_session`, together with the session's panel: `r
 
 `colcon test --packages-select lidar_person_tracker` runs the tests and the lint. The tests use made-up scans; they check the logic, not the accuracy on the real LiDAR.
 
-Without ROS, from this folder: `PYTHONPATH=. python3 -m pytest test/test_tracker.py test/test_steps.py test/test_odometry.py test/test_view.py` (needs `numpy` and `pytest`).
+Without ROS, from this folder: `PYTHONPATH=. python3 -m pytest test/test_tracker.py test/test_steps.py test/test_odometry.py test/test_view.py test/test_replay.py` (needs `numpy` and `pytest`).
 
 If `colcon test` fails with a `pytest` plugin error, a newer `pytest` installed with `pip --user` is clashing with the one of ROS. Run `PYTHONNOUSERSITE=1 colcon test`, or remove it with `pip uninstall pytest`.
 
@@ -122,6 +122,7 @@ Steps, from the same replays (2026-11-20). There is no hand count for these reco
 - On the straight parts of a walk, each time the feet open and close again is counted once. In `walk_test2`, the three walks through the zone gave 7, 7 and 6 steps over 2.8–3.1 m: 0.39–0.52 m per step, 90–107 steps per minute.
 - Standing still: no steps, also with the feet apart (`walk_test2`, 9–14 s).
 - Steps while turning at the ends are mostly not counted.
+- Steps shorter than about 0.15 m (`step_min_move_m`) are not counted. Walking slowly or shuffling, steps can be that short: the setting has to be checked on recordings of slow walks.
 - Scans where the points spread more than 1 m (a second person or an object right next to the walker) are skipped.
 
 Still to do: steps 1–9 above live on the robot with the current settings (so far only seen in replays), and walks with a hand step count.

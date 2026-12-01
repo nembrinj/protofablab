@@ -330,7 +330,8 @@ class PersonTracker:
         walker = self._walker
         person = self._find_walker(stamp_s, binned, pose) if pose is not None else None
         if person is None:
-            if stamp_s - walker.seen_s > config.follow_lost_s:
+            # Not seen for too long, or the time went back: a recording started again.
+            if not 0 <= stamp_s - walker.seen_s <= config.follow_lost_s:
                 self._walker = None
                 return self._nobody(0, moved=self._moved())
             # Not seen for a moment, or no odometry for this scan: keep the

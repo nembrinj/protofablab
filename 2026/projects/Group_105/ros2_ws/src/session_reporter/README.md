@@ -11,7 +11,8 @@ Example message:
 
 ```json
 {"session_id": "20261120-151002", "walk": 2, "measured": true, "duration_s": 5.01,
- "steps": 7, "cadence_spm": 95.7, "speed_mps": 0.67, "stops": 0}
+ "steps": 7, "cadence_spm": 95.7, "speed_mps": 0.67, "stops": 0,
+ "camera_valid": false, "camera_coverage": 0.0}
 ```
 
 A number that is not known (`NaN`) is left out of the message. `patient_id` is an anonymised ID, never a name.
