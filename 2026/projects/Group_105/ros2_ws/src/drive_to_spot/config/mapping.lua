@@ -1,7 +1,7 @@
 -- Cartographer for the TurtleBot3 Burger with the LDS-02, as turtlebot3_lds_2d.lua of
--- turtlebot3_cartographer, with two changes: the LDS-02 sees further than 3.5 m, and the
--- robot's middle is tracked instead of the IMU, so that the map's origin is exactly where
--- the robot stands when the mapping starts.
+-- turtlebot3_cartographer, with two changes: the ranges of the LDS-02 (0.16 m to 8 m instead
+-- of 0.12 m to 3.5 m), and the robot's middle is tracked instead of the IMU, so that the
+-- map's origin is exactly where the robot stands when the mapping starts.
 include "map_builder.lua"
 include "trajectory_builder.lua"
 

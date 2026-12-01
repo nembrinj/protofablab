@@ -34,14 +34,14 @@ ros2 launch drive_to_spot navigation.launch.py map:=simulation start:=home rviz:
 ros2 run drive_to_spot go_to_spot simulation start
 ```
 
-`map` is a folder in `maps/`, or its full path; it has no default, so that the spots of another room are never used. `start` is the spot the robot stands on: that is where it takes itself to be. In the simulation, add `use_sim_time:=true` to the launch and start the robot at home: `ros2 launch walk_simulation simulation.launch.py robot_x:=3.8 robot_y:=-0.7 robot_yaw:=3.14159`.
+`map` is a folder in `maps/`, or its full path; it has no default, so that the spots of another room are never used. A new folder in `maps/` is only found after `colcon build --packages-select drive_to_spot`. `start` is the spot the robot stands on: that is where it takes itself to be. In the simulation, add `use_sim_time:=true` to the launch and start the robot at home: `ros2 launch walk_simulation simulation.launch.py robot_x:=3.8 robot_y:=-0.7 robot_yaw:=3.14159`.
 
 | Situation | What happens |
 | --- | --- |
 | Reached | `0.14 m and 0.1 degrees from start, as the robot sees it`; ends with 0 |
-| Another node can drive the robot (follower, teleop) | `Not driving: walker_follower can drive the robot too`; ends with 1 |
+| Another node can drive the robot (follower, teleop) when it starts | `Not driving: walker_follower can drive the robot too`; ends with 1 |
 | Ctrl+C, a kill, a closed terminal | The drive is cancelled, the robot stops |
-| Nav2 dies while driving | The guard stops the robot after 0.5 s |
+| Nav2 dies while driving | The guard stops the robot after 0.5 s; `Not reached: Nav2 has gone` once ROS has noticed (about 20 s) |
 | Somebody stands in the way | Nav2 drives around them; nearer than 0.35 m ahead, the guard stops the robot |
 | More than 0.2 m or 4 degrees from the spot | `Not on the spot`; ends with 1 |
 
@@ -60,7 +60,7 @@ So before a drive, check the difference on the laptop, with the robot's drivers 
 
 ## Tests
 
-`colcon test --packages-select drive_to_spot` runs the tests and the lint: the spots, and that Nav2's speeds and message types fit the guard. Without ROS, from this folder: `PYTHONPATH=. python3 -m pytest test/test_spots.py test/test_config.py` (needs `pytest` and `pyyaml`).
+`colcon test --packages-select drive_to_spot` runs the tests and the lint: the spots, and that Nav2's speeds and message types fit the guard. Without ROS, from this folder: `PYTHONPATH=. python3 -m pytest test/test_spots.py test/test_config.py` (needs `pytest` and `pyyaml`; with `../drive_guard` in `PYTHONPATH` as well, or the comparison with the guard is skipped).
 
 ## First runs, in the simulation (2026-12-01)
 
@@ -84,4 +84,4 @@ Setup: the guard's manual test passed; a map of the room; the clocks checked (ab
 4. Back home, and Ctrl+C on the way. Expected: the robot stops, `Drive cancelled`.
 5. Again, and step into its way, 1 m ahead. Expected: it drives around you or stops about 0.35 m before you.
 6. Again, and close Nav2's terminal while it drives. Expected: the robot stops within a second.
-7. With the session running, `go_to_spot`. Expected: `Not driving: walker_follower can drive the robot too`.
+7. With the session running with `follow:=true`, `go_to_spot`. Expected: `Not driving: walker_follower can drive the robot too`.

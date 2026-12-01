@@ -63,7 +63,7 @@ The robot gives two outputs:
 | Cue speaker | `walk_session` (ours, built, stand-in) | Speaks the cues on the laptop until `audio_cues` speaks them on the robot |
 | Clip recorder | `clip_recorder` (ours, planned) | Records the camera stream during the session and cuts a clip for each flagged moment |
 | Walker follower | `walker_follower` (ours, built, stage 2) | Drives beside the walker, a little ahead: matches their speed, keeps the gap, stops when the walker is lost. Drives straight only; the side distance is not kept yet |
-| Navigation | `drive_to_spot` (ours, built; tested in simulation) | Map of the room with Cartographer, driving to a named spot with Nav2; refuses while another node can drive the robot ([ADR 7](decisions/0007-drive-to-the-spot-with-nav2.md)) |
+| Navigation | `drive_to_spot` (ours, built; tested in simulation) | Map of the room with Cartographer, driving to a named spot with Nav2; does not start a drive while another node can drive the robot ([ADR 7](decisions/0007-drive-to-the-spot-with-nav2.md)) |
 | MQTT bridge | `session_reporter` (ours, built for walks) | Walk, moment and session summaries as JSON on MQTT |
 | Dashboard stack | Docker Compose in [`dashboard/`](../dashboard/) (built; clip web server planned) | Mosquitto, Telegraf, InfluxDB, Grafana, and a web server for the clips ([ADR 3](decisions/0003-mqtt-and-grafana-dashboard.md)) |
 
@@ -80,7 +80,7 @@ Built: `/scan`, `/odom`, `/person/state`, the relearn service, `/session/walk_su
 | Topic / action | Type | From → to | Content |
 | --- | --- | --- | --- |
 | `/scan` | `sensor_msgs/LaserScan` | `turtlebot3_bringup` → `lidar_person_tracker`, Nav2 | LiDAR distances |
-| `/odom` | `nav_msgs/Odometry` | `turtlebot3_bringup` → `lidar_person_tracker` | Where the robot is, from its wheel turns |
+| `/odom` | `nav_msgs/Odometry` | `turtlebot3_bringup` → `lidar_person_tracker`, Nav2 | Where the robot is, from its wheel turns |
 | `/person/state` | `gait_interfaces/PersonState` | `lidar_person_tracker` → `walk_session`, `walker_follower` | Person detected, number of people, position along the path from the robot, walking speed over the floor, steps, and whether the walker is followed with the odometry (driving mode) |
 | `/lidar_person_tracker/relearn_background` | `std_srvs/srv/Trigger` | `walk_session` → `lidar_person_tracker` | Learn the empty room again; called after the robot has parked |
 | `/camera/image_raw/compressed` | `sensor_msgs/CompressedImage` | `usb_cam` → `gait_monitor`, `clip_recorder` | MJPEG frames, camera timestamps |
@@ -162,7 +162,7 @@ The work is split by sensor so that both team members can work independently. Th
 ## Safety
 
 - The robot drives only beside the walking path, never in the walking line, and keeps its distance to the person.
-- The TurtleBot3 speed limits are not raised without a separate decision. Nav2 avoids obstacles on the way to the spot, and its commands go through `drive_guard` too. It and the follower never drive at the same time: `go_to_spot` refuses while the session's follower runs.
+- The TurtleBot3 speed limits are not raised without a separate decision. Nav2 avoids obstacles on the way to the spot, and its commands go through `drive_guard` too. It and the follower never drive at the same time: `go_to_spot` does not start while the session's follower runs.
 - The robot stops when it loses the person (`walker_follower`), or when anything is nearer than a safety distance in the direction it drives (`drive_guard`; 0.35 m to start with, set in tests). While driving, the tracker cannot tell a second person right next to the walker apart ([ADR 5](decisions/0005-follow-the-walker-with-the-odometry.md)); the safety distance has to cover that. Neither looks to the side: a person who steps into the robot from the side is not stopped for (seen in the simulation on 2026-12-01).
 - The TurtleBot3 driver keeps the last speed command when commands stop arriving: it has no timeout. Checked in its code and on the real robot on 2026-11-27, when a stop sent from the laptop got lost over Wi-Fi and the robot drove on. So `drive_guard` runs on the robot and stops it when the commands or the scans stop for 0.5 s, before anything nearer than 0.35 m in the direction it drives, and when the scan does not show that direction ([ADR 6](decisions/0006-a-guard-on-the-robot-stops-it.md)). Every speed command goes through it, teleop included.
 - While the robot drives, a person stays next to it, ready to switch it off: the guard does not cover its own crash.

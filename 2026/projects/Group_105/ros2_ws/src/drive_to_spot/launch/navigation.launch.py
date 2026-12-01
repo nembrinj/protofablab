@@ -19,8 +19,23 @@ from launch_ros.parameter_descriptions import ParameterValue
 from launch_ros.substitutions import FindPackageShare
 import yaml
 
-NODES = ('map_server', 'amcl', 'planner_server', 'controller_server', 'behavior_server',
-         'bt_navigator', 'velocity_smoother')
+NODES = {  # in the order in which they are started
+    'map_server': 'nav2_map_server',
+    'amcl': 'nav2_amcl',
+    'planner_server': 'nav2_planner',
+    'controller_server': 'nav2_controller',
+    'behavior_server': 'nav2_behaviors',
+    'bt_navigator': 'nav2_bt_navigator',
+    'velocity_smoother': 'nav2_velocity_smoother',
+}
+# The controller and the recoveries send to the smoother, the smoother to drive_guard,
+# and nothing to /cmd_vel, which would bypass the guard.
+REMAPPINGS = {
+    'controller_server': [('cmd_vel', 'cmd_vel_nav')],
+    'behavior_server': [('cmd_vel', 'cmd_vel_nav')],
+    'velocity_smoother': [('cmd_vel', 'cmd_vel_nav'),
+                          ('cmd_vel_smoothed', '/drive_guard/cmd_vel')],
+}
 
 
 def nav2(context):
@@ -38,28 +53,18 @@ def nav2(context):
             'initial_pose': {'x': spot.x_m, 'y': spot.y_m, 'z': 0.0, 'yaw': spot.yaw_rad},
         },
     }
-    # The controller and the recoveries send to the smoother, the smoother to drive_guard,
-    # and nothing to /cmd_vel, which would bypass the guard.
-    remappings = {
-        'controller_server': [('cmd_vel', 'cmd_vel_nav')],
-        'behavior_server': [('cmd_vel', 'cmd_vel_nav')],
-        'velocity_smoother': [('cmd_vel', 'cmd_vel_nav'),
-                              ('cmd_vel_smoothed', '/drive_guard/cmd_vel')],
-    }
-    packages = {'map_server': 'nav2_map_server', 'controller_server': 'nav2_controller',
-                'planner_server': 'nav2_planner', 'behavior_server': 'nav2_behaviors'}
     print(f'Robot starts on {start}: x {spot.x_m:.2f} m, y {spot.y_m:.2f} m, '
           f'{math.degrees(spot.yaw_rad):.0f} degrees')
     return [
         Node(
-            package=packages.get(name, f'nav2_{name}'),
+            package=package,
             executable=name,
             name=name,
             parameters=[params, sim_time, own.get(name, {})],
-            remappings=remappings.get(name, []),
+            remappings=REMAPPINGS.get(name, []),
             output='screen',
         )
-        for name in NODES
+        for name, package in NODES.items()
     ] + [
         Node(
             package='nav2_lifecycle_manager',

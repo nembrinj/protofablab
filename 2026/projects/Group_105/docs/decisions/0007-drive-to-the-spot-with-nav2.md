@@ -14,7 +14,7 @@ The spot has to be reached well: the follower does not steer ([ADR 1](0001-robot
 - **Map**: a person drives the robot around the room once with teleop, through the guard, and records `/scan /odom /tf /tf_static`. Cartographer builds the map from the recording. The drive starts on the spot, parallel to the path, so the spot is the origin of the map and does not have to be measured.
 - **Drive**: our own launch file starts the seven Nav2 nodes that are needed, and `go_to_spot` sends the robot to a named spot. Nav2 runs on the laptop ([ADR 2](0002-what-runs-on-robot-and-laptop.md)).
 - **Safety**: Nav2's commands go to `/drive_guard/cmd_vel` ([ADR 6](0006-a-guard-on-the-robot-stops-it.md)), never to `/cmd_vel`. Speeds stay below the guard's limits.
-- **One driver at a time**: `go_to_spot` does not drive while any other node can send speed commands to the guard, for example the follower or teleop.
+- **One driver at a time**: `go_to_spot` does not start a drive while any other node can send speed commands to the guard, for example the follower or teleop. It checks once, before the drive.
 - **Arrival**: the spot counts as reached only when the robot stands, and `go_to_spot` checks the place again after it has settled.
 
 ## Consequences

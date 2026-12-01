@@ -29,6 +29,7 @@ from tf2_ros import Buffer, TransformException, TransformListener
 import yaml
 
 COMMANDS = '/drive_guard/cmd_vel'
+STOP_SIGNALS = (signal.SIGINT, signal.SIGTERM, signal.SIGHUP)
 NAV2_SENDER = 'velocity_smoother'
 NAV2_TIMEOUT_S = 20.0
 DISCOVERY_S = 1.0  # to find the other nodes that send commands
@@ -47,7 +48,7 @@ class GoToSpot(Node):
         self._client = ActionClient(self, NavigateToPose, 'navigate_to_pose')
         self._buffer = Buffer()
         self._listener = TransformListener(self._buffer, self)
-        self._goal = None
+        self._sent = None  # the goal sent to Nav2, until the drive has ended
 
     def go(self, name, spot):
         """Drive to the spot; return whether the robot got there."""
@@ -63,16 +64,17 @@ class GoToSpot(Node):
         self.get_logger().info(
             f'Driving to {name}: x {spot.x_m:.2f} m, y {spot.y_m:.2f} m, '
             f'{math.degrees(spot.yaw_rad):.0f} degrees')
-        goal = NavigateToPose.Goal(pose=self._pose(spot))
-        sent = self._client.send_goal_async(goal)
-        rclpy.spin_until_future_complete(self, sent)
-        self._goal = sent.result()
-        if not self._goal.accepted:
+        self._sent = self._client.send_goal_async(NavigateToPose.Goal(pose=self._pose(spot)))
+        if not self._wait(self._sent):
+            return False
+        goal = self._sent.result()
+        if not goal.accepted:
             self.get_logger().error('Nav2 refused the goal: is the robot located on the map?')
             return False
-        done = self._goal.get_result_async()
-        rclpy.spin_until_future_complete(self, done)
-        self._goal = None
+        done = goal.get_result_async()
+        if not self._wait(done):
+            return False
+        self._sent = None
         status = done.result().status
         if status != GoalStatus.STATUS_SUCCEEDED:
             self.get_logger().error(
@@ -80,6 +82,16 @@ class GoToSpot(Node):
                 f'error {done.result().result.error_code}')
         on_spot = self._check_place(name, spot)
         return status == GoalStatus.STATUS_SUCCEEDED and on_spot
+
+    def _wait(self, future):
+        """Wait for an answer of Nav2; return False when Nav2 has gone."""
+        while not future.done():
+            rclpy.spin_until_future_complete(self, future, timeout_sec=1.0)
+            if not future.done() and not self._client.server_is_ready():
+                self._sent = None
+                self.get_logger().error('Not reached: Nav2 has gone')
+                return False
+        return True
 
     def _other_drivers(self):
         """Return the names of the nodes besides Nav2 that send speed commands to the guard."""
@@ -94,11 +106,18 @@ class GoToSpot(Node):
 
     def cancel(self):
         """Cancel the drive, if one is running."""
-        if self._goal is None:
+        if self._sent is None:
             return
-        rclpy.spin_until_future_complete(self, self._goal.cancel_goal_async(),
-                                         timeout_sec=CANCEL_TIMEOUT_S)
-        self.get_logger().warn('Drive cancelled')
+        rclpy.spin_until_future_complete(self, self._sent, timeout_sec=CANCEL_TIMEOUT_S)
+        if self._sent.done():
+            if not self._sent.result().accepted:
+                return
+            cancelled = self._sent.result().cancel_goal_async()
+            rclpy.spin_until_future_complete(self, cancelled, timeout_sec=CANCEL_TIMEOUT_S)
+            if cancelled.done():
+                self.get_logger().warn('Drive cancelled')
+                return
+        self.get_logger().error('Nav2 did not answer the cancel: the robot may drive on')
 
     @staticmethod
     def _pose(spot):
@@ -129,6 +148,9 @@ class GoToSpot(Node):
 
 
 def _raise_interrupt(*_):
+    # Only the first signal may interrupt: the next must not cut off the cancel.
+    for number in STOP_SIGNALS:
+        signal.signal(number, signal.SIG_IGN)
     raise KeyboardInterrupt
 
 
@@ -146,7 +168,7 @@ def main(args=None):
 
     # The signals are handled here, so that a cancel still reaches Nav2.
     rclpy.init(args=args, signal_handler_options=SignalHandlerOptions.NO)
-    for number in (signal.SIGTERM, signal.SIGHUP):
+    for number in STOP_SIGNALS:
         signal.signal(number, _raise_interrupt)
     node = GoToSpot()
     try:
