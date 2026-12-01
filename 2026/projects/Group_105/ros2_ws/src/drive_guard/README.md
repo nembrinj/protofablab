@@ -47,7 +47,7 @@ source ~/group105_ws/install/setup.bash
 ros2 launch drive_guard guard.launch.py
 ```
 
-Every speed command then goes to `/drive_guard/cmd_vel`. `walker_follower` sends there. For teleop:
+Every speed command then goes to `/drive_guard/cmd_vel`. [`walker_follower`](../walker_follower/README.md) and Nav2 ([`drive_to_spot`](../drive_to_spot/README.md)) send there. For teleop:
 
 ```bash
 ros2 run turtlebot3_teleop teleop_keyboard --ros-args -r cmd_vel:=/drive_guard/cmd_vel

@@ -78,7 +78,7 @@ colcon test && colcon test-result --verbose   # tests and lint
 
 Without ROS, run `python scripts/check_logic.py` and `python scripts/demo_combined.py` from this folder. The demo passes synthetic camera and LiDAR measurements through the actual session and MQTT serialization code.
 
-How to run each package, and the test steps for the real robot, are in the package READMEs: [`lidar_person_tracker`](ros2_ws/src/lidar_person_tracker/README.md), [`walk_session`](ros2_ws/src/walk_session/README.md) (also starts a whole session, and RViz to watch it), [`session_reporter`](ros2_ws/src/session_reporter/README.md), [`walker_follower`](ros2_ws/src/walker_follower/README.md) and [`drive_guard`](ros2_ws/src/drive_guard/README.md), which runs on the robot. To try the driving without a robot, [`walk_simulation`](ros2_ws/src/walk_simulation/README.md) simulates it in Gazebo, with a walking person. The dashboard runs in Docker: see [`dashboard/`](dashboard/README.md). The offline video prototype has its own [README](walk_analysis_with_camera/README.md).
+How to run each package, and the test steps for the real robot, are in the package READMEs: [`lidar_person_tracker`](ros2_ws/src/lidar_person_tracker/README.md), [`walk_session`](ros2_ws/src/walk_session/README.md) (also starts a whole session, and RViz to watch it), [`session_reporter`](ros2_ws/src/session_reporter/README.md), [`walker_follower`](ros2_ws/src/walker_follower/README.md) and [`drive_guard`](ros2_ws/src/drive_guard/README.md), which runs on the robot. To try the driving without a robot, [`walk_simulation`](ros2_ws/src/walk_simulation/README.md) simulates it in Gazebo, with a walking person. [`drive_to_spot`](ros2_ws/src/drive_to_spot/README.md) maps a room and drives the robot to its spot. The dashboard runs in Docker: see [`dashboard/`](dashboard/README.md). The offline video prototype has its own [README](walk_analysis_with_camera/README.md).
 
 ## Hardware
 
@@ -109,6 +109,7 @@ To be added.
 │   ├── session_reporter/        # Sends the results to the dashboard
 │   ├── walker_follower/         # Drives the robot beside the walker
 │   ├── drive_guard/             # On the robot: stops it when the commands stop
+│   ├── drive_to_spot/           # Maps a room and drives to a spot in it, with Nav2
 │   └── walk_simulation/         # Gazebo: the robot and a walking person
 └── walk_analysis_with_camera/   # Gait and cadence analysis from video
 ```

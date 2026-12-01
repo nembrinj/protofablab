@@ -42,7 +42,8 @@ def robot(context):
             package='ros_gz_sim',
             executable='create',
             arguments=['-name', 'burger', '-string', model, '-z', '0.01',
-                       '-x', LaunchConfiguration('robot_x'), '-y', LaunchConfiguration('robot_y')],
+                       '-x', LaunchConfiguration('robot_x'), '-y', LaunchConfiguration('robot_y'),
+                       '-Y', LaunchConfiguration('robot_yaw')],
             output='screen',
         ),
         Node(
@@ -68,6 +69,7 @@ def generate_launch_description():
         DeclareLaunchArgument('gui', default_value='true', description='show the Gazebo window'),
         DeclareLaunchArgument('robot_x', default_value='-2.6'),
         DeclareLaunchArgument('robot_y', default_value='-1.3'),
+        DeclareLaunchArgument('robot_yaw', default_value='0.0'),
         DeclareLaunchArgument(
             'scenario', default_value='follow',
             description='what the walker does: a file in config/scenarios, without .yaml'),

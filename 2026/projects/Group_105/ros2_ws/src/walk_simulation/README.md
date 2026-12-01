@@ -26,7 +26,7 @@ ros2 launch walk_session session.launch.py follow:=true facing_angle_rad:=1.5708
 | --- | --- |
 | `scenario:=follow` | What the walker does: a file in `config/scenarios/`, without `.yaml` |
 | `gui:=false` | No Gazebo window |
-| `robot_x:=-2.6 robot_y:=-1.3` | Where the robot starts, facing +x, with the path on its left |
+| `robot_x:=-2.6 robot_y:=-1.3 robot_yaw:=0.0` | Where the robot starts; by default on its spot beside the path, with the path on its left. To drive there with Nav2: [`drive_to_spot`](../drive_to_spot/README.md) |
 
 The walker starts when the tracker has learned the empty room. Once the scenario is done, `ros2 service call /walker/start std_srvs/srv/Trigger` starts it again; restart both launch files if the robot has driven, as the tracker only learns the room where the robot is parked. When Gazebo cannot open its window on a virtual machine without a graphics card, start terminal 1 with `MESA_LOADER_DRIVER_OVERRIDE=llvmpipe GALLIUM_DRIVER=llvmpipe`.
 
@@ -42,6 +42,30 @@ A scenario is a start and a list of legs: `{name: walks there, to: [-0.4, 0], sp
 - *tracker off by*: the largest difference between the tracker's position and the real one;
 - *nearest*: the smallest distance between the middles of the robot and the walker;
 - *seen*: the share of the tracker's messages that had the walker.
+
+## The whole chain, and what differs in the lab
+
+The laptop runs the same nodes with the same settings in both. One terminal per row, in this order:
+
+| Step | Simulation, `export ROS_DOMAIN_ID=77` in each terminal | Lab, on the robot's `ROS_DOMAIN_ID` |
+| --- | --- | --- |
+| 1. Robot's side | `ros2 launch walk_simulation simulation.launch.py robot_x:=3.8 robot_y:=-0.7 robot_yaw:=3.14159` (starts at `home`) | On the robot, over ssh: `ros2 launch turtlebot3_bringup robot.launch.py`, and in a second terminal `ros2 launch drive_guard guard.launch.py` ([copy and build it there](../drive_guard/README.md#run-on-the-robot) first) |
+| 2. Nav2 | `ros2 launch drive_to_spot navigation.launch.py map:=simulation start:=home use_sim_time:=true rviz:=true` | The same with `map:=<folder of the lab's map>`, without `use_sim_time`; the robot parked on `home` |
+| 3. To the spot | `ros2 run drive_to_spot go_to_spot simulation start` | `go_to_spot <folder of the lab's map> start`; without a map: place it by hand |
+| 4. Session | `ros2 launch walk_session session.launch.py follow:=true facing_angle_rad:=1.5708 use_sim_time:=true rviz:=true` | The same without `use_sim_time`, with `broker_host:=<IP of the computer with the dashboard>` |
+| 5. The walk | The walker starts by themselves | Keep the path clear until `Empty room learned`, then walk, at 0.1–0.15 m/s |
+| 6. Back | Stop the session, then `ros2 run drive_to_spot go_to_spot simulation home` | The same with the lab's map |
+
+Also different in the lab:
+
+| | Simulation | Lab |
+| --- | --- | --- |
+| Clock | One for all (`use_sim_time:=true`) | Robot's and laptop's, less than 1 s apart ([check](../drive_to_spot/README.md#clocks)) |
+| Network | Inside one computer | Wi-Fi: a stall of 0.5 s stops the robot |
+| LiDAR sees nothing | `inf` | `NaN`; all nodes leave both out |
+| Map and spots | `maps/simulation` in the repository | Made once, from a mapping drive ([how](../drive_to_spot/README.md#make-a-map)) |
+| Safety | None needed | Manual tests of `drive_guard` first, wheels in the air; a second person beside the robot |
+| Walks on the dashboard while following | Only from the part at 0.4 m/s: the session's walk speed (0.3 m/s) is above 0.12 m/s | None at 0.1–0.15 m/s, until the session's speeds are set from slow walks |
 
 ## What it shows, and what it does not
 
@@ -59,7 +83,7 @@ So a run that works here is no proof that it works in the lab, and the manual te
 
 ## First runs (2026-12-01)
 
-In the VM, with Gazebo's window open, the simulation ran at 99 % of real time.
+In the VM, the simulation ran at 99 % of real time with Gazebo's window open, and at 91–97 % with Nav2, the session and two RViz windows as well.
 
 | Scenario | Result |
 | --- | --- |

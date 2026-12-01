@@ -13,7 +13,8 @@ def main():
     sys.path[:0] = [str(camera / 'src')] + [
         str(src / name) for name in
         ('gait_monitor', 'lidar_person_tracker', 'walk_session', 'session_reporter',
-         'walker_follower', 'drive_guard', 'walk_simulation')]
+         'walker_follower', 'drive_guard', 'walk_simulation',
+         'drive_to_spot')]
     try:
         import pytest
     except ImportError:

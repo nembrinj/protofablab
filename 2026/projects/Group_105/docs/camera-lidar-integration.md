@@ -20,7 +20,8 @@ to walk summaries and Grafana. Start with the robot parked, as in stage 1 of the
 The November 19–27 decisions supersede the mid-term design. The LiDAR now counts
 steps itself; the camera supplies a second measurement and checks whether the
 legs are in the picture. The proof of concept also plans recordings and clips of
-flagged moments. A beat and autonomous navigation to the path are later work.
+flagged moments. A beat is later work; the robot drives to the path by itself with
+Nav2 ([ADR 7](decisions/0007-drive-to-the-spot-with-nav2.md)).
 See [ADR 1](decisions/0001-robot-drives-beside-the-walker.md),
 [ADR 2](decisions/0002-what-runs-on-robot-and-laptop.md), and
 [ADR 5](decisions/0005-follow-the-walker-with-the-odometry.md).

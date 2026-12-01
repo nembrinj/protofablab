@@ -7,7 +7,7 @@
 
 In stage 2 the robot drives beside the walker ([ADR 1](0001-robot-drives-beside-the-walker.md)). The driving control runs on the laptop and sends speed commands over Wi-Fi ([ADR 2](0002-what-runs-on-robot-and-laptop.md)).
 
-The TurtleBot3 driver keeps the last speed command it got, with no time limit. On 2026-11-27 in the lab, a stop sent from the laptop got lost over Wi-Fi and the robot drove on for about 7 m, until its driver was stopped by hand. The lab network failed twice that day. Nav2, planned for driving to the start of the path, would send its commands over the same Wi-Fi.
+The TurtleBot3 driver keeps the last speed command it got, with no time limit. On 2026-11-27 in the lab, a stop sent from the laptop got lost over Wi-Fi and the robot drove on for about 7 m, until its driver was stopped by hand. The lab network failed twice that day. Nav2, which drives the robot to its spot ([ADR 7](0007-drive-to-the-spot-with-nav2.md)), sends its commands over the same Wi-Fi.
 
 ## Decision
 

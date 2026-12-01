@@ -1,6 +1,6 @@
 # Architecture
 
-Status: target design for the final proof of concept, revised on 2026-11-19 after a project session with the professors. Built so far, in [`ros2_ws/`](../ros2_ws/) and [`dashboard/`](../dashboard/): the LiDAR tracker, walks, stops, spoken stop cue, walk summaries, dashboard, and RViz view. On 2026-11-28 the camera streaming core, ROS adapter, session comparison, and Grafana camera fields were added; their logic tests pass without ROS, while the combined ROS runtime still needs hardware validation. The [runtime guide](../ros2_ws/README.md) describes the shared environment and launch. Driving-mode LiDAR tracking was checked on one recording ([ADR 5](decisions/0005-follow-the-walker-with-the-odometry.md)); while the robot drives, the session adds up the walker's speed over the floor for the distance, but its walk and stop speeds are still set for faster walks. A first walker follower, and the guard on the robot that stops it when the speed commands stop ([ADR 6](decisions/0006-a-guard-on-the-robot-stops-it.md)), are checked on replays and, since 2026-12-01, in a Gazebo simulation with a walking person ([`walk_simulation`](../ros2_ws/src/walk_simulation/README.md)), not yet on the real robot. Clips and the remaining components below are planned. Decisions are recorded in [`decisions/`](decisions/).
+Status: target design for the final proof of concept, revised on 2026-11-19 after a project session with the professors. Built so far, in [`ros2_ws/`](../ros2_ws/) and [`dashboard/`](../dashboard/): the LiDAR tracker, walks, stops, spoken stop cue, walk summaries, dashboard, and RViz view. On 2026-11-28 the camera streaming core, ROS adapter, session comparison, and Grafana camera fields were added; their logic tests pass without ROS, while the combined ROS runtime still needs hardware validation. The [runtime guide](../ros2_ws/README.md) describes the shared environment and launch. Driving-mode LiDAR tracking was checked on one recording ([ADR 5](decisions/0005-follow-the-walker-with-the-odometry.md)); while the robot drives, the session adds up the walker's speed over the floor for the distance, but its walk and stop speeds are still set for faster walks. A first walker follower, and the guard on the robot that stops it when the speed commands stop ([ADR 6](decisions/0006-a-guard-on-the-robot-stops-it.md)), are checked on replays and, since 2026-12-01, in a Gazebo simulation with a walking person ([`walk_simulation`](../ros2_ws/src/walk_simulation/README.md)), not yet on the real robot. Driving to a spot by itself ([ADR 7](decisions/0007-drive-to-the-spot-with-nav2.md)) is tested in the simulation; the map of the lab is still to be made. Clips and the remaining components below are planned. Decisions are recorded in [`decisions/`](decisions/).
 
 ## Overview
 
@@ -23,7 +23,7 @@ The robot gives two outputs:
 | --- | --- |
 | 1 | Parked beside the path. Measuring, feedback, flagged moments, clips and the dashboard are built and tested on a robot that does not move. |
 | 2 | Drives beside the person, a little ahead, keeping the legs in the picture ([ADR 1](decisions/0001-robot-drives-beside-the-walker.md)) |
-| Later | Not in the proof of concept: driving to the start of the path by itself, heart rate from a chest strap, noticing a scream or a fall, a beat to walk to |
+| Later | Not in the proof of concept: heart rate from a chest strap, noticing a scream or a fall, a beat to walk to |
 
 ## Physical setup
 
@@ -37,7 +37,7 @@ The robot gives two outputs:
 
 ## Session flow
 
-1. **Start**: the robot is placed at the start of the path by hand. Driving there by itself, with Nav2 on a SLAM map, comes later. With the robot parked, the tracker learns the scan of the empty room for about 2 seconds; the path must be clear during that time.
+1. **Start**: the robot drives to its spot beside the path with Nav2, on a map of the room ([ADR 7](decisions/0007-drive-to-the-spot-with-nav2.md)); until the room has a map, it is placed there by hand. With the robot parked, the tracker learns the scan of the empty room for about 2 seconds; the path must be clear during that time.
 2. **Walks**: the patient walks back and forth. The robot records the video, measures each walk, and speaks when the patient stops or slows down. In stage 2 it drives along. How a walk's start, end and stops are noticed: [`walk_session`](../ros2_ws/src/walk_session/README.md#walks-and-stops). With the robot parked, a walk is the part of one way that the LiDAR sees, about 5 m.
 3. **Flagged moment**: when a rule below fires, the moment is saved with its time and numbers, and a clip from a few seconds before to a few seconds after is cut from the recording.
 4. **End**: after the set number of walks, the session summary and the flagged moments go to the dashboard.
@@ -63,7 +63,7 @@ The robot gives two outputs:
 | Cue speaker | `walk_session` (ours, built, stand-in) | Speaks the cues on the laptop until `audio_cues` speaks them on the robot |
 | Clip recorder | `clip_recorder` (ours, planned) | Records the camera stream during the session and cuts a clip for each flagged moment |
 | Walker follower | `walker_follower` (ours, built, stage 2) | Drives beside the walker, a little ahead: matches their speed, keeps the gap, stops when the walker is lost. Drives straight only; the side distance is not kept yet |
-| Navigation | `turtlebot3_navigation2`, SLAM (existing, later) | Map of the room, driving to the start of the path |
+| Navigation | `drive_to_spot` (ours, built; tested in simulation) | Map of the room with Cartographer, driving to a named spot with Nav2; refuses while another node can drive the robot ([ADR 7](decisions/0007-drive-to-the-spot-with-nav2.md)) |
 | MQTT bridge | `session_reporter` (ours, built for walks) | Walk, moment and session summaries as JSON on MQTT |
 | Dashboard stack | Docker Compose in [`dashboard/`](../dashboard/) (built; clip web server planned) | Mosquitto, Telegraf, InfluxDB, Grafana, and a web server for the clips ([ADR 3](decisions/0003-mqtt-and-grafana-dashboard.md)) |
 
@@ -93,10 +93,10 @@ Built: `/scan`, `/odom`, `/person/state`, the relearn service, `/session/walk_su
 | `/lidar_person_tracker/markers` | `visualization_msgs/MarkerArray` | `lidar_person_tracker` → RViz | The watched strip and the walker's points, to watch a session |
 | `/lidar_person_tracker/panel`, `/walk_session/panel` | `rviz_2d_overlay_msgs/OverlayText` | `lidar_person_tracker`, `walk_session` → RViz | Text panels: what the tracker sees, and the walk in progress |
 | `/tf_static`: `base_scan` → `walking_path` | `tf2_msgs/TFMessage` | `lidar_person_tracker` → RViz | The LiDAR's frame turned so that x runs along the path, for drawing |
-| `/drive_guard/cmd_vel` | `geometry_msgs/TwistStamped` | `walker_follower`, teleop, later Nav2 → `drive_guard` | Speed commands for the robot (stage 2) |
+| `/drive_guard/cmd_vel` | `geometry_msgs/TwistStamped` | `walker_follower`, teleop, Nav2 (`drive_to_spot`) → `drive_guard` | Speed commands for the robot; one sender at a time |
 | `/cmd_vel` | `geometry_msgs/TwistStamped` | `drive_guard` → `turtlebot3_bringup` | The same commands, guarded |
 | `/simulation/walker`, `/simulation/robot`, `/simulation/leg` | `nav_msgs/Odometry` (two), `std_msgs/String` | `walk_simulation` → its report | Simulation only: where the walker and the robot really are, and what the walker is doing |
-| `navigate_to_pose` | `nav2_msgs/action/NavigateToPose` | `walk_session` → Nav2 | Start of the path, and back (later) |
+| `navigate_to_pose` | `nav2_msgs/action/NavigateToPose` | `go_to_spot` (by hand; from `walk_session` later) → Nav2 | The spot beside the path, and back |
 
 ## MQTT interface
 
@@ -155,14 +155,14 @@ The work is split by sensor so that both team members can work independently. Th
 
 | Part | Owner | Packages |
 | --- | --- | --- |
-| LiDAR, driving, session logic and dashboard | Leonid Pomortsev | `lidar_person_tracker`, `walker_follower`, `drive_guard`, `walk_session`, Nav2 setup and map, `session_reporter`, dashboard stack |
+| LiDAR, driving, session logic and dashboard | Leonid Pomortsev | `lidar_person_tracker`, `walker_follower`, `drive_guard`, `drive_to_spot`, `walk_simulation`, `walk_session`, `session_reporter`, dashboard stack |
 | Camera and audio | Matin Mahmoudzadeh | camera mount, `usb_cam` setup, `gait_monitor`, `audio_cues` |
 | To agree | | `clip_recorder` |
 
 ## Safety
 
 - The robot drives only beside the walking path, never in the walking line, and keeps its distance to the person.
-- The TurtleBot3 speed limits are not raised without a separate decision. Once Nav2 is added, it avoids obstacles on the way to the start of the path.
+- The TurtleBot3 speed limits are not raised without a separate decision. Nav2 avoids obstacles on the way to the spot, and its commands go through `drive_guard` too. It and the follower never drive at the same time: `go_to_spot` refuses while the session's follower runs.
 - The robot stops when it loses the person (`walker_follower`), or when anything is nearer than a safety distance in the direction it drives (`drive_guard`; 0.35 m to start with, set in tests). While driving, the tracker cannot tell a second person right next to the walker apart ([ADR 5](decisions/0005-follow-the-walker-with-the-odometry.md)); the safety distance has to cover that. Neither looks to the side: a person who steps into the robot from the side is not stopped for (seen in the simulation on 2026-12-01).
 - The TurtleBot3 driver keeps the last speed command when commands stop arriving: it has no timeout. Checked in its code and on the real robot on 2026-11-27, when a stop sent from the laptop got lost over Wi-Fi and the robot drove on. So `drive_guard` runs on the robot and stops it when the commands or the scans stop for 0.5 s, and before anything nearer than 0.35 m in the direction it drives ([ADR 6](decisions/0006-a-guard-on-the-robot-stops-it.md)). Every speed command goes through it, teleop included.
 - While the robot drives, a person stays next to it, ready to switch it off: the guard does not cover its own crash.
@@ -171,7 +171,7 @@ The work is split by sensor so that both team members can work independently. Th
 
 ## Later
 
-- Driving to the start of the path by itself, with Nav2 on a SLAM map.
+- The session drives to the spot and back by itself, as its first and last step.
 - Heart rate from a chest strap, as one more reason to flag a moment.
 - Noticing a scream (microphone) or a fall (LiDAR).
 - A beat to walk to.
