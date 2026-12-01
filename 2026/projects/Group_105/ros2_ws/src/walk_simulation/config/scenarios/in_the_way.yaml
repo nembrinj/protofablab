@@ -1,0 +1,12 @@
+# The walker overtakes the robot and steps into its way, beside the path: drive_guard has
+# to stop it before it reaches them.
+start: [-1.6, 3.1]
+legs:
+  - {name: hidden, wait_s: 2}
+  - {name: to the door, to: [-2.6, 3.1], speed_mps: 0.4}
+  - {name: enters, to: [-2.6, 0], speed_mps: 0.4}
+  - {name: stands, wait_s: 3}
+  - {name: walks there, to: [-1.6, 0], speed_mps: 0.12}
+  - {name: overtakes, to: [1.4, 0], speed_mps: 0.6}
+  - {name: steps in the way, to: [1.4, -1.3], speed_mps: 0.6}
+  - {name: stands in the way, wait_s: 12}

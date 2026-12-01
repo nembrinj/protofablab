@@ -1,6 +1,6 @@
 # Architecture
 
-Status: target design for the final proof of concept, revised on 2026-11-19 after a project session with the professors. Built so far, in [`ros2_ws/`](../ros2_ws/) and [`dashboard/`](../dashboard/): the LiDAR tracker, walks, stops, spoken stop cue, walk summaries, dashboard, and RViz view. On 2026-11-28 the camera streaming core, ROS adapter, session comparison, and Grafana camera fields were added; their logic tests pass without ROS, while the combined ROS runtime still needs hardware validation. The [runtime guide](../ros2_ws/README.md) describes the shared environment and launch. Driving-mode LiDAR tracking was checked on one recording ([ADR 5](decisions/0005-follow-the-walker-with-the-odometry.md)); while the robot drives, the session adds up the walker's speed over the floor for the distance, but its walk and stop speeds are still set for faster walks. A first walker follower, and the guard on the robot that stops it when the speed commands stop ([ADR 6](decisions/0006-a-guard-on-the-robot-stops-it.md)), are checked on replays and in the VM, not yet on the real robot. Clips and the remaining components below are planned. Decisions are recorded in [`decisions/`](decisions/).
+Status: target design for the final proof of concept, revised on 2026-11-19 after a project session with the professors. Built so far, in [`ros2_ws/`](../ros2_ws/) and [`dashboard/`](../dashboard/): the LiDAR tracker, walks, stops, spoken stop cue, walk summaries, dashboard, and RViz view. On 2026-11-28 the camera streaming core, ROS adapter, session comparison, and Grafana camera fields were added; their logic tests pass without ROS, while the combined ROS runtime still needs hardware validation. The [runtime guide](../ros2_ws/README.md) describes the shared environment and launch. Driving-mode LiDAR tracking was checked on one recording ([ADR 5](decisions/0005-follow-the-walker-with-the-odometry.md)); while the robot drives, the session adds up the walker's speed over the floor for the distance, but its walk and stop speeds are still set for faster walks. A first walker follower, and the guard on the robot that stops it when the speed commands stop ([ADR 6](decisions/0006-a-guard-on-the-robot-stops-it.md)), are checked on replays and, since 2026-12-01, in a Gazebo simulation with a walking person ([`walk_simulation`](../ros2_ws/src/walk_simulation/README.md)), not yet on the real robot. Clips and the remaining components below are planned. Decisions are recorded in [`decisions/`](decisions/).
 
 ## Overview
 
@@ -69,6 +69,10 @@ The robot gives two outputs:
 
 Our message types live in the `gait_interfaces` package.
 
+### Simulation (development only)
+
+[`walk_simulation`](../ros2_ws/src/walk_simulation/README.md) takes the place of the robot: the TurtleBot3 in Gazebo with the lab robot's LiDAR, `drive_guard`, and a walker who follows a scenario. The laptop's nodes run unchanged, on simulated time. It only runs on `ROS_DOMAIN_ID` 77, so that it cannot drive the real robot.
+
 ## ROS 2 interfaces
 
 Built: `/scan`, `/odom`, `/person/state`, the relearn service, `/session/walk_summary`, `/session/cue`, `/drive_guard/cmd_vel`, `/cmd_vel`, and the RViz outputs. Implemented camera interfaces: `/gait/steps`, `/gait/state`, `/gait/health`, plus optional camera fields in `WalkSummary`; these await combined ROS/hardware validation. The remaining planned interfaces are marked below.
@@ -91,6 +95,7 @@ Built: `/scan`, `/odom`, `/person/state`, the relearn service, `/session/walk_su
 | `/tf_static`: `base_scan` → `walking_path` | `tf2_msgs/TFMessage` | `lidar_person_tracker` → RViz | The LiDAR's frame turned so that x runs along the path, for drawing |
 | `/drive_guard/cmd_vel` | `geometry_msgs/TwistStamped` | `walker_follower`, teleop, later Nav2 → `drive_guard` | Speed commands for the robot (stage 2) |
 | `/cmd_vel` | `geometry_msgs/TwistStamped` | `drive_guard` → `turtlebot3_bringup` | The same commands, guarded |
+| `/simulation/walker`, `/simulation/robot`, `/simulation/leg` | `nav_msgs/Odometry` (two), `std_msgs/String` | `walk_simulation` → its report | Simulation only: where the walker and the robot really are, and what the walker is doing |
 | `navigate_to_pose` | `nav2_msgs/action/NavigateToPose` | `walk_session` → Nav2 | Start of the path, and back (later) |
 
 ## MQTT interface
@@ -158,7 +163,7 @@ The work is split by sensor so that both team members can work independently. Th
 
 - The robot drives only beside the walking path, never in the walking line, and keeps its distance to the person.
 - The TurtleBot3 speed limits are not raised without a separate decision. Once Nav2 is added, it avoids obstacles on the way to the start of the path.
-- The robot stops when it loses the person (`walker_follower`), or when anything is nearer than a safety distance in the direction it drives (`drive_guard`; 0.35 m to start with, set in tests). While driving, the tracker cannot tell a second person right next to the walker apart ([ADR 5](decisions/0005-follow-the-walker-with-the-odometry.md)); the safety distance has to cover that.
+- The robot stops when it loses the person (`walker_follower`), or when anything is nearer than a safety distance in the direction it drives (`drive_guard`; 0.35 m to start with, set in tests). While driving, the tracker cannot tell a second person right next to the walker apart ([ADR 5](decisions/0005-follow-the-walker-with-the-odometry.md)); the safety distance has to cover that. Neither looks to the side: a person who steps into the robot from the side is not stopped for (seen in the simulation on 2026-12-01).
 - The TurtleBot3 driver keeps the last speed command when commands stop arriving: it has no timeout. Checked in its code and on the real robot on 2026-11-27, when a stop sent from the laptop got lost over Wi-Fi and the robot drove on. So `drive_guard` runs on the robot and stops it when the commands or the scans stop for 0.5 s, and before anything nearer than 0.35 m in the direction it drives ([ADR 6](decisions/0006-a-guard-on-the-robot-stops-it.md)). Every speed command goes through it, teleop included.
 - While the robot drives, a person stays next to it, ready to switch it off: the guard does not cover its own crash.
 - The robot gives no physical support and is not a clinical device.

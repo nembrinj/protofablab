@@ -39,6 +39,7 @@ Limits of this first version:
 
 - It does not keep the side distance to the path: the robot drives along its own line, so it must be placed parallel to the path.
 - It does not know where the path ends.
+- It does not notice a walker who comes at the robot from the side, and `drive_guard` only looks ahead and behind: in the simulation (2026-12-01) they met.
 - While driving, the tracker cannot tell a second person right next to the walker apart (ADR 5).
 
 ## Run
@@ -53,7 +54,7 @@ ros2 launch walk_session session.launch.py follow:=true facing_angle_rad:=1.5708
 
 The log says what it does: `Waiting for the walker to walk`, `Driving beside the walker`, `Stopped: walker not seen`, `Stopped: the tracker does not follow the walker`, `Stopped: no walker state for ... s`.
 
-To see what it would send, without a robot, replay a driving recording in a second terminal, on another `ROS_DOMAIN_ID` than the robot's: `ros2 bag play lab_driving_1 --topics /scan /odom`, and `ros2 topic echo /drive_guard/cmd_vel`.
+To see it drive, without a robot, run it in the simulation: [`walk_simulation`](../walk_simulation/README.md). To see what it would send on a recording, replay a driving recording in a second terminal, on another `ROS_DOMAIN_ID` than the robot's: `ros2 bag play lab_driving_1 --topics /scan /odom`, and `ros2 topic echo /drive_guard/cmd_vel`.
 
 ## Tests
 

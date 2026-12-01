@@ -1,0 +1,12 @@
+# The walker walks, then leaves through the door while the robot drives: it has to stop.
+start: [-1.6, 3.1]
+legs:
+  - {name: hidden, wait_s: 2}
+  - {name: to the door, to: [-2.6, 3.1], speed_mps: 0.4}
+  - {name: enters, to: [-2.6, 0], speed_mps: 0.4}
+  - {name: stands, wait_s: 3}
+  - {name: walks there, to: [-1.0, 0], speed_mps: 0.12}
+  - {name: walks to the door, to: [-2.6, 1.0], speed_mps: 0.3}
+  - {name: leaves, to: [-2.6, 3.1], speed_mps: 0.4}
+  - {name: gone, to: [-0.6, 3.1], speed_mps: 0.4}
+  - {name: away, wait_s: 8}
