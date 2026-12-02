@@ -108,7 +108,22 @@
             }
           ]
         }
-      }
+      },
+      "datasource": {
+        "type": "datasource",
+        "uid": "grafana"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "datasource",
+            "uid": "grafana"
+          },
+          "queryType": "snapshot",
+          "snapshot": []
+        }
+      ]
     },
     {
       "id": 17,

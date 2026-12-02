@@ -8,6 +8,9 @@ from threading import Thread
 CONTROL_PORT = 8767
 START_PATH = '/measurement/start'
 GRAFANA_ORIGINS = {'http://localhost:3000', 'http://127.0.0.1:3000'}
+# Grafana 11's canvas button adds X-Grafana-Action and X-Grafana-Device-Id to
+# every API call, so the browser's CORS preflight asks for them as well.
+ALLOWED_HEADERS = 'Content-Type, X-Grafana-Action, X-Grafana-Device-Id, X-Grafana-Org-Id'
 
 
 class DashboardControl:
@@ -51,7 +54,10 @@ class StartRequest(BaseHTTPRequestHandler):
             self.send_header('Access-Control-Allow-Origin', origin)
         self.send_header('Vary', 'Origin')
         self.send_header('Access-Control-Allow-Methods', 'POST')
-        self.send_header('Access-Control-Allow-Headers', 'Content-Type')
+        self.send_header('Access-Control-Allow-Headers', ALLOWED_HEADERS)
+        self.send_header('Access-Control-Max-Age', '600')
+        if self.headers.get('Access-Control-Request-Private-Network') == 'true':
+            self.send_header('Access-Control-Allow-Private-Network', 'true')
         self.send_header('Content-Type', 'application/json')
         self.send_header('Content-Length', str(len(content)))
         self.end_headers()
