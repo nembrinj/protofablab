@@ -30,7 +30,7 @@ class MonitorNode(Node):
             field.name: self.declare_parameter(field.name, field.default).value
             for field in fields(StreamConfig)
         })
-        model = self.declare_parameter('model', 'lite').value
+        model = self.declare_parameter('model', 'yolov8n').value
         model_dir = Path(self.declare_parameter('model_dir', '').value).expanduser()
         if model not in MODEL_SPECS:
             raise ValueError(f'unknown model {model!r}; choose from {list(MODEL_SPECS)}')

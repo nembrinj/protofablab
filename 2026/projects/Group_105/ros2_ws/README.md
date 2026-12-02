@@ -56,7 +56,7 @@ bash scripts/setup_ros.sh &&
   source /opt/ros/jazzy/setup.bash &&
   source .venv-ros/bin/activate &&
   source ros2_ws/install/setup.bash &&
-  python -m walk_analysis download-model --model lite \
+  python -m walk_analysis download-model --model yolov8n \
     --output-dir "$PWD/walk_analysis_with_camera/models"
 sudo docker compose -f dashboard/docker-compose.yml pull
 ```

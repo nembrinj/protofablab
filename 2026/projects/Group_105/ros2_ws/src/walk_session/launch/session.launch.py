@@ -51,7 +51,9 @@ def generate_launch_description():
         DeclareLaunchArgument('zone_edge_m', default_value='1.8'),
         DeclareLaunchArgument('start_camera', default_value='false'),
         DeclareLaunchArgument('camera_device', default_value='/dev/video0'),
-        DeclareLaunchArgument('camera_model', default_value='lite'),
+        DeclareLaunchArgument(
+            'camera_model', default_value='yolov8n',
+            description='pose model: yolov8n (default), yolo11n, lite, full or heavy'),
         DeclareLaunchArgument('model_dir', default_value=''),
         DeclareLaunchArgument('image_topic', default_value='/camera/image_raw/compressed'),
         DeclareLaunchArgument(

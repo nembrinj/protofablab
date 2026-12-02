@@ -1,6 +1,6 @@
 gait_monitor:
   ros__parameters:
-    model: lite
+    model: yolov8n  # or lite / full / heavy for MediaPipe
     model_dir: ""  # required: absolute directory containing downloaded model files
     image_topic: /camera/image_raw/compressed
     camera_timeout_s: 2.0

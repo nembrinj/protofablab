@@ -18,7 +18,7 @@ def generate_launch_description():
         DeclareLaunchArgument('start_camera', default_value='false'),
         DeclareLaunchArgument('preview', default_value='false'),
         DeclareLaunchArgument('camera_device', default_value='/dev/video0'),
-        DeclareLaunchArgument('model', default_value='lite'),
+        DeclareLaunchArgument('model', default_value='yolov8n'),
         DeclareLaunchArgument('model_dir', description='absolute path to downloaded models'),
         DeclareLaunchArgument('image_topic', default_value='/camera/image_raw/compressed'),
         DeclareLaunchArgument('use_sim_time', default_value='false'),
