@@ -4,6 +4,8 @@ Monitoring and therapist feedback between physiotherapy sessions, using a Turtle
 
 Group 105 project for the Prototyping and Fabrication course.
 
+**To install and run it from scratch, see [SETUP.md](SETUP.md).**
+
 ## Team
 
 - Leonid Pomortsev: LiDAR, navigation, session logic, and dashboard
