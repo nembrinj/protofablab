@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- For the laptop, when the Wi-Fi does not pass the multicast messages by which
+     ROS 2 finds the robot (walker_follower README, "Run"). Given the
+     robot's address in ROS_STATIC_PEERS, Fast DDS contacts only the first 4 ROS
+     programs there; the robot runs more, and the guard was missed. This opens 32. -->
+<profiles xmlns="http://www.eprosima.com/XMLSchemas/fastRTPS_Profiles">
+  <transport_descriptors>
+    <transport_descriptor>
+      <transport_id>udp_32_peers</transport_id>
+      <type>UDPv4</type>
+      <maxInitialPeersRange>32</maxInitialPeersRange>
+    </transport_descriptor>
+    <transport_descriptor>
+      <transport_id>shm</transport_id>
+      <type>SHM</type>
+    </transport_descriptor>
+  </transport_descriptors>
+  <participant profile_name="lab_peers" is_default_profile="true">
+    <rtps>
+      <userTransports>
+        <transport_id>udp_32_peers</transport_id>
+        <transport_id>shm</transport_id>
+      </userTransports>
+      <useBuiltinTransports>false</useBuiltinTransports>
+    </rtps>
+  </participant>
+</profiles>

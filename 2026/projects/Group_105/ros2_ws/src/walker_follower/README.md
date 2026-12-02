@@ -37,7 +37,7 @@ The robot drives at most 0.22 m/s (0.21 m/s measured), so getting ahead again af
 
 Limits of this first version:
 
-- It does not keep the side distance to the path: the robot drives along its own line, so it must be placed parallel to the path.
+- It does not keep the side distance to the path: the robot drives along its own line, so it must be placed parallel to the path. On the robot its heading turned by 40° in 100 s, towards the path ([First run on the robot](#first-run-on-the-robot-2026-12-02)).
 - It does not know where the path ends.
 - It does not notice a walker who comes at the robot from the side, and `drive_guard` only looks ahead and behind: in the simulation (2026-12-01) they met.
 - While driving, the tracker cannot tell a second person right next to the walker apart (ADR 5).
@@ -51,6 +51,16 @@ ros2 launch walk_session session.launch.py follow:=true facing_angle_rad:=1.5708
 ```
 
 `follow:=true` starts the tracker in driving mode and starts this node. The node refuses to start when the path is not at the robot's side (`facing_angle_rad` more than 10° from ±1.5708).
+
+The follower's commands reach the guard on the robot through ROS 2 itself; the SSH relay in the [`ros2_ws` README](../../README.md) carries sensors to the laptop only. If the laptop sees none of the robot's topics although `ping` reaches it, the Wi-Fi does not pass the multicast messages by which ROS 2 finds the other computers (the lab network, 2026-12-02). Then, in every terminal of the laptop:
+
+```bash
+export ROS_STATIC_PEERS=<robot IP>
+export FASTRTPS_DEFAULT_PROFILES_FILE=<ros2_ws>/fastdds_peers.xml
+ros2 daemon stop    # once: the daemon keeps what it found before
+```
+
+Without the profile only the first four ROS programs on the robot are found: the guard was not, and the robot did not move while the follower sent commands.
 
 The log says what it does: `Waiting for the walker to walk`, `Driving beside the walker`, `Stopped: walker not seen`, `Stopped: the tracker does not follow the walker`, `Stopped: no walker state for ... s`.
 
@@ -74,6 +84,22 @@ The first driving recording (2026-11-27, path on the robot's left) replayed thro
 | Lost when the odometry stopped for 2.5 s (Wi-Fi) | Stop |
 
 The guard passed every command unchanged, and sent a stop when the scans stopped during the same stall.
+
+## First run on the robot (2026-12-02)
+
+Path on the robot's right, recording `lab_follow_2` (110 s), the walker walking at 0.3–0.5 m/s, faster than asked in step 3:
+
+| What happened | Result |
+| --- | --- |
+| Start | `Empty room learned`; the walker found 2.1 m away, `Driving beside the walker` 0.4 s later |
+| Walker faster than the robot | The robot at its 0.2 m/s, up to 1.1 m behind; it caught up when the walker stopped |
+| Walker turns round | The robot drives backward with them within about 1 s |
+| Walker stands | The robot stops 0.28–0.31 m ahead of them; commands within ±0.02 m/s once it stands, up to 0.09 m/s while it settles |
+| Walker lost | Never, in 98 s of following |
+| Heading | Turned 40° clockwise, towards the path, while only straight speed was sent: 0.56 m nearer the path after 10.7 m of driving. Measured by the odometry; whether the robot turned that much is not yet checked |
+| The guard | Stopped the backward drive four times at the same place, the longest for 12 s; turned by then, the robot backed towards something beside its start. The guard's log, on the robot, says what it saw |
+
+Not yet run: steps 6 (walker out of view), 8 (Ctrl+C while driving) and 9 (Wi-Fi off). The first try did not drive at all: the laptop did not find the guard ([Run](#run)).
 
 ## Manual test on the real robot
 
