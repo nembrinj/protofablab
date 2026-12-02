@@ -14,7 +14,7 @@ Every run of the robot and every manual test is written for one person, who is a
 | Needed | Alone |
 | --- | --- |
 | Stop the robot while it drives beside you | Stop walking: it stops about 0.3 m ahead of you. Step away, out of its view: it stops within 0.5 s. You carry the laptop: Ctrl+C in the launch terminal, or its Wi-Fi off. Last resort: lift the robot (about 1 kg), wheels off the floor |
-| The guard dies without its own stop (`kill -9`, a crash) | Its launch file starts it again, and the new guard sends a stop: 0.45 s after the kill in the VM ([ADR 6](0006-a-guard-on-the-robot-stops-it.md)) |
+| The guard dies without its own stop (`kill -9`, a crash) | Its launch file starts it again, and the new guard sends a stop: 2.1 s after the kill on the robot, 0.45 s in the VM ([ADR 6](0006-a-guard-on-the-robot-stops-it.md)) |
 | A second person in the zone | A chair put on the path after the room is learned: for the LiDAR, a new thing on the path is a person |
 | A hand step count and the time of a walk | A phone on a stand films the walk; the steps are counted from the video afterwards. The time comes from the recording |
 | The gap between the walker and the robot, seen from the side | The same video, or `position_m` on `/person/state` in the recording |
@@ -26,7 +26,7 @@ Every run of the robot and every manual test is written for one person, who is a
   - Someone who steps into the robot from the side: the guard looks ahead and behind only.
   - The walker has no button to stop the robot, only the ways in the table. Walking away quickly may be hard for a patient.
   - If the guard and its launch file both die, nothing starts the guard again, and the driver keeps the last command.
-- On the robot's Raspberry Pi the guard takes longer to start again than in the VM: measured in the guard's manual test.
+- On the robot's Raspberry Pi the guard takes 2.1 s to start again (0.45 s in the VM): after a crash of the guard, the robot drives on about 0.4 m at 0.2 m/s, or 0.3 m at a slow walker's speed.
 - A chair does not move: a second person walking with the walker is not tested alone. While the robot drives, the tracker cannot tell two people close together apart anyway ([ADR 5](0005-follow-the-walker-with-the-odometry.md)).
 - Counting steps from a video takes longer than counting them live, but the count can be checked again.
 
