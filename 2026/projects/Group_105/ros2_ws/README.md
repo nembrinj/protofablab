@@ -121,6 +121,24 @@ See live LiDAR measurements with `ros2 topic echo /person/state`. Grafana's
 walk summary and cadence chart update after each completed walk. Override
 `image_topic:=...` when the robot publishes the camera under a different name.
 
+If the processing VM can SSH to the robot but cannot discover its ROS topics,
+forward the sensor topics through SSH. Leave the robot's sensor drivers
+running, then run the following in a sourced VM terminal from `Group_105`.
+Replace the robot IP and use its driver domain in the SSH command:
+
+```bash
+export ROS_DOMAIN_ID=105 ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
+ssh -T ubuntu@192.168.1.105 \
+  'source /opt/ros/jazzy/setup.bash && ROS_DOMAIN_ID=105 /usr/bin/python3 - send' \
+  < scripts/relay_ros_sensors.py | python3 scripts/relay_ros_sensors.py receive
+```
+
+Leave that terminal open. Use the same VM ROS environment and discovery scope
+in a second terminal to check the topics and launch analysis. The relay carries
+`/scan`, `/odom` and the compressed camera topic. It estimates the clock offset
+at startup and applies the same shift to all three timestamps. Restart it after
+a clock change. This relay is for parked analysis.
+
 The original LiDAR-only launch still works with `with_camera:=false` (the default).
 For observation and comparison, camera loss leaves LiDAR running and marks the
 camera measurement invalid. Set `require_camera:=true` to pause the session when
