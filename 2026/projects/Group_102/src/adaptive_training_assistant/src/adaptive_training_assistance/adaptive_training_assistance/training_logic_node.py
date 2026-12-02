@@ -24,6 +24,11 @@ gives it an importance; the user's FEEDBACK_LEVEL decides whether it is spoken:
 
 /training/status carries the state name. /training/feedback carries the
 spoken sentences, so a speaker node can read every message aloud.
+
+The trainer can change the target repetitions, the maximum heart rate and
+the feedback level from the Node-RED dashboard: they arrive as JSON on
+/training/settings, e.g. {"target_repetitions": 12, "max_heart_rate": 140,
+"feedback_level": 2}. A new target applies from the next exercise.
 """
 
 from __future__ import annotations
@@ -44,6 +49,8 @@ LATCHED_QOS = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
 # --- User and exercise history (predefined for the prototype) -------------
 # Later these come from each user's previous sessions of each exercise, e.g.
 # also the heart-rate changes seen before and the recovery after exercise.
+# These are only the start values: the trainer sets all of them from the
+# dashboard (/training/settings).
 TARGET_REPETITIONS = 10  # Maximum effort expected from the user for this exercise.
 EXPECTED_RISE_AT_HALF = 15.0  # bpm rise seen at 50% of the reps in previous sessions.
 SLOW_RISE_AT_HALF = 5.0  # Less than this at 50%: the body is not responding.
@@ -121,6 +128,14 @@ class TrainingLogicNode(Node):
         self.start_heart_rate = None  # Heart rate when the exercise started.
         self.half_checked = False
         self.high_warned = False  # Warned about a very high heart rate already.
+        # Set by the trainer on the dashboard (/training/settings).
+        self.target_repetitions = TARGET_REPETITIONS
+        self.max_heart_rate = MAX_EXPECTED_HEART_RATE
+        self.feedback_level = FEEDBACK_LEVEL
+        self.slow_rise = SLOW_RISE_AT_HALF
+        self.expected_rise = EXPECTED_RISE_AT_HALF
+        self.fast_rise = FAST_RISE_AT_HALF
+        self.session_target = TARGET_REPETITIONS  # Target of the running exercise.
 
         self.feedback_pub = self.create_publisher(String, "/training/feedback", 10)
         # Latched so a node that starts later still learns the current state.
@@ -142,10 +157,13 @@ class TrainingLogicNode(Node):
             String, "/exercise/rep_event", self.rep_event_callback, 10
         )
         self.create_subscription(Float32, "/heart_rate", self.heart_rate_callback, 10)
+        self.create_subscription(
+            String, "/training/settings", self.settings_callback, LATCHED_QOS
+        )
         self.create_timer(0.1, self.update_positioning_state)
 
         self.exercise_enable_pub.publish(Bool(data=False))
-        self.feedback_level_pub.publish(Int32(data=FEEDBACK_LEVEL))
+        self.feedback_level_pub.publish(Int32(data=self.feedback_level))
         self.set_state(SEARCHING)
 
     # --- Publishing -------------------------------------------------------
@@ -153,8 +171,8 @@ class TrainingLogicNode(Node):
     def say(self, text: str, importance: str = ESSENTIAL) -> None:
         """Speak `text` if the user's feedback level includes its importance.
         Safety messages are always spoken."""
-        if importance != SAFETY and importance not in SPOKEN_AT_LEVEL[FEEDBACK_LEVEL]:
-            self.get_logger().info(f"Not spoken at level {FEEDBACK_LEVEL}: {text}")
+        if importance != SAFETY and importance not in SPOKEN_AT_LEVEL[self.feedback_level]:
+            self.get_logger().info(f"Not spoken at level {self.feedback_level}: {text}")
             return
         self.feedback_pub.publish(String(data=text))
         self.get_logger().info(f"Feedback: {text}")
@@ -190,12 +208,41 @@ class TrainingLogicNode(Node):
         if (
             self.state == IN_PROGRESS
             and not self.high_warned
-            and self.heart_rate > MAX_EXPECTED_HEART_RATE
+            and self.heart_rate > self.max_heart_rate
         ):
             self.high_warned = True
             self.say(
                 f"Your heart rate is higher than ever before. {BE_CAREFUL}", SAFETY
             )
+
+    def settings_callback(self, msg: String) -> None:
+        """Trainer settings from the dashboard (JSON); invalid values are ignored."""
+        try:
+            settings = json.loads(msg.data)
+        except ValueError:
+            self.get_logger().warning(f"Ignoring invalid settings: {msg.data}")
+            return
+        target = settings.get("target_repetitions")
+        if isinstance(target, (int, float)) and 1 <= target <= 100:
+            self.target_repetitions = int(target)
+        max_hr = settings.get("max_heart_rate")
+        if isinstance(max_hr, (int, float)) and 80 <= max_hr <= 220:
+            self.max_heart_rate = float(max_hr)
+        for key, name in (("slow_rise_at_half", "slow_rise"),
+                          ("expected_rise_at_half", "expected_rise"),
+                          ("fast_rise_at_half", "fast_rise")):
+            value = settings.get(key)
+            if isinstance(value, (int, float)) and 0 <= value <= 80:
+                setattr(self, name, float(value))
+        level = settings.get("feedback_level")
+        if level in SPOKEN_AT_LEVEL:
+            self.feedback_level = int(level)
+            self.feedback_level_pub.publish(Int32(data=self.feedback_level))
+        self.get_logger().info(
+            f"Trainer settings: {self.target_repetitions} repetitions, "
+            f"max heart rate {self.max_heart_rate:.0f} bpm, feedback level {self.feedback_level}, "
+            f"halfway rise {self.slow_rise:.0f}-{self.fast_rise:.0f} bpm"
+        )
 
     def current_heart_rate(self) -> float | None:
         """The latest heart rate, or None if the sensor has not sent one recently."""
@@ -213,10 +260,10 @@ class TrainingLogicNode(Node):
         except (ValueError, KeyError, TypeError) as exc:
             self.get_logger().warning(f"Ignoring invalid rep event: {exc}")
             return
-        if self.repetitions >= TARGET_REPETITIONS:
+        if self.repetitions >= self.session_target:
             self.finish_exercise("Your target repetitions are complete.")
             return
-        if not self.half_checked and self.repetitions >= TARGET_REPETITIONS // 2:
+        if not self.half_checked and self.repetitions >= self.session_target // 2:
             self.half_checked = True
             self.check_heart_rate_at_half()
             return
@@ -232,7 +279,7 @@ class TrainingLogicNode(Node):
         else:
             text = (
                 f"Keep going! You have completed {self.repetitions} "
-                f"out of {TARGET_REPETITIONS} repetitions."
+                f"out of {self.session_target} repetitions."
             )
         self.say(text, DETAIL)
 
@@ -240,7 +287,7 @@ class TrainingLogicNode(Node):
 
     def check_heart_rate_at_half(self) -> None:
         """At 50% of the reps, compare the heart-rate rise with previous sessions."""
-        remaining = TARGET_REPETITIONS - self.repetitions
+        remaining = self.session_target - self.repetitions
         keep_going = (
             f"Halfway there! Keep going for {remaining} more "
             f"repetition{'s' if remaining != 1 else ''}!"
@@ -253,14 +300,14 @@ class TrainingLogicNode(Node):
         rise = heart_rate - self.start_heart_rate
         self.get_logger().info(
             f"Halfway: heart rate {self.start_heart_rate:.0f} -> {heart_rate:.0f} bpm "
-            f"(rise {rise:+.0f}, usually about +{EXPECTED_RISE_AT_HALF:.0f})"
+            f"(rise {rise:+.0f}, usually about +{self.expected_rise:.0f})"
         )
-        if rise < SLOW_RISE_AT_HALF:
+        if rise < self.slow_rise:
             self.take_break(
                 "Your body doesn't seem to be responding as expected. "
                 "Let's take a short break and check how you're feeling."
             )
-        elif rise > FAST_RISE_AT_HALF:
+        elif rise > self.fast_rise:
             # Warn, but let the user decide whether to stop.
             self.say(
                 f"Your heart rate is rising faster than usual. {BE_CAREFUL}", SAFETY
@@ -295,6 +342,7 @@ class TrainingLogicNode(Node):
             self.set_state(SEARCHING)
 
     def start_exercise(self) -> None:
+        self.session_target = self.target_repetitions
         self.repetitions = 0
         self.started_at = time.monotonic()
         self.start_heart_rate = self.current_heart_rate()

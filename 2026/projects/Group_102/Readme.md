@@ -22,8 +22,8 @@ user responds.
    and announces the result, e.g. *"You did 8 repetitions in 1 minute 20
    seconds, at 6 repetitions per minute."*
 
-Feedback is published as sentences on `/training/feedback`, ready for a
-speaker. State, repetitions, pace, heart rate and feedback are shown on a
+Feedback is published as sentences on `/training/feedback` and **spoken
+aloud** through the speaker. State, repetitions, pace, heart rate and feedback are shown on a
 **Node-RED** web dashboard (also on a phone); a small OpenCV window shows
 the annotated camera image.
 
@@ -36,7 +36,7 @@ the annotated camera image.
 | SG90 servo + ESP32 (UDP over Wi-Fi) | Tilts the camera up/down |
 | 3D-printed parts (`models/`) | Camera holder, camera pivot support, servo mount |
 | Polar H10 heart-rate chest strap (Bluetooth LE) | Heart rate, read on the Mac by `heart_rate` |
-| Speaker *(planned)* | Will read `/training/feedback` aloud |
+| Bluetooth speaker, paired with the Raspberry Pi | Speaks the feedback (`voice_feedback` on the Pi, `espeak-ng`) |
 
 All processing (MediaPipe, ROS nodes) runs on a Mac; the robot only
 streams the camera and drives the wheels.
@@ -57,7 +57,8 @@ ends when they are lost for 2 s.
 
 ## Architecture
 
-Nine ROS 2 Jazzy nodes in one package, plus a message package. Every line
+Ten ROS 2 Jazzy nodes in one package, plus a message package: nine run on
+the Mac, `voice_feedback` runs on the Raspberry Pi next to the speaker. Every line
 below is a ROS topic, except the UDP link to the ESP32.
 
 ### Main data flow
@@ -127,6 +128,7 @@ flowchart LR
     PD["person_detection"]
     HR["heart_rate<br/>(Polar H10)"]
     CAMV["camera_view<br/>(OpenCV window)"]
+    VOICE["voice_feedback<br/>(on the Pi, speaker)"]
     RB["rosbridge"]
     NR["Node-RED dashboard"]
 
@@ -140,9 +142,12 @@ flowchart LR
 
     STATUS --> RB
     LOGIC -->|/training/feedback| RB
+    LOGIC -->|/training/feedback| VOICE
     EX -->|/exercise/rep_event| RB
     HR -->|/heart_rate| RB
     RB -->|"websocket :9090"| NR
+    NR -->|"/training/settings<br/>(trainer)"| RB
+    RB -->|/training/settings| LOGIC
 ```
 
 ### Nodes
@@ -155,8 +160,9 @@ flowchart LR
 | `servo_driver` | Forwards the angle to the ESP32 over UDP; the ESP32 only moves the servo there. |
 | `gesture` | MediaPipe Gesture Recognizer, only in `READY` and `IN_PROGRESS`: 👍 = `start`, 👎 = `stop`, each held 1 s. |
 | `exercise_counter` | Counts arm raises while enabled. Publishes one JSON `/exercise/rep_event` per repetition: `repetitions`, `repetition_duration_seconds`, `pace_reps_per_minute`, `exercise_duration_seconds`. |
-| `training_logic` | Session flow, heart-rate checks and feedback. Publishes `/training/status`, `/training/feedback`, `/training/feedback_level`. |
+| `training_logic` | Session flow, heart-rate checks and feedback. Reads the trainer settings from `/training/settings`. Publishes `/training/status`, `/training/feedback`, `/training/feedback_level`. |
 | `heart_rate` | Finds the Polar strap over Bluetooth (`bleak`), publishes every value on `/heart_rate` (`std_msgs/Float32`, bpm), and keeps searching if it disconnects. |
+| `voice_feedback` | Runs **on the Raspberry Pi** (not in the Mac launch file). Speaks every `/training/feedback` sentence on the Bluetooth speaker with `espeak-ng`, in the order they arrive. |
 | `camera_view` | OpenCV window with the annotated camera image (`q` closes it). |
 
 **Custom messages** (`adaptive_training_assistant_msgs`): `PersonPosition`
@@ -197,8 +203,9 @@ chosen so such gaps do not change the state.
 ### Heart rate
 
 The sensor only sends bpm values; `training_logic` counts
-the repetitions and makes the decisions. The user's previous sessions are
-constants in `training_logic_node.py` (to be replaced by real history):
+the repetitions and makes the decisions. The limits (from the user's
+previous sessions) are set by the trainer on the dashboard; the values in
+the table are the start values:
 
 | Check | Constant | Result |
 |-------|----------|--------|
@@ -212,7 +219,7 @@ When the exercise ends, the reason and the result are sent as one message.
 
 ### Feedback levels
 
-`FEEDBACK_LEVEL` sets how much the robot talks; **safety messages are
+The feedback level (set by the trainer on the dashboard) sets how much the robot talks; **safety messages are
 never turned off**.
 
 | Importance | Examples | Level 1 (detailed) | Level 2 (moderate) | Level 3 (minimal) |
@@ -227,12 +234,16 @@ never turned off**.
 All machines use `ROS_DOMAIN_ID=102` (already set in the Pixi environment
 on the Mac). One terminal per command.
 
-**1. Robot** (ssh to the Raspberry Pi):
+**1. Robot** (ssh to the Raspberry Pi): wheels, LiDAR and camera together
+(the `usbcam_robot.launch.py` from AN02 Task 6):
 
 ``` bash
-ros2 launch turtlebot3_bringup robot.launch.py
-ros2 run usb_cam usb_cam_node_exe --ros-args -p pixel_format:="mjpeg2rgb"
+ros2 launch turtlebot3_bringup usbcam_robot.launch.py
 ```
+
+`robot.launch.py` alone starts no camera. Keep the ESP32 off the Pi's USB
+(power it from a power bank): plugged in, it can take `/dev/ttyACM0` from
+the OpenCR, and then the wheels fail to start (add `usb_port:=/dev/ttyACM1`).
 
 **2. Build** (Mac, after each change; the package name keeps the spelling
 `trainning`):
@@ -258,6 +269,28 @@ rosbridge (`ws://localhost:9090`) to `/exercise/rep_event`,
 `pixi add ros-jazzy-rosbridge-suite`, and the Node-RED palettes
 `@flowfuse/node-red-dashboard` and `node-red-contrib-ros2-suite`.
 
+**Trainer settings** (History page, top; the form keeps the structure of
+the partner's Person History page): target repetitions, maximum heart
+rate and the heart-rate rise at halfway (too low below / usual / too fast above), then
+*Save*. The
+values stay filled in the next time the dashboard opens. The feedback level is on the Live page, under the coach
+feedback. Every change is sent to `training_logic` as JSON on
+`/training/settings` (latched) and saved to
+`~/.node-red/training_settings.json`, so it is kept after a restart. Node-RED
+sends the settings again whenever `training_logic` reports `SEARCHING`, so it
+has them even if it started after Node-RED. A new target applies from the
+next exercise.
+
+**Training history** (History page): every exercise is saved automatically
+when it ends, to `~/.node-red/training_history.json`: date, result
+(completed / stopped / break, with the reason), repetitions out of the
+target, duration, average and peak heart rate and pace. With the partner's
+rule it also gets a suggestion for the next exercise, shown above the
+sessions: the peak heart rate as a share of the maximum gives the zone
+(light, moderate, target, very high, maximal), the suggested repetitions,
+sets and rest, and the trend since the last exercise. *Use N repetitions*
+sets it as the new target.
+
 **4. Start the assistant** (wear the Polar strap first):
 
 ``` bash
@@ -270,6 +303,16 @@ The MediaPipe models are downloaded on the first run to
 needs Bluetooth permission. Wear the strap before the launch; it connects
 after ~10 s ("Connected to Polar H10 …").
 
+**5. Voice on the robot** (ssh to the Raspberry Pi, `ROS_DOMAIN_ID=102`).
+The node lives on the Pi in `~/adaptive-training-assistant/src/` (the same
+file as `voice_feedback_node.py` in this repository). With the Bluetooth
+speaker connected (`bluetoothctl` → `connect <address>`; first time also
+`sudo apt install espeak-ng`):
+
+``` bash
+python3 ~/adaptive-training-assistant/src/voice_feedback_node.py
+```
+
 ## Settings
 
 Constants at the top of each node file; rebuild after a change.
@@ -278,7 +321,7 @@ Constants at the top of each node file; rebuild after a change.
 |------|---------------|
 | `robot_base_node.py` | `TARGET_DISTANCE_M` (1.3 m) ± `DISTANCE_TOLERANCE_M` (0.15 m); `SHOULDER_WIDTH_M` (calibration: `0.38 × real_distance / TARGET_DISTANCE_M`); `LINEAR_DIRECTION`; `SEARCH_STEP` (0.5 rad ≈ 30°); speeds |
 | `servo_tilt_node.py` | `SERVO_MIN_ANGLE` / `SERVO_MAX_ANGLE` / `INITIAL_SERVO_ANGLE` (45° / 100° / 70°); `SEARCH_MIN_ANGLE` |
-| `training_logic_node.py` | `TARGET_REPETITIONS`, heart-rate history constants, `FEEDBACK_LEVEL` |
+| `training_logic_node.py` | Start values only (`TARGET_REPETITIONS`, `MAX_EXPECTED_HEART_RATE`, `FEEDBACK_LEVEL`, `SLOW/EXPECTED/FAST_RISE_AT_HALF`); the trainer sets all of them on the dashboard |
 | `heart_rate_node.py` | `DEVICE_NAME` (part of the strap's Bluetooth name, `Polar`) |
 | `gesture_node.py` | `MIN_SCORE`, `HOLD_SECONDS`, `FRAME_STRIDE` |
 | `person_detection_node.py` | `MIN_VISIBILITY`, `MIN_VISIBLE_LANDMARKS`, … |
@@ -301,6 +344,5 @@ src/
 
 ## Next steps
 
-- Speaker reading `/training/feedback` aloud.
-- Real session history instead of the predefined constants, shown on the
-  Node-RED "Training History" page.
+- Use the saved history (`training_history.json`) for the heart-rate
+  constants in `training_logic` instead of the predefined values.

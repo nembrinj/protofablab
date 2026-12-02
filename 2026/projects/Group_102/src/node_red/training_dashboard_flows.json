@@ -9,7 +9,7 @@
     {
         "id": "58a0e72224ad4a4c",
         "type": "tab",
-        "label": "TRAINING HISTORY - DEMO",
+        "label": "TRAINING HISTORY",
         "disabled": false,
         "info": "Independent demo history page. It does not receive data from the live training flow."
     },
@@ -131,15 +131,28 @@
     {
         "id": "65ff4b572ebc4c80",
         "type": "ui-group",
-        "name": "Previous sessions · sample data",
+        "name": "Previous sessions",
         "page": "ea2cf276d9074606",
-        "width": "6",
+        "width": "12",
         "height": "1",
-        "order": 1,
+        "order": 2,
         "showTitle": true,
         "className": "",
         "visible": "true",
         "disabled": "false"
+    },
+    {
+        "id": "a7a1c0nn0000ros2",
+        "type": "ros2-connection",
+        "name": "rosbridge (Mac)",
+        "host": "localhost",
+        "port": 9090,
+        "tls": false,
+        "path": "",
+        "url": "",
+        "reconnectMin": 1,
+        "reconnectMax": 30,
+        "serviceTimeout": 10
     },
     {
         "id": "d7d6c5fd5b954bac",
@@ -352,7 +365,7 @@
         "group": "db321f25d5d84d91",
         "name": "Repetition trend",
         "label": "Repetition trend",
-        "order": 3,
+        "order": 4,
         "chartType": "line",
         "category": "topic",
         "categoryType": "msg",
@@ -400,7 +413,7 @@
         "group": "db321f25d5d84d91",
         "name": "Heart rate trend",
         "label": "Heart rate trend · BPM",
-        "order": 4,
+        "order": 5,
         "chartType": "line",
         "category": "topic",
         "categoryType": "msg",
@@ -442,84 +455,6 @@
         ]
     },
     {
-        "id": "22b0e3e027a544c6",
-        "type": "inject",
-        "z": "58a0e72224ad4a4c",
-        "name": "Load sample history on startup",
-        "props": [
-            {
-                "p": "payload"
-            }
-        ],
-        "repeat": "",
-        "crontab": "",
-        "once": true,
-        "onceDelay": "1",
-        "topic": "",
-        "payload": "",
-        "payloadType": "date",
-        "x": 220,
-        "y": 180,
-        "wires": [
-            [
-                "d946e03a371b4590"
-            ]
-        ]
-    },
-    {
-        "id": "d946e03a371b4590",
-        "type": "function",
-        "z": "58a0e72224ad4a4c",
-        "name": "Generate isolated demo history",
-        "func": "const demo = [\n {id:\"demo-01\",date:\"18 Nov 2026 · 18:10\",exercise:\"Arm raises\",repetitions:20,duration:\"04:32\",averageHeartRate:112,maxHeartRate:128,pace:\"4.4\"},\n {id:\"demo-02\",date:\"17 Nov 2026 · 17:25\",exercise:\"Arm raises\",repetitions:18,duration:\"04:08\",averageHeartRate:109,maxHeartRate:124,pace:\"4.4\"},\n {id:\"demo-03\",date:\"16 Nov 2026 · 11:40\",exercise:\"Arm raises\",repetitions:15,duration:\"03:51\",averageHeartRate:106,maxHeartRate:121,pace:\"3.9\"},\n {id:\"demo-04\",date:\"14 Nov 2026 · 16:05\",exercise:\"Arm raises\",repetitions:22,duration:\"05:02\",averageHeartRate:115,maxHeartRate:132,pace:\"4.4\"},\n {id:\"demo-05\",date:\"12 Nov 2026 · 10:15\",exercise:\"Arm raises\",repetitions:12,duration:\"03:20\",averageHeartRate:102,maxHeartRate:116,pace:\"3.6\"}\n];\nmsg.payload=demo;\nreturn msg;",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 520,
-        "y": 180,
-        "wires": [
-            [
-                "ef7edb157b524b1e"
-            ]
-        ]
-    },
-    {
-        "id": "ef7edb157b524b1e",
-        "type": "ui-template",
-        "z": "58a0e72224ad4a4c",
-        "group": "65ff4b572ebc4c80",
-        "name": "Independent sample history cards",
-        "order": 1,
-        "width": "6",
-        "height": "10",
-        "format": "<template>\n <div class=\"history\">\n  <header><div><div class=\"eyebrow\">YOUR TRAINING JOURNEY · SAMPLE DATA</div><h2>Training history</h2><p>Previous exercise sessions and performance.</p></div><div class=\"count\"><b>{{(msg.payload||[]).length}}</b><span>SESSIONS</span></div></header>\n  <section class=\"summary\">\n   <div><label>TOTAL REPETITIONS</label><b>{{(msg.payload||[]).reduce((a,s)=>a+Number(s.repetitions||0),0)}}</b><small>Across all sessions</small></div>\n   <div><label>AVERAGE HEART RATE</label><b>{{(msg.payload||[]).length?Math.round((msg.payload||[]).reduce((a,s)=>a+Number(s.averageHeartRate||0),0)/(msg.payload||[]).length):0}} <small>BPM</small></b><small>Across all sessions</small></div>\n   <div><label>COMPLETED SESSIONS</label><b>{{(msg.payload||[]).length}}</b><small>Example records</small></div>\n  </section>\n  <article v-for=\"(s,i) in (msg.payload||[])\" :key=\"s.id\" class=\"session\">\n   <div class=\"top\"><div class=\"exercise\"><span class=\"symbol\">✦</span><div><h3>{{s.exercise}}</h3><small>{{s.date}}</small></div></div><span class=\"done\">✓ COMPLETED</span></div>\n   <div class=\"metrics\">\n    <div><span class=\"blue\">↗</span><b>{{s.repetitions}}</b><small>Repetitions</small></div>\n    <div><span class=\"purple\">◷</span><b>{{s.duration}}</b><small>Duration</small></div>\n    <div><span class=\"red\">♥</span><b>{{s.averageHeartRate}} <small>BPM</small></b><small>Average HR</small></div>\n    <div><span class=\"orange\">⌁</span><b>{{s.maxHeartRate}} <small>BPM</small></b><small>Peak HR</small></div>\n   </div>\n   <footer><span>AVERAGE PACE</span><b>{{s.pace}} <small>reps/min</small></b><em>SESSION {{String(i+1).padStart(2,'0')}}</em></footer>\n  </article>\n  <p class=\"disclaimer\">DEMO RECORDS ONLY · Independent from the live ROS 2 training flow.</p>\n </div>\n</template>\n<style>\n.history{padding:5px;color:var(--v-theme-on-surface)}\nheader{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 18px;gap:12px}\n.eyebrow{font-size:10px;letter-spacing:1.5px;color:#5784b8;font-weight:800;margin-bottom:6px}\nh2{font-size:24px;margin:0 0 4px;font-weight:800}header p{font-size:13px;opacity:.65;margin:0}\n.count{width:72px;height:72px;border-radius:18px;background:#e4efff;color:#205a9b;display:flex;flex-direction:column;align-items:center;justify-content:center}\n.count b{font-size:26px}.count span{font-size:9px;letter-spacing:1px;font-weight:800}\n.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}\n.summary>div{padding:14px;border:1px solid rgba(120,135,155,.2);border-radius:14px;background:var(--v-theme-surface)}\n.summary label{font-size:9px;letter-spacing:.7px;font-weight:800;opacity:.6;display:block}\n.summary b{display:block;font-size:25px;margin:7px 0 2px}.summary b small{font-size:11px}\n.summary small{font-size:10px;opacity:.6}\n.session{border:1px solid rgba(120,135,155,.2);border-radius:16px;padding:15px;margin-bottom:12px;background:var(--v-theme-surface);box-shadow:0 3px 12px rgba(30,50,80,.04)}\n.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:14px}\n.exercise{display:flex;gap:10px;align-items:center}.symbol{width:38px;height:38px;border-radius:12px;background:#eaf2ff;color:#2868ad;display:grid;place-items:center}\nh3{font-size:15px;margin:0 0 3px}.exercise small{font-size:11px;opacity:.62}\n.done{background:#e5f5ed;color:#217a4c;border-radius:20px;padding:6px 9px;font-size:9px;font-weight:850}\n.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:12px 0;border-top:1px solid rgba(120,135,155,.14);border-bottom:1px solid rgba(120,135,155,.14)}\n.metrics>div{display:grid;grid-template-columns:28px auto;align-items:center;column-gap:6px}\n.metrics span{grid-row:span 2;width:27px;height:27px;border-radius:9px;display:grid;place-items:center}\n.metrics b{font-size:14px}.metrics b small{font-size:8px}.metrics div>small{font-size:9px;opacity:.62}\n.blue{background:#eaf2ff;color:#2868ad}.purple{background:#f0ebff;color:#7453b7}.red{background:#fff0f0;color:#d64d58}.orange{background:#fff4e5;color:#b87522}\nfooter{display:flex;align-items:center;gap:7px;padding-top:10px;font-size:9px;letter-spacing:.6px;font-weight:750;opacity:.75}\nfooter b{font-size:12px;color:#3979bd;letter-spacing:0}footer b small{font-size:9px}footer em{margin-left:auto;font-style:normal;opacity:.55}\n.disclaimer{text-align:center;font-size:9px;letter-spacing:.5px;opacity:.5;margin-top:14px}\n@media(max-width:600px){.summary{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr);row-gap:12px}h2{font-size:21px}}\n</style>",
-        "storeOutMessages": true,
-        "resendOnRefresh": true,
-        "templateScope": "local",
-        "className": "",
-        "x": 820,
-        "y": 180,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "a7a1c0nn0000ros2",
-        "type": "ros2-connection",
-        "name": "rosbridge (Mac)",
-        "host": "localhost",
-        "port": 9090,
-        "tls": false,
-        "path": "",
-        "url": "",
-        "reconnectMin": 1,
-        "reconnectMax": 30,
-        "serviceTimeout": 10
-    },
-    {
         "id": "a7a1sub000000000",
         "type": "ros2-subscribe",
         "z": "c617bcffbb494d8c",
@@ -535,11 +470,12 @@
         "qosDepth": 10,
         "compression": "none",
         "buffers": false,
-        "x": 330,
+        "x": 310,
         "y": 240,
         "wires": [
             [
-                "ec9bea203def4bea"
+                "ec9bea203def4bea",
+                "trn_record"
             ]
         ]
     },
@@ -559,11 +495,13 @@
         "qosDepth": 10,
         "compression": "none",
         "buffers": false,
-        "x": 330,
-        "y": 290,
+        "x": 300,
+        "y": 300,
         "wires": [
             [
-                "ec9bea203def4bea"
+                "ec9bea203def4bea",
+                "trn_record",
+                "trn_resend"
             ]
         ]
     },
@@ -583,11 +521,12 @@
         "qosDepth": 10,
         "compression": "none",
         "buffers": false,
-        "x": 330,
-        "y": 340,
+        "x": 310,
+        "y": 360,
         "wires": [
             [
-                "ec9bea203def4bea"
+                "ec9bea203def4bea",
+                "trn_record"
             ]
         ]
     },
@@ -607,11 +546,455 @@
         "qosDepth": 10,
         "compression": "none",
         "buffers": false,
-        "x": 330,
-        "y": 390,
+        "x": 280,
+        "y": 420,
         "wires": [
             [
-                "ec9bea203def4bea"
+                "ec9bea203def4bea",
+                "trn_record"
+            ]
+        ]
+    },
+    {
+        "id": "ef7edb157b524b1e",
+        "type": "ui-template",
+        "z": "58a0e72224ad4a4c",
+        "group": "65ff4b572ebc4c80",
+        "name": "Independent sample history cards",
+        "order": 1,
+        "width": "12",
+        "height": "10",
+        "format": "<template>\n <div class=\"history\">\n  <header><div><div class=\"eyebrow\">YOUR TRAINING JOURNEY</div><h2>Training history</h2><p>Previous exercise sessions and performance.</p></div><div class=\"count\"><b>{{(msg.payload||[]).length}}</b><span>SESSIONS</span></div></header>\n  <section class=\"summary\">\n   <div><label>TOTAL REPETITIONS</label><b>{{(msg.payload||[]).reduce((a,s)=>a+Number(s.repetitions||0),0)}}</b><small>Across all sessions</small></div>\n   <div><label>AVERAGE HEART RATE</label><b>{{(msg.payload||[]).length?Math.round((msg.payload||[]).reduce((a,s)=>a+Number(s.averageHeartRate||0),0)/(msg.payload||[]).length):0}} <small>BPM</small></b><small>Across all sessions</small></div>\n   <div><label>COMPLETED SESSIONS</label><b>{{(msg.payload||[]).filter(s => !s.result || s.result === 'Completed').length}}</b><small>Saved automatically</small></div>\n  </section>\n  <article v-for=\"(s,i) in (msg.payload||[])\" :key=\"s.id\" class=\"session\">\n   <div class=\"top\"><div class=\"exercise\"><span class=\"symbol\">✦</span><div><h3>{{s.exercise}}</h3><small>{{s.date}}</small><small v-if=\"s.reason && s.result !== 'Completed'\" class=\"reason\"> · {{s.reason}}</small></div></div><span class=\"done\" :class=\"s.result\">{{ s.result === 'Completed' ? '✓ COMPLETED' : (s.result === 'Stopped' ? '■ STOPPED' : '♥ BREAK') }}</span></div>\n   <div class=\"metrics\">\n    <div><span class=\"blue\">↗</span><b>{{s.repetitions}}<small v-if=\"s.target\"> / {{s.target}}</small></b><small>Repetitions</small></div>\n    <div><span class=\"purple\">◷</span><b>{{s.duration}}</b><small>Duration</small></div>\n    <div><span class=\"red\">♥</span><b>{{s.averageHeartRate}} <small>BPM</small></b><small>Average HR</small></div>\n    <div><span class=\"orange\">⌁</span><b>{{s.maxHeartRate}} <small>BPM</small></b><small>Peak HR</small></div>\n   </div>\n   <footer><span>AVERAGE PACE</span><b>{{s.pace}} <small>reps/min</small></b><em v-if=\"s.suggestedTarget\">NEXT TIME: {{s.suggestedTarget}} REPS</em></footer>\n  </article>\n  <p class=\"disclaimer\" v-if=\"!(msg.payload||[]).length\">No exercises yet · they are saved here automatically when an exercise ends.</p>\n </div>\n</template>\n<style>\n.history{padding:5px;color:var(--v-theme-on-surface)}\nheader{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 18px;gap:12px}\n.eyebrow{font-size:10px;letter-spacing:1.5px;color:#5784b8;font-weight:800;margin-bottom:6px}\nh2{font-size:24px;margin:0 0 4px;font-weight:800}header p{font-size:13px;opacity:.65;margin:0}\n.count{width:72px;height:72px;border-radius:18px;background:#e4efff;color:#205a9b;display:flex;flex-direction:column;align-items:center;justify-content:center}\n.count b{font-size:26px}.count span{font-size:9px;letter-spacing:1px;font-weight:800}\n.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}\n.summary>div{padding:14px;border:1px solid rgba(120,135,155,.2);border-radius:14px;background:var(--v-theme-surface)}\n.summary label{font-size:9px;letter-spacing:.7px;font-weight:800;opacity:.6;display:block}\n.summary b{display:block;font-size:25px;margin:7px 0 2px}.summary b small{font-size:11px}\n.summary small{font-size:10px;opacity:.6}\n.session{border:1px solid rgba(120,135,155,.2);border-radius:16px;padding:15px;margin-bottom:12px;background:var(--v-theme-surface);box-shadow:0 3px 12px rgba(30,50,80,.04)}\n.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:14px}\n.exercise{display:flex;gap:10px;align-items:center}.symbol{width:38px;height:38px;border-radius:12px;background:#eaf2ff;color:#2868ad;display:grid;place-items:center}\nh3{font-size:15px;margin:0 0 3px}.exercise small{font-size:11px;opacity:.62}\n.done.Stopped{background:#eef1f5;color:#4b5b6e}.done.Break{background:#fff0f0;color:#c23d48}\n.done{background:#e5f5ed;color:#217a4c;border-radius:20px;padding:6px 9px;font-size:9px;font-weight:850}\n.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:12px 0;border-top:1px solid rgba(120,135,155,.14);border-bottom:1px solid rgba(120,135,155,.14)}\n.metrics>div{display:grid;grid-template-columns:28px auto;align-items:center;column-gap:6px}\n.metrics span{grid-row:span 2;width:27px;height:27px;border-radius:9px;display:grid;place-items:center}\n.metrics b{font-size:14px}.metrics b small{font-size:8px}.metrics div>small{font-size:9px;opacity:.62}\n.blue{background:#eaf2ff;color:#2868ad}.purple{background:#f0ebff;color:#7453b7}.red{background:#fff0f0;color:#d64d58}.orange{background:#fff4e5;color:#b87522}\nfooter{display:flex;align-items:center;gap:7px;padding-top:10px;font-size:9px;letter-spacing:.6px;font-weight:750;opacity:.75}\nfooter b{font-size:12px;color:#3979bd;letter-spacing:0}footer b small{font-size:9px}footer em{margin-left:auto;font-style:normal;opacity:.55}\n.disclaimer{text-align:center;font-size:9px;letter-spacing:.5px;opacity:.5;margin-top:14px}\n@media(max-width:600px){.summary{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr);row-gap:12px}h2{font-size:21px}}\n</style>",
+        "storeOutMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 820,
+        "y": 180,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "trn_group",
+        "type": "ui-group",
+        "name": "Trainer settings",
+        "page": "ea2cf276d9074606",
+        "width": "12",
+        "height": "1",
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "trn_form",
+        "type": "ui-template",
+        "z": "c617bcffbb494d8c",
+        "group": "trn_group",
+        "page": "",
+        "ui": "",
+        "name": "Trainer settings form",
+        "order": 1,
+        "width": "12",
+        "height": "0",
+        "head": "",
+        "format": "<template>\n <div class=\"trainer\">\n  <p class=\"sub\">Set the next exercise. After each exercise a good number of repetitions is suggested.</p>\n  <div class=\"grid\">\n   <div><label>Target repetitions</label><input type=\"number\" v-model.number=\"target\" min=\"1\" max=\"50\" step=\"1\"></div>\n   <div><label>Max heart rate (bpm)</label><input type=\"number\" v-model.number=\"maxHr\" min=\"80\" max=\"220\"></div>\n  </div>\n  <label class=\"row-title\">Heart-rate rise at halfway (bpm, since the start of the exercise)</label>\n  <div class=\"grid\">\n   <div><label>Too low below</label><input type=\"number\" v-model.number=\"slowRise\" min=\"0\" max=\"80\"><small>break: \"not responding\"</small></div>\n   <div><label>Usual rise</label><input type=\"number\" v-model.number=\"expectedRise\" min=\"0\" max=\"80\"><small>from previous sessions</small></div>\n   <div><label>Too fast above</label><input type=\"number\" v-model.number=\"fastRise\" min=\"0\" max=\"80\"><small>warning: \"be careful\"</small></div>\n  </div>\n  <button @click=\"save\">Save</button>\n  <span class=\"ok\" v-if=\"saved\">Sent ✓</span>\n  <div class=\"result\" v-if=\"last && last.suggestedTarget\">\n   <h2>Suggestion from the last exercise</h2>\n   <div class=\"stats\">\n    <div class=\"stat\"><b>{{ last.suggestedTarget }}</b><span>reps per set</span></div>\n    <div class=\"stat\"><b>{{ last.suggestedSets }}</b><span>sets</span></div>\n    <div class=\"stat\"><b>{{ last.restSeconds }}s</b><span>rest between sets</span></div>\n    <div class=\"stat\"><b>{{ last.intensityPct }}%</b><span>of max HR ({{ last.maxHR }} bpm)</span></div>\n   </div>\n   <div><b>{{ last.zone }}.</b> {{ last.advice }}</div>\n   <div class=\"muted\">{{ last.trend }}</div>\n   <button class=\"ghost\" @click=\"target = last.suggestedTarget; save()\">Use {{ last.suggestedTarget }} repetitions</button>\n  </div>\n </div>\n</template>\n<script>\nexport default {\n  data () { return { target: 10, maxHr: 150, slowRise: 5, expectedRise: 15, fastRise: 30, last: null, saved: false } },\n  watch: {\n    msg: {\n      immediate: true,\n      handler (m) {\n        const p = m && m.payload\n        if (!p) return\n        if (p.settings && typeof p.settings === 'object') {\n          this.target = p.settings.target_repetitions ?? this.target\n          this.maxHr = p.settings.max_heart_rate ?? this.maxHr\n          this.slowRise = p.settings.slow_rise_at_half ?? this.slowRise\n          this.expectedRise = p.settings.expected_rise_at_half ?? this.expectedRise\n          this.fastRise = p.settings.fast_rise_at_half ?? this.fastRise\n        }\n        if (p.last !== undefined) this.last = p.last\n      }\n    }\n  },\n  methods: {\n    save () {\n      this.send({ topic: 'form', payload: { target_repetitions: this.target, max_heart_rate: this.maxHr, slow_rise_at_half: this.slowRise, expected_rise_at_half: this.expectedRise, fast_rise_at_half: this.fastRise } })\n      this.saved = true\n      setTimeout(() => { this.saved = false }, 2500)\n    }\n  }\n}\n</script>\n<style>\n.trainer{color:var(--v-theme-on-surface)}\n.trainer .sub,.trainer .muted{opacity:.65;font-size:13px;margin:0 0 14px}\n.trainer .muted{margin-top:6px}\n.trainer .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}\n.trainer label{display:block;font-size:12px;opacity:.65;margin-bottom:4px}\n.trainer .row-title{font-size:13px;opacity:.8;font-weight:600;margin:4px 0 8px}\n.trainer input{width:100%;padding:9px 10px;border:1px solid rgba(120,135,155,.35);border-radius:8px;background:transparent;color:inherit;font:inherit}\n.trainer small{font-size:11px;opacity:.65}.trainer small a{cursor:pointer;color:#2f6fed}\n.trainer button{padding:10px 18px;border:0;border-radius:8px;background:#e5484d;color:#fff;font:inherit;font-weight:600;cursor:pointer}\n.trainer button.ghost{background:transparent;color:inherit;border:1px solid rgba(120,135,155,.35);padding:6px 12px;font-weight:400;margin-top:10px}\n.trainer .ok{margin-left:10px;color:#1f9d63;font-size:13px}\n.trainer .result{border:1px solid rgba(120,135,155,.2);border-left:4px solid #1f9d63;border-radius:12px;padding:14px 16px;margin-top:16px}\n.trainer h2{font-size:16px;margin:0 0 8px}\n.trainer .stats{display:flex;gap:24px;flex-wrap:wrap;margin:8px 0}\n.trainer .stat b{display:block;font-size:26px;line-height:1.1}\n.trainer .stat span{font-size:12px;opacity:.65}\n</style>",
+        "storeOutMessages": true,
+        "passthru": false,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 170,
+        "y": 620,
+        "wires": [
+            [
+                "trn_settings"
+            ]
+        ]
+    },
+    {
+        "id": "trn_level",
+        "type": "ui-radio-group",
+        "z": "c617bcffbb494d8c",
+        "group": "db321f25d5d84d91",
+        "name": "Feedback level",
+        "label": "Feedback level",
+        "order": 3,
+        "width": "6",
+        "height": "2",
+        "columns": 3,
+        "passthru": false,
+        "options": [
+            {
+                "label": "Detailed",
+                "value": 1,
+                "type": "num"
+            },
+            {
+                "label": "Moderate",
+                "value": 2,
+                "type": "num"
+            },
+            {
+                "label": "Minimal",
+                "value": 3,
+                "type": "num"
+            }
+        ],
+        "payload": "",
+        "topic": "feedback_level",
+        "topicType": "str",
+        "className": "",
+        "x": 150,
+        "y": 700,
+        "wires": [
+            [
+                "trn_settings"
+            ]
+        ]
+    },
+    {
+        "id": "trn_settings",
+        "type": "function",
+        "z": "c617bcffbb494d8c",
+        "name": "Trainer settings -> ROS",
+        "func": "// Trainer settings changed: from the form (msg.topic 'form', several values)\n// or the feedback level on the Live page. Keep them, save them, and send them\n// to training_logic on /training/settings.\nconst s = global.get('trainerSettings') || {target_repetitions: 10, max_heart_rate: 150, feedback_level: 2, slow_rise_at_half: 5, expected_rise_at_half: 15, fast_rise_at_half: 30};\nconst changes = msg.topic === 'form' ? msg.payload : {[msg.topic]: msg.payload};\nfor (const [key, value] of Object.entries(changes || {})) {\n    const v = Number(value);\n    if (value !== null && value !== '' && Number.isFinite(v)) s[key] = v;\n}\ndelete s.age; delete s.height;  // No longer used.\nglobal.set('trainerSettings', s);\nnode.status({fill: 'green', shape: 'dot', text: s.target_repetitions + ' reps, ' + s.max_heart_rate + ' bpm, level ' + s.feedback_level});\nconst last = (global.get('trainingHistory') || [])[0] || null;\nreturn [{payload: {data: JSON.stringify(s)}}, {payload: JSON.stringify(s, null, 2)},\n        {payload: {settings: s, last}}];",
+        "outputs": 3,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 420,
+        "y": 660,
+        "wires": [
+            [
+                "trn_pub"
+            ],
+            [
+                "trn_settings_save"
+            ],
+            [
+                "trn_form"
+            ]
+        ]
+    },
+    {
+        "id": "trn_pub",
+        "type": "ros2-publish",
+        "z": "c617bcffbb494d8c",
+        "name": "/training/settings",
+        "connection": "a7a1c0nn0000ros2",
+        "topic": "/training/settings",
+        "rosType": "std_msgs/msg/String",
+        "validation": "strict",
+        "latch": true,
+        "stamp": "off",
+        "qos": "auto",
+        "qosReliability": "reliable",
+        "qosDurability": "volatile",
+        "qosDepth": 10,
+        "allowOverride": false,
+        "x": 680,
+        "y": 640,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "trn_settings_save",
+        "type": "file",
+        "z": "c617bcffbb494d8c",
+        "name": "Save settings",
+        "filename": "$env('HOME') & '/.node-red/training_settings.json'",
+        "filenameType": "jsonata",
+        "appendNewline": false,
+        "createDir": true,
+        "overwriteFile": "true",
+        "encoding": "none",
+        "x": 680,
+        "y": 680,
+        "wires": []
+    },
+    {
+        "id": "trn_settings_start",
+        "type": "inject",
+        "z": "c617bcffbb494d8c",
+        "name": "Load settings on start",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "1",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 150,
+        "y": 760,
+        "wires": [
+            [
+                "trn_settings_read"
+            ]
+        ]
+    },
+    {
+        "id": "trn_settings_read",
+        "type": "file in",
+        "z": "c617bcffbb494d8c",
+        "name": "Read settings",
+        "filename": "$env('HOME') & '/.node-red/training_settings.json'",
+        "filenameType": "jsonata",
+        "format": "utf8",
+        "chunk": false,
+        "sendError": false,
+        "encoding": "none",
+        "allProps": false,
+        "x": 380,
+        "y": 760,
+        "wires": [
+            [
+                "trn_settings_load"
+            ]
+        ]
+    },
+    {
+        "id": "trn_settings_catch",
+        "type": "catch",
+        "z": "c617bcffbb494d8c",
+        "name": "File missing (first run)",
+        "scope": [
+            "trn_settings_read"
+        ],
+        "uncaught": false,
+        "x": 150,
+        "y": 800,
+        "wires": [
+            [
+                "trn_settings_load"
+            ]
+        ]
+    },
+    {
+        "id": "trn_settings_load",
+        "type": "function",
+        "z": "c617bcffbb494d8c",
+        "name": "Show and send saved settings",
+        "func": "// Settings saved last time (or the defaults): show them and send them to ROS.\nlet s = {target_repetitions: 10, max_heart_rate: 150, feedback_level: 2, slow_rise_at_half: 5, expected_rise_at_half: 15, fast_rise_at_half: 30};\ntry { s = Object.assign(s, JSON.parse(msg.payload)); } catch (e) {}\ndelete s.age; delete s.height;  // No longer used.\nglobal.set('trainerSettings', s);\nconst last = (global.get('trainingHistory') || [])[0] || null;\nreturn [{payload: {settings: s, last}}, {payload: s.feedback_level}, {payload: {data: JSON.stringify(s)}}];",
+        "outputs": 3,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 620,
+        "y": 780,
+        "wires": [
+            [
+                "trn_form"
+            ],
+            [
+                "trn_level"
+            ],
+            [
+                "trn_pub"
+            ]
+        ]
+    },
+    {
+        "id": "trn_last_to_form",
+        "type": "function",
+        "z": "58a0e72224ad4a4c",
+        "name": "Latest exercise -> trainer form",
+        "func": "// Newest history record -> the suggestion card of the trainer form. The\n// settings are always sent along: the page only remembers the last message.\nconst history = Array.isArray(msg.payload) ? msg.payload : [];\nreturn {payload: {settings: global.get('trainerSettings') || null, last: history[0] || null}};",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 720,
+        "y": 400,
+        "wires": [
+            [
+                "trn_form"
+            ]
+        ]
+    },
+    {
+        "id": "trn_resend",
+        "type": "function",
+        "z": "c617bcffbb494d8c",
+        "name": "Resend settings when SEARCHING",
+        "func": "// training_logic says SEARCHING when it starts and before each search:\n// send the settings again, so it has them even if it started after Node-RED.\nconst raw = msg.payload && msg.payload.data !== undefined ? msg.payload.data : msg.payload;\nconst s = global.get('trainerSettings');\nif (raw !== 'SEARCHING' || !s) return null;\nreturn {payload: {data: JSON.stringify(s)}};",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 420,
+        "y": 720,
+        "wires": [
+            [
+                "trn_pub"
+            ]
+        ]
+    },
+    {
+        "id": "trn_record",
+        "type": "function",
+        "z": "c617bcffbb494d8c",
+        "name": "Record exercise for history",
+        "func": "// Build one history record per exercise from the ROS topics.\nconst raw = msg.payload && msg.payload.data !== undefined ? msg.payload.data : msg.payload;\nlet cur = flow.get('current');\nif (msg.topic === '/heart_rate') {\n    const bpm = Number(raw);\n    if (!Number.isFinite(bpm)) return null;\n    flow.set('lastHeartRate', bpm);\n    if (cur && !cur.ending) { cur.hrSum += bpm; cur.hrCount += 1; cur.hrMax = Math.max(cur.hrMax, bpm); }\n    return null;\n}\nif (msg.topic === '/exercise/rep_event') {\n    if (!cur) return null;\n    try {\n        const e = JSON.parse(raw);\n        cur.reps = e.repetitions; cur.seconds = e.exercise_duration_seconds; cur.pace = e.pace_reps_per_minute;\n    } catch (err) {}\n    return null;\n}\nif (msg.topic === '/training/status') {\n    if (raw === 'IN_PROGRESS' && !cur) {\n        const hr = flow.get('lastHeartRate');\n        const s = global.get('trainerSettings') || {target_repetitions: 10, max_heart_rate: 150};\n        flow.set('current', {start: Date.now(), reps: 0, seconds: 0, pace: 0,\n            target: s.target_repetitions, maxAllowed: s.max_heart_rate,\n            hrSum: hr || 0, hrCount: hr ? 1 : 0, hrMax: hr || 0});\n    } else if (raw === 'FINISHED' && cur) {\n        cur.ending = true;  // The next /training/feedback is the end message.\n    }\n    return null;\n}\nif (msg.topic === '/training/feedback' && cur && cur.ending) {\n    flow.set('current', null);\n    const text = String(raw);\n    const reason = text.split(' You did ')[0];\n    const result = /target repetitions are complete/.test(text) ? 'Completed'\n                 : /thumbs down|Stop exercise/.test(text) ? 'Stopped' : 'Break';\n    const seconds = cur.seconds || (Date.now() - cur.start) / 1000;\n    const avg = cur.hrCount ? Math.round(cur.hrSum / cur.hrCount) : null;\n    const max = cur.hrCount ? Math.round(cur.hrMax) : null;\n    // Suggestion for next time (partner's Person History logic): heart rate at\n    // the end of the set as a share of the maximum heart rate.\n    const maxHR = Math.round(cur.maxAllowed);  // The trainer's maximum heart rate.\n    const hr = max !== null ? max : maxHR * 0.6;\n    const intensity = hr / maxHR, pct = Math.round(intensity * 100);\n    const range = [6, 20];  // Sensible repetitions per set.\n    let factor, zone, advice, rest, sets;\n    if (intensity >= 0.95) { factor = 0.6; zone = 'Maximal effort'; rest = 180; sets = 2; advice = 'Heart rate is at your limit. Cut reps by about 40% and rest fully before the next set.'; }\n    else if (intensity >= 0.90) { factor = 0.8; zone = 'Very high'; rest = 150; sets = 2; advice = 'Very hard effort. Drop reps by about 20% and take a longer rest.'; }\n    else if (intensity >= 0.70) { factor = 1.0; zone = 'Target zone'; rest = 90; sets = 3; advice = 'Great intensity. Hold this rep count, and add 1-2 reps once it feels easy.'; }\n    else if (intensity >= 0.50) { factor = 1.1; zone = 'Moderate'; rest = 60; sets = 3; advice = 'You have room to push. Increase reps by about 10%.'; }\n    else { factor = 1.2; zone = 'Light'; rest = 45; sets = 4; advice = 'Heart rate is low, so the set was easy. Increase reps by about 20%.'; }\n    const history = global.get('trainingHistory') || [];\n    const previous = history[0];\n    let next = Math.round(cur.reps * factor);\n    if (intensity >= 0.70 && intensity < 0.90 && previous && cur.reps >= previous.repetitions) next += 1;\n    next = Math.max(intensity >= 0.90 ? 3 : range[0], Math.min(range[1], next));\n    let trend = 'First saved exercise. Add more to see a trend.';\n    if (previous) {\n        const d = cur.reps - previous.repetitions, dh = (max || 0) - (previous.maxHeartRate || 0);\n        trend = 'Since last time: reps ' + (d >= 0 ? '+' : '') + d + ', peak heart rate ' + (dh >= 0 ? '+' : '') + dh + ' bpm.';\n    }\n    const record = {\n        id: Date.now().toString(36),\n        date: new Date(cur.start).toLocaleString('en-GB', {day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'}),\n        exercise: 'Arm raises', result, reason,\n        repetitions: cur.reps, target: cur.target,\n        duration: String(Math.floor(seconds / 60)).padStart(2, '0') + ':' + String(Math.floor(seconds % 60)).padStart(2, '0'),\n        averageHeartRate: avg, maxHeartRate: max, pace: Number(cur.pace || 0).toFixed(1),\n        suggestedTarget: next, suggestedSets: sets, restSeconds: rest,\n        maxHR, intensityPct: pct, zone, advice, trend\n    };\n    history.unshift(record);  // Newest first.\n    global.set('trainingHistory', history);\n    node.status({fill: 'green', shape: 'dot', text: 'saved: ' + record.repetitions + ' reps (' + result + ')'});\n    return [{payload: JSON.stringify(history, null, 2)}, {payload: history}];\n}\nreturn null;",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 680,
+        "y": 520,
+        "wires": [
+            [
+                "trn_history_save"
+            ],
+            [
+                "link_out_history"
+            ]
+        ]
+    },
+    {
+        "id": "trn_history_save",
+        "type": "file",
+        "z": "c617bcffbb494d8c",
+        "name": "Save history",
+        "filename": "$env('HOME') & '/.node-red/training_history.json'",
+        "filenameType": "jsonata",
+        "appendNewline": false,
+        "createDir": true,
+        "overwriteFile": "true",
+        "encoding": "none",
+        "x": 940,
+        "y": 500,
+        "wires": []
+    },
+    {
+        "id": "link_out_history",
+        "type": "link out",
+        "z": "c617bcffbb494d8c",
+        "name": "to history page",
+        "mode": "link",
+        "links": [
+            "link_in_history"
+        ],
+        "x": 905,
+        "y": 540,
+        "wires": []
+    },
+    {
+        "id": "trn_history_start",
+        "type": "inject",
+        "z": "58a0e72224ad4a4c",
+        "name": "Load history on start",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "1",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 150,
+        "y": 300,
+        "wires": [
+            [
+                "trn_history_read"
+            ]
+        ]
+    },
+    {
+        "id": "trn_history_read",
+        "type": "file in",
+        "z": "58a0e72224ad4a4c",
+        "name": "Read history",
+        "filename": "$env('HOME') & '/.node-red/training_history.json'",
+        "filenameType": "jsonata",
+        "format": "utf8",
+        "chunk": false,
+        "sendError": false,
+        "encoding": "none",
+        "allProps": false,
+        "x": 370,
+        "y": 300,
+        "wires": [
+            [
+                "trn_history_load"
+            ]
+        ]
+    },
+    {
+        "id": "trn_history_catch",
+        "type": "catch",
+        "z": "58a0e72224ad4a4c",
+        "name": "File missing (first run)",
+        "scope": [
+            "trn_history_read"
+        ],
+        "uncaught": false,
+        "x": 150,
+        "y": 340,
+        "wires": [
+            [
+                "trn_history_load"
+            ]
+        ]
+    },
+    {
+        "id": "trn_history_load",
+        "type": "function",
+        "z": "58a0e72224ad4a4c",
+        "name": "Load history",
+        "func": "let history = [];\ntry { history = JSON.parse(msg.payload); if (!Array.isArray(history)) history = []; } catch (e) {}\nglobal.set('trainingHistory', history);\nreturn {payload: history};",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 570,
+        "y": 320,
+        "wires": [
+            [
+                "ef7edb157b524b1e",
+                "trn_last_to_form"
+            ]
+        ]
+    },
+    {
+        "id": "link_in_history",
+        "type": "link in",
+        "z": "58a0e72224ad4a4c",
+        "name": "new exercise saved",
+        "links": [
+            "link_out_history"
+        ],
+        "x": 455,
+        "y": 380,
+        "wires": [
+            [
+                "ef7edb157b524b1e",
+                "trn_last_to_form"
             ]
         ]
     }
