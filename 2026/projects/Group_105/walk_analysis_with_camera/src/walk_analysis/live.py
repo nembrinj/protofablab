@@ -61,7 +61,8 @@ def main(argv=None):
             if timestamp_ms <= last_ms:
                 continue
             last_ms = timestamp_ms
-            gait, events = stream.update(stamp, detector.detect(frame, timestamp_ms))
+            gait, events = stream.update(stamp, detector.detect(frame, timestamp_ms),
+                                         frame.shape[1] / frame.shape[0])
             row = dict(model=args.model, algorithm=stream.algorithm, state=asdict(gait),
                        events=[asdict(event) for event in events])
             line = json.dumps(json_values(row), allow_nan=False)

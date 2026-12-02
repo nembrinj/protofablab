@@ -147,7 +147,8 @@ class SessionNode(Node):
         summary.stops = walk.stops
         summary.start_time_s = walk.start_time_s
         summary.end_time_s = walk.end_time_s
-        camera = self._camera.summarize(walk.start_time_s, walk.end_time_s, walk.moving_s)
+        camera = self._camera.summarize(
+            walk.start_time_s, walk.end_time_s, walk.moving_s, walk.count_from_s)
         summary.camera_valid = camera.valid and walk.measured
         summary.camera_steps = camera.steps
         summary.camera_cadence_spm = camera.cadence_spm if summary.camera_valid else math.nan

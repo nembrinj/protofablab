@@ -232,8 +232,19 @@ spoken once, and a fresh walk starts when tracking returns. For recordings, add
 
 ## Camera measurement semantics
 
-- `/gait/steps` contains confirmed ankle-lift candidates, stamped at the source
-  peak, with a unique `(run_id, event_id)`. These are experimental step candidates.
+- `/gait/steps` contains one event per step (algorithm `ankle_spread_v2`), stamped
+  when the feet were furthest apart, with a unique `(run_id, event_id)`. Seen from
+  the side, the ankles open wide as a foot lands and pass each other mid-swing.
+  A step is counted when the spread, divided by the walker's leg length in the
+  image, opens to at least `spread_open` (0.25) by at least `min_rise` (0.15) and
+  then closes again. This works at any distance from the camera and ignores a
+  left/right ankle swap by the model. A stride already open when tracking starts
+  is not counted; a stride open when the walker leaves the image is counted.
+  **Place the camera beside the walking line.** Walking towards or away from the
+  camera keeps the ankles at the same x position and counts no steps.
+- Step counting needs about 10 processed frames per second. `yolo_image_size: 480`
+  gives about 19 fps on the VM, against about 11 fps at 640. Check with
+  `ros2 topic hz /gait/state` during a walk.
 - `/gait/state` carries acquisition time, model, algorithm, leg quality, candidate
   count, and rolling cadence. Both knees and ankles must be inside the image and
   meet the configured native score threshold. Full-body framing is the baseline;
@@ -246,10 +257,15 @@ spoken once, and a fresh walk starts when tracking returns. For recordings, add
   one second recreates the model and starts a new count epoch; a walk spanning
   multiple epochs is invalid for camera comparison.
 - The session waits `camera_wait_s` (default 1 s) after noticing a completed walk,
-  then counts camera events in its exact `(start_time_s, end_time_s]` interval,
+  then counts camera events in its `(count_from_s, end_time_s]` interval,
   excluding LiDAR standing intervals. Very late events are not added retroactively.
-- Camera cadence divides by the same moving duration as LiDAR cadence. Coverage
-  is the fraction of that moving time with usable camera legs, bridging at most
+- The LiDAR needs some time to measure a speed, so the first step of a walk comes
+  before the walk is noticed. `count_from_s` is up to `step_lead_s` (0.8 s) before
+  `start_time_s`, never before the end of the previous walk. LiDAR steps and moving
+  time use the same lead, so a walk of three or four steps keeps its first step.
+- Camera cadence is `60 * (steps - 1) / (time of last step - time of first step)`,
+  from the step times. LiDAR cadence still divides its steps by the moving time.
+  Coverage is the fraction of the moving time with usable camera legs, bridging at most
   0.25 s between frames. Default minimum coverage is 90%; counts over missing
   intervals are not extrapolated. Add `camera_min_coverage:=1.0` to the combined
   launch when full coverage is required. Model/run changes invalidate comparison.

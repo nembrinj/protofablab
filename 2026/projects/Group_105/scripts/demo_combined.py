@@ -24,9 +24,13 @@ def run_demo():
     stream, session, camera = StreamingGait(), WalkSession(), CameraHistory()
     for index in range(181):
         stamp = index / 30
+        # Side view: the ankles swing past each other, widest apart twice a second.
+        swing = 0.12 * math.sin(2 * math.pi * stamp)
         points = [SimpleNamespace(x=0.5, y=0.5, visibility=1.0) for _ in range(33)]
-        points[27].y = 0.7 + 0.04 * math.cos(2 * math.pi * stamp)
-        points[28].y = 0.7 - 0.04 * math.cos(2 * math.pi * stamp)
+        for side, sign in ((0, 1), (1, -1)):
+            points[23 + side] = SimpleNamespace(x=0.5, y=0.4, visibility=1.0)
+            points[25 + side] = SimpleNamespace(x=0.5 + sign * swing / 2, y=0.6, visibility=1.0)
+            points[27 + side] = SimpleNamespace(x=0.5 + sign * swing, y=0.8, visibility=1.0)
         gait, events = stream.update(stamp, points)
         camera.add_frame(CameraFrame(stamp, gait.run_id, gait.legs_visible,
                                      'synthetic', stream.algorithm, gait.steps))
@@ -45,7 +49,8 @@ def run_demo():
             walk = result.ended
     if walk is None:
         raise RuntimeError('synthetic walk did not finish')
-    metrics = camera.summarize(walk.start_time_s, walk.end_time_s, walk.moving_s)
+    metrics = camera.summarize(
+        walk.start_time_s, walk.end_time_s, walk.moving_s, walk.count_from_s)
     return SimpleNamespace(
         session_id='synthetic-demo', walk=walk.number, measured=walk.measured,
         duration_s=walk.duration_s, steps=walk.steps, cadence_spm=walk.cadence_spm,

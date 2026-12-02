@@ -317,3 +317,28 @@ def test_forget_walk_drops_the_walk_in_progress():
 def test_bad_settings_are_rejected(settings):
     with pytest.raises(ValueError):
         SessionConfig(**settings)
+
+
+def test_a_short_walk_keeps_the_step_taken_before_the_tracker_had_a_speed():
+    walker = Walker(position_m=-1.0)
+    walker.stand(2.0)
+    # The first step: the tracker counts it, but has no speed yet.
+    walker.steps += 1
+    for _ in range(4):
+        walker.send(1, math.nan)
+    walker.walk(0.6, 2.2, steps_per_s=1.5)  # three more steps
+    walker.away(3.0)
+    [walk] = walker.walks
+    assert math.floor(walker.steps) == 4
+    assert walk.steps == 4
+    assert walk.count_from_s < walk.start_time_s
+
+
+def test_the_lead_never_takes_steps_from_the_walk_before():
+    walker = Walker(position_m=-2.2)
+    walker.walk(0.8, 4.0)
+    walker.walk(-0.8, 4.0)  # turns: the second walk starts where the first ended
+    walker.away(3.0)
+    first, second = walker.walks
+    assert second.count_from_s >= first.end_time_s
+    assert first.steps + second.steps <= math.floor(walker.steps)

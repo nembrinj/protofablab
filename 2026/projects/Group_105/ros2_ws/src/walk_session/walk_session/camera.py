@@ -109,8 +109,18 @@ class CameraHistory:
         self._insert(self.events, event)
         self._ids = {(item.run_id, item.event_id) for item in self.events}
 
-    def summarize(self, start_s, end_s, moving_s):
-        """Use (start, end] for events so a turn never belongs to both walks."""
+    def summarize(self, start_s, end_s, moving_s, count_from_s=None):
+        """Use (start, end] for events so a turn never belongs to both walks.
+
+        count_from_s, earlier than start_s, also gives the walk the steps just
+        before the LiDAR noticed it: there the LiDAR has no speed yet, so those
+        steps need only usable legs. From start_s on, steps also need movement,
+        so stepping on the spot during a stop is not counted. Cadence comes from
+        the times of the first and last step.
+        """
+        walk_start_s = start_s
+        if count_from_s is not None and math.isfinite(count_from_s):
+            start_s = min(start_s, count_from_s)
         if end_s <= start_s or moving_s <= 0:
             return CameraMetrics()
         moving = []
@@ -134,9 +144,11 @@ class CameraHistory:
                 visible.append((left, right))
         covered = _intersections(moving, visible)
         coverage = min(1.0, sum(b - a for a, b in covered) / moving_s)
-        steps = sum(start_s < event.stamp_s <= end_s and
-                    any(a < event.stamp_s <= b for a, b in covered)
-                    for event in self.events)
+        lead = [(a, min(b, walk_start_s)) for a, b in visible if a < walk_start_s]
+        times = sorted(event.stamp_s for event in self.events
+                       if start_s < event.stamp_s <= end_s and
+                       any(a < event.stamp_s <= b for a, b in covered + lead))
+        steps = len(times)
         valid = len(identities) == 1 and coverage + 1e-9 >= self.min_coverage
         counters = [frame for frame in self.frames
                     if start_s <= frame.stamp_s <= end_s and frame.confirmed_steps >= 0]
@@ -149,5 +161,7 @@ class CameraHistory:
             valid = valid and expected >= 0 and received == expected
         model = next(iter(identities))[1] if len(identities) == 1 else ''
         algorithm = next(iter(identities))[2] if len(identities) == 1 else ''
-        return CameraMetrics(valid, steps, steps / moving_s * 60 if valid else math.nan,
-                             coverage, model, algorithm)
+        cadence = math.nan
+        if valid and steps >= 2 and times[-1] > times[0]:
+            cadence = 60 * (steps - 1) / (times[-1] - times[0])
+        return CameraMetrics(valid, steps, cadence, coverage, model, algorithm)

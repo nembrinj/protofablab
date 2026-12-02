@@ -1,7 +1,12 @@
-"""Causal ankle-lift candidates shared by ROS and standalone video processing.
+"""Causal step events from the distance between the ankles, for ROS and video.
 
-Events are confirmed after the ankle falls from its highest point. Once emitted,
-an event is immutable. These are lift candidates, not validated heel contacts.
+Seen from the side, the two ankles are furthest apart along the walking
+direction when a foot lands and come together while one leg swings past the
+other. One step is one "feet apart" moment between two "feet together" moments,
+the same idea as the LiDAR step counter. The spread is divided by the walker's
+leg length in the image, so the thresholds do not depend on the distance to the
+camera, and its absolute value is used, so a left/right swap of the ankles by
+the pose model does not count a step. Once emitted, an event is immutable.
 """
 
 from collections import deque
@@ -9,17 +14,22 @@ from dataclasses import dataclass, fields
 import math
 import uuid
 
+HIP, KNEE, ANKLE = (23, 24), (25, 26), (27, 28)
+
 
 @dataclass(frozen=True)
 class StreamConfig:
-    """Normalized image distances and time windows in seconds."""
+    """Spreads are fractions of the leg length (hip to ankle); times in seconds."""
 
     min_visibility: float = 0.5
-    min_prominence: float = 0.006
-    confirmation_s: float = 0.05
-    min_same_foot_s: float = 0.4
-    min_step_s: float = 0.18
-    max_gap_s: float = 0.25
+    spread_open: float = 0.25    # feet at least this far apart: a step is in progress
+    min_rise: float = 0.15       # and opened by at least this much since they were closest
+    smoothing_s: float = 0.08    # time constant of the smoothed spread
+    peak_drop: float = 0.6       # confirm once the spread falls below this part of its peak,
+                                 # or by min_rise from it
+    hold_s: float = 0.6          # or once it stayed below its peak this long (stopped mid-stride)
+    min_step_s: float = 0.25
+    max_gap_s: float = 0.5       # longer without usable legs forgets the step in progress
     cadence_window_s: float = 6.0
     cadence_timeout_s: float = 2.5
 
@@ -30,11 +40,13 @@ class StreamConfig:
                 raise ValueError(f'{field.name} must be finite and positive')
         if self.min_visibility > 1:
             raise ValueError('min_visibility must not exceed 1')
+        if self.peak_drop >= 1:
+            raise ValueError('peak_drop must be below 1')
 
 
 @dataclass(frozen=True)
 class Step:
-    """One confirmed lift, timed at its peak rather than confirmation."""
+    """One step, timed when the feet were furthest apart; prominence is that spread."""
 
     stamp_s: float
     foot: str
@@ -56,38 +68,10 @@ class Gait:
     run_id: str
 
 
-class _Lift:
-    def __init__(self):
-        self.low = None
-        self.peak = None
-        self.peak_s = None
-        self.rising = False
-
-    def update(self, stamp_s, value, config):
-        if self.low is None:
-            self.low = self.peak = value
-            self.peak_s = stamp_s
-        if not self.rising:
-            self.low = min(self.low, value)
-            if value - self.low >= config.min_prominence:
-                self.rising = True
-                self.peak, self.peak_s = value, stamp_s
-            return None
-        if value > self.peak:
-            self.peak, self.peak_s = value, stamp_s
-        if self.peak - value < config.min_prominence \
-                or stamp_s - self.peak_s < config.confirmation_s:
-            return None
-        event = self.peak_s, self.peak - self.low
-        self.rising = False
-        self.low = self.peak = value
-        return event
-
-
 class StreamingGait:
     """Process a single, ordered stream of poses without importing an ML runtime."""
 
-    algorithm = 'ankle_lift_v1'
+    algorithm = 'ankle_spread_v2'
 
     def __init__(self, config=None):
         self.config = config or StreamConfig()
@@ -98,11 +82,14 @@ class StreamingGait:
         self.run_id = uuid.uuid4().hex
         self.steps = 0
         self._last_stamp = None
+        self._leg = None
         self._clear_tracking()
 
     def _clear_tracking(self):
-        self._feet = {foot: _Lift() for foot in ('L', 'R')}
-        self._last_foot = {}
+        self._spread = None   # (smoothed spread, stamp)
+        self._trough = None   # smallest spread since the last step
+        self._peak = None     # (spread, stamp, foot) of the step in progress
+        self._last_usable = None
         self._last_step = None
         self._event_times = deque()
 
@@ -112,39 +99,49 @@ class StreamingGait:
             and 0 <= point.x <= 1 and 0 <= point.y <= 1 \
             and point.visibility >= self.config.min_visibility
 
-    def update(self, stamp_s, landmarks):
-        """Return (frame measurement, newly confirmed events), exactly once per frame."""
+    def _leg_length(self, landmarks, aspect):
+        def dist(a, b):
+            return math.hypot((a.x - b.x) * aspect, a.y - b.y)
+        lengths = [dist(landmarks[h], landmarks[k]) + dist(landmarks[k], landmarks[a])
+                   for h, k, a in zip(HIP, KNEE, ANKLE) if self._usable(landmarks[h])]
+        if lengths:
+            length = sum(lengths) / len(lengths)
+            # Smoothed: the leg looks shorter while it bends, the walker stays the same.
+            self._leg = length if self._leg is None else 0.8 * self._leg + 0.2 * length
+        return self._leg
+
+    def update(self, stamp_s, landmarks, aspect=1.0):
+        """Return (frame measurement, newly confirmed events), exactly once per frame.
+
+        aspect is the image width divided by its height, to compare x and y.
+        """
         if not math.isfinite(stamp_s) or stamp_s < 0:
             raise ValueError('frame timestamp must be finite and nonnegative')
-        if self._last_stamp is not None:
-            if stamp_s <= self._last_stamp:
-                raise ValueError('frame timestamps must strictly increase')
-            if stamp_s - self._last_stamp > self.config.max_gap_s:
-                self._clear_tracking()
+        if not math.isfinite(aspect) or aspect <= 0:
+            raise ValueError('aspect must be finite and positive')
+        if self._last_stamp is not None and stamp_s <= self._last_stamp:
+            raise ValueError('frame timestamps must strictly increase')
         self._last_stamp = stamp_s
         pose = bool(landmarks)
         legs = pose and len(landmarks) >= 29 \
-            and all(self._usable(landmarks[i]) for i in (25, 26, 27, 28))
+            and all(self._usable(landmarks[i]) for i in KNEE + ANKLE)
         events = []
-        if not legs:
+        if self._last_usable is not None and stamp_s - self._last_usable > self.config.max_gap_s:
+            # The walker left the image or was hidden mid-stride: the feet were
+            # seen wide apart, so that step happened; keep it, then start over.
+            if self._peak is not None:
+                events.append(self._confirm())
             self._clear_tracking()
-        else:
-            candidates = []
-            for foot, index in (('L', 27), ('R', 28)):
-                candidate = self._feet[foot].update(stamp_s, -landmarks[index].y, self.config)
-                if candidate:
-                    candidates.append((*candidate, foot))
-            # Simultaneous motion of both ankles produces at most one candidate.
-            for time_s, prominence, foot in sorted(candidates, key=lambda c: (c[0], -c[1])):
-                if time_s - self._last_foot.get(foot, -math.inf) < self.config.min_same_foot_s:
-                    continue
-                if self._last_step is not None \
-                        and time_s - self._last_step < self.config.min_step_s:
-                    continue
-                self.steps += 1
-                self._last_step = self._last_foot[foot] = time_s
-                self._event_times.append(time_s)
-                events.append(Step(time_s, foot, prominence, self.steps, self.run_id))
+            events = [event for event in events if event is not None]
+        leg = self._leg_length(landmarks, aspect) if legs else None
+        if legs and leg:
+            self._last_usable = stamp_s
+            left, right = landmarks[ANKLE[0]], landmarks[ANKLE[1]]
+            spread = abs(left.x - right.x) * aspect / leg
+            foot = 'L' if left.x > right.x else 'R'
+            event = self._track(stamp_s, spread, foot)
+            if event is not None:
+                events.append(event)
         while self._event_times and stamp_s - self._event_times[0] > self.config.cadence_window_s:
             self._event_times.popleft()
         since = stamp_s - self._last_step if self._last_step is not None else math.nan
@@ -153,3 +150,40 @@ class StreamingGait:
             cadence = 60 * (len(self._event_times) - 1) / (
                 self._event_times[-1] - self._event_times[0])
         return Gait(stamp_s, pose, bool(legs), self.steps, cadence, since, self.run_id), events
+
+    def _track(self, stamp_s, spread, foot):
+        config = self.config
+        if self._spread is not None:
+            # Over time, not frames: at a low frame rate the moment the feet pass
+            # each other is only a frame or two and must not be smoothed away.
+            previous, previous_s = self._spread
+            weight = 1 - math.exp(-(stamp_s - previous_s) / config.smoothing_s)
+            spread = weight * spread + (1 - weight) * previous
+        self._spread = spread, stamp_s
+        if self._peak is None:
+            # A stride already open when tracking starts is not counted: its
+            # start was not seen. The feet must first come closer, then open.
+            self._trough = spread if self._trough is None else min(self._trough, spread)
+            if spread >= config.spread_open and spread - self._trough >= config.min_rise:
+                self._peak = (spread, stamp_s, foot)
+            return None
+        peak, peak_s, _ = self._peak
+        if spread > peak:
+            self._peak = (spread, stamp_s, foot)
+            return None
+        closing = spread <= max(peak * config.peak_drop, peak - config.min_rise)
+        if not closing and stamp_s - peak_s < config.hold_s:
+            return None
+        # The feet were furthest apart at the peak and are closing again.
+        self._trough = spread
+        return self._confirm()
+
+    def _confirm(self):
+        peak, peak_s, peak_foot = self._peak
+        self._peak = None
+        if self._last_step is not None and peak_s - self._last_step < self.config.min_step_s:
+            return None
+        self.steps += 1
+        self._last_step = peak_s
+        self._event_times.append(peak_s)
+        return Step(peak_s, peak_foot, peak, self.steps, self.run_id)

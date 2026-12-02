@@ -91,3 +91,22 @@ def test_missing_step_event_invalidates_camera_despite_complete_pose_coverage():
     # Reliable delivery can be delayed relative to the state topic.
     camera.add_step(CameraStep(3.0, 'run1', 3))
     assert camera.summarize(0, 6, 6).valid
+
+
+def test_a_step_just_before_the_lidar_noticed_the_walk_is_counted():
+    camera = history()
+    camera.people.clear()
+    for index in range(61):
+        stamp = index / 10
+        # No LiDAR speed in the first second: it was still measuring it.
+        camera.add_person(Seen(stamp, 1, stamp, math.nan if stamp < 1 else 0.8, 0))
+    without_lead = camera.summarize(1.0, 6, 5)
+    with_lead = camera.summarize(1.0, 6, 5, count_from_s=0.2)
+    assert with_lead.steps == without_lead.steps + 1  # the step at 1.0 s is inside
+    assert camera.summarize(1.0, 6, 5, count_from_s=1.5).steps == without_lead.steps
+
+
+def test_camera_cadence_comes_from_the_step_times():
+    metrics = history().summarize(0, 6, 6)
+    assert metrics.steps == 6  # steps at 1 ... 6 s
+    assert metrics.cadence_spm == pytest.approx(60)  # five intervals of one second

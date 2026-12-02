@@ -14,6 +14,11 @@ walk_session:
     # middle of the zone: the walker was lost, and the walk is not measured.
     lost_s: 2.0
 
+    # The tracker needs time to measure a speed, so the first step comes before a
+    # walk is noticed. Steps (LiDAR and camera) up to this long before the start
+    # belong to the walk, never steps of the walk before.
+    step_lead_s: 0.8
+
     state_timeout_s: 2.0        # warn when no walker state arrives for this long
     camera_wait_s: 1.0          # accept delayed peak confirmations before finalizing a walk
     camera_timeout_s: 2.0

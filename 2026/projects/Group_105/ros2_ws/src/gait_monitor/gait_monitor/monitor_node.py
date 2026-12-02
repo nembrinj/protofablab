@@ -37,6 +37,11 @@ class MonitorNode(Node):
         if not (model_dir / MODEL_SPECS[model]['file']).is_file():
             raise ValueError('set model_dir to a directory containing the downloaded pose model')
         self._model = model
+        # YOLO input size: 480 is about 1.7x faster than 640 on a CPU and found
+        # the legs as well; steps need at least about 10 processed frames a second.
+        image_size = self.declare_parameter('yolo_image_size', 480).value
+        if image_size % 32 or not 160 <= image_size <= 1280:
+            raise ValueError('yolo_image_size must be a multiple of 32 from 160 to 1280')
         self._timeout = self.declare_parameter('camera_timeout_s', 2.0).value
         if not np.isfinite(self._timeout) or self._timeout <= 0:
             raise ValueError('camera_timeout_s must be positive')
@@ -56,7 +61,7 @@ class MonitorNode(Node):
             except OSError as error:
                 self.get_logger().warn(f'Could not start the camera preview: {error}')
         self._pipeline = PosePipeline(
-            lambda: PoseDetector(model, model_dir),
+            lambda: PoseDetector(model, model_dir, image_size),
             lambda data: cv2.imdecode(np.frombuffer(data, np.uint8), cv2.IMREAD_COLOR),
             config,
             preview=self._preview.submit if self._preview is not None else None,
@@ -67,7 +72,7 @@ class MonitorNode(Node):
         self.create_timer(0.02, self._publish_results)
         self.create_timer(0.5, self._check_health)
         self.get_logger().info(
-            f'Camera {image_topic}, model {model}, algorithm ankle_lift_v1')
+            f'Camera {image_topic}, model {model}, algorithm {self._pipeline.stream.algorithm}')
 
     def _on_frame(self, frame):
         if not 0 < len(frame.data) <= 5_000_000:

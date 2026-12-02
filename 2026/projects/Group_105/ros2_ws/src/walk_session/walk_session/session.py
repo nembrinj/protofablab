@@ -18,10 +18,16 @@ from it: how far they walked comes from their speed over the floor.
 Steps per minute and speed are over the time the walker moved (faster than
 stop_speed_mps), so stops, pauses and turning on the spot do not lower them.
 
+The tracker needs some time to measure a speed, so the first step of a walk
+comes before the walk is noticed. Steps up to step_lead_s before the start
+belong to the walk, never steps of the walk before, so a short walk of three or
+four steps keeps its first step.
+
 The times come from the scans, so a recording can be replayed at any speed.
 This module has no ROS imports, so it can be tested without ROS.
 """
 
+from collections import deque
 from dataclasses import dataclass, fields
 import math
 
@@ -36,6 +42,7 @@ class SessionConfig:
     stop_s: float = 3.0
     lost_s: float = 2.0
     zone_edge_m: float = 1.8
+    step_lead_s: float = 0.8
 
     def __post_init__(self):
         for field in fields(self):
@@ -71,6 +78,7 @@ class Walk:
     stops: int
     start_time_s: float
     end_time_s: float
+    count_from_s: float = math.nan  # steps after this time belong to the walk
 
     @property
     def cadence_spm(self):
@@ -119,10 +127,12 @@ class _Mark:
 class _OpenWalk:
     """A walk that has not ended yet."""
 
-    def __init__(self, number, direction, start):
+    def __init__(self, number, direction, start, base=None, count_from_s=None):
         self.number = number
         self.direction = direction
         self.start = start
+        self.base = base or start  # where the steps and the moving time are counted from
+        self.count_from_s = self.base.stamp_s if count_from_s is None else count_from_s
         self.furthest = start
         self.measured = True
         self.stops = 0
@@ -144,6 +154,8 @@ class WalkSession:
         self._last_seen = None  # _Mark of the last message with one person
         self._following = False  # as in the last message
         self._walk = None
+        self._recent = deque()  # recent _Marks, to find where the steps of a new walk begin
+        self._last_end_s = -math.inf
 
     @property
     def walk_in_progress(self):
@@ -156,7 +168,7 @@ class WalkSession:
         walk = self._walk
         if walk is None:
             return None
-        return Progress(walk.number, self._steps - walk.start.steps, walk.stops, walk.stopped)
+        return Progress(walk.number, self._steps - walk.base.steps, walk.stops, walk.stopped)
 
     @property
     def current_walk(self):
@@ -172,6 +184,8 @@ class WalkSession:
         self._last_seen = None
         self._last_stamp_s = None
         self._following = False
+        self._recent.clear()
+        self._last_end_s = -math.inf
 
     def update(self, seen):
         """Take one tracker message and return an Update; raise ValueError on a bad one."""
@@ -196,6 +210,11 @@ class WalkSession:
             self._moving_s += min(seen.stamp_s - last_stamp_s, self._config.lost_s)
         now = _Mark(seen.stamp_s, self._on_the_floor(seen), self._steps, self._moving_s)
         self._last_seen = now
+        self._recent.append(now)
+        # A walk is noticed walk_start_s after it began; its steps begin step_lead_s earlier.
+        keep_s = self._config.walk_start_s + self._config.step_lead_s + 1.0
+        while now.stamp_s - self._recent[0].stamp_s > keep_s:
+            self._recent.popleft()
         self._follow_movement(seen.speed_mps, now)
 
         walk = self._walk
@@ -260,7 +279,12 @@ class WalkSession:
         if not self._moving_long_enough():
             return Update()
         self.walks += 1
-        self._walk = _OpenWalk(self.walks, self._moving[0], self._moving[1])
+        start = self._moving[1]
+        lead_from = max(start.stamp_s - self._config.step_lead_s, self._last_end_s)
+        base = next((mark for mark in self._recent
+                     if lead_from <= mark.stamp_s <= start.stamp_s), start)
+        self._walk = _OpenWalk(self.walks, self._moving[0], start, base,
+                               min(lead_from, base.stamp_s))
         return Update(started=self.walks)
 
     def _turned(self):
@@ -286,6 +310,7 @@ class WalkSession:
     def _end(self, end):
         walk = self._walk
         self._walk = None
+        self._last_end_s = end.stamp_s
         return self._measure(walk, end)
 
     @staticmethod
@@ -294,10 +319,11 @@ class WalkSession:
             number=walk.number,
             measured=walk.measured,
             duration_s=end.stamp_s - walk.start.stamp_s,
-            moving_s=end.moving_s - walk.start.moving_s,
-            steps=end.steps - walk.start.steps,
+            moving_s=end.moving_s - walk.base.moving_s,
+            steps=end.steps - walk.base.steps,
             distance_m=end.position_m - walk.start.position_m,
             stops=walk.stops,
             start_time_s=walk.start.stamp_s,
             end_time_s=end.stamp_s,
+            count_from_s=walk.count_from_s,
         )

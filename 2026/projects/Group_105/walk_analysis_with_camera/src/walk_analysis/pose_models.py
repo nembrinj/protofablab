@@ -68,8 +68,9 @@ def model_status(model_dir=MODEL_PATH.parent):
 
 class PoseDetector:
     """One CPU model at a time. No identity tracking across multiple people."""
-    def __init__(self, name, model_dir=MODEL_PATH.parent):
+    def __init__(self, name, model_dir=MODEL_PATH.parent, image_size=640):
         spec = MODEL_SPECS[name]
+        self.image_size = image_size  # YOLO input size; smaller is faster
         self.backend = spec['backend']
         path = Path(model_dir) / spec['file']
         if not path.is_file():
@@ -107,7 +108,8 @@ class PoseDetector:
                 data=cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)), timestamp)
             return result.pose_landmarks[0] if result.pose_landmarks else []
         if self.backend == 'yolo':
-            result = self.model.predict(frame, device='cpu', conf=0.25, imgsz=640, verbose=False)[0]
+            result = self.model.predict(frame, device='cpu', conf=0.25, imgsz=self.image_size,
+                                        verbose=False)[0]
             if result.keypoints is None or len(result.keypoints) == 0:
                 return []
             index = int(result.boxes.conf.argmax())
