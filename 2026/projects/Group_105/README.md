@@ -43,7 +43,7 @@ Later, outside the proof of concept: heart rate from a chest strap, noticing a s
 
 ### Evaluation
 
-- **Step accuracy**: steps per minute compared with a manual step count, for the LiDAR and the camera. First goal: within ±5%.
+- **Step accuracy**: steps per minute compared with a step count by hand, from a video of the walk, for the LiDAR and the camera. First goal: within ±5%.
 - **Flagged moments**: in walks with planned stops and slow parts, how many are flagged, missed, or flagged wrongly.
 - **Framing** (stage 2): how much of the walking time both legs are fully in the picture.
 - **Reaction time**: how quickly the robot notices that the person has stopped, and speaks.
@@ -54,6 +54,7 @@ Later, outside the proof of concept: heart rate from a chest strap, noticing a s
 - Provides no physical support.
 - Complements physiotherapy sessions and does not replace them.
 - Tested on a flat lab floor only.
+- Run by one person alone, as at home: the robot stops by itself when the walker stops or walks away, but not for someone who steps into it from the side ([ADR 8](docs/decisions/0008-one-person-runs-it-alone.md)).
 
 ## Architecture
 

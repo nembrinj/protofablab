@@ -39,6 +39,7 @@ class GuardNode(Node):
         self._guard = DriveGuard(config)
         self._timeout_s = config.command_timeout_s
         self._sent = None  # (linear, angular) last sent to the driver
+        self._receivers = 0  # subscribers of /cmd_vel found so far: the driver
         self._reason = ''
         self._publisher = self.create_publisher(TwistStamped, '/cmd_vel', 10)
         self.create_subscription(TwistStamped, '~/cmd_vel', self._on_command, COMMAND_QOS)
@@ -69,9 +70,16 @@ class GuardNode(Node):
         self._send(always=False)
 
     def _send(self, always):
-        """Send the guarded command for each command, and whenever it changes."""
+        """Send the guarded command for each command, when it changes, and to a new receiver."""
         command = self._guard.command(time.monotonic())
         speeds = (command.linear_mps, command.angular_rps)
+        # What is sent before the driver has found this guard is lost: after a
+        # restart of the guard, its first stop would be, and the driver would
+        # keep its last command.
+        receivers = self._publisher.get_subscription_count()
+        if receivers > self._receivers:
+            always = True
+        self._receivers = receivers
         if speeds == self._sent and not always:
             return
         was_moving = self._sent not in (None, (0.0, 0.0))

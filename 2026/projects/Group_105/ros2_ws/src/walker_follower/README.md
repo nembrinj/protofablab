@@ -77,7 +77,7 @@ The guard passed every command unchanged, and sent a stop when the scans stopped
 
 ## Manual test on the real robot
 
-Setup: the path on the robot's left, 1–2 m from it, straight and clear for at least 4 m in front of and behind the robot; the robot parallel to it. `turtlebot3_bringup` and `drive_guard` running on the robot, the launch command above on the laptop. A second person next to the robot, ready to switch it off. The walker walks slowly, at about 0.1–0.15 m/s.
+Setup: the path on the robot's left, 1–2 m from it, straight and clear for at least 4 m in front of and behind the robot; the robot parallel to it. `turtlebot3_bringup` and `drive_guard` running on the robot, the launch command above on the laptop. Written for one person alone, the walker ([ADR 8](../../../docs/decisions/0008-one-person-runs-it-alone.md)): carry the laptop, with the launch terminal in front. To stop the robot: stop walking, press Ctrl+C, or lift it. Walk slowly, at about 0.1–0.15 m/s.
 
 1. Start with the path clear. Expected: `Empty room learned`; the follower says `The tracker does not follow the walker`; the robot stands.
 2. Stand on the path beside the robot. Expected: `Following the walker` (tracker), `Waiting for the walker to walk`; the robot stands.
@@ -88,4 +88,4 @@ Setup: the path on the robot's left, 1–2 m from it, straight and clear for at 
 7. Walk faster than 0.2 m/s. Expected: the robot drives at 0.2 m/s at most and falls behind.
 8. While it drives, press Ctrl+C in the laptop's launch terminal. Expected: the robot stops.
 9. While it drives, switch off the laptop's Wi-Fi. Expected: the robot stops within about half a second (the guard: `Stopped: no command for 0.5 s`).
-10. Record `ros2 bag record /scan /odom /tf /tf_static /person/state /drive_guard/cmd_vel /cmd_vel` during steps 3–7, and note the gap to the walker as seen from the side, to set `lead_m` and `gap_gain_per_s`.
+10. Record `ros2 bag record /scan /odom /tf /tf_static /person/state /drive_guard/cmd_vel /cmd_vel` during steps 3–7, and film steps 3–5 from the side with a phone on a stand: the gap to the walker sets `lead_m` and `gap_gain_per_s`.

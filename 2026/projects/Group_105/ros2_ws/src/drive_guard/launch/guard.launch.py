@@ -16,5 +16,8 @@ def generate_launch_description():
             name='drive_guard',
             parameters=[str(params)],
             output='screen',
+            # A guard that dies without its own stop (kill -9, a crash) leaves the
+            # driver on its last command. A new guard sends a stop as it starts.
+            respawn=True,
         ),
     ])

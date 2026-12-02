@@ -16,7 +16,7 @@ Drives the robot to a named spot in a room, for example its place beside the wal
 ## Make a map
 
 1. Park the robot on the spot beside the path, parallel to it: this is the origin of the map.
-2. Record while driving slowly around the room with teleop through the guard, back to the spot, with nobody walking around: `ros2 bag record -o lab_map_1 /scan /odom /tf /tf_static`.
+2. Record while driving slowly around the room with teleop through the guard, back to the spot, with nobody walking around: `ros2 bag record -o lab_map_1 /scan /odom /tf /tf_static`. Alone, stand still while the robot drives, and walk only while it stands: in the first lab drive, a person walking along made walls double.
 3. Build the map from the recording, on a `ROS_DOMAIN_ID` without a robot:
 
 ```bash
@@ -76,7 +76,7 @@ So before a drive, check the difference on the laptop, with the robot's drivers 
 
 ## Manual test on the real robot
 
-Setup: the guard's manual test passed; a map of the room; the clocks checked (above); a second person next to the robot, ready to switch it off.
+Setup: the guard's manual test passed; a map of the room; the clocks checked (above). Written for one person alone ([ADR 8](../../../docs/decisions/0008-one-person-runs-it-alone.md)): Ctrl+C in `go_to_spot`'s terminal at hand; last resort: lift the robot.
 
 1. Park the robot on `home`, start `navigation.launch.py`. Expected: `Managed nodes are active`; in RViz, the scan lies on the walls of the map.
 2. `ros2 topic info -v /cmd_vel`. Expected: one publisher, `drive_guard`.

@@ -86,16 +86,16 @@ Setup: robot parked 1 to 3 m from a straight walking line of at least 5 m, facin
 2. Stand on the line in front of the robot. Expected: `people_count: 1`, `position_m` near 0, `speed_mps` near 0. Shift your weight from foot to foot. Expected: `steps` stays the same.
 3. Take two steps to the robot's left, then go back to the middle and take two steps to its right. Expected: `position_m` goes up, back near 0, then down.
 4. Walk past the robot at a normal pace, in both directions. Expected: `people_count` stays 1; `speed_mps` about 0.5 to 1.5 m/s while walking, positive towards the robot's left, near 0 at the turns; `steps` goes up by one with each step.
-5. Walk with a second person 1.5 m behind. Expected: `people_count: 2`, position and speed `NaN`.
+5. Put a chair on the line, stand on the line 1.5 m from it: the chair stands in for a second person ([ADR 8](../../../docs/decisions/0008-one-person-runs-it-alone.md)). Expected: `people_count: 2`, position and speed `NaN`. Take the chair away.
 6. Stand right next to the robot, closer than 0.5 m. Expected: `detected: false`.
 7. Put a chair on the line. Expected: it counts as a person. Call `ros2 service call /lidar_person_tracker/relearn_background std_srvs/srv/Trigger`. Expected: after 2 seconds, `detected: false`.
 8. Unplug the LiDAR or stop the bringup. Expected: a "No LiDAR scan" warning within a few seconds.
 9. Leave the robot parked for 10 minutes with the node running. Expected: no "robot has moved" warning. If it comes, the heading in the odometry drifted: note how much (`ros2 topic echo /odom`) and raise `parked_rad`.
-10. Record `ros2 bag record /scan` during steps 2 to 5, and during a few walks past the robot where a second person counts the steps by hand and times the walk with a phone. The hand counts check the step count. Compare steps per minute, not the number of steps: the tracker only sees the part of the walk inside the watched zone.
+10. Record `ros2 bag record /scan` during steps 2 to 5, and during a few walks past the robot, filmed with a phone on a stand. The steps counted in the videos check the step count. Compare steps per minute, not the number of steps: the tracker only sees the part of the walk inside the watched zone.
 
 ### Driving mode
 
-Setup: as above, with the camera side of the robot towards the path (`facing_angle_rad`), the mode switched with `ros2 param set /lidar_person_tracker mode driving` while the robot is parked, [`drive_guard`](../drive_guard/README.md) running on the robot, and `ros2 run turtlebot3_teleop teleop_keyboard --ros-args -r cmd_vel:=/drive_guard/cmd_vel` to drive the robot slowly along the path, beside the walker, with the default speed limits.
+Setup: as above, with the camera side of the robot towards the path (`facing_angle_rad`), the mode switched with `ros2 param set /lidar_person_tracker mode driving` while the robot is parked, [`drive_guard`](../drive_guard/README.md) running on the robot, and `ros2 run turtlebot3_teleop teleop_keyboard --ros-args -r cmd_vel:=/drive_guard/cmd_vel` to drive the robot slowly along the path, beside the walker, with the default speed limits. The walker drives it, with the laptop in their hands.
 
 1. Before the walker comes, drive the robot 20 cm forward. Expected: a warning that the robot has moved, and `detected: false`. Call `relearn_background` with the path clear.
 2. With the robot parked, let the walker walk in front of it. Expected: "Following the walker".
