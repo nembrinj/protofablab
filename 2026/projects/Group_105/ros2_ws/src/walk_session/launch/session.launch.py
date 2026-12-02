@@ -40,6 +40,9 @@ def generate_launch_description():
             description='take the time from /clock, for a replay with ros2 bag play --clock'),
         DeclareLaunchArgument('with_camera', default_value='false'),
         DeclareLaunchArgument(
+            'dashboard_start', default_value='false',
+            description='wait for Start measurement in the local Grafana dashboard'),
+        DeclareLaunchArgument(
             'camera_preview', default_value='false',
             description='serve the live pose preview to browsers on this computer'),
         DeclareLaunchArgument('require_camera', default_value='false'),
@@ -106,6 +109,8 @@ def generate_launch_description():
             executable='session_node',
             name='walk_session',
             parameters=[session_params, sim_time, {
+                'dashboard_start': ParameterValue(
+                    LaunchConfiguration('dashboard_start'), value_type=bool),
                 'camera_enabled': ParameterValue(
                     LaunchConfiguration('with_camera'), value_type=bool),
                 'require_camera': ParameterValue(

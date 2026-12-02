@@ -65,6 +65,18 @@ def test_a_walk_through_the_zone():
     assert walk.stops == 0
 
 
+def test_live_measurement_uses_the_same_interval_as_the_completed_walk():
+    walker = Walker(position_m=-2.2)
+    assert walker.session.current_walk is None
+    walker.walk(0.8, 5.5)
+    live = walker.session.current_walk
+    assert live.steps > 0
+    assert live.cadence_spm == pytest.approx(live.steps * 60 / live.moving_s)
+    walker.away(3.0)
+    assert walker.walks == [live]
+    assert walker.session.current_walk is None
+
+
 def test_the_walk_starts_after_moving_one_way_for_a_while():
     walker = Walker()
     walker.walk(0.8, 0.8)

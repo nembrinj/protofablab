@@ -36,6 +36,22 @@ The walk table also shows camera validity, steps, cadence, coverage, model, and 
 
 Each walk is stored at the time it reaches the broker, on the clock of this computer, so a wrong clock on the robot does not move the walks in time.
 
+## Start measurement from Grafana
+
+Run the [parked analysis](../ros2_ws/README.md) with `dashboard_start:=true`. Open
+<http://localhost:3000> in a browser on the processing computer and click
+**Start measurement**. The Python session begins tracking new walks on the
+first click. Leave the sensor drivers and relay running. Further clicks during
+the same analysis run keep the current session.
+
+**Live steps and cadence** refreshes every five seconds. Python takes LiDAR
+steps from the change in the tracker counter during the walk and counts
+confirmed camera step events over that same moving interval. Cadence is
+`60 * steps / moving_seconds` for each sensor. The camera columns appear when
+leg coverage and event delivery meet the configured thresholds. Live results
+are provisional, and turning back or leaving the zone completes the walk and
+saves its final values in the regular session table.
+
 ## Send a test walk
 
 ```bash

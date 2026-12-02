@@ -60,7 +60,7 @@ class Seen:
 
 @dataclass(frozen=True)
 class Walk:
-    """The numbers of one walk that has ended."""
+    """The numbers for a walk interval."""
 
     number: int
     measured: bool
@@ -157,6 +157,13 @@ class WalkSession:
         if walk is None:
             return None
         return Progress(walk.number, self._steps - walk.start.steps, walk.stops, walk.stopped)
+
+    @property
+    def current_walk(self):
+        """Return the provisional measurement up to the last sighting."""
+        if self._walk is not None and self._last_seen is not None:
+            return self._measure(self._walk, self._last_seen)
+        return None
 
     def forget_walk(self):
         """Drop the walk in progress, for example when the time went back."""
@@ -279,6 +286,10 @@ class WalkSession:
     def _end(self, end):
         walk = self._walk
         self._walk = None
+        return self._measure(walk, end)
+
+    @staticmethod
+    def _measure(walk, end):
         return Walk(
             number=walk.number,
             measured=walk.measured,

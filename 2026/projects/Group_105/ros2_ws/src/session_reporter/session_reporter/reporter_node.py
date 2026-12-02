@@ -32,6 +32,7 @@ class ReporterNode(Node):
         self._port = self.declare_parameter('broker_port', 1883).value
         # A wrong patient_id raises here and stops the node at start-up.
         self._topic = walk_topic(self.declare_parameter('patient_id', 'p01').value)
+        self._live_topic = f'{self._topic}_live'
         self._waiting = deque()  # (walk number, JSON text), oldest first
         self._connected = False
         self._started = self.get_clock().now()
@@ -42,12 +43,25 @@ class ReporterNode(Node):
         self._client.loop_start()  # keeps trying to connect in the background
 
         self.create_subscription(WalkSummary, '/session/walk_summary', self._on_walk, 10)
+        self.create_subscription(WalkSummary, '/session/live_walk', self._on_live, 10)
         self.create_timer(1.0, self._send_waiting)
         self.get_logger().info(f'Sending walks to {self._topic} on {self._host}:{self._port}')
 
     def _on_walk(self, summary):
         self._waiting.append((summary.walk, walk_payload(summary)))
         self._send_waiting()
+
+    def _on_live(self, summary):
+        # Live snapshots expire. Use the next update after reconnecting.
+        if not self._client.is_connected():
+            return
+        if not summary.session_id:
+            status = 'Ready to start'
+        elif not summary.walk:
+            status = 'Waiting for walker'
+        else:
+            status = 'Measuring' if summary.measured else 'Tracking interrupted'
+        self._client.publish(self._live_topic, walk_payload(summary, status=status), qos=0)
 
     def _send_waiting(self):
         connected = self._client.is_connected()

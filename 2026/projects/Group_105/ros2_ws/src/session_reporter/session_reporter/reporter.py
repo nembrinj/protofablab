@@ -18,7 +18,7 @@ def walk_topic(patient_id):
     return f'{TOPIC_PREFIX}/{patient_id}/walk'
 
 
-def walk_payload(summary):
+def walk_payload(summary, *, status=None):
     """Return the JSON text for one WalkSummary; numbers that are not known are left out."""
     values = {
         'session_id': summary.session_id,
@@ -30,6 +30,8 @@ def walk_payload(summary):
         'speed_mps': round(summary.speed_mps, 2),
         'stops': summary.stops,
     }
+    if status is not None:
+        values['status'] = status
     if hasattr(summary, 'camera_valid'):
         values.update(camera_valid=summary.camera_valid,
                       camera_coverage=round(summary.camera_coverage, 3))

@@ -16,6 +16,7 @@ from rviz_2d_overlay_msgs.msg import OverlayText
 from std_msgs.msg import ColorRGBA, String
 from walk_session import view
 from walk_session.camera import CameraFrame, CameraHistory, CameraStep
+from walk_session.dashboard_control import CONTROL_PORT, DashboardControl
 from walk_session.session import Seen, SessionConfig, WalkSession
 
 
@@ -50,9 +51,9 @@ class SessionNode(Node):
         self._camera_usable = False
         self._paused = False
         self._pending = []
-        # The laptop's clock: the robot's clock may be wrong.
-        self._session_id = time.strftime('%Y%m%d-%H%M%S')
+        self._session_id = None
         self._last_state = self.get_clock().now()
+        self._dashboard = None
 
         self._summaries = self.create_publisher(WalkSummary, '/session/walk_summary', 10)
         self._cues = self.create_publisher(String, '/session/cue', 10)
@@ -63,10 +64,26 @@ class SessionNode(Node):
             self.create_subscription(StepEvent, '/gait/steps', self._on_step, 100)
             self.create_timer(0.1, self._finish_pending)
         self.create_timer(1.0, self._check_states)
+        if self.declare_parameter('dashboard_start', False).value:
+            self._live = self.create_publisher(WalkSummary, '/session/live_walk', 10)
+            start = self.create_guard_condition(self._start_session)
+            self._dashboard = DashboardControl(start.trigger)
+            self.create_timer(1.0, self._publish_live)
+            self.get_logger().info(f'Waiting for Start measurement in Grafana (port {CONTROL_PORT})')
+        else:
+            self._start_session()
+
+    def _start_session(self):
+        if self._session_id is not None:
+            return
+        # Use the processing computer's clock for the dashboard's session ID.
+        self._session_id = time.strftime('%Y%m%d-%H%M%S')
         self.get_logger().info(f'Session {self._session_id} started, waiting for the walker')
 
     def _on_state(self, state):
         self._last_state = self.get_clock().now()
+        if self._session_id is None:
+            return
         stamp_s = state.header.stamp.sec + state.header.stamp.nanosec * 1e-9
         if self._last_person_stamp is not None and stamp_s < self._last_person_stamp:
             self.get_logger().error('Walk in progress dropped: the time went back')
@@ -118,9 +135,8 @@ class SessionNode(Node):
             fg_color=ColorRGBA(r=1.0, g=0.9, b=0.6, a=1.0),
             text_size=float(view.PANEL_TEXT_PT), text=view.panel_text(lines))
 
-    def _publish_walk(self, walk, header):
+    def _measure_walk(self, walk):
         summary = WalkSummary()
-        summary.header = header
         summary.session_id = self._session_id
         summary.walk = walk.number
         summary.measured = walk.measured
@@ -138,6 +154,21 @@ class SessionNode(Node):
         summary.camera_coverage = camera.coverage
         summary.camera_model = camera.model
         summary.camera_algorithm = camera.algorithm
+        return summary
+
+    def _publish_live(self):
+        walk = self._session.current_walk
+        age_s = (self.get_clock().now() - self._last_state).nanoseconds * 1e-9
+        if walk is not None and age_s <= self._state_timeout_s:
+            summary = self._measure_walk(walk)
+        else:
+            summary = WalkSummary(session_id=self._session_id or '', cadence_spm=math.nan,
+                                  speed_mps=math.nan, camera_cadence_spm=math.nan)
+        self._live.publish(summary)
+
+    def _publish_walk(self, walk, header):
+        summary = self._measure_walk(walk)
+        summary.header = header
         self._summaries.publish(summary)
         self.get_logger().info(
             f'Walk {walk.number} ended: {"measured" if walk.measured else "not measured"}, '
@@ -145,6 +176,8 @@ class SessionNode(Node):
             f'{walk.speed_mps:.2f} m/s, {walk.stops} stops')
 
     def destroy_node(self):
+        if self._dashboard is not None:
+            self._dashboard.close()
         if self.context.ok():
             for walk, header, _ in self._pending:
                 self._publish_walk(walk, header)
@@ -157,7 +190,7 @@ class SessionNode(Node):
         super().destroy_node()
 
     def _check_states(self):
-        if self._require_camera and not self._camera_ready():
+        if self._session_id is not None and self._require_camera and not self._camera_ready():
             self._pause_camera()
         silent_s = (self.get_clock().now() - self._last_state).nanoseconds * 1e-9
         if silent_s > self._state_timeout_s:
@@ -183,12 +216,14 @@ class SessionNode(Node):
         self._camera_received = time.monotonic()
         age_s = self.get_clock().now().nanoseconds * 1e-9 - stamp
         self._camera_usable = state.legs_visible and abs(age_s) <= self._camera_timeout_s
-        if abs(age_s) > self._camera_timeout_s:
+        if self._session_id is None or abs(age_s) > self._camera_timeout_s:
             return  # do not let a previous bag epoch pollute the current history
         self._camera.add_frame(CameraFrame(
             stamp, state.run_id, state.legs_visible, state.model, state.algorithm, state.steps))
 
     def _on_step(self, event):
+        if self._session_id is None:
+            return
         stamp = event.header.stamp.sec + event.header.stamp.nanosec * 1e-9
         now_s = self.get_clock().now().nanoseconds * 1e-9
         if math.isfinite(stamp) and stamp <= now_s + self._camera_timeout_s:

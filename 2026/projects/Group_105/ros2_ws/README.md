@@ -183,6 +183,12 @@ ros2 launch walk_session session.launch.py \
   broker_host:=localhost speak_on_laptop:=false
 ```
 
+To start from Grafana, add `dashboard_start:=true` to this launch. Open the
+dashboard in the VM and click **Start measurement** before the walk. The
+camera preview can run while the analysis waits. **Live steps and cadence**
+shows provisional values as the walker moves, with completed walks saved as
+usual. Follow the [dashboard instructions](../dashboard/README.md#start-measurement-from-grafana).
+
 Look for `Empty room learned` and a connection to the MQTT broker. Aim both
 sensors at the same walking line and keep the walker in the camera frame from
 head to feet. Walk across the shared view, then turn and walk back. In the VM

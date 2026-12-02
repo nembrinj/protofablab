@@ -8,8 +8,8 @@
   ],
   "timezone": "browser",
   "schemaVersion": 39,
-  "version": 4,
-  "refresh": "10s",
+  "version": 5,
+  "refresh": "5s",
   "time": {
     "from": "now-30d",
     "to": "now"
@@ -56,6 +56,118 @@
   },
   "panels": [
     {
+      "id": 16,
+      "type": "canvas",
+      "title": "Measurement control",
+      "description": "Start a parked session on this VM. Launch the analysis with dashboard_start:=true.",
+      "gridPos": {
+        "h": 5,
+        "w": 6,
+        "x": 0,
+        "y": 0
+      },
+      "options": {
+        "inlineEditing": false,
+        "showAdvancedTypes": true,
+        "panZoom": false,
+        "infinitePan": false,
+        "root": {
+          "name": "Measurement control",
+          "type": "frame",
+          "elements": [
+            {
+              "name": "Start measurement",
+              "type": "button",
+              "placement": {
+                "top": 10,
+                "left": 8,
+                "width": 162,
+                "height": 40
+              },
+              "constraint": {
+                "horizontal": "left",
+                "vertical": "top"
+              },
+              "config": {
+                "text": {
+                  "mode": "fixed",
+                  "fixed": "Start measurement"
+                },
+                "style": {
+                  "variant": "primary"
+                },
+                "api": {
+                  "endpoint": "http://127.0.0.1:8767/measurement/start",
+                  "method": "POST",
+                  "contentType": "application/json",
+                  "data": "{}",
+                  "queryParams": [],
+                  "headerParams": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 17,
+      "type": "table",
+      "title": "Live steps and cadence",
+      "description": "Latest provisional walk from the local processing computer.",
+      "gridPos": {
+        "h": 5,
+        "w": 18,
+        "x": 6,
+        "y": 0
+      },
+      "datasource": {
+        "type": "influxdb",
+        "uid": "rehab-influxdb"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "—"
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "rehab-influxdb"
+          },
+          "rawQuery": true,
+          "resultFormat": "table",
+          "query": "SELECT \"status\", \"patient_id\", \"walk\", \"steps\", \"cadence_spm\", \"camera_steps\", \"camera_cadence_spm\" FROM \"walk_live\" WHERE time > now() - 15s ORDER BY time DESC LIMIT 1"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "renameByName": {
+              "status": "Status",
+              "patient_id": "Patient",
+              "walk": "Walk",
+              "steps": "LiDAR steps",
+              "cadence_spm": "LiDAR steps/min",
+              "camera_steps": "Camera steps",
+              "camera_cadence_spm": "Camera steps/min"
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": 1,
       "type": "row",
       "title": "All sessions of the patient, in the time range",
@@ -65,7 +177,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 0
+        "y": 5
       }
     },
     {
@@ -81,7 +193,7 @@
         "h": 7,
         "w": 24,
         "x": 0,
-        "y": 1
+        "y": 6
       },
       "fieldConfig": {
         "defaults": {
@@ -197,7 +309,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 8
+        "y": 13
       },
       "fieldConfig": {
         "defaults": {
@@ -283,7 +395,7 @@
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 8
+        "y": 13
       },
       "fieldConfig": {
         "defaults": {
@@ -366,7 +478,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 16
+        "y": 21
       }
     },
     {
@@ -382,7 +494,7 @@
         "h": 4,
         "w": 6,
         "x": 0,
-        "y": 17
+        "y": 22
       },
       "fieldConfig": {
         "defaults": {
@@ -433,7 +545,7 @@
         "h": 4,
         "w": 6,
         "x": 6,
-        "y": 17
+        "y": 22
       },
       "fieldConfig": {
         "defaults": {
@@ -484,7 +596,7 @@
         "h": 4,
         "w": 6,
         "x": 12,
-        "y": 17
+        "y": 22
       },
       "fieldConfig": {
         "defaults": {
@@ -535,7 +647,7 @@
         "h": 4,
         "w": 6,
         "x": 18,
-        "y": 17
+        "y": 22
       },
       "fieldConfig": {
         "defaults": {
@@ -586,7 +698,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 21
+        "y": 26
       },
       "fieldConfig": {
         "defaults": {
@@ -688,7 +800,7 @@
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 21
+        "y": 26
       },
       "fieldConfig": {
         "defaults": {
@@ -790,7 +902,7 @@
         "h": 9,
         "w": 24,
         "x": 0,
-        "y": 29
+        "y": 34
       },
       "fieldConfig": {
         "defaults": {
@@ -919,7 +1031,7 @@
         "h": 8,
         "w": 24,
         "x": 0,
-        "y": 38
+        "y": 43
       },
       "fieldConfig": {
         "defaults": {
@@ -1016,7 +1128,7 @@
         "h": 17,
         "w": 24,
         "x": 0,
-        "y": 46
+        "y": 51
       },
       "options": {
         "mode": "html",

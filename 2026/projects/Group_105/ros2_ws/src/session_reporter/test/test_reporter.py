@@ -30,6 +30,13 @@ def test_unknown_numbers_are_left_out():
     assert payload['steps'] == 7
 
 
+def test_live_payload_includes_status_and_measurements():
+    payload = json.loads(walk_payload(summary(), status='Measuring'))
+    assert payload['status'] == 'Measuring'
+    assert payload['steps'] == 7
+    assert payload['cadence_spm'] == 95.1
+
+
 def test_camera_values_are_kept_separate_from_lidar_values():
     payload = json.loads(walk_payload(summary(
         camera_valid=True, camera_steps=6, camera_cadence_spm=81.234,
