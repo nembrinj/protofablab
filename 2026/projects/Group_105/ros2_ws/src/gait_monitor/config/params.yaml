@@ -5,11 +5,16 @@ gait_monitor:
     image_topic: /camera/image_raw/compressed
     camera_timeout_s: 2.0
     min_visibility: 0.5
-    min_prominence: 0.006
-    confirmation_s: 0.05
-    min_same_foot_s: 0.4
-    min_step_s: 0.18
-    max_gap_s: 0.25
+    # Steps: the feet open wide, then close again (fractions of the leg length).
+    # Set for patients with small steps (from about 0.2 m). Healthy walkers
+    # only: 0.25 and 0.15, which ignore more keypoint jitter while standing.
+    spread_open: 0.18
+    min_rise: 0.10
+    smoothing_s: 0.08
+    peak_drop: 0.6
+    hold_s: 0.6
+    min_step_s: 0.25
+    max_gap_s: 0.5
     cadence_window_s: 6.0
     cadence_timeout_s: 2.5
 

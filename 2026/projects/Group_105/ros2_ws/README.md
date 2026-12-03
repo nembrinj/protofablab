@@ -110,8 +110,9 @@ spoken once, and a fresh walk starts when tracking returns. For recordings, add
 
 ## Camera measurement semantics
 
-- `/gait/steps` contains confirmed ankle-lift candidates, stamped at the source
-  peak, with a unique `(run_id, event_id)`. These are experimental step candidates.
+- `/gait/steps` contains one event per step, stamped at the frame where the feet
+  were furthest apart, with a unique `(run_id, event_id)`. How the steps are
+  found: [`gait_monitor` README](src/gait_monitor/README.md#how-it-counts-steps).
 - `/gait/state` carries acquisition time, model, algorithm, leg quality, candidate
   count, and rolling cadence. Both knees and ankles must be inside the image and
   meet the configured native score threshold. Full-body framing is the baseline;

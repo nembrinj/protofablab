@@ -58,7 +58,7 @@ The robot gives two outputs:
 | Component | Package | Role |
 | --- | --- | --- |
 | LiDAR person tracker | `lidar_person_tracker` (ours, built) | Number of people, position along the path, walking speed, steps. Two modes, chosen by hand: static, robot parked, compares each scan with the empty room ([ADR 4](decisions/0004-find-the-walker-against-the-empty-room.md)); driving, follows the walker's points from scan to scan with the odometry, leaving out the points of the empty room ([ADR 5](decisions/0005-follow-the-walker-with-the-odometry.md)); checked on one recording |
-| Gait monitor | `gait_monitor` (ours, implemented; ROS/hardware validation pending) | Reuses `walk_analysis` pose adapters and a causal ankle-lift counter; reports usable legs, timestamped candidates, cadence, and health |
+| Gait monitor | `gait_monitor` (ours, built; checked in ROS with test frames, not yet on the robot) | Reuses `walk_analysis` pose adapters; counts a step when the feet are furthest apart, seen from the side; reports usable legs, timestamped steps, cadence, and health |
 | Session manager | `walk_session` (ours, built; camera integration needs ROS validation) | LiDAR defines walks and stops; camera events are compared over the same moving interval, with coverage and optional pause on camera loss. Flagged moments remain planned |
 | Cue speaker | `walk_session` (ours, built, stand-in) | Speaks the cues on the laptop until `audio_cues` speaks them on the robot |
 | Clip recorder | `clip_recorder` (ours, planned) | Records the camera stream during the session and cuts a clip for each flagged moment |
@@ -84,7 +84,7 @@ Built: `/scan`, `/odom`, `/person/state`, the relearn service, `/session/walk_su
 | `/person/state` | `gait_interfaces/PersonState` | `lidar_person_tracker` → `walk_session`, `walker_follower` | Person detected, number of people, position along the path from the robot, walking speed over the floor, steps, and whether the walker is followed with the odometry (driving mode) |
 | `/lidar_person_tracker/relearn_background` | `std_srvs/srv/Trigger` | by hand (from `walk_session` later) → `lidar_person_tracker` | Learn the empty room again; called after the robot has parked |
 | `/camera/image_raw/compressed` | `sensor_msgs/CompressedImage` | `usb_cam` → `gait_monitor`, `clip_recorder` | MJPEG frames, camera timestamps |
-| `/gait/steps` | `gait_interfaces/StepEvent` | `gait_monitor` → `walk_session` | Acquisition time of the ankle-lift peak, detector run/event IDs, anatomical foot, signal prominence (not probability), algorithm |
+| `/gait/steps` | `gait_interfaces/StepEvent` | `gait_monitor` → `walk_session` | Acquisition time of the frame where the feet were furthest apart, detector run/event IDs, foot, that distance in leg lengths (not a probability), algorithm |
 | `/gait/state` | `gait_interfaces/GaitState` | `gait_monitor` → `walk_session` | Acquisition time, run, model, algorithm, pose/leg quality, count and rolling cadence |
 | `/gait/health` | `std_msgs/String` | `gait_monitor` → diagnostics | Waiting, usable, no pose, unusable legs, stale timestamp, error, or timeout |
 | `/session/moment` | `gait_interfaces/Moment` | `walk_session` → `clip_recorder`, `session_reporter` | Time, what happened, the numbers, the note |
@@ -122,7 +122,7 @@ and clip URLs remain planned.
 | --- | --- | --- | --- |
 | Position along the path | LiDAR, odometry while driving | Parked: points nearer than the empty room, inside the watched strip ([ADR 4](decisions/0004-find-the-walker-against-the-empty-room.md)). Driving: the points near where the walker should be, in the odom frame, without the points of the empty room ([ADR 5](decisions/0005-follow-the-walker-with-the-odometry.md)) | Built, stage 1; driving checked on one recording |
 | Walking speed | LiDAR, odometry while driving | Slope of a line fitted to the positions of the last second, over the floor | Built, stage 1; driving checked on one recording |
-| Steps, steps per minute | LiDAR; camera as a second opinion | LiDAR: each time the person's points spread out (feet apart) and close up again (legs passing), while the person moves on along the path ([ADR 4](decisions/0004-find-the-walker-against-the-empty-room.md)). Camera: the moment the feet are furthest apart | Built (LiDAR), stage 1; camera planned |
+| Steps, steps per minute | LiDAR; camera as a second opinion | LiDAR: each time the person's points spread out (feet apart) and close up again (legs passing), while the person moves on along the path ([ADR 4](decisions/0004-find-the-walker-against-the-empty-room.md)). Camera: the moment the feet are furthest apart | Built (LiDAR), stage 1; camera built, not yet checked against a hand count |
 | Stop | LiDAR, camera | During a walk, slower than 0.15 m/s and no new step for 3 s | Built (LiDAR), stage 1 |
 
 The LiDAR counts the steps: in the replays of the first recordings, each step is visible in the scan, so the step count does not have to wait for the camera. The camera count is a second opinion. Both are checked against a hand count on the same walks. First goal: steps per minute within ±5% of the hand count.

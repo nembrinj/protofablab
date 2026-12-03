@@ -1,8 +1,8 @@
-# One immutable camera ankle-lift candidate. header is the peak frame acquisition
-# time, not its later confirmation time. L/R are anatomical sides of the walker.
+# One immutable camera step. header is the acquisition time of the frame where
+# the feet were furthest apart, not its later confirmation time.
 std_msgs/Header header
 string run_id             # changes whenever the detector is reset
 uint32 event_id           # unique within run_id, starting at 1
-string foot               # L or R
-float32 prominence        # normalized image-height amplitude, NOT a probability
+string foot               # L or R: the walker's ankle further right in the image
+float32 prominence        # distance between the ankles in leg lengths, NOT a probability
 string algorithm

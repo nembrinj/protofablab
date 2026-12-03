@@ -6,6 +6,8 @@ import time
 
 import cv2
 from gait_interfaces.msg import GaitState, StepEvent
+from gait_monitor.pipeline import PosePipeline
+from gait_monitor.worker import LatestFrameWorker
 import numpy as np
 import rclpy
 from rclpy.executors import ExternalShutdownException
@@ -15,9 +17,6 @@ from sensor_msgs.msg import CompressedImage
 from std_msgs.msg import String
 from walk_analysis.pose_models import MODEL_SPECS, PoseDetector
 from walk_analysis.streaming import StreamConfig
-
-from gait_monitor.pipeline import PosePipeline
-from gait_monitor.worker import LatestFrameWorker
 
 
 class MonitorNode(Node):
@@ -58,7 +57,7 @@ class MonitorNode(Node):
         self.create_timer(0.02, self._publish_results)
         self.create_timer(0.5, self._check_health)
         self.get_logger().info(
-            f'Camera {image_topic}, model {model}, algorithm ankle_lift_v1')
+            f'Camera {image_topic}, model {model}, algorithm {self._pipeline.stream.algorithm}')
 
     def _on_frame(self, frame):
         if not 0 < len(frame.data) <= 5_000_000:
