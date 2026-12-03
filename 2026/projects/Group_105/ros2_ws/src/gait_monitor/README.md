@@ -48,7 +48,7 @@ How we know it is accurate: not yet. The tests in `walk_analysis_with_camera/tes
 
 ## Manual test on the real robot
 
-Setup: the robot parked beside the path, the camera at knee height pointing at the path from the side, `usb_cam` running on the robot ([workspace guide](../../README.md)). On the laptop, the session with the camera (`with_camera:=true start_camera:=false model_dir:=...`, [`walk_session` README](../walk_session/README.md#run)), and a phone on a stand next to the robot, filming the path.
+Setup: the robot parked beside the path, the camera at knee height pointing at the path from the side, `usb_cam` running on the robot ([workspace guide](../../README.md)). On the laptop, the session with the camera (`with_camera:=true start_camera:=false model_dir:=...`, [`walk_session` README](../walk_session/README.md#run)), with the LiDAR's zone fitted to what the camera sees ([workspace guide](../../README.md#start-on-one-processing-computer)); otherwise no walk is valid. A phone on a stand next to the robot, filming the path.
 
 1. Stand in the camera's view, whole legs visible. Expected: `ros2 topic echo /gait/health` says `ok`; `no_pose` or `legs_unavailable` when you step out.
 2. Stand still for 10 s. Expected: `/gait/steps` prints nothing.

@@ -59,7 +59,7 @@ The robot gives two outputs:
 | --- | --- | --- |
 | LiDAR person tracker | `lidar_person_tracker` (ours, built) | Number of people, position along the path, walking speed, steps. Two modes, chosen by hand: static, robot parked, compares each scan with the empty room ([ADR 4](decisions/0004-find-the-walker-against-the-empty-room.md)); driving, follows the walker's points from scan to scan with the odometry, leaving out the points of the empty room ([ADR 5](decisions/0005-follow-the-walker-with-the-odometry.md)); checked on one recording |
 | Gait monitor | `gait_monitor` (ours, built; checked in ROS with test frames, not yet on the robot) | Reuses `walk_analysis` pose adapters; counts a step when the feet are furthest apart, seen from the side; reports usable legs, timestamped steps, cadence, and health |
-| Session manager | `walk_session` (ours, built; camera integration needs ROS validation) | LiDAR defines walks and stops; camera events are compared over the same moving interval, with coverage and optional pause on camera loss. Flagged moments remain planned |
+| Session manager | `walk_session` (ours, built; with the camera, checked in ROS with test frames, not yet on the robot) | LiDAR defines walks and stops; camera events are compared over the same moving interval, with coverage and optional pause on camera loss. Flagged moments remain planned |
 | Cue speaker | `walk_session` (ours, built, stand-in) | Speaks the cues on the laptop until `audio_cues` speaks them on the robot |
 | Clip recorder | `clip_recorder` (ours, planned) | Records the camera stream during the session and cuts a clip for each flagged moment |
 | Walker follower | `walker_follower` (ours, built, stage 2) | Drives beside the walker, a little ahead: matches their speed, keeps the gap, stops when the walker is lost. Drives straight only; the side distance is not kept yet. First run on the robot on 2026-12-02: stopped 0.3 m ahead of a standing walker, never lost them; its heading turned 40° |
@@ -127,7 +127,7 @@ and clip URLs remain planned.
 
 The LiDAR counts the steps: in the replays of the first recordings, each step is visible in the scan, so the step count does not have to wait for the camera. The camera count is a second opinion. Both are checked against a hand count on the same walks. First goal: steps per minute within ±5% of the hand count.
 
-Walking speed does not come from the steps: it is how fast the position changes. Steps give the rhythm (steps per minute) and the stops. Together, speed and steps give the step length (see Later). The camera prototype in [`walk_analysis.cadence`](../walk_analysis_with_camera/src/walk_analysis/cadence.py) detects steps from ankle lift and serves as a baseline.
+Walking speed does not come from the steps: it is how fast the position changes. Steps give the rhythm (steps per minute) and the stops. Together, speed and steps give the step length (see Later). The offline prototype in [`walk_analysis.cadence`](../walk_analysis_with_camera/src/walk_analysis/cadence.py) counts steps in saved videos from the ankles lifting; `gait_monitor` counts when the feet are furthest apart ([`walk_analysis.streaming`](../walk_analysis_with_camera/src/walk_analysis/streaming.py)).
 
 ## Flagged moments and feedback
 

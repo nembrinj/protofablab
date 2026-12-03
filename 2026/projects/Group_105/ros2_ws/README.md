@@ -88,13 +88,19 @@ or provide an absolute model directory. Open Grafana at <http://localhost:3000>.
 The walk table includes camera counts, cadence, validity, and moving-time coverage;
 an additional chart compares camera and LiDAR cadence on valid walks.
 
-Aim both sensors at the same walking line with one volunteer. Match the LiDAR's
-observed path to the usable camera view: the LiDAR default is 5 m long, which can
-exceed the camera view. Add `zone_half_length_m:=1.5 zone_edge_m:=1.2` for an
-example 3 m zone, adjusting both values from the actual framing. `zone_edge_m`
-must be inside the observed zone so an ordinary exit is not marked as a loss in
-the middle. Use `facing_angle_rad:=...` to align the LiDAR with the path. These
-options preserve the original defaults when omitted.
+Aim both sensors at the same walking line with one volunteer. A walk's camera
+count is valid only when the camera saw the legs for 90 % of the time the LiDAR
+saw the walker moving. By default the LiDAR watches 5 m of the path, more than
+the camera sees, and then no walk is valid. To fit the LiDAR's zone to the
+camera: start with `rviz:=true`, tick **Camera**, walk slowly along the path, and
+on each side read your position in the tracker's panel where your legs, hips to
+ankles, leave the picture. Set `zone_half_length_m` to the smaller of the two,
+and `zone_edge_m` about 0.3 m less, so that walking out of the zone is not taken
+for losing the walker in the middle: for example
+`zone_half_length_m:=1.5 zone_edge_m:=1.2` for a 3 m view. Then start the
+session again with them. With the path at the robot's side, add
+`facing_angle_rad:=1.5708` (left) or `-1.5708` (right). Omitted, these keep their
+defaults.
 
 The original LiDAR-only launch still works with `with_camera:=false` (the default).
 For observation and comparison, camera loss leaves LiDAR running and marks the
@@ -138,8 +144,9 @@ Add `rviz:=true` to the launch and tick **Camera** in RViz's Displays: the frame
 appear in a panel next to the LiDAR view. Or run
 `ros2 run rqt_image_view rqt_image_view` and pick `/camera/image_raw/compressed`
 in its list; given on the command line, that topic is opened as a raw image and
-stays grey. Each viewer gets its own copy of the frames over the Wi-Fi: close it
-if frames start to drop.
+stays grey. Not `/camera/image_raw`: that one is uncompressed, about 14 MB per
+second over the Wi-Fi. Each viewer gets its own copy of the frames over the
+Wi-Fi: close it if frames start to drop.
 
 ### Record and replay
 
