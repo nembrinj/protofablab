@@ -1,0 +1,46 @@
+Listening for 20s; no motion commands are published.
+
+=== ROS NODES ===
+/ballmate_camera
+/ballmate_localization_diagnostic
+/ballmate_robot
+/diff_drive_controller
+/ld08_driver
+/robot_state_publisher
+/turtlebot3_node
+/usb_cam
+
+=== PUBLISHERS (GID identifies each endpoint) ===
+/scan: 1
+  /ld08_driver 010f9ee8d604c1a40000000000001403
+/odom: 1
+  /diff_drive_controller 010f9ee8d7041b8f0000000000004003
+/map: 0
+/tf: 2
+  /robot_state_publisher 010f9ee8d5041e730000000000001403
+  /diff_drive_controller 010f9ee8d7041b8f0000000000004103
+/tf_static: 1
+  /robot_state_publisher 010f9ee8d5041e730000000000001503
+/imu: 1
+  /turtlebot3_node 010f9ee8d7041b8f0000000000001503
+/joint_states: 1
+  /turtlebot3_node 010f9ee8d7041b8f0000000000001803
+/cmd_vel: 1
+  /ballmate_robot 010ff722d60bac400000000000001303
+/clock: 0
+
+=== DATA ===
+Map (frame,width,height,resolution): None
+Scan (frame,ranges,min,max,scan time): ('base_scan', 288, 0.0, 100.0, 0.1253918558359146)
+/scan: n=164, rate=7.8Hz, stamp age min/median/max=0.007/0.566/1.087s, max receive gap=1.145s, backwards stamps=0
+/odom: n=416, rate=19.9Hz, stamp age min/median/max=0.011/0.554/1.117s, max receive gap=1.096s, backwards stamps=0
+  max displacement=0.000m, yaw=0.0deg; max step=0.000m / 0.0deg
+/map : NO DATA
+/imu: n=415, rate=19.9Hz, stamp age min/median/max=0.011/0.554/1.117s, max receive gap=1.097s, backwards stamps=0
+/joint_states: n=415, rate=19.9Hz, stamp age min/median/max=0.011/0.554/1.117s, max receive gap=1.097s, backwards stamps=0
+TF odom -> base_footprint: n=415, rate=19.9Hz, stamp age min/median/max=0.012/0.561/1.118s, max receive gap=1.096s, backwards stamps=0
+  max displacement=0.000m, yaw=0.0deg; max step=0.000m / 0.0deg
+
+=== TF ownership ===
+
+Interpret with robot stationary: /odom should be continuous; map -> odom can correct, but large repeated jumps require investigation. Multiple /tf publishers are normal; duplicate ownership of one edge is not.

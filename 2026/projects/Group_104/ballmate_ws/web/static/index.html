@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BallMate</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js?v=camera-worker-15-1" defer></script>
+</head>
+<body>
+  <aside>
+    <div class="logo">Ball<span>Mate</span></div>
+    <button class="tab active" data-page="navigation">Navigation</button>
+    <button class="tab" data-page="manual">Robot Control</button>
+    <button class="tab" data-page="vision">Camera & Vision</button>
+    <button class="tab" data-page="find-ball">Find Ball</button>
+    <button class="tab" data-page="find-marker">Find ArUco</button>
+    <button class="tab" data-page="rehab">User & Exercises</button>
+    <button class="tab" data-page="mission">Autonomous Mission</button>
+  </aside>
+  <main>
+    <header>
+      <div>
+        <h1 id="heading">Navigation</h1>
+        <p class="muted">TurtleBot3 Burger · ROS 2 Jazzy · Domain 104</p>
+      </div>
+      <span id="connection" class="connection">Connecting…</span>
+    </header>
+
+    <section id="navigation" class="page">
+      <div class="panel">
+        <div class="stats">
+          <div><small>Mapping</small><strong id="mapping">Off</strong></div>
+          <div><small>Explore</small><strong id="explore">Off</strong></div>
+          <div><small>Nav2</small><strong id="nav">Off</strong></div>
+        </div>
+        <p id="message" class="message" role="status">Ready</p>
+        <p id="map-health" class="note" role="status"></p>
+        <p id="ros-health" class="note"></p>
+
+        <div class="section-title">1. Build map</div>
+        <div class="actions">
+          <button id="start-mapping" class="primary">Start Mapping</button>
+          <button id="stop-mapping">Stop Mapping</button>
+          <button id="start-explore" class="primary">Auto Explore · 5 min</button>
+          <button id="stop-robot" class="danger">STOP Robot</button>
+        </div>
+        <div class="actions bottom">
+          <button id="save-map">Save Map</button>
+          <button id="clear-map" class="outline-danger">Clear Map</button>
+        </div>
+
+        <div class="section-title">2. Navigate</div>
+        <div class="actions">
+          <button id="start-nav" class="primary">Start Nav2</button>
+          <button id="stop-nav">Stop Nav2</button>
+        </div>
+        <p class="muted tiny">RViz opens automatically. Set initial pose and select Nav2 Goal there.</p>
+        <div class="footer-actions">
+          <button id="stop-all" class="danger">STOP ALL</button>
+          <small>Stops local Cartographer, Nav2, RViz and robot movement.<br>Robot bringup on tbot stays running.</small>
+        </div>
+      </div>
+    </section>
+
+    <section id="manual" class="page" hidden>
+      <div class="panel manual-panel">
+        <h2>Manual control</h2>
+        <p class="muted">Hold WASD or a direction button. Release to stop.</p>
+        <div class="pad">
+          <button data-direction="forward" class="up">W</button>
+          <button data-direction="left" class="left">A</button>
+          <button data-direction="backward" class="down">S</button>
+          <button data-direction="right" class="right">D</button>
+        </div>
+        <button id="manual-stop" class="danger wide">STOP Robot</button>
+        <p class="muted tiny">Manual movement is disabled while Nav2 is running.</p>
+      </div>
+    </section>
+    <section id="vision" class="page" hidden>
+      <div class="panel">
+        <h2>Camera & Vision</h2>
+        <p class="muted">Logitech Brio 105 · orange ball · ArUco 4x4_50</p>
+        <div class="video-box"><img id="vision-video" alt="Camera video from TurtleBot" title="Click the ball to select its center"></div>
+        <div class="vision-stats">
+          <div><small>Camera</small><strong id="camera-state">Waiting...</strong></div>
+          <div><small>Orange ball</small><strong id="ball-state">—</strong></div>
+          <div><small>ArUco marker</small><strong id="marker-state">—</strong></div>
+        </div>
+        <div class="section-title">Orange color range (HSV)</div>
+        <p class="muted tiny">Adjust if the ball is missed in different lighting. Use "Show mask" to see selected pixels (white = selected). Keep the robot stopped while tuning.</p>
+        <div class="hsv-controls">
+          <label>Hue min: <output id="h-min-value">5</output>
+            <input type="range" id="h-min" min="0" max="45" value="5"></label>
+          <label>Hue max: <output id="h-max-value">25</output>
+            <input type="range" id="h-max" min="0" max="60" value="25"></label>
+          <label>Saturation min: <output id="s-min-value">100</output>
+            <input type="range" id="s-min" min="0" max="255" value="100"></label>
+          <label>Brightness min: <output id="v-min-value">100</output>
+            <input type="range" id="v-min" min="0" max="255" value="100"></label>
+        </div>
+        <div class="actions">
+          <button id="save-hsv" class="primary">Apply Range</button>
+          <button id="hsv-normal">Normal</button>
+          <button id="hsv-dim">Low Light</button>
+          <label class="mask-label"><input type="checkbox" id="show-mask"> Show mask</label>
+        </div>
+        <div class="section-title">Automatic ball color calibration</div>
+        <p class="muted tiny">Place an orange ball in view and click Auto Calibrate Color. If detection is unstable, click the ball in the video first. Auto-adjust makes small corrections only while the same ball is visible.</p>
+        <div class="actions">
+          <button id="auto-calibrate-color" class="primary">Auto Calibrate Color</button>
+          <label class="mask-label"><input id="auto-adjust-color" type="checkbox"> Auto-adjust while tracking</label>
+        </div>
+        <p id="ball-selection" class="note">No point selected (the current detected ball will be used).</p>
+        <div class="section-title">Distance calibration</div>
+        <p class="muted tiny">Place the ball OR the 8 cm ArUco black square exactly 40 cm from the camera lens.</p>
+        <div class="actions">
+          <button id="calibrate-ball" class="primary">Calibrate with Ball · 40 cm</button>
+          <button id="calibrate-marker">Calibrate with ArUco · 40 cm</button>
+        </div>
+        <p id="calibration-state" class="note">Not calibrated</p>
+        <p id="vision-message" class="note"></p>
+        <p class="note">Distances are estimates from apparent object size, not LiDAR depth. Recalibrate if camera or marker size changes.</p>
+      </div>
+    </section>
+
+    <section id="find-ball" class="page" hidden>
+      <div class="panel">
+        <h2>Find Ball</h2>
+        <p class="muted">Look around → drive toward free space → look again → approach ball. If not found, stop and report.</p>
+        <div class="video-box"><img id="search-video" alt="Robot camera while searching"></div>
+        <div class="vision-stats">
+          <div><small>Search</small><strong id="search-state">Off</strong></div>
+          <div><small>Ball distance</small><strong id="search-distance">—</strong></div>
+        </div>
+        <div class="actions">
+          <button id="start-ball-search" class="primary">Find Ball</button>
+          <button id="stop-ball-search" class="danger">STOP Robot</button>
+        </div>
+        <div class="actions bottom">
+          <label class="mask-label"><input type="checkbox" id="robot-sounds"> Robot beeps</label>
+          <button id="test-beep">Test Beep</button>
+        </div>
+        <p id="search-message" class="note">Ready</p>
+        <p class="note">Calibrate first in Camera & Vision. Nav2 must be stopped. The robot slows near obstacles, stops on lost video/LiDAR, and limits searching to 185 seconds / 1.7 m from the search start.</p>
+      </div>
+    </section>
+    <section id="find-marker" class="page" hidden>
+      <div class="panel">
+        <h2>Find ArUco & Align Left</h2>
+        <p class="muted">Up to three 360° scans from different positions, then move ~20 cm left and ~65 cm in front of the marker. Default final heading: parallel to the marker plane.</p>
+        <div class="video-box"><img id="marker-video" alt="ArUco search camera"></div>
+        <div class="vision-stats">
+          <div><small>Current mode</small><strong id="marker-mode">Off</strong></div>
+          <div><small>Marker</small><strong id="marker-detected">Not seen</strong></div>
+          <div><small>Scan position</small><strong id="marker-scan">—</strong></div>
+        </div>
+        <div class="actions">
+          <label class="control-label">Marker ID (0–49) <input id="marker-id" type="number" min="0" max="49" value="0"></label>
+          <label class="control-label">Orientation <select id="marker-orientation"><option value="parallel">Parallel</option><option value="face">Face Marker</option></select></label>
+          <button id="start-marker-search" class="primary">Find & Align Left</button>
+          <button id="stop-marker-search" class="danger">STOP Robot</button>
+        </div>
+        <p id="marker-message" class="note" role="status">Ready</p>
+        <p id="marker-accuracy" class="note">Accuracy estimate appears after alignment.</p>
+        <div class="section-title">Accuracy test — measure with a ruler</div>
+        <p class="muted tiny">After the robot stops, measure its actual LEFT offset and distance from the marker (from the camera position), and angle error relative to the selected target orientation. Targets: left 20 cm, distance 65 cm, angle 0° relative to the selected orientation (parallel or facing).</p>
+        <div class="actions">
+          <label class="control-label">Left, cm <input id="actual-left" type="number" placeholder="Measure" step="1"></label>
+          <label class="control-label">Distance, cm <input id="actual-front" type="number" placeholder="Measure" step="1"></label>
+          <label class="control-label">Angle error, ° <input id="actual-angle" type="number" placeholder="Measure" min="0" max="180" step="1"></label>
+          <button id="save-accuracy">Record Test</button>
+          <a id="accuracy-download" href="/api/accuracy-tests-csv" hidden>Download Accuracy CSV</a>
+        </div>
+        <p class="note">Use a flat 8 cm ArUco 4×4_50 marker, facing the camera. Calibrate at 40 cm first. Approximate visual geometry assumes the camera faces forward and is near the robot center. A physical accuracy check is required.</p>
+      </div>
+    </section>
+
+    <section id="rehab" class="page" hidden>
+      <div class="panel">
+        <h2>User & Exercise Observation</h2>
+        <p class="muted">Place robot in front of the user, with the user BEHIND its initial heading. Remember this position before searching.</p>
+        <div class="actions">
+          <button id="remember-user" class="primary">Remember User Behind Me</button>
+          <button id="return-user">Return & Face User</button>
+          <button id="stop-user-robot" class="danger">STOP Robot</button>
+        </div>
+        <p id="user-state" class="note">User not memorized (session only).</p>
+        <p id="rehab-message" class="note" role="status">Ready</p>
+        <div class="section-title">Observe colored sock patches</div>
+        <p class="muted tiny">Attach TWO bright cyan patches to socks. Face the user. This prototype records their 2D positions and rough movement events, NOT medical-grade joint motion.</p>
+        <div class="video-box"><img id="rehab-video" alt="Camera observing socks"></div>
+        <div class="vision-stats">
+          <div><small>Recording</small><strong id="rehab-state">Off</strong></div>
+          <div><small>Patches visible</small><strong id="rehab-patches">0 / 2</strong></div>
+          <div><small>Movement events</small><strong id="rehab-movements">0</strong></div>
+        </div>
+        <div class="actions">
+          <button id="start-observation" class="primary">Start Observation</button>
+          <button id="stop-observation">Stop & Save CSV</button>
+          <a id="download-observation" href="/api/observation-csv" hidden>Download last CSV</a>
+        </div>
+        <p class="note">The robot stays still while recording. The camera must see both patches. Each recording is saved in logs/ on your laptop.</p>
+      </div>
+    </section>
+    <section id="mission" class="page" hidden>
+      <div class="panel">
+        <h2>Autonomous Mission — Full Cycle</h2>
+        <p class="muted">Virtual gates only. Start in a clear supervised test area. User position is assumed 30 cm behind the robot centre; use a floor mark instead of a person for this test.</p>
+        <div class="section-title">1. Remember user and build map</div>
+        <div class="actions">
+          <button id="mission-start" class="primary">Start Mission & Mapping</button>
+          <button id="mission-explore">Auto Explore</button>
+          <button id="mission-stop" class="danger">STOP Robot</button>
+        </div>
+        <p id="mission-map-state" class="note">Start a fresh SLAM session.</p>
+        <p class="note">Watch RViz. Stop the robot when enough floor is mapped; do not stop Mapping. You may explore again if necessary.</p>
+        <div class="section-title">2. Select and reach a goal site</div>
+        <div class="actions">
+          <button id="mission-plan" class="primary">Select Goal Site</button>
+          <button id="mission-drive">Drive to Goal</button>
+          <button id="mission-save">Save Map</button>
+        </div>
+        <div class="section-title">3. Virtual deployment and observation</div>
+        <div class="actions">
+          <button id="mission-deploy" class="primary">Deploy Goal</button>
+          <button id="mission-observe">Observe User</button>
+          <button id="mission-return-goal">Return to Goal</button>
+        </div>
+        <div class="section-title">4. Exercise, ball retrieval and delivery</div>
+        <div class="actions">
+          <button id="mission-record">Start Exercise Recording</button>
+          <button id="mission-find-ball">Finish Exercise / Find Ball</button>
+          <button id="mission-collect">Collect Ball (virtual)</button>
+        </div>
+        <div class="actions">
+          <button id="mission-return-user">Return to User (65 cm)</button>
+        </div>
+        <p class="note">No physical gates or person in the test area. Virtual deployment only. Reverse 45 cm before turning. The red virtual gate zone is excluded from ordinary travel; docking approaches from the saved entry, driving forward slowly.</p>
+        <div class="section-title">5. Combined test</div>
+        <div class="actions">
+          <button id="mission-auto-setup" class="primary">Auto Setup: Place / Deploy / Observe</button>
+          <button id="mission-auto-retrieve" class="primary">Finish Exercise / Auto Retrieve</button>
+        </div>
+        <p class="note">Both combined actions stop on error. Throw completion is manual; low-FPS camera does not reliably detect throws. No physical servo output.</p>
+        <p id="mission-feedback" class="message" role="status">Ready</p>
+        <p id="mission-state" class="note">No mission yet.</p>
+        <p id="mission-poses" class="note" style="white-space:pre-line"></p>
+        <img id="mission-map" alt="Planned route on the SLAM map" style="max-width:100%;max-height:420px;image-rendering:pixelated;border:1px solid #d6e0e6" hidden>
+        <p id="mission-legend" class="note" hidden>Orange: user · Blue: start and route · Green: target · Light gray: free · Beige: clearance margin · Red: virtual detached gate · Dark: occupied or unknown. Snapshot at planning time.</p>
+        <p class="note">Known-free routes only; ordinary travel can use a grid detour. Local odometry target: 3 cm / 3° nominal, not a physical docking guarantee. Virtual capture stops at a stand-off distance; no servo commands.</p>
+        <div class="footer-actions"><button id="mission-stop-all" class="danger">STOP ALL</button></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

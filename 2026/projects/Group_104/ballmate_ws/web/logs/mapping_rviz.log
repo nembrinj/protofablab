@@ -1,0 +1,32 @@
+Command: ['rviz2', '-d', '/home/andrii/turtlebot3_ws/install/turtlebot3_cartographer/share/turtlebot3_cartographer/rviz/tb3_cartographer.rviz']
+ROS_DOMAIN_ID=104
+RMW_IMPLEMENTATION=<default>
+ROS_AUTOMATIC_DISCOVERY_RANGE=SUBNET
+ROS_STATIC_PEERS=<default>
+FASTDDS_BUILTIN_TRANSPORTS=<default>
+[INFO] [1796249527.164504598] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1796249527.164591262] [rviz2]: OpenGl version: 4.1 (GLSL 4.1)
+[INFO] [1796249527.205690105] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1796249527.315583676] [rviz]: Subscribing to: /scan_matched_points2
+
+[INFO] [1796249527.348730320] [rviz]: Subscribing to: /scan_matched_points2
+
+[WARN] [1796249527.540193692] [rviz]: New publisher discovered on topic '/scan', offering incompatible QoS. No messages will be sent to it. Last incompatible policy: RELIABILITY_QOS_POLICY
+[INFO] [1796249528.379380493] [rviz2]: Trying to create a map of size 124 x 138 using 1 swatches
+[ERROR] [1796249528.407012876] [rviz2]: rviz/glsl120/indexed_8bit_image.vert
+rviz/glsl120/indexed_8bit_image.frag
+ GLSL link result : 
+active samplers with a different type refer to the same texture image unit
+[INFO] [1796249529.370473350] [rviz2]: Trying to create a map of size 126 x 146 using 1 swatches
+[INFO] [1796249531.354365340] [rviz2]: Trying to create a map of size 127 x 147 using 1 swatches
+[INFO] [1796249534.361884491] [rviz2]: Trying to create a map of size 128 x 147 using 1 swatches
+[INFO] [1796249535.354453316] [rviz2]: Trying to create a map of size 130 x 147 using 1 swatches
+[INFO] [1796249536.378033313] [rviz2]: Trying to create a map of size 131 x 147 using 1 swatches
+[INFO] [1796249539.354177056] [rviz2]: Trying to create a map of size 132 x 147 using 1 swatches
+[INFO] [1796249540.378257843] [rviz2]: Trying to create a map of size 133 x 147 using 1 swatches
+[INFO] [1796249557.564653108] [rviz2]: Trying to create a map of size 134 x 147 using 1 swatches
+[INFO] [1796249559.549013441] [rviz2]: Trying to create a map of size 134 x 148 using 1 swatches
+[INFO] [1796249560.541309619] [rviz2]: Trying to create a map of size 137 x 148 using 1 swatches
+[INFO] [1796249701.627814974] [rviz2]: Trying to create a map of size 138 x 148 using 1 swatches
+[WARN] [1796249778.750273268] [rviz]: New publisher discovered on topic '/scan', offering incompatible QoS. No messages will be sent to it. Last incompatible policy: RELIABILITY_QOS_POLICY
+[INFO] [1796249792.342089211] [rviz2]: Trying to create a map of size 174 x 174 using 1 swatches
