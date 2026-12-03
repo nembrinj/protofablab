@@ -26,7 +26,8 @@ CAMERA_TIMEOUT_SECONDS = 0.75
 PERSON_LOST_GRACE_SECONDS = 2.0
 STABLE_TIME_SECONDS = 0.5  # How long centred before it counts.
 # Training states in which the servo must stay still (like the robot base).
-FROZEN_STATUSES = {"READY", "IN_PROGRESS", "FINISHED"}
+# WAITING: no session yet (the user has not pressed Start on the dashboard).
+FROZEN_STATUSES = {"WAITING", "READY", "IN_PROGRESS", "FINISHED"}
 
 # Keep the shoulder midpoint at the centre of the camera image.
 TARGET_Y = 0.50

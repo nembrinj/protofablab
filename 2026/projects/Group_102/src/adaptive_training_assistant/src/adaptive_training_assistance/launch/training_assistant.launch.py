@@ -46,10 +46,5 @@ def generate_launch_description():
                 executable="heart_rate",
                 output="screen",
             ),
-            Node(
-                package="adaptive-trainning-assistance",
-                executable="camera_view",
-                output="screen",
-            ),
         ]
     )

@@ -1,9 +1,18 @@
 #!/usr/bin/env python3
 """The training session flow, and the short spoken-style feedback for it.
 
-SEARCHING -> CENTERING -> READY --start gesture--> IN_PROGRESS
-    --stop gesture, TARGET_REPETITIONS or a heart-rate break--> FINISHED
-    -> back to READY/...
+WAITING --Start on the dashboard--> SEARCHING -> CENTERING -> READY --start gesture--> IN_PROGRESS
+    --stop gesture, TARGET_REPETITIONS or a heart-rate break--> FINISHED (one set done)
+    -> back to READY/... for the next set; after the last set -> WAITING
+
+A session is the whole training. The user presses Start on the dashboard
+(True on /training/enable) to begin it, then it runs SETS sets of the
+exercise. The user starts each set with a thumbs up and ends it with a thumbs
+down (or it ends at the target or with a heart-rate break). Stop on the
+dashboard ends the whole session; Start again begins a new one from set 1.
+While WAITING the robot and the camera servo stay still. The trainer can
+change the limits at any time (/training/settings).
+/training/set carries the set, e.g. "2/3".
 
 During the exercise the heart rate (/heart_rate) is compared with the user's
 previous responses to this exercise (see "User and exercise history"):
@@ -52,10 +61,11 @@ LATCHED_QOS = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
 # These are only the start values: the trainer sets all of them from the
 # dashboard (/training/settings).
 TARGET_REPETITIONS = 10  # Maximum effort expected from the user for this exercise.
-EXPECTED_RISE_AT_HALF = 15.0  # bpm rise seen at 50% of the reps in previous sessions.
+SETS = 3  # Sets in one session.
 SLOW_RISE_AT_HALF = 5.0  # Less than this at 50%: the body is not responding.
 FAST_RISE_AT_HALF = 30.0  # More than this at 50%: rising faster than usual.
 MAX_EXPECTED_HEART_RATE = 150.0  # Never expected above this during the exercise.
+START_BELOW_HEART_RATE = 100.0  # A set starts only below this (rested enough).
 # How much the robot talks: 1 = detailed, 2 = moderate, 3 = minimal.
 FEEDBACK_LEVEL = 1
 
@@ -75,6 +85,7 @@ SPOKEN_AT_LEVEL = {
     3: {SAFETY, ESSENTIAL},
 }
 
+WAITING = "WAITING"  # Until the user presses Start on the dashboard.
 SEARCHING = "SEARCHING"
 CENTERING = "CENTERING"
 READY = "READY"
@@ -82,13 +93,20 @@ IN_PROGRESS = "IN_PROGRESS"
 FINISHED = "FINISHED"
 
 # Added to a high heart-rate warning: the exercise goes on, the user decides.
-BE_CAREFUL = "Please be careful. If you feel you need to stop, show a thumbs down."
+BE_CAREFUL = "Be careful. Thumbs down to stop."
+
+# The exercise (counted by exercise_counter) and a short spoken description.
+EXERCISE_NAME = "Arm raises"
+EXERCISE_DESCRIPTION = "Raise both arms above your shoulders, then lower them."
+
+SESSION_COMPLETE = "Session complete. Well done!"
 
 FEEDBACK = {
-    SEARCHING: "Searching for a person.",
+    WAITING: "Press Start when you are ready.",
+    SEARCHING: "Looking for you.",
     CENTERING: "Centering.",
-    READY: "I am ready. Please show a thumbs up to start the exercise.",
-    IN_PROGRESS: "Let's start! Show a thumbs down to stop.",
+    READY: f"Ready for {EXERCISE_NAME.lower()}. Thumbs up to start.",
+    IN_PROGRESS: f"Go! {EXERCISE_DESCRIPTION} Thumbs down to stop.",
 }
 
 
@@ -107,9 +125,6 @@ def summary(repetitions: int, seconds: float) -> str:
         f"You did {repetitions} repetition{'s' if repetitions != 1 else ''} "
         f"in {spoken_duration(seconds)}"
     )
-    if repetitions > 0 and seconds > 0.0:
-        pace = round(repetitions * 60.0 / seconds)
-        text += f", at {pace} repetition{'s' if pace != 1 else ''} per minute"
     return text + "."
 
 
@@ -118,6 +133,10 @@ class TrainingLogicNode(Node):
         super().__init__("training_logic")
 
         self.state = None
+        self.wait_message = None  # Said on entering WAITING (None = the default).
+        self.session_on = False  # Start/Stop from the dashboard (/training/enable).
+        self.session_sets = SETS  # Sets of the running session.
+        self.current_set = 0  # Set in progress, or the next one (1 = first).
         self.person_ready = False
         self.last_seen = None  # Last time a person was detected.
         self.repetitions = 0
@@ -130,10 +149,11 @@ class TrainingLogicNode(Node):
         self.high_warned = False  # Warned about a very high heart rate already.
         # Set by the trainer on the dashboard (/training/settings).
         self.target_repetitions = TARGET_REPETITIONS
+        self.sets = SETS
         self.max_heart_rate = MAX_EXPECTED_HEART_RATE
+        self.start_below = START_BELOW_HEART_RATE
         self.feedback_level = FEEDBACK_LEVEL
         self.slow_rise = SLOW_RISE_AT_HALF
-        self.expected_rise = EXPECTED_RISE_AT_HALF
         self.fast_rise = FAST_RISE_AT_HALF
         self.session_target = TARGET_REPETITIONS  # Target of the running exercise.
 
@@ -141,6 +161,8 @@ class TrainingLogicNode(Node):
         # Latched so a node that starts later still learns the current state.
         self.status_pub = self.create_publisher(String, "/training/status", LATCHED_QOS)
         self.exercise_enable_pub = self.create_publisher(Bool, "/exercise/enable", 10)
+        # Latched: which set, e.g. "2/3" ("0/3" when no session runs).
+        self.set_pub = self.create_publisher(String, "/training/set", LATCHED_QOS)
         # Latched, so the dashboard can show the level even if it starts later.
         self.feedback_level_pub = self.create_publisher(
             Int32, "/training/feedback_level", LATCHED_QOS
@@ -160,11 +182,15 @@ class TrainingLogicNode(Node):
         self.create_subscription(
             String, "/training/settings", self.settings_callback, LATCHED_QOS
         )
+        self.create_subscription(
+            Bool, "/training/enable", self.enable_callback, LATCHED_QOS
+        )
         self.create_timer(0.1, self.update_positioning_state)
 
         self.exercise_enable_pub.publish(Bool(data=False))
         self.feedback_level_pub.publish(Int32(data=self.feedback_level))
-        self.set_state(SEARCHING)
+        self.publish_set()
+        self.set_state(WAITING)
 
     # --- Publishing -------------------------------------------------------
 
@@ -184,7 +210,24 @@ class TrainingLogicNode(Node):
             return
         self.state = state
         self.status_pub.publish(String(data=state))
-        self.say(feedback or FEEDBACK[state], importance)
+        self.say(feedback or self.state_feedback(state), importance)
+
+    def state_feedback(self, state: str) -> str:
+        """What to say when entering `state`; READY and IN_PROGRESS name the set."""
+        sets = self.session_sets
+        if state == READY:
+            if self.current_set <= 1:
+                text = f"Ready for {EXERCISE_NAME.lower()}"
+                return text + (f", set 1 of {sets}." if sets > 1 else ".") + " Thumbs up to start."
+            return f"Ready for set {self.current_set} of {sets}. Thumbs up to start."
+        if state == IN_PROGRESS:
+            if self.current_set <= 1:
+                return f"Go! {EXERCISE_DESCRIPTION} Thumbs down to stop."
+            return "Go! Thumbs down to stop."
+        return FEEDBACK[state]
+
+    def publish_set(self) -> None:
+        self.set_pub.publish(String(data=f"{self.current_set}/{self.session_sets}"))
 
     # --- Inputs -----------------------------------------------------------
 
@@ -192,14 +235,45 @@ class TrainingLogicNode(Node):
         if msg.person_detected:
             self.last_seen = time.monotonic()
 
+    def enable_callback(self, msg: Bool) -> None:
+        """Start/Stop pressed by the user on the dashboard: start a new session from
+        set 1, or stop the whole session."""
+        if msg.data:
+            if self.session_on:
+                return  # Already running.
+            self.session_on = True
+            self.wait_message = None
+            self.session_sets = self.sets
+            self.current_set = 1
+            self.get_logger().info(f"Session started: {self.session_sets} sets")
+        else:
+            if not self.session_on:
+                return
+            self.session_on = False
+            self.wait_message = None
+            self.get_logger().info("Session stopped")
+            if self.state == IN_PROGRESS:
+                self.finish_exercise("Stopped.")
+            self.current_set = 0
+        self.publish_set()
+
     def ready_callback(self, msg: Bool) -> None:
         self.person_ready = bool(msg.data)
 
     def gesture_callback(self, msg: String) -> None:
         if msg.data == "start" and self.state == READY:
+            # Start only when rested: otherwise the middle-of-set rise would
+            # look too small and end the set with a break for the wrong reason.
+            heart_rate = self.current_heart_rate()
+            if heart_rate is not None and heart_rate > self.start_below:
+                self.say(
+                    f"Heart rate {round(heart_rate)}. Rest a bit more, then thumbs up.",
+                    SAFETY,
+                )
+                return
             self.start_exercise()
         elif msg.data == "stop" and self.state == IN_PROGRESS:
-            self.finish_exercise("Stop exercise gesture was detected.")
+            self.finish_exercise("Stopped.")
 
     def heart_rate_callback(self, msg: Float32) -> None:
         self.heart_rate = float(msg.data)
@@ -211,9 +285,7 @@ class TrainingLogicNode(Node):
             and self.heart_rate > self.max_heart_rate
         ):
             self.high_warned = True
-            self.say(
-                f"Your heart rate is higher than ever before. {BE_CAREFUL}", SAFETY
-            )
+            self.say(f"Heart rate very high. {BE_CAREFUL}", SAFETY)
 
     def settings_callback(self, msg: String) -> None:
         """Trainer settings from the dashboard (JSON); invalid values are ignored."""
@@ -225,11 +297,19 @@ class TrainingLogicNode(Node):
         target = settings.get("target_repetitions")
         if isinstance(target, (int, float)) and 1 <= target <= 100:
             self.target_repetitions = int(target)
+        sets = settings.get("sets")
+        if isinstance(sets, (int, float)) and 1 <= sets <= 10:
+            self.sets = int(sets)  # Applies from the next session.
+            if not self.session_on:
+                self.session_sets = self.sets
+                self.publish_set()
         max_hr = settings.get("max_heart_rate")
         if isinstance(max_hr, (int, float)) and 80 <= max_hr <= 220:
             self.max_heart_rate = float(max_hr)
+        start_below = settings.get("start_below_heart_rate")
+        if isinstance(start_below, (int, float)) and 60 <= start_below <= 200:
+            self.start_below = float(start_below)
         for key, name in (("slow_rise_at_half", "slow_rise"),
-                          ("expected_rise_at_half", "expected_rise"),
                           ("fast_rise_at_half", "fast_rise")):
             value = settings.get(key)
             if isinstance(value, (int, float)) and 0 <= value <= 80:
@@ -239,7 +319,8 @@ class TrainingLogicNode(Node):
             self.feedback_level = int(level)
             self.feedback_level_pub.publish(Int32(data=self.feedback_level))
         self.get_logger().info(
-            f"Trainer settings: {self.target_repetitions} repetitions, "
+            f"Trainer settings: {self.sets} sets of {self.target_repetitions} repetitions, "
+            f"start below {self.start_below:.0f} bpm, "
             f"max heart rate {self.max_heart_rate:.0f} bpm, feedback level {self.feedback_level}, "
             f"halfway rise {self.slow_rise:.0f}-{self.fast_rise:.0f} bpm"
         )
@@ -261,7 +342,7 @@ class TrainingLogicNode(Node):
             self.get_logger().warning(f"Ignoring invalid rep event: {exc}")
             return
         if self.repetitions >= self.session_target:
-            self.finish_exercise("Your target repetitions are complete.")
+            self.finish_exercise("Target reached!")
             return
         if not self.half_checked and self.repetitions >= self.session_target // 2:
             self.half_checked = True
@@ -273,25 +354,20 @@ class TrainingLogicNode(Node):
         """Encouragement and updates after a normal repetition (level 1 only)."""
         heart_rate = self.current_heart_rate()
         if self.repetitions == 1:
-            text = "Your first repetition is great!"
+            text = "Good start!"
         elif self.repetitions % 3 == 0 and heart_rate is not None:
-            text = f"Your heart rate is currently {round(heart_rate)} beats per minute."
+            text = f"Heart rate {round(heart_rate)}."
         else:
-            text = (
-                f"Keep going! You have completed {self.repetitions} "
-                f"out of {self.session_target} repetitions."
-            )
+            text = f"{self.repetitions} of {self.session_target}."
         self.say(text, DETAIL)
 
     # --- Heart rate ---------------------------------------------------------
 
     def check_heart_rate_at_half(self) -> None:
-        """At 50% of the reps, compare the heart-rate rise with previous sessions."""
+        """At 50% of the reps, compare the heart-rate rise since the start of the
+        set with the trainer's limits (too low: break, too fast: warning)."""
         remaining = self.session_target - self.repetitions
-        keep_going = (
-            f"Halfway there! Keep going for {remaining} more "
-            f"repetition{'s' if remaining != 1 else ''}!"
-        )
+        keep_going = f"Halfway! {remaining} to go."
         heart_rate = self.current_heart_rate()
         if heart_rate is None or self.start_heart_rate is None:
             self.get_logger().warning("No heart-rate data: skipping the halfway check.")
@@ -300,22 +376,17 @@ class TrainingLogicNode(Node):
         rise = heart_rate - self.start_heart_rate
         self.get_logger().info(
             f"Halfway: heart rate {self.start_heart_rate:.0f} -> {heart_rate:.0f} bpm "
-            f"(rise {rise:+.0f}, usually about +{self.expected_rise:.0f})"
+            f"(rise {rise:+.0f}; break below +{self.slow_rise:.0f}, warning above +{self.fast_rise:.0f})"
         )
         if rise < self.slow_rise:
-            self.take_break(
-                "Your body doesn't seem to be responding as expected. "
-                "Let's take a short break and check how you're feeling."
-            )
+            self.take_break("Heart rate not rising. Take a short break.")
         elif rise > self.fast_rise:
             # Warn, but let the user decide whether to stop.
-            self.say(
-                f"Your heart rate is rising faster than usual. {BE_CAREFUL}", SAFETY
-            )
+            self.say(f"Heart rate rising fast. {BE_CAREFUL}", SAFETY)
         elif self.high_warned:  # Already warned: no "doing great" now.
             self.say(keep_going, MILESTONE)
         else:
-            self.say(f"You're doing great! {keep_going}", MILESTONE)
+            self.say(f"Great work! {keep_going}", MILESTONE)
 
     def take_break(self, message: str) -> None:
         """End the exercise because of the heart rate (always spoken)."""
@@ -329,6 +400,9 @@ class TrainingLogicNode(Node):
         if self.state == IN_PROGRESS:
             return
         if self.state == FINISHED and now - self.finished_at < FINISHED_HOLD_SECONDS:
+            return
+        if not self.session_on:
+            self.set_state(WAITING, self.wait_message)
             return
 
         if self.person_ready:
@@ -357,7 +431,19 @@ class TrainingLogicNode(Node):
         self.exercise_enable_pub.publish(Bool(data=False))
         self.finished_at = time.monotonic()
         result = summary(self.repetitions, self.finished_at - self.started_at)
-        self.set_state(FINISHED, f"{reason} {result}", importance)
+        done = ""
+        if self.session_on:
+            if self.session_sets > 1:
+                done = f" Set {self.current_set} of {self.session_sets} done."
+            if self.current_set >= self.session_sets:  # Last set: session over.
+                self.session_on = False
+                self.wait_message = SESSION_COMPLETE
+            else:
+                self.current_set += 1
+            self.publish_set()
+        else:
+            self.wait_message = None  # Stopped with the Stop button.
+        self.set_state(FINISHED, f"{reason} {result}{done}", importance)
 
 
 def main(args=None) -> None:

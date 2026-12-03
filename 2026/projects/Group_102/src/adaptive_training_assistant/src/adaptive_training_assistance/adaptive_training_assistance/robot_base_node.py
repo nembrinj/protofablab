@@ -39,8 +39,9 @@ PERSON_LOST_SECONDS = 2.0  # Wait this long after losing the person before searc
 READY_ON_SECONDS = 0.5
 
 # Training states: stand still in these, and never search during the exercise.
-FROZEN_STATUSES = {"READY", "IN_PROGRESS", "FINISHED"}
-NO_SEARCH_STATUSES = {"IN_PROGRESS", "FINISHED"}
+# WAITING: no session yet (the user has not pressed Start on the dashboard).
+FROZEN_STATUSES = {"WAITING", "READY", "IN_PROGRESS", "FINISHED"}
+NO_SEARCH_STATUSES = {"WAITING", "IN_PROGRESS", "FINISHED"}
 
 # Search: turn this far (radians, ~30°) after each up/down sweep, always the
 # same way, so the robot looks all around in about 12 steps. Smaller than the
@@ -52,6 +53,9 @@ ROTATION_TOLERANCE = 0.04
 
 # Centring: keep the shoulder midpoint at the image centre (x = 0.5).
 CENTRE_TOLERANCE = 0.05
+# Drive closer/further as soon as the person is roughly in front (it does not
+# wait for the exact centring or the servo, which can take long when close).
+DRIVE_CENTRE_TOLERANCE = 0.15
 TRACKING_KP = 0.45
 MAX_TRACKING_SPEED = 0.12
 ANGULAR_DIRECTION = -1.0  # Verify physical direction on the real robot.
@@ -226,12 +230,13 @@ class RobotBaseNode(Node):
         elif self.state == "TRACK" and now - self.last_seen_time < PERSON_LOST_SECONDS:
             self.drive(0.0)  # Briefly lost: wait, keeping /person/ready as it is.
         elif self.training_status in NO_SEARCH_STATUSES:
-            self.drive(0.0)  # Never search during the exercise.
+            self.drive(0.0)  # Never search while waiting or during the exercise.
+            self.set_sweep(False)
         else:
             self.search()
 
     def track(self, msg, now):
-        """Turn to centre the person, then (once centred) drive to TARGET_DISTANCE_M."""
+        """Turn to centre the person and, once roughly in front, drive to TARGET_DISTANCE_M."""
         self.set_sweep(False)
 
         error_x = msg.tracking_x - 0.5
@@ -253,7 +258,7 @@ class RobotBaseNode(Node):
         else:
             error_d = distance - TARGET_DISTANCE_M  # Positive: too far.
             distance_ok = abs(error_d) <= DISTANCE_TOLERANCE_M
-            if not distance_ok and centred and self.servo_aligned:
+            if not distance_ok and abs(error_x) <= DRIVE_CENTRE_TOLERANCE:
                 linear = LINEAR_DIRECTION * clamp(
                     DISTANCE_KP * error_d, MAX_LINEAR_SPEED
                 )
