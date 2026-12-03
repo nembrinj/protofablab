@@ -6,10 +6,9 @@ from walk_analysis.streaming import StreamingGait
 class PosePipeline:
     """Own one model on the worker thread and preserve acquisition times."""
 
-    def __init__(self, factory, decode, config=None, preview=None):
+    def __init__(self, factory, decode, config=None):
         self._factory = factory
         self._decode = decode
-        self._preview = preview
         self._detector = None
         self._origin_ns = None
         self._last_ns = None
@@ -48,7 +47,5 @@ class PosePipeline:
             self._detector = self._factory()
         points = self._detector.detect(frame, timestamp_ms)
         gait, events = self.stream.update(stamp_ns * 1e-9, points)
-        if self._preview is not None:
-            self._preview(frame, points, gait)
         self._last_ns, self._last_ms = stamp_ns, timestamp_ms
         return gait, events, header

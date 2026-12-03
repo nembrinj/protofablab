@@ -1007,21 +1007,6 @@
           }
         }
       ]
-    },
-    {
-      "id": 15,
-      "title": "Live camera skeleton",
-      "type": "text",
-      "gridPos": {
-        "h": 17,
-        "w": 24,
-        "x": 0,
-        "y": 46
-      },
-      "options": {
-        "mode": "html",
-        "content": "<img src=\"http://127.0.0.1:8766/live.mjpg\" alt=\"Live skeleton preview. Launch the camera with camera_preview:=true.\" style=\"max-width:100%;max-height:92%;object-fit:contain;\"><p><a href=\"http://127.0.0.1:8766/live.mjpg\">Open live preview in its own tab</a></p>"
-      }
     }
   ]
 }

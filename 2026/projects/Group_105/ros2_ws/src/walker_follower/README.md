@@ -52,7 +52,7 @@ ros2 launch walk_session session.launch.py follow:=true facing_angle_rad:=1.5708
 
 `follow:=true` starts the tracker in driving mode and starts this node. The node refuses to start when the path is not at the robot's side (`facing_angle_rad` more than 10° from ±1.5708).
 
-The follower's commands reach the guard on the robot through ROS 2 itself; the SSH relay in the [`ros2_ws` README](../../README.md) carries sensors to the laptop only. If the laptop sees none of the robot's topics although `ping` reaches it, the Wi-Fi does not pass the multicast messages by which ROS 2 finds the other computers (the lab network, 2026-12-02). Then, in every terminal of the laptop:
+The robot's sensors and the follower's commands to the guard go over ROS 2 between the laptop and the robot. If the laptop sees none of the robot's topics although `ping` reaches it, the Wi-Fi does not pass the multicast messages by which ROS 2 finds the other computers (the lab network, 2026-12-02). Then, in every terminal of the laptop:
 
 ```bash
 export ROS_STATIC_PEERS=<robot IP>
