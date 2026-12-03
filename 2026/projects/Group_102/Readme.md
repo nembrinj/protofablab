@@ -45,10 +45,9 @@ camera, drives the wheels and speaks.
 All devices on the **same Wi-Fi/hotspot**, all with `ROS_DOMAIN_ID=102`
 (already set in the Pixi environment on the Mac). One terminal per step.
 
-| Device | Address |
-|--------|---------|
-| Raspberry Pi (robot) | `ubuntu@172.20.10.3` |
-| ESP32 (servo) | `172.20.10.4`, UDP port 4210 |
+The IP addresses change with the network. Find the Pi's with `hostname -I`
+(on the Pi) and the ESP32's in the Arduino Serial Monitor, and put the
+ESP32's in `SERVO_IP` in `servo_driver_node.py`.
 
 ### First time only
 
@@ -77,7 +76,7 @@ speaker on. Polar strap on (or use the simulator in step 6).
 **1. Robot** (Pi: wheels, LiDAR, camera and voice):
 
 ``` bash
-ssh ubuntu@172.20.10.3
+ssh ubuntu@<Pi IP>
 export ROS_DOMAIN_ID=102
 ros2 launch turtlebot3_bringup usbcam_robot.launch.py usb_port:=/dev/ttyACM1
 ```
