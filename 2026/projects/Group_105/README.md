@@ -6,8 +6,8 @@ Group 105 project for the Prototyping and Fabrication course.
 
 ## Team
 
-- Leonid Pomortsev: LiDAR, navigation, session logic, and dashboard
-- Matin Mahmoudzadeh: camera, camera mast, step detection, and audio cues
+- Leonid Pomortsev: LiDAR, camera step count, navigation, session logic, and dashboard
+- Matin Mahmoudzadeh: camera mount and its driver on the robot, and audio cues
 
 ## Presentations
 
@@ -73,9 +73,7 @@ The ROS 2 packages are in [`ros2_ws/`](ros2_ws/) and need ROS 2 Jazzy on Ubuntu 
 
 Built without the camera, `gait_monitor` starts but processes no images: `No module named 'mediapipe'`.
 
-The [combined runtime guide](ros2_ws/README.md) covers camera and LiDAR processing in one environment, a local or robot webcam, and the Grafana comparison panels.
-
-The [camera and LiDAR integration analysis](docs/camera-lidar-integration.md) describes the existing camera code, the ROS interfaces to add, and the proposed migration and validation steps.
+The [combined runtime guide](ros2_ws/README.md) covers camera and LiDAR processing in one environment, the camera on the robot, watching it in RViz, and recording and replaying it.
 
 ### Without the camera
 
@@ -98,7 +96,7 @@ source .venv-ros/bin/activate
 source ros2_ws/install/setup.bash
 ```
 
-Needs `python3-venv`, and `rosdep` set up. Where `colcon` is installed as an Ubuntu package, the script stops before building, because pip then does not put a second one in the environment. Finish its last step by hand, with the environment active: `cd ros2_ws && python -m colcon build --symlink-install`. If `import mediapipe` fails with a `numpy` error, a newer `numpy` in `~/.local` is in the way: `export PYTHONNOUSERSITE=1`.
+Needs `python3-venv` (`python3.12-venv` on Ubuntu 24.04), and `rosdep` set up (`sudo rosdep init` once, then `rosdep update`). The script builds the workspace with the environment's Python, so the nodes find the pose model's packages; a later plain `colcon build` loses that. Then download the model: `python -m walk_analysis download-model --model lite`. If `import mediapipe` fails with a `numpy` error, a newer `numpy` in `~/.local` is in the way: `export PYTHONNOUSERSITE=1`.
 
 ### Tests
 

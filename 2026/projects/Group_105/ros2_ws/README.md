@@ -21,7 +21,11 @@ Group_105/
 │   ├── gait_monitor/             # compressed frames → camera measurements
 │   ├── lidar_person_tracker/     # scans/odometry → walker measurements
 │   ├── walk_session/             # walk boundaries and sensor comparison
-│   └── session_reporter/         # walk results → MQTT
+│   ├── session_reporter/         # walk results → MQTT
+│   ├── walker_follower/          # drives the robot beside the walker
+│   ├── drive_guard/              # on the robot: stops it when commands stop
+│   ├── drive_to_spot/            # map of the room, Nav2 to a named spot
+│   └── walk_simulation/          # Gazebo world with a walking person
 ├── dashboard/                    # Mosquitto, Telegraf, InfluxDB, Grafana
 └── scripts/                      # setup, logic checks and synthetic demo
 ```
@@ -92,21 +96,73 @@ must be inside the observed zone so an ordinary exit is not marked as a loss in
 the middle. Use `facing_angle_rad:=...` to align the LiDAR with the path. These
 options preserve the original defaults when omitted.
 
-For the camera plugged into the robot, run `usb_cam` there with namespace
-`camera` and the driver settings from `gait_monitor/config/params.yaml`, plus
-`image_transport_plugins`. Use the same launch on the processing computer with
-`start_camera:=false`. Check that `/camera/image_raw/compressed` exists. Override
-`image_topic:=...` if the robot uses another topic name. If the laptop sees none
-of the robot's topics although `ping` reaches it, see
-[Run](src/walker_follower/README.md#run) in the `walker_follower` README. Stop the
-experimental HTTP camera server before starting a ROS driver on that device.
-
 The original LiDAR-only launch still works with `with_camera:=false` (the default).
 For observation and comparison, camera loss leaves LiDAR running and marks the
 camera measurement invalid. Set `require_camera:=true` to pause the session when
 frames or usable legs disappear: the unfinished walk is dropped, a pause cue is
-spoken once, and a fresh walk starts when tracking returns. For recordings, add
-`use_sim_time:=true` and replay the bag with `ros2 bag play BAG --clock`.
+spoken once, and a fresh walk starts when tracking returns.
+
+### Camera on the robot
+
+The camera is plugged into the robot, `usb_cam` there sends the frames, and the
+laptop processes them. The robot needs `usb_cam` and `image_transport_plugins`
+(`ros2 pkg prefix usb_cam`, `ros2 pkg prefix compressed_image_transport`). Copy
+the driver settings to the robot once, from `Group_105` on the laptop:
+
+```bash
+scp ros2_ws/src/gait_monitor/config/params.yaml ubuntu@<robot IP>:~/gait-camera.yaml
+```
+
+On the robot, next to the bringup (`v4l2-ctl --list-devices` if the camera is not
+`/dev/video0`; then add `-p video_device:=...`):
+
+```bash
+ros2 run usb_cam usb_cam_node_exe --ros-args -r __ns:=/camera -r __node:=usb_cam \
+  --params-file ~/gait-camera.yaml
+```
+
+On the laptop, before starting the session:
+
+| Check | Must be |
+| --- | --- |
+| `ros2 topic hz /camera/image_raw/compressed` | About 15 per second. Nothing at all although `ping` reaches the robot: [Run](src/walker_follower/README.md#run) in the `walker_follower` README |
+| `ros2 topic delay /scan` | Under 1 s. `gait_monitor` drops frames more than `camera_timeout_s` (2 s) off the laptop's clock: set the robot's clock (`sudo date -s '<n> seconds'` on the robot) |
+
+Then the launch above with `start_camera:=false`. Override `image_topic:=...` if
+the robot uses another topic name. Stop the experimental HTTP camera server
+before starting a ROS driver on that device.
+
+### Watch the camera
+
+Add `rviz:=true` to the launch and tick **Camera** in RViz's Displays: the frames
+appear in a panel next to the LiDAR view. Or run
+`ros2 run rqt_image_view rqt_image_view` and pick `/camera/image_raw/compressed`
+in its list; given on the command line, that topic is opened as a raw image and
+stays grey. Each viewer gets its own copy of the frames over the Wi-Fi: close it
+if frames start to drop.
+
+### Record and replay
+
+Set the robot's clock first (table above): on replay, `gait_monitor` compares each
+frame's time with the recording's clock, and drops the frames of a recording made
+with a wrong clock. On the laptop:
+
+```bash
+ros2 bag record -o <name> /scan /odom /camera/image_raw/compressed
+```
+
+With the camera, a recording takes about 1 MB per second (test frames). Replay it
+through the whole session, with nothing else on the ROS domain:
+
+```bash
+ros2 launch walk_session session.launch.py use_sim_time:=true \
+  with_camera:=true start_camera:=false \
+  model_dir:="$(pwd)/walk_analysis_with_camera/models"
+ros2 bag play <name> --clock    # in a second terminal
+```
+
+The LiDAR gives the same walks as when recorded. The camera count can differ by
+about a step, because `gait_monitor` skips frames while it is busy.
 
 ## Camera measurement semantics
 

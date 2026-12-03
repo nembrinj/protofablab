@@ -1,6 +1,6 @@
 # Architecture
 
-Status: target design for the final proof of concept, revised on 2026-11-19 after a project session with the professors. Built so far, in [`ros2_ws/`](../ros2_ws/) and [`dashboard/`](../dashboard/): the LiDAR tracker, walks, stops, spoken stop cue, walk summaries, dashboard, and RViz view. On 2026-11-28 the camera streaming core, ROS adapter, session comparison, and Grafana camera fields were added; their logic tests pass without ROS, while the combined ROS runtime still needs hardware validation. The [runtime guide](../ros2_ws/README.md) describes the shared environment and launch. Driving-mode LiDAR tracking was checked on one recording ([ADR 5](decisions/0005-follow-the-walker-with-the-odometry.md)); while the robot drives, the session adds up the walker's speed over the floor for the distance, but its walk and stop speeds are still set for faster walks. A first walker follower, and the guard on the robot that stops it when the speed commands stop ([ADR 6](decisions/0006-a-guard-on-the-robot-stops-it.md)), are checked on replays and, since 2026-12-01, in a Gazebo simulation with a walking person ([`walk_simulation`](../ros2_ws/src/walk_simulation/README.md)), not yet on the real robot. Driving to a spot by itself ([ADR 7](decisions/0007-drive-to-the-spot-with-nav2.md)) is tested in the simulation; the map of the lab is still to be made. Clips and the remaining components below are planned. Decisions are recorded in [`decisions/`](decisions/).
+Status: target design for the final proof of concept, revised on 2026-11-19 after a project session with the professors. Built so far, in [`ros2_ws/`](../ros2_ws/) and [`dashboard/`](../dashboard/): the LiDAR tracker, walks, stops, spoken stop cue, walk summaries, dashboard, and RViz view, and the camera step count, compared with the LiDAR's for each walk; the camera is checked in ROS with test frames and recordings, not yet on the robot. The [runtime guide](../ros2_ws/README.md) describes the shared environment and launch. Driving-mode LiDAR tracking was checked on one recording ([ADR 5](decisions/0005-follow-the-walker-with-the-odometry.md)); while the robot drives, the session adds up the walker's speed over the floor for the distance, but its walk and stop speeds are still set for faster walks. A first walker follower, and the guard on the robot that stops it when the speed commands stop ([ADR 6](decisions/0006-a-guard-on-the-robot-stops-it.md)), are checked on replays, in a Gazebo simulation with a walking person ([`walk_simulation`](../ros2_ws/src/walk_simulation/README.md)), and since 2026-12-02 on the real robot: the guard's manual test and a first following run. Driving to a spot by itself ([ADR 7](decisions/0007-drive-to-the-spot-with-nav2.md)) is tested in the simulation; the map of the lab is still to be made. Clips and the remaining components below are planned. Decisions are recorded in [`decisions/`](decisions/).
 
 ## Overview
 
@@ -75,7 +75,7 @@ Our message types live in the `gait_interfaces` package.
 
 ## ROS 2 interfaces
 
-Built: `/scan`, `/odom`, `/person/state`, the relearn service, `/session/walk_summary`, `/session/cue`, `/drive_guard/cmd_vel`, `/cmd_vel`, and the RViz outputs. Implemented camera interfaces: `/gait/steps`, `/gait/state`, `/gait/health`, plus optional camera fields in `WalkSummary`; these await combined ROS/hardware validation. The remaining planned interfaces are marked below.
+Built: `/scan`, `/odom`, `/person/state`, the relearn service, `/session/walk_summary`, `/session/cue`, `/drive_guard/cmd_vel`, `/cmd_vel`, and the RViz outputs. Implemented camera interfaces: `/gait/steps`, `/gait/state`, `/gait/health`, plus optional camera fields in `WalkSummary`; checked in ROS with test frames and recordings, not yet on the robot. The remaining planned interfaces are marked below.
 
 | Topic / action | Type | From → to | Content |
 | --- | --- | --- | --- |
@@ -151,12 +151,12 @@ N, the target and the other limits come from a session parameter file set by the
 
 ## Ownership
 
-The work is split by sensor so that both team members can work independently. The `gait_interfaces` messages and the topics above are the contract between the two parts; change them only together. The split of the new parts (clips, driving) is still to be agreed with Matin.
+The work was split by sensor so that both team members could work independently; since 2026-12-03 Leonid also builds the camera's step count. The `gait_interfaces` messages and the topics above are the contract between the parts; change them only together. The split of the clips is still to be agreed.
 
 | Part | Owner | Packages |
 | --- | --- | --- |
-| LiDAR, driving, session logic and dashboard | Leonid Pomortsev | `lidar_person_tracker`, `walker_follower`, `drive_guard`, `drive_to_spot`, `walk_simulation`, `walk_session`, `session_reporter`, dashboard stack |
-| Camera and audio | Matin Mahmoudzadeh | camera mount, `usb_cam` setup, `gait_monitor`, `audio_cues` |
+| LiDAR, camera step count, driving, session logic and dashboard | Leonid Pomortsev | `lidar_person_tracker`, `gait_monitor`, `walker_follower`, `drive_guard`, `drive_to_spot`, `walk_simulation`, `walk_session`, `session_reporter`, dashboard stack |
+| Camera on the robot and audio | Matin Mahmoudzadeh | camera mount, `usb_cam` setup, `audio_cues` |
 | To agree | | `clip_recorder` |
 
 ## Safety

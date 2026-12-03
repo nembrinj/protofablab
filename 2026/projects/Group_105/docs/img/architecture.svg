@@ -57,7 +57,7 @@
   <text class="sub" x="180" y="700">stops when commands stop</text>
 
   <!-- Laptop nodes -->
-  <rect class="matin" x="670" y="220" width="240" height="80" rx="10"/>
+  <rect class="ours" x="670" y="220" width="240" height="80" rx="10"/>
   <text class="name" x="690" y="253">gait_monitor</text>
   <text class="sub" x="690" y="280">pose → legs in view, steps</text>
 
@@ -164,13 +164,13 @@
   <text class="label" x="1542" y="730" text-anchor="end">clips</text>
 
   <!-- Legend -->
-  <rect class="ours" x="300" y="850" width="36" height="24" rx="5"/>
-  <text class="sub" x="348" y="868" font-size="16">Leonid: LiDAR, driving, session logic, dashboard</text>
+  <rect class="ours" x="150" y="850" width="36" height="24" rx="5"/>
+  <text class="sub" x="198" y="868" font-size="16">Leonid: LiDAR, camera steps, driving, session, dashboard</text>
   <rect class="matin" x="760" y="850" width="36" height="24" rx="5"/>
   <text class="sub" x="808" y="868" font-size="16">Matin: camera, audio</text>
   <rect class="agree" x="990" y="850" width="36" height="24" rx="5"/>
   <text class="sub" x="1038" y="868" font-size="16">to agree</text>
   <rect class="existing" x="1150" y="850" width="36" height="24" rx="5"/>
   <text class="sub" x="1198" y="868" font-size="16">existing software</text>
-  <text class="note" x="800" y="905" text-anchor="middle">Built: lidar_person_tracker, walk_session (LiDAR only), session_reporter, the dashboard without clips; walker_follower, drive_guard and drive_to_spot, in simulation only so far.</text>
+  <text class="note" x="800" y="905" text-anchor="middle">Built: lidar_person_tracker, gait_monitor, walk_session, session_reporter, the dashboard without clips; walker_follower and drive_guard (first runs on the robot); drive_to_spot (simulation only).</text>
 </svg>

@@ -1,6 +1,6 @@
 # The scan, the tracker and the session, seen from above in the walking_path
 # frame: the path runs across the screen below the robot, whichever way the
-# robot faces it.
+# robot faces it. The camera's frames in a panel of their own, when ticked.
 Panels:
   - Class: rviz_common/Displays
     Name: Displays
@@ -46,6 +46,13 @@ Visualization Manager:
       Enabled: true
       Topic:
         Value: /lidar_person_tracker/panel
+    - Class: rviz_default_plugins/Image
+      Name: Camera
+      Enabled: false  # each viewer gets its own copy of the frames over the Wi-Fi
+      Topic:
+        Value: /camera/image_raw/compressed
+        Reliability Policy: Best Effort
+        Depth: 5
   Global Options:
     Fixed Frame: walking_path
     Background Color: 30; 30; 40
