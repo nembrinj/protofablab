@@ -64,3 +64,12 @@ def test_walk_topic():
 def test_bad_patient_ids_are_rejected(patient_id):
     with pytest.raises(ValueError):
         walk_topic(patient_id)
+
+
+def test_live_payload_shows_camera_numbers_without_a_valid_walk():
+    camera = dict(camera_valid=False, camera_steps=5, camera_cadence_spm=88.0,
+                  camera_coverage=0.0, camera_model='yolov8n', camera_algorithm='ankle_spread_v2')
+    live = json.loads(walk_payload(summary(**camera), live=True))
+    assert live['camera_steps'] == 5 and live['camera_cadence_spm'] == 88.0
+    final = json.loads(walk_payload(summary(**camera)))
+    assert 'camera_steps' not in final

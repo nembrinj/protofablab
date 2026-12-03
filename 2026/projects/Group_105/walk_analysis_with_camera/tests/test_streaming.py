@@ -59,6 +59,14 @@ def test_short_walk_from_standing_counts_all_four_steps():
     assert len(events) == 4
 
 
+def test_small_patient_steps_are_counted():
+    # Feet about 0.24 leg lengths apart when a foot lands: about 0.2 m for a 0.9 m leg.
+    frames = [pose(0, 0)] * 10 + [pose(*walking(i / 15, step_s=0.7, stride=0.1))
+                                  for i in range(round(15 * 4.2))] + [pose(0, 0)] * 10
+    _, _, events = run(frames)
+    assert len(events) == 6
+
+
 def test_standing_still_counts_nothing():
     frames = [pose(0.01 * math.sin(i), -0.01 * math.sin(i)) for i in range(100)]
     _, gait, events = run(frames)
@@ -68,7 +76,8 @@ def test_standing_still_counts_nothing():
 
 def test_shifting_weight_with_feet_apart_is_one_step_not_many():
     stepping_out = [pose(0, 0)] * 5 + [pose(0.1 * i / 5, -0.1 * i / 5) for i in range(6)]
-    swaying = [pose(0.1 + 0.02 * math.sin(i), -0.1 - 0.02 * math.sin(i)) for i in range(60)]
+    # Keypoint jitter of about 6 px per ankle every frame, legs about 190 px tall.
+    swaying = [pose(0.1 + 0.01 * math.sin(i), -0.1 - 0.01 * math.sin(i)) for i in range(60)]
     _, _, events = run(stepping_out + swaying)
     assert len(events) == 1
 

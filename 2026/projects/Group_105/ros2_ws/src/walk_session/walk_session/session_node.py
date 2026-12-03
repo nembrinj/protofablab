@@ -49,6 +49,10 @@ class SessionNode(Node):
         self._last_person_stamp = None
         self._camera_received = None
         self._camera_usable = False
+        # For the live dashboard row: camera steps since Start measurement and
+        # the camera's own rolling cadence, also when no LiDAR walk is open.
+        self._camera_ids = set()
+        self._camera_cadence = math.nan
         self._paused = False
         self._pending = []
         self._session_id = None
@@ -165,6 +169,11 @@ class SessionNode(Node):
         else:
             summary = WalkSummary(session_id=self._session_id or '', cadence_spm=math.nan,
                                   speed_mps=math.nan, camera_cadence_spm=math.nan)
+        if self._camera_enabled and self._session_id is not None:
+            # The live row shows what the camera counts, with or without a LiDAR walk.
+            summary.camera_steps = len(self._camera_ids)
+            summary.camera_cadence_spm = self._camera_cadence if self._camera_ready() \
+                else math.nan
         self._live.publish(summary)
 
     def _publish_walk(self, walk, header):
@@ -217,6 +226,8 @@ class SessionNode(Node):
         self._camera_received = time.monotonic()
         age_s = self.get_clock().now().nanoseconds * 1e-9 - stamp
         self._camera_usable = state.legs_visible and abs(age_s) <= self._camera_timeout_s
+        self._camera_cadence = state.cadence_spm if abs(age_s) <= self._camera_timeout_s \
+            else math.nan
         if self._session_id is None or abs(age_s) > self._camera_timeout_s:
             return  # do not let a previous bag epoch pollute the current history
         self._camera.add_frame(CameraFrame(
@@ -229,6 +240,7 @@ class SessionNode(Node):
         now_s = self.get_clock().now().nanoseconds * 1e-9
         if math.isfinite(stamp) and stamp <= now_s + self._camera_timeout_s:
             self._camera.add_step(CameraStep(stamp, event.run_id, event.event_id))
+            self._camera_ids.add((event.run_id, event.event_id))
 
     def _finish_pending(self):
         while self._pending and time.monotonic() >= self._pending[0][2]:

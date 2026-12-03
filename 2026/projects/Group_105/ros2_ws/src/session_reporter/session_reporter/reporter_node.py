@@ -61,7 +61,8 @@ class ReporterNode(Node):
             status = 'Waiting for walker'
         else:
             status = 'Measuring' if summary.measured else 'Tracking interrupted'
-        self._client.publish(self._live_topic, walk_payload(summary, status=status), qos=0)
+        self._client.publish(self._live_topic, walk_payload(summary, status=status, live=True),
+                             qos=0)
 
     def _send_waiting(self):
         connected = self._client.is_connected()

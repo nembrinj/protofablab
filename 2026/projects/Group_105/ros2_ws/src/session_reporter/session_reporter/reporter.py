@@ -18,8 +18,12 @@ def walk_topic(patient_id):
     return f'{TOPIC_PREFIX}/{patient_id}/walk'
 
 
-def walk_payload(summary, *, status=None):
-    """Return the JSON text for one WalkSummary; numbers that are not known are left out."""
+def walk_payload(summary, *, status=None, live=False):
+    """Return the JSON text for one WalkSummary; numbers that are not known are left out.
+
+    live: a dashboard snapshot, whose camera numbers are the camera's own count
+    since Start measurement and its current cadence, shown even without a valid walk.
+    """
     values = {
         'session_id': summary.session_id,
         'walk': summary.walk,
@@ -39,7 +43,7 @@ def walk_payload(summary, *, status=None):
             values['camera_model'] = summary.camera_model
         if summary.camera_algorithm:
             values['camera_algorithm'] = summary.camera_algorithm
-        if summary.camera_valid:
+        if summary.camera_valid or live:
             values['camera_steps'] = summary.camera_steps
             values['camera_cadence_spm'] = round(summary.camera_cadence_spm, 1)
     # JSON has no NaN, and the dashboard shows a missing number as a gap.

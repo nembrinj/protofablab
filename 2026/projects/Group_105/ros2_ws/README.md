@@ -236,8 +236,9 @@ spoken once, and a fresh walk starts when tracking returns. For recordings, add
   when the feet were furthest apart, with a unique `(run_id, event_id)`. Seen from
   the side, the ankles open wide as a foot lands and pass each other mid-swing.
   A step is counted when the spread, divided by the walker's leg length in the
-  image, opens to at least `spread_open` (0.25) by at least `min_rise` (0.15) and
-  then closes again. This works at any distance from the camera and ignores a
+  image, opens to at least `spread_open` (0.18) by at least `min_rise` (0.10) and
+  then closes again. These values count small patient steps from about 0.2 m
+  (0.9 m leg); for healthy walkers only, 0.25 and 0.15 reject more jitter. This works at any distance from the camera and ignores a
   left/right ankle swap by the model. A stride already open when tracking starts
   is not counted; a stride open when the walker leaves the image is counted.
   **Place the camera beside the walking line.** Walking towards or away from the

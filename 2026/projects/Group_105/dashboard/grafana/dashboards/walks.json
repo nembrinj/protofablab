@@ -129,7 +129,7 @@
       "id": 17,
       "type": "table",
       "title": "Live steps and cadence",
-      "description": "Latest provisional walk from the local processing computer.",
+      "description": "Status and LiDAR numbers: the walk in progress. Camera numbers: the camera alone, steps since Start measurement and its cadence over the last seconds; they count also when the LiDAR has no walk.",
       "gridPos": {
         "h": 5,
         "w": 18,
@@ -175,8 +175,8 @@
               "walk": "Walk",
               "steps": "LiDAR steps",
               "cadence_spm": "LiDAR steps/min",
-              "camera_steps": "Camera steps",
-              "camera_cadence_spm": "Camera steps/min"
+              "camera_steps": "Camera steps (since start)",
+              "camera_cadence_spm": "Camera steps/min (now)"
             }
           }
         }

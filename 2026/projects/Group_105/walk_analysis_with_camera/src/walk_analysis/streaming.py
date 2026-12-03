@@ -22,8 +22,10 @@ class StreamConfig:
     """Spreads are fractions of the leg length (hip to ankle); times in seconds."""
 
     min_visibility: float = 0.5
-    spread_open: float = 0.25    # feet at least this far apart: a step is in progress
-    min_rise: float = 0.15       # and opened by at least this much since they were closest
+    # Tuned for patients with small steps (from about 0.2 m for a 0.9 m leg).
+    # For healthy walkers only, 0.25 and 0.15 ignore more keypoint jitter.
+    spread_open: float = 0.18    # feet at least this far apart: a step is in progress
+    min_rise: float = 0.10       # and opened by at least this much since they were closest
     smoothing_s: float = 0.08    # time constant of the smoothed spread
     peak_drop: float = 0.6       # confirm once the spread falls below this part of its peak,
                                  # or by min_rise from it

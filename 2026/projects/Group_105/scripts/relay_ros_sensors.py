@@ -5,7 +5,8 @@ from functools import partial
 import os
 from struct import Struct
 import sys
-from time import time_ns
+from threading import Thread
+from time import monotonic, sleep, time_ns
 
 from nav_msgs.msg import Odometry
 import rclpy
@@ -24,6 +25,8 @@ STREAM_HEADER = Struct('!8sQ')
 FRAME_HEADER = Struct('!BI')
 MAGIC = b'PFLSENS1'
 MAX_MESSAGE_SIZE = 8 * 1024 * 1024
+# The robot stream sometimes freezes while SSH stays open: quit, so a loop reconnects.
+STALL_TIMEOUT_S = 5.0
 NANOSECONDS = 1_000_000_000
 
 
@@ -79,7 +82,35 @@ def relay_frames(source, publishers, clock):
             seen.add(index)
 
 
+class StallWatch:
+    """Read from the stream; end the process when no data arrives for a while.
+
+    The watch starts with the first data, so the time spent typing the SSH
+    password and starting ROS on the robot does not count as a freeze.
+    """
+
+    def __init__(self, source, timeout_s=STALL_TIMEOUT_S):
+        self._source = source
+        self._timeout_s = timeout_s
+        self._last = None
+        Thread(target=self._watch, daemon=True).start()
+
+    def read(self, size):
+        data = self._source.read(size)
+        self._last = monotonic()
+        return data
+
+    def _watch(self):
+        while True:
+            sleep(1)
+            if self._last is not None and monotonic() - self._last > self._timeout_s:
+                print(f'No data from the robot for {self._timeout_s:.0f} s, '
+                      'the relay stream froze; exiting', file=sys.stderr, flush=True)
+                os._exit(3)
+
+
 def receive(node, source):
+    source = StallWatch(source)
     publishers = [
         node.create_publisher(message_type, topic, qos_profile_sensor_data)
         for topic, message_type in TOPICS
