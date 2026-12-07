@@ -35,6 +35,7 @@ The walker starts when the tracker has learned the empty room. Once the scenario
 | `follow` | Comes in, stands, walks at 0.12 m/s, stops, walks on, turns and walks back, stands, walks too fast (0.4 m/s), stands. The follower's manual test on the real robot, steps 2–5 and 7 | The robot stays about 0.3 m ahead; passes the walker after the turn; falls behind when they are too fast |
 | `leaves` | Walks, then leaves through the door | The robot stops about 0.5 s after the walker is out of sight; the tracker says `Walker lost` |
 | `in_the_way` | Overtakes the robot and stands in its way | `drive_guard` stops the robot about 0.35 m before them |
+| `demo` | The demo on the real robot: walks 2 m at 0.15 m/s, stands 6 s, walks on, turns and walks back, stands 6 s, turns and takes a few steps | The robot stays about 0.3 m ahead and stops with the walker; two walks with one stop each, `Take your time, start again when ready` spoken at each stop; then a third walk, which has not ended when the session is stopped; standing longer than 3 s at the end brings a third cue |
 
 A scenario is a start and a list of legs: `{name: walks there, to: [-0.4, 0], speed_mps: 0.12}` or `{name: stops, wait_s: 6}`; places are `[x, y]` in metres. At its end, the first terminal prints how each leg went:
 
@@ -91,6 +92,8 @@ In the VM, the simulation ran at 99 % of real time with Gazebo's window open, an
 | `in_the_way` | The guard stopped the robot 0.31–0.34 m before the walker; the middles were 0.39 m apart |
 | Walker steps sideways into the robot's line, right where it is (first version of `in_the_way`) | Not stopped in time: they met. The guard only looks ahead and behind, and the follower does not use the distance across the path |
 | Follower killed while driving | `Stopped: no command for 0.5 s`; from 0.12 m/s, the robot stood within 0.8 s |
+
+`demo`, headless, with the session (2026-12-07): walks of 27 s and 16 s, both measured, at 0.15 m/s, one stop each, spoken 3–4 s after the walker stood still; then a third cue while they stood at the end. Lead at the end of each leg 0.27–0.33 m, and 0.20 m after the walk back, when the robot was still getting ahead again.
 
 ## Tests
 

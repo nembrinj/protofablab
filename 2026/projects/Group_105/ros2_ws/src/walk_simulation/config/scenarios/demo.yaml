@@ -1,0 +1,19 @@
+# The demo on the real robot: the walker walks slowly beside the driving robot, stops,
+# walks on, turns and walks back, stops again, then turns and takes a few steps.
+# Two walks with one stop each; the third has not ended when the run is stopped.
+# The path runs along x at y = 0. The robot starts at x = -2.6, y = -1.3, facing +x,
+# with the path on its left. The walker starts out of its sight, behind the wall with
+# the door, so that the tracker can learn the empty room.
+start: [-1.6, 3.1]
+legs:
+  - {name: hidden, wait_s: 2}
+  - {name: to the door, to: [-2.6, 3.1], speed_mps: 0.4}
+  - {name: enters, to: [-2.6, 0], speed_mps: 0.4}
+  - {name: stands, wait_s: 5}
+  - {name: walks there, to: [-0.6, 0], speed_mps: 0.15}
+  - {name: stops, wait_s: 6}
+  - {name: walks on, to: [0.6, 0], speed_mps: 0.15}
+  - {name: walks back, to: [-1.6, 0], speed_mps: 0.15}
+  - {name: stops again, wait_s: 6}
+  - {name: turns round, to: [-0.8, 0], speed_mps: 0.15}
+  - {name: stands at the end, wait_s: 4}
