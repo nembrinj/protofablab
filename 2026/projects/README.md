@@ -31,4 +31,7 @@ You report must be uploaded on Github at latest the 18th of January 2026 (23:59)
         - Video and images
             - Provide a short video to showcase you project
             - Provide images that support/illustrate your report
+        - Provide an attrition to report your AI-Collaboration.
+            - Use this tool: https://aiattribution.github.io/
+            - Report "Abbreviated statement" & "Expanded statement" at the end of your report
 
