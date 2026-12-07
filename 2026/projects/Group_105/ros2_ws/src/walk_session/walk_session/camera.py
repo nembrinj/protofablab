@@ -57,15 +57,18 @@ class CameraHistory:
     """Bounded acquisition-time history; accept cross-topic delivery in any order."""
 
     def __init__(self, stop_speed_mps=0.15, max_gap_s=0.25, min_coverage=0.9,
-                 history_s=300.0, max_records=20000, max_context_gap_s=2.0):
+                 history_s=300.0, max_records=20000, max_context_gap_s=2.0,
+                 following_stop_speed_mps=0.08):
         if not all(math.isfinite(x) and x > 0 for x in
-                   (stop_speed_mps, max_gap_s, history_s, max_context_gap_s)):
+                   (stop_speed_mps, max_gap_s, history_s, max_context_gap_s,
+                    following_stop_speed_mps)):
             raise ValueError('camera history windows and speed must be positive')
         if not math.isfinite(min_coverage) or not 0 < min_coverage <= 1:
             raise ValueError('min_coverage must be in (0, 1]')
         if max_records < 2:
             raise ValueError('max_records must be at least 2')
         self.stop_speed_mps = stop_speed_mps
+        self.following_stop_speed_mps = following_stop_speed_mps
         self.max_gap_s = max_gap_s
         self.min_coverage = min_coverage
         self.history_s = history_s
@@ -115,8 +118,11 @@ class CameraHistory:
             return CameraMetrics()
         moving = []
         for before, now in zip(self.people, self.people[1:]):
+            # The same rule as the session's moving time, also while following.
+            stop_speed_mps = (self.following_stop_speed_mps if now.following
+                              else self.stop_speed_mps)
             if now.people_count == 1 and math.isfinite(now.speed_mps) \
-                    and abs(now.speed_mps) >= self.stop_speed_mps:
+                    and abs(now.speed_mps) >= stop_speed_mps:
                 left = max(start_s, before.stamp_s, now.stamp_s - self.max_context_gap_s)
                 right = min(end_s, now.stamp_s)
                 if right > left:

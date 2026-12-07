@@ -33,11 +33,13 @@ A walk is one way along the path. With the robot parked, the LiDAR only sees the
 | Stop | During a walk: slower than 0.15 m/s, and no new step, for 3 s. Spoken once: "Take your time, start again when ready". |
 | Not measured | Two people were seen during the walk, or the walker was lost nearer than 1.8 m to the middle of the zone, not at its edge. While the robot drives beside them, always when they are lost: so the last walk of a session is measured only if they turn round at its end |
 
+While the robot drives beside the walker (`following` in `PersonState`), the walker walks at the robot's speed or slower, at most 0.21 m/s. Then a walk starts above 0.1 m/s, and a stop is slower than 0.08 m/s (`following_walk_speed_mps`, `following_stop_speed_mps`); the rest is the same. How these were chosen: [Speeds beside the driving robot](#speeds-beside-the-driving-robot-2026-12-07).
+
 The numbers of a walk:
 
 - duration: from start to end, stops included;
 - steps: the difference in the tracker's step count;
-- steps per minute and speed: over the time the walker moved (faster than 0.15 m/s), so stops, short pauses and turning on the spot do not lower them;
+- steps per minute and speed: over the time the walker moved (faster than the stop speed), so stops, short pauses and turning on the spot do not lower them;
 - distance, for the speed: with the robot parked, from where the walker is along the path. While the robot drives beside them (`following` in `PersonState`), that hardly changes, so their speed over the floor is added up instead;
 - stops.
 
@@ -92,7 +94,24 @@ The first driving recording (2026-11-27, robot driving from 14 s), through the t
 | Walk along the robot's front | 2.14 m; from the odometry 2.1 m |
 | Turn before it | Noticed several seconds late: the walker then walked at about 0.12 m/s, close to the 0.1 m/s |
 
-With the default speeds there are no walks at the robot's speed. They are set from recordings of slow walks.
+## Speeds beside the driving robot (2026-12-07)
+
+The tracker's messages of the two following runs on the real robot (2026-12-02) and of the `follow` scenario in the [simulation](../walk_simulation/README.md), through the session. How fast a walker seems while they stand, beside the robot:
+
+| The robot | The walker's speed over the floor, while they stand |
+| --- | --- |
+| Stands | Within 0.03 m/s |
+| Still drives, to catch up with them | Up to 0.17 m/s, for single scans |
+
+What the session finds, with the parked speeds (0.3 and 0.15 m/s) and with the speeds for following (0.1 and 0.08 m/s):
+
+| Run | What the walker did | Parked speeds | Speeds for following |
+| --- | --- | --- | --- |
+| `lab_follow_2`, 110 s, robot driving | 8 times one way at 0.13–0.66 m/s, with stands of 1–18 s | The first 3 ways are one walk: the slower parts are not walking | All 8 walks. 5 stops, 3–4 s after the walker stood still; one stand of 5 s not a stop, while the robot still drove to catch up |
+| `lab_follow_1`, 85 s, robot standing (the guard was not found) | Back and forth beside it | 1 walk | 4 walks and one not ended; 3 stops |
+| Simulation, `follow` | 4 m at 0.12 m/s with a stop of 6 s, then back 2.8 m, then 2.8 m at 0.4 m/s | Only the fast one is a walk | Walks of 3.94 m and 2.83 m at 0.12 m/s; all 3 stops, 3–4 s after the walker stood still |
+
+A walker much slower than 0.1 m/s is not walking for the session; one at about 0.12 m/s is noticed late now and then ([above](#distance-beside-the-driving-robot-2026-11-30)). In the lab, walk at about 0.15 m/s.
 
 ## Manual test on the real robot
 
@@ -108,3 +127,4 @@ Setup: as in the [tracker's manual test](../lidar_person_tracker/README.md#manua
 8. Press Ctrl+C in the middle of a walk. Expected: "Walk ... had not ended; it is not sent".
 9. Film a few walks with a phone on a stand, and count the steps and take the time in the videos. Compare those steps per minute with the walk's.
 10. Start with `rviz:=true` and do steps 2 and 4 again. Expected: the path across the screen below the robot, the walker's points green and moving the same way as you, the position in the tracker's panel going up as you walk to the robot's left, the steps going up as you walk, and the left panel showing "Walk 1: walking", then "stopped", then "1 walk done". With a chair on the path as well: orange points. Then switch the tracker to driving mode and drive the robot beside you: the robot stays in the middle, and the tracker's panel says "following".
+11. Walks beside the driving robot: start with `follow:=true` instead, set up as for the [follower's manual test](../walker_follower/README.md#manual-test-on-the-real-robot), the laptop in your hands. Walk 2 m at about 0.15 m/s (1 m in 7 s), stand still 6 s, walk on, turn and walk back, stand still 6 s, turn and take a few steps, then Ctrl+C. Expected: "Walk 1 started" within about 2 s of walking; about 3 s after each time you stand still, "the walker stopped" and the spoken cue; at each turn "Walk ... ended: measured", with 1 stop and about 0.15 m/s; both walks on the dashboard. Standing still while the robot still drives to catch up with you can be noticed late, or not at all.

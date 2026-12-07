@@ -15,8 +15,12 @@ from it: how far they walked comes from their speed over the floor.
 - Not measured: two people were seen during the walk, or the walker was lost
   in the middle of the zone, or while the robot drove beside them.
 
+While the robot drives beside the walker, they walk at its speed or slower, so
+following_walk_speed_mps and following_stop_speed_mps take the place of
+walk_speed_mps and stop_speed_mps.
+
 Steps per minute and speed are over the time the walker moved (faster than
-stop_speed_mps), so stops, pauses and turning on the spot do not lower them.
+the stop speed), so stops, pauses and turning on the spot do not lower them.
 
 The times come from the scans, so a recording can be replayed at any speed.
 This module has no ROS imports, so it can be tested without ROS.
@@ -36,6 +40,8 @@ class SessionConfig:
     stop_s: float = 3.0
     lost_s: float = 2.0
     zone_edge_m: float = 1.8
+    following_walk_speed_mps: float = 0.1
+    following_stop_speed_mps: float = 0.08
 
     def __post_init__(self):
         for field in fields(self):
@@ -44,6 +50,15 @@ class SessionConfig:
                 raise ValueError(f'{field.name} must be a positive number, got {value}')
         if self.stop_speed_mps > self.walk_speed_mps:
             raise ValueError('stop_speed_mps must not be faster than walk_speed_mps')
+        if self.following_stop_speed_mps > self.following_walk_speed_mps:
+            raise ValueError(
+                'following_stop_speed_mps must not be faster than following_walk_speed_mps')
+
+    def speeds(self, following):
+        """Return the walk and stop speeds for a walker followed by the robot or not."""
+        if following:
+            return self.following_walk_speed_mps, self.following_stop_speed_mps
+        return self.walk_speed_mps, self.stop_speed_mps
 
 
 @dataclass(frozen=True)
@@ -183,13 +198,14 @@ class WalkSession:
         if seen.people_count != 1:
             return self._not_one_person(seen)
 
+        walk_speed_mps, stop_speed_mps = self._config.speeds(seen.following)
         if last_stamp_s is not None and math.isfinite(seen.speed_mps) \
-                and abs(seen.speed_mps) >= self._config.stop_speed_mps:
+                and abs(seen.speed_mps) >= stop_speed_mps:
             # A long gap between messages is not counted as moving.
             self._moving_s += min(seen.stamp_s - last_stamp_s, self._config.lost_s)
         now = _Mark(seen.stamp_s, self._on_the_floor(seen), self._steps, self._moving_s)
         self._last_seen = now
-        self._follow_movement(seen.speed_mps, now)
+        self._follow_movement(seen.speed_mps, walk_speed_mps, now)
 
         walk = self._walk
         if walk is None:
@@ -201,7 +217,7 @@ class WalkSession:
             return Update(started=self.walks, ended=ended)
         if walk.direction * (now.position_m - walk.furthest.position_m) > 0:
             walk.furthest = now
-        return Update(stopped=self._follow_stops(seen.speed_mps, now))
+        return Update(stopped=self._follow_stops(seen.speed_mps, stop_speed_mps, now))
 
     def _on_the_floor(self, seen):
         last = self._last_seen
@@ -236,8 +252,8 @@ class WalkSession:
             walk.measured = False
         return Update(ended=self._end(last))
 
-    def _follow_movement(self, speed_mps, now):
-        if not math.isfinite(speed_mps) or abs(speed_mps) <= self._config.walk_speed_mps:
+    def _follow_movement(self, speed_mps, walk_speed_mps, now):
+        if not math.isfinite(speed_mps) or abs(speed_mps) <= walk_speed_mps:
             self._moving = None
             return
         direction = 1 if speed_mps > 0 else -1
@@ -259,10 +275,10 @@ class WalkSession:
     def _turned(self):
         return self._moving_long_enough() and self._moving[0] == -self._walk.direction
 
-    def _follow_stops(self, speed_mps, now):
+    def _follow_stops(self, speed_mps, stop_speed_mps, now):
         """Return True when the walker has just stopped."""
         walk = self._walk
-        slow = math.isfinite(speed_mps) and abs(speed_mps) < self._config.stop_speed_mps
+        slow = math.isfinite(speed_mps) and abs(speed_mps) < stop_speed_mps
         if not slow or (walk.slow_since is not None and now.steps != walk.slow_since.steps):
             walk.slow_since = None
             walk.stopped = False

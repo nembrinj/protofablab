@@ -10,6 +10,13 @@ walk_session:
     stop_s: 3.0
     stop_cue: "Take your time, start again when ready"
 
+    # While the robot drives beside the walker (following in PersonState), they
+    # walk at its speed or slower (at most 0.21 m/s): these take the place of
+    # walk_speed_mps and stop_speed_mps. A standing walker measures within
+    # 0.03 m/s while the robot stands, up to 0.17 m/s while it still drives.
+    following_walk_speed_mps: 0.1
+    following_stop_speed_mps: 0.08
+
     # Not seen for lost_s ends the walk. Lost nearer than zone_edge_m to the
     # middle of the zone: the walker was lost, and the walk is not measured.
     lost_s: 2.0

@@ -75,6 +75,26 @@ def test_standing_steps_are_excluded_from_camera_walk_count():
     assert metrics.steps == 3  # candidates at 1, 5 and 6; stop candidates excluded
 
 
+def slow_walk(following):
+    camera = CameraHistory()
+    for index in range(61):
+        camera.add_frame(CameraFrame(index / 10, 'run1', True, 'lite', 'ankle_lift_v1'))
+        camera.add_person(Seen(index / 10, 1, 0.3, 0.12, index // 10, following))
+    for index in range(7):
+        camera.add_step(CameraStep(float(index), 'run1', index))
+    return camera.summarize(0, 6, 6)
+
+
+def test_a_slow_walker_moves_for_the_camera_only_beside_the_driving_robot():
+    followed = slow_walk(following=True)
+    assert followed.valid
+    assert followed.steps == 6
+    assert followed.coverage == pytest.approx(1)
+    parked = slow_walk(following=False)
+    assert not parked.valid
+    assert parked.coverage == pytest.approx(0)
+
+
 def test_history_is_bounded():
     camera = CameraHistory(max_records=5)
     for index in range(20):

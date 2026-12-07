@@ -65,7 +65,6 @@ Also different in the lab:
 | LiDAR sees nothing | `inf` | `NaN`; all nodes leave both out |
 | Map and spots | `maps/simulation` in the repository | Made once, from a mapping drive ([how](../drive_to_spot/README.md#make-a-map)) |
 | Safety | None needed | Manual tests of `drive_guard` first, wheels in the air; the walker carries the laptop ([ADR 8](../../../docs/decisions/0008-one-person-runs-it-alone.md)) |
-| Walks on the dashboard while following | Only from the part at 0.4 m/s: the session's walk speed (0.3 m/s) is above 0.12 m/s | None at 0.1–0.15 m/s, until the session's speeds are set from slow walks |
 
 ## What it shows, and what it does not
 

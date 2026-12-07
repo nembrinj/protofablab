@@ -43,6 +43,7 @@ class SessionNode(Node):
             raise ValueError('camera wait and timeout must be finite and positive')
         self._camera = CameraHistory(
             stop_speed_mps=config.stop_speed_mps,
+            following_stop_speed_mps=config.following_stop_speed_mps,
             max_context_gap_s=config.lost_s,
             min_coverage=self.declare_parameter('camera_min_coverage', 0.9).value)
         self._last_person_stamp = None

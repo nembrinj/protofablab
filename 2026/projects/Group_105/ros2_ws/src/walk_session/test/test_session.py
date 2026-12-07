@@ -192,11 +192,36 @@ def test_a_short_loss_does_not_end_the_walk():
 
 
 # The robot drives at most 0.22 m/s, so the walker walks slowly beside it.
-SLOW = SessionConfig(walk_speed_mps=0.1, stop_speed_mps=0.05)
+def test_a_slow_walk_is_a_walk_only_beside_the_driving_robot():
+    parked = Walker(position_m=-1.0)
+    parked.walk(0.15, 10.0)
+    parked.walk(-0.15, 3.0)
+    assert parked.walks == []
+    followed = Walker(position_m=0.3, followed=True)
+    followed.walk(0.15, 10.0)
+    followed.walk(-0.15, 3.0)
+    [walk] = followed.walks
+    assert walk.measured
+    assert walk.speed_mps == pytest.approx(0.15, abs=0.01)
+
+
+def test_a_stop_beside_the_driving_robot():
+    walker = Walker(position_m=0.3, followed=True)
+    walker.walk(0.15, 5.0)
+    stand_from = len(walker.updates)
+    for index in range(round(5.0 / PERIOD_S)):
+        walker.send(1, 0.03 if index % 2 else -0.03)  # standing: the speed shakes a little
+    walker.walk(0.15, 5.0)
+    walker.walk(-0.15, 3.0)
+    [stop] = walker.stops
+    assert (stop - stand_from) * PERIOD_S == pytest.approx(3.0, abs=0.2)
+    [walk] = walker.walks
+    assert walk.stops == 1
+    assert walk.moving_s == pytest.approx(10.0, abs=0.3)
 
 
 def test_walks_there_and_back_beside_the_driving_robot():
-    walker = Walker(position_m=0.3, config=SLOW, followed=True)
+    walker = Walker(position_m=0.3, followed=True)
     walker.walk(-0.15, 20.0)
     walker.stand(2.0)
     walker.walk(0.15, 20.0)
@@ -211,7 +236,7 @@ def test_walks_there_and_back_beside_the_driving_robot():
 
 
 def test_unseen_for_a_moment_beside_the_driving_robot():
-    walker = Walker(position_m=0.3, config=SLOW, followed=True)
+    walker = Walker(position_m=0.3, followed=True)
     walker.walk(-0.15, 10.0)
     walker.away(0.5)
     walker.walk(-0.15, 10.0)
@@ -222,7 +247,7 @@ def test_unseen_for_a_moment_beside_the_driving_robot():
 
 
 def test_speed_not_known_yet_beside_the_driving_robot():
-    walker = Walker(position_m=0.3, config=SLOW, followed=True)
+    walker = Walker(position_m=0.3, followed=True)
     for _ in range(3):
         walker.send(1, math.nan)
     walker.walk(-0.15, 10.0)
@@ -233,7 +258,7 @@ def test_speed_not_known_yet_beside_the_driving_robot():
 
 def test_a_followed_walker_who_is_lost_is_not_measured():
     # However far they are from the robot: it has no zone to leave while it drives.
-    walker = Walker(position_m=2.2, config=SLOW, followed=True)
+    walker = Walker(position_m=2.2, followed=True)
     walker.walk(-0.15, 10.0)
     walker.away(1.0)
     walker.followed = False  # the tracker gave up
@@ -244,17 +269,17 @@ def test_a_followed_walker_who_is_lost_is_not_measured():
 
 
 def test_found_again_from_the_parked_robot_is_not_measured():
-    walker = Walker(position_m=0.3, config=SLOW, followed=True)
+    walker = Walker(position_m=0.3, followed=True)
     walker.walk(-0.15, 10.0)
     walker.followed = False
     walker.walk(-0.15, 10.0)
-    walker.walk(0.15, 3.0)
+    walker.walk(0.4, 3.0)  # from the parked robot, the parked speeds count
     [walk] = walker.walks
     assert not walk.measured
 
 
 def test_losing_one_walk_does_not_mark_the_next():
-    walker = Walker(position_m=0.3, config=SLOW, followed=True)
+    walker = Walker(position_m=0.3, followed=True)
     walker.walk(-0.15, 10.0)
     walker.followed = False
     walker.away(4.0)
@@ -301,6 +326,7 @@ def test_forget_walk_drops_the_walk_in_progress():
     {'lost_s': math.nan},
     {'walk_speed_mps': -0.3},
     {'stop_speed_mps': 0.5, 'walk_speed_mps': 0.3},
+    {'following_stop_speed_mps': 0.2, 'following_walk_speed_mps': 0.1},
 ])
 def test_bad_settings_are_rejected(settings):
     with pytest.raises(ValueError):
