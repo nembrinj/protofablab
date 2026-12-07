@@ -21,15 +21,18 @@ The walker should be 0.3 m behind the robot, in the direction they walk. The fir
 
 | What the walker does (default settings) | What the robot does |
 | --- | --- |
-| Stands, found by the tracker, has not walked yet | Stands still |
-| Walks faster than 0.1 m/s | Drives along, until it is 0.3 m ahead of them, then at their speed |
+| Found by the tracker, walks up to the robot, or stands more than 0.6 m from its middle along the path | Stands still |
+| Has stood still beside it, within 0.6 m of its middle along the path, for 2 s | Stands still, ready |
+| Then walks faster than 0.1 m/s | Drives along, until it is 0.3 m ahead of them, then at their speed |
 | Stops | Slows down and stops 0.3 m ahead of them |
 | Turns round at the end of the path | Drives back past them, beside the path, to be 0.3 m ahead on the walk back |
 | Walks faster than 0.2 m/s | Drives at 0.2 m/s and falls behind |
 | Not seen for less than 0.5 s | Keeps its speed |
 | Not seen for 0.5 s | Stops |
-| Lost by the tracker, or the tracker is not following anybody | Stops at once |
+| Lost by the tracker, or the tracker is not following anybody | Stops at once; once found again, waits for them to stand beside it |
 | No message from the tracker for 0.5 s | Stops |
+
+Standing beside the robot first means it does not drive towards a walker who comes up to it along the path, and starts from where the walker wants to start. Until 2026-12-07 it started on the first walk, the walk up to it included: in both lab runs (2026-12-02) it drove towards the walker while they were still on their way. Replayed through this version, it stood still while they came in, and was ready once they had stood beside it. In the four [simulation](../walk_simulation/README.md) scenarios it was ready 2.5 s after the tracker found the walker, and each run went as before. The walker gives the start by standing, so no command from the laptop is needed ([ADR 8](../../../docs/decisions/0008-one-person-runs-it-alone.md)).
 
 The speed changes by at most 0.4 m/s per second; a stop is immediate. The follower needs the tracker in driving mode: it drives only while `PersonState.following` is true, and the tracker can only find the walker while the robot stands where it learned the empty room ([ADR 5](../../../docs/decisions/0005-follow-the-walker-with-the-odometry.md)). Once the walker is lost, park the robot, keep the path clear and call `relearn_background`.
 
@@ -62,7 +65,7 @@ ros2 daemon stop    # once: the daemon keeps what it found before
 
 Without the profile only the first four ROS programs on the robot are found: the guard was not, and the robot did not move while the follower sent commands.
 
-The log says what it does: `Waiting for the walker to walk`, `Driving beside the walker`, `Stopped: walker not seen`, `Stopped: the tracker does not follow the walker`, `Stopped: no walker state for ... s`.
+The log says what it does: `Waiting for the walker to stand beside the robot`, `Ready: walk when you like`, `Driving beside the walker`, `Stopped: walker not seen`, `Stopped: the tracker does not follow the walker`, `Stopped: no walker state for ... s`.
 
 To see it drive, without a robot, run it in the simulation: [`walk_simulation`](../walk_simulation/README.md). To see what it would send on a recording, replay a driving recording in a second terminal, on another `ROS_DOMAIN_ID` than the robot's: `ros2 bag play lab_driving_1 --topics /scan /odom`, and `ros2 topic echo /drive_guard/cmd_vel`.
 
@@ -91,7 +94,7 @@ Path on the robot's right, recording `lab_follow_2` (110 s), the walker walking 
 
 | What happened | Result |
 | --- | --- |
-| Start | `Empty room learned`; the walker found 2.1 m away, `Driving beside the walker` 0.4 s later |
+| Start | `Empty room learned`; the walker found 2.1 m away, `Driving beside the walker` 0.4 s later, while they walked up to the robot. Since 2026-12-07 it waits until they have stood beside it |
 | Walker faster than the robot | The robot at its 0.2 m/s, up to 1.1 m behind; it caught up when the walker stopped |
 | Walker turns round | The robot drives backward with them within about 1 s |
 | Walker stands | The robot stops 0.28–0.31 m ahead of them; commands within ±0.02 m/s once it stands, up to 0.09 m/s while it settles |
@@ -106,7 +109,7 @@ Not yet run: steps 6 (walker out of view), 8 (Ctrl+C while driving) and 9 (Wi-Fi
 Setup: the path on the robot's left, 1–2 m from it, straight and clear for at least 4 m in front of and behind the robot; the robot parallel to it. `turtlebot3_bringup` and `drive_guard` running on the robot, the launch command above on the laptop. Written for one person alone, the walker ([ADR 8](../../../docs/decisions/0008-one-person-runs-it-alone.md)): carry the laptop, with the launch terminal in front. To stop the robot: stop walking, press Ctrl+C, or lift it. Walk slowly, at about 0.1–0.15 m/s.
 
 1. Start with the path clear. Expected: `Empty room learned`; the follower says `The tracker does not follow the walker`; the robot stands.
-2. Stand on the path beside the robot. Expected: `Following the walker` (tracker), `Waiting for the walker to walk`; the robot stands.
+2. Walk up to the robot along the path, from about 2 m, and stand beside it, within 0.5 m of its middle. Expected: `Following the walker` (tracker), `Waiting for the walker to stand beside the robot`; the robot stands while you walk up; 2 s after you stand, `Ready: walk when you like`.
 3. Walk slowly along the path, towards the robot's front. Expected: within about a second `Driving beside the walker`; the robot gets about 0.3 m ahead of you and then stays there, at your speed.
 4. Stop. Expected: the robot slows down and stops, about 0.3 m ahead of you.
 5. Turn round and walk back. Expected: the robot drives backward, passes you beside the path, and is ahead of you again after a few seconds.

@@ -9,18 +9,24 @@ They show that the logic works, not how well it drives the real robot.
 import math
 
 import pytest
-from walker_follower.follower import (BESIDE, FollowerConfig, NOT_FOLLOWING, Seen, UNSEEN,
-                                      WAITING, WalkerFollower)
+from walker_follower.follower import (BESIDE, FollowerConfig, NOT_FOLLOWING, READY, Seen,
+                                      UNSEEN, WAITING, WalkerFollower)
 
 PERIOD_S = 0.11  # one tracker message per scan, about 9 per second
 LEFT = math.pi / 2  # the path on the robot's left: driving forward goes to negative positions
 LEAD_M = FollowerConfig().lead_m
+READY_AFTER_S = FollowerConfig().ready_after_s
 
 
 class Path:
-    """The robot and the walker along the path, over the floor, and the follower between them."""
+    """
+    The robot and the walker along the path, over the floor, and the follower between them.
 
-    def __init__(self, walker_m=0.0, facing_angle_rad=LEFT, config=None):
+    By default the walker first stands beside the robot, so that it follows
+    when they walk.
+    """
+
+    def __init__(self, walker_m=0.0, facing_angle_rad=LEFT, config=None, stand_first=True):
         config = config or FollowerConfig(facing_angle_rad=facing_angle_rad)
         self.follower = WalkerFollower(config)
         self.forward_along = -math.sin(config.facing_angle_rad)
@@ -28,6 +34,8 @@ class Path:
         self.robot_m = 0.0
         self.walker_m = walker_m
         self.drives = []
+        if stand_first:
+            self.walk(0.0, READY_AFTER_S + 0.5)
 
     def walk(self, speed_mps, duration_s, seen=True, following=True):
         for _ in range(round(duration_s / PERIOD_S)):
@@ -52,7 +60,38 @@ class Path:
 def test_stands_still_until_the_walker_walks():
     path = Path()
     path.walk(0.0, 3.0)
+    assert all(drive.speed_mps == 0 for drive in path.drives)
+    assert path.last.state == READY
+
+
+def test_waits_while_the_walker_walks_up_to_it_and_follows_once_they_stood_beside_it():
+    path = Path(walker_m=2.0, stand_first=False)
+    path.walk(-0.6, 3.0)  # walks up to the robot's middle
     assert all(drive.speed_mps == 0 and drive.state == WAITING for drive in path.drives)
+    path.walk(0.0, READY_AFTER_S - 0.5)
+    assert path.last.state == WAITING
+    path.walk(0.0, 1.0)
+    assert path.last.state == READY
+    path.walk(-0.15, 1.0)
+    assert path.last.state == BESIDE and path.last.speed_mps > 0
+
+
+@pytest.mark.parametrize('walker_m, ready', [(-0.5, True), (0.0, True), (0.5, True),
+                                             (-0.8, False), (0.8, False)])
+def test_gets_ready_only_for_a_walker_standing_beside_its_middle(walker_m, ready):
+    path = Path(walker_m=walker_m, stand_first=False)
+    path.walk(0.0, READY_AFTER_S + 0.5)
+    assert path.last.state == (READY if ready else WAITING)
+
+
+def test_a_walker_not_seen_for_a_moment_has_to_stand_beside_it_again_in_full():
+    path = Path(stand_first=False)
+    path.walk(0.0, READY_AFTER_S - 0.5)
+    path.walk(0.0, 0.33, seen=False)
+    path.walk(0.0, READY_AFTER_S - 0.5)
+    assert path.last.state == WAITING
+    path.walk(0.0, 1.0)
+    assert path.last.state == READY
 
 
 def test_keeps_beside_the_walker_a_little_ahead():
@@ -145,7 +184,8 @@ def test_a_long_gap_between_messages_does_not_allow_a_jump_in_speed():
 def test_a_slow_shift_of_a_standing_walker_does_not_start_the_robot():
     path = Path()
     path.walk(-0.09, 3.0)
-    assert all(drive.speed_mps == 0 and drive.state == WAITING for drive in path.drives)
+    assert all(drive.speed_mps == 0 for drive in path.drives)
+    assert path.last.state == READY
 
 
 def test_stops_at_once_when_the_walker_is_lost():
@@ -156,13 +196,13 @@ def test_stops_at_once_when_the_walker_is_lost():
     assert path.last.state == NOT_FOLLOWING
 
 
-def test_waits_again_for_the_walker_after_losing_them():
+def test_waits_again_for_the_walker_to_stand_beside_it_after_losing_them():
     path = Path()
     path.walk(-0.15, 10.0)
     path.walk(0.0, 0.11, following=False)
-    path.walk(0.0, 2.0)
+    path.walk(-0.15, 3.0)  # found again while walking
     assert path.last.state == WAITING
-    assert path.last.speed_mps == 0
+    assert all(drive.speed_mps == 0 for drive in path.drives[-27:])
 
 
 def test_does_not_drive_without_the_walker_speed():
@@ -195,6 +235,8 @@ def test_stop_stands_still():
     {'lead_m': 0.0},
     {'max_speed_mps': -0.1},
     {'unseen_stop_s': math.inf},
+    {'start_zone_m': 0.0},
+    {'ready_after_s': math.nan},
 ])
 def test_wrong_settings_are_refused(settings):
     with pytest.raises(ValueError):

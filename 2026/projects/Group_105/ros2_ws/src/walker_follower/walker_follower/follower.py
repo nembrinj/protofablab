@@ -14,7 +14,10 @@ drives back past them, to be ahead of them again on the walk back.
 
 The robot stands still:
 
-- until the walker first walks, faster than walking_speed_mps;
+- until the walker has stood still beside it, no further than start_zone_m
+  along the path, for ready_after_s, and then walks, faster than
+  walking_speed_mps; walking to that place does not start it. The same
+  again after the walker was lost;
 - when the tracker does not follow the walker, or no longer does (lost);
 - when the walker has not been seen for unseen_stop_s; for a shorter gap
   it keeps its speed.
@@ -35,7 +38,8 @@ MAX_STEP_S = 0.25  # a longer gap between two messages counts as this long
 
 NOT_FOLLOWING = 'not following'
 UNSEEN = 'walker not seen'
-WAITING = 'waiting'
+WAITING = 'waiting'  # for the walker to stand beside the robot
+READY = 'ready'  # the walker stood beside it: it follows when they walk
 BESIDE = 'beside'
 
 
@@ -52,10 +56,12 @@ class FollowerConfig:
     max_accel_mps2: float = 0.4
     walking_speed_mps: float = 0.1
     unseen_stop_s: float = 0.5
+    start_zone_m: float = 0.6
+    ready_after_s: float = 2.0
 
     def __post_init__(self):
         for name in ['lead_m', 'gap_gain_per_s', 'max_speed_mps', 'max_accel_mps2',
-                     'walking_speed_mps', 'unseen_stop_s']:
+                     'walking_speed_mps', 'unseen_stop_s', 'start_zone_m', 'ready_after_s']:
             value = getattr(self, name)
             if not math.isfinite(value) or value <= 0:
                 raise ValueError(f'{name} must be a positive number, got {value}')
@@ -82,7 +88,7 @@ class Drive:
     """The robot's forward speed, and why."""
 
     speed_mps: float  # forward, positive ahead of the robot
-    state: str  # one of NOT_FOLLOWING, UNSEEN, WAITING, BESIDE
+    state: str  # one of NOT_FOLLOWING, UNSEEN, WAITING, READY, BESIDE
 
 
 def clamp(value, low, high):
@@ -100,6 +106,8 @@ class WalkerFollower:
 
     def _reset(self):
         self._direction = 0  # the way the walker walks along the path, +1 or -1; 0 before
+        self._ready = False  # the walker has stood beside the robot
+        self._still_since_s = None  # since when they stand beside it
         self._speed_mps = 0.0
         self._stamp_s = None
         self._seen_s = None
@@ -118,18 +126,23 @@ class WalkerFollower:
             return Drive(0.0, NOT_FOLLOWING)
         step_s = self._step_s(seen.stamp_s)
         if seen.people_count != 1 or not math.isfinite(seen.position_m):
+            self._still_since_s = None  # standing beside it is seen without a break
             if self._seen_s is None or seen.stamp_s - self._seen_s > config.unseen_stop_s:
                 self._speed_mps = 0.0
                 return Drive(0.0, UNSEEN)
-            return Drive(self._speed_mps, BESIDE if self._direction else WAITING)
+            return Drive(self._speed_mps, self._state())
 
         self._seen_s = seen.stamp_s
         # Right after the walker is found, their speed is not known yet.
         walker_mps = seen.speed_mps if math.isfinite(seen.speed_mps) else 0.0
-        if abs(walker_mps) > config.walking_speed_mps:
+        walking = abs(walker_mps) > config.walking_speed_mps
+        if not self._direction and not self._ready:
+            self._ready = self._stood_beside(seen, walking)
+            return Drive(0.0, self._state())
+        if walking:
             self._direction = 1 if walker_mps > 0 else -1
         if not self._direction:
-            return Drive(0.0, WAITING)
+            return Drive(0.0, READY)
         wanted_m = -self._direction * config.lead_m  # where the walker should be, from the robot
         along_mps = walker_mps + config.gap_gain_per_s * (seen.position_m - wanted_m)
         wanted_mps = clamp(along_mps / self._forward_along,
@@ -137,6 +150,23 @@ class WalkerFollower:
         change = config.max_accel_mps2 * step_s
         self._speed_mps = clamp(wanted_mps, self._speed_mps - change, self._speed_mps + change)
         return Drive(self._speed_mps, BESIDE)
+
+    def _state(self):
+        """Return the state while the robot keeps what it does."""
+        if self._direction:
+            return BESIDE
+        return READY if self._ready else WAITING
+
+    def _stood_beside(self, seen, walking):
+        """Return True once the walker has stood still beside the robot for long enough."""
+        config = self._config
+        still = math.isfinite(seen.speed_mps) and not walking
+        if not still or abs(seen.position_m) > config.start_zone_m:
+            self._still_since_s = None
+            return False
+        if self._still_since_s is None:
+            self._still_since_s = seen.stamp_s
+        return seen.stamp_s - self._still_since_s >= config.ready_after_s
 
     def _step_s(self, stamp_s):
         """Return the time since the last message, and remember this one's."""

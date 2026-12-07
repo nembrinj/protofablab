@@ -15,5 +15,10 @@ walker_follower:
     max_accel_mps2: 0.4
 
     walking_speed_mps: 0.1      # faster than this, the walker walks, and the robot starts
+    # ...but only once the walker has stood still beside the robot, no further
+    # than start_zone_m along the path, for ready_after_s: walking to that
+    # place does not start it.
+    start_zone_m: 0.6
+    ready_after_s: 2.0
     unseen_stop_s: 0.5          # walker not seen for this long: stop
     state_timeout_s: 0.5        # no message from the tracker for this long: stop

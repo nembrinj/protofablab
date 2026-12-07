@@ -17,8 +17,8 @@ import rclpy
 from rclpy.clock import Clock, ClockType
 from rclpy.node import Node
 from rclpy.signals import SignalHandlerOptions
-from walker_follower.follower import (BESIDE, FollowerConfig, NOT_FOLLOWING, Seen, UNSEEN,
-                                      WAITING, WalkerFollower)
+from walker_follower.follower import (BESIDE, FollowerConfig, NOT_FOLLOWING, READY, Seen,
+                                      UNSEEN, WAITING, WalkerFollower)
 
 CHECK_PERIOD_S = 0.1
 STOP_SIGNALS = (signal.SIGINT, signal.SIGTERM, signal.SIGHUP)
@@ -26,7 +26,8 @@ STOP_SIGNALS = (signal.SIGINT, signal.SIGTERM, signal.SIGHUP)
 STATE_LOGS = {
     NOT_FOLLOWING: 'the tracker does not follow the walker',
     UNSEEN: 'walker not seen',
-    WAITING: 'waiting for the walker to walk',
+    WAITING: 'waiting for the walker to stand beside the robot',
+    READY: 'ready: walk when you like',
     BESIDE: 'driving beside the walker',
 }
 
