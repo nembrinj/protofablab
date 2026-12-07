@@ -1,5 +1,5 @@
 Sample structure and considrations for your report.
-You report must be uploaded on Github at latest the 18th of January 2026
+You report must be uploaded on Github at latest the 18th of January 2026 (23:59)
 
 - Report
     - Format 
