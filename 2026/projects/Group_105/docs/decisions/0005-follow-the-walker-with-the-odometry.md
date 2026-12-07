@@ -29,7 +29,7 @@ In both modes, the empty room is only used while the odometry shows the robot wi
 - Following uses the odometry only from one scan to the next, so slow drift does not matter. A wheel that slips makes the walker jump; if the jump is bigger than 0.6 m, the walker is lost. When no odometry arrives for 1 s, for example while the Wi-Fi stalls, the walker is lost too.
 - When the walker is lost while the robot drives, the tracker does not guess. The follower must stop.
 - The LiDAR sits a few centimetres from the robot's centre; this is ignored.
-- The heading in the odometry can drift a little while the robot stands still, so the turn limit is wider than the distance limit. A robot turned by less than that, for example by a bump, is not noticed. How much the heading drifts is checked on the real robot.
+- The heading in the odometry can drift a little while the robot stands still, so the turn limit is wider than the distance limit. A robot turned by less than that, for example by a bump, is not noticed. In the first following run on the real robot (2026-12-02), the odometry's heading matched the scans of the room within 4° over 108 s, while the robot itself turned by 44°. Since then the follower turns the robot back to the path's direction fixed here ([ADR 9](0009-the-follower-holds-the-heading.md)).
 - In that recording, the odometry takes the robot's own movement out: the corner kept a speed over the floor of 0.00 ± 0.05 m/s while the robot drove towards it, and the walker beside the robot 0.15 m/s, the robot's speed. More drives recorded beside a walker, with `/scan` and `/odom`, set the radius and the time.
 - Choosing the mode by hand keeps the behaviour easy to predict while it is tested.
 

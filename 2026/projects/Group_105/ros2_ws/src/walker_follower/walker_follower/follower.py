@@ -26,6 +26,14 @@ The speed changes by at most max_accel_mps2 and stays within
 max_speed_mps; a stop is immediate. The times come from the scans, so a
 recording can be replayed.
 
+While it follows, it also holds its heading (ADR 9): the direction it
+faced in the odometry while it stood where it found the walker, which is
+the path's direction for the tracker (ADR 5). It turns back towards it at
+heading_gain_per_s times the difference, at most max_turn_rps, once it is
+turned by more than heading_tolerance_rad; within that, it sends no turn, so
+that drive_guard sees a plain stop. Without a heading from the odometry, or
+with hold_heading off, it does not turn.
+
 This module has no ROS imports, so it can be tested without ROS.
 """
 
@@ -58,10 +66,15 @@ class FollowerConfig:
     unseen_stop_s: float = 0.5
     start_zone_m: float = 0.6
     ready_after_s: float = 2.0
+    hold_heading: bool = True
+    heading_gain_per_s: float = 1.0
+    max_turn_rps: float = 0.1
+    heading_tolerance_rad: float = 0.017  # 1 degree
 
     def __post_init__(self):
         for name in ['lead_m', 'gap_gain_per_s', 'max_speed_mps', 'max_accel_mps2',
-                     'walking_speed_mps', 'unseen_stop_s', 'start_zone_m', 'ready_after_s']:
+                     'walking_speed_mps', 'unseen_stop_s', 'start_zone_m', 'ready_after_s',
+                     'heading_gain_per_s', 'max_turn_rps', 'heading_tolerance_rad']:
             value = getattr(self, name)
             if not math.isfinite(value) or value <= 0:
                 raise ValueError(f'{name} must be a positive number, got {value}')
@@ -81,14 +94,17 @@ class Seen:
     people_count: int
     position_m: float  # along the path, from the robot
     speed_mps: float  # along the path, over the floor
+    # The robot's heading in the odometry, counter-clockwise; nan when not known.
+    heading_rad: float = math.nan
 
 
 @dataclass(frozen=True)
 class Drive:
-    """The robot's forward speed, and why."""
+    """The robot's forward speed and turn, and why."""
 
     speed_mps: float  # forward, positive ahead of the robot
     state: str  # one of NOT_FOLLOWING, UNSEEN, WAITING, READY, BESIDE
+    turn_rps: float = 0.0  # counter-clockwise
 
 
 def clamp(value, low, high):
@@ -108,6 +124,7 @@ class WalkerFollower:
         self._direction = 0  # the way the walker walks along the path, +1 or -1; 0 before
         self._ready = False  # the walker has stood beside the robot
         self._still_since_s = None  # since when they stand beside it
+        self._heading_rad = None  # the heading to hold, taken before the robot drives
         self._speed_mps = 0.0
         self._stamp_s = None
         self._seen_s = None
@@ -125,12 +142,15 @@ class WalkerFollower:
         if not seen.following:
             return Drive(0.0, NOT_FOLLOWING)
         step_s = self._step_s(seen.stamp_s)
+        if not self._direction and math.isfinite(seen.heading_rad):
+            # Not driven yet: the robot stands where the tracker fixed the path.
+            self._heading_rad = seen.heading_rad
         if seen.people_count != 1 or not math.isfinite(seen.position_m):
             self._still_since_s = None  # standing beside it is seen without a break
             if self._seen_s is None or seen.stamp_s - self._seen_s > config.unseen_stop_s:
                 self._speed_mps = 0.0
                 return Drive(0.0, UNSEEN)
-            return Drive(self._speed_mps, self._state())
+            return Drive(self._speed_mps, self._state(), self._turn(seen))
 
         self._seen_s = seen.stamp_s
         # Right after the walker is found, their speed is not known yet.
@@ -149,7 +169,19 @@ class WalkerFollower:
                            -config.max_speed_mps, config.max_speed_mps)
         change = config.max_accel_mps2 * step_s
         self._speed_mps = clamp(wanted_mps, self._speed_mps - change, self._speed_mps + change)
-        return Drive(self._speed_mps, BESIDE)
+        return Drive(self._speed_mps, BESIDE, self._turn(seen))
+
+    def _turn(self, seen):
+        """Return the turn back to the heading to hold, while the robot follows."""
+        config = self._config
+        if not (config.hold_heading and self._direction and self._heading_rad is not None
+                and math.isfinite(seen.heading_rad)):
+            return 0.0
+        off_rad = math.remainder(seen.heading_rad - self._heading_rad, math.tau)
+        if abs(off_rad) <= config.heading_tolerance_rad:
+            return 0.0
+        return clamp(-config.heading_gain_per_s * off_rad, -config.max_turn_rps,
+                     config.max_turn_rps)
 
     def _state(self):
         """Return the state while the robot keeps what it does."""

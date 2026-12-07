@@ -7,7 +7,7 @@
 
 The robot should come to its spot beside the walking path by itself, and drive away again after the session. It is also what still uses the wheels if driving beside the walker does not work. The course introduces SLAM (Cartographer) and Nav2 for this.
 
-The spot has to be reached well: the follower does not steer ([ADR 1](0001-robot-drives-beside-the-walker.md)), so a robot that stands 10 degrees off the path's direction drives 0.7 m to the side over 4 m.
+The spot has to be reached well: the follower keeps the heading the robot starts with ([ADR 1](0001-robot-drives-beside-the-walker.md), [ADR 9](0009-the-follower-holds-the-heading.md)), so a robot that stands 10 degrees off the path's direction drives 0.7 m to the side over 4 m.
 
 ## Decision
 

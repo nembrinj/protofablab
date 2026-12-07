@@ -73,7 +73,7 @@ The robot model drives as it is told, so the simulation finds wrong logic and wr
 
 | Not simulated | Consequence |
 | --- | --- |
-| Wheel slip, and drift of the heading in the odometry | The robot keeps its line here; on the real floor it has to be checked |
+| Wheel slip, and the robot turning by itself (about 4° per metre on the real robot) | The robot keeps its line here, so the follower's heading hold has nothing to correct; a short turn sent straight to `/cmd_vel` stands in for it ([`walker_follower`](../walker_follower/README.md#holding-the-heading)) |
 | The camera | `gait_monitor` and the clips cannot be tried here; run the session without `with_camera:=true` |
 | Wi-Fi stalls | Stop the laptop's side to see the guard act |
 | Clothes, shoes and wide trousers in the scan | The step count and the tracker's points are cleaner here |

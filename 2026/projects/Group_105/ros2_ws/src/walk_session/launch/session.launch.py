@@ -64,6 +64,10 @@ def generate_launch_description():
             'follow', default_value='false',
             description='drive the robot beside the walker; needs drive_guard on the robot '
                         'and the path at its side (facing_angle_rad 1.5708 or -1.5708)'),
+        DeclareLaunchArgument(
+            'hold_heading', default_value='true',
+            description="with follow:=true, turn the robot back to the path's direction "
+                        'while it follows'),
         IncludeLaunchDescription(
             # Looked up only with the camera, so that the LiDAR runs without it.
             PythonLaunchDescriptionSource(PathJoinSubstitution(
@@ -93,7 +97,11 @@ def generate_launch_description():
             package='walker_follower',
             executable='follower_node',
             name='walker_follower',
-            parameters=[follower_params, sim_time, {'facing_angle_rad': facing_angle_rad}],
+            parameters=[follower_params, sim_time, {
+                'facing_angle_rad': facing_angle_rad,
+                'hold_heading': ParameterValue(
+                    LaunchConfiguration('hold_heading'), value_type=bool),
+            }],
             output='screen',
             condition=IfCondition(follow),
         ),

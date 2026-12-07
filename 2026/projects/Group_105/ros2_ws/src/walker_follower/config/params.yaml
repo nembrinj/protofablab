@@ -20,5 +20,14 @@ walker_follower:
     # place does not start it.
     start_zone_m: 0.6
     ready_after_s: 2.0
+    # While it follows, the robot turns back to the heading it had when it found
+    # the walker, the path's direction (from /odom): heading_gain_per_s times the
+    # difference, at most max_turn_rps, once it is turned by more than
+    # heading_tolerance_rad. hold_heading:=false in the session's launch command
+    # switches it off.
+    hold_heading: true
+    heading_gain_per_s: 1.0
+    max_turn_rps: 0.1           # 6 degrees per second; on 2026-12-02 it drifted under 1
+    heading_tolerance_rad: 0.017  # 1 degree; within it no turn, so the guard sees a plain stop
     unseen_stop_s: 0.5          # walker not seen for this long: stop
     state_timeout_s: 0.5        # no message from the tracker for this long: stop

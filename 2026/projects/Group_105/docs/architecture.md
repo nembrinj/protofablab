@@ -62,7 +62,7 @@ The robot gives two outputs:
 | Session manager | `walk_session` (ours, built; with the camera, checked in ROS with test frames, not yet on the robot) | LiDAR defines walks and stops; camera events are compared over the same moving interval, with coverage and optional pause on camera loss. Flagged moments remain planned |
 | Cue speaker | `walk_session` (ours, built, stand-in) | Speaks the cues on the laptop until `audio_cues` speaks them on the robot |
 | Clip recorder | `clip_recorder` (ours, planned) | Records the camera stream during the session and cuts a clip for each flagged moment |
-| Walker follower | `walker_follower` (ours, built, stage 2) | Drives beside the walker, a little ahead: starts when they walk off from beside it, matches their speed, keeps the gap, stops when the walker is lost. Drives straight only; the side distance is not kept yet. First run on the robot on 2026-12-02: stopped 0.3 m ahead of a standing walker, never lost them; its heading turned 40° |
+| Walker follower | `walker_follower` (ours, built, stage 2) | Drives beside the walker, a little ahead: starts when they walk off from beside it, matches their speed, keeps the gap, stops when the walker is lost. Holds its heading along the path with the odometry ([ADR 9](decisions/0009-the-follower-holds-the-heading.md)); the side distance is not kept yet. First run on the robot on 2026-12-02, before the heading was held: stopped 0.3 m ahead of a standing walker, never lost them; its heading turned 40° |
 | Navigation | `drive_to_spot` (ours, built; tested in simulation) | Map of the room with Cartographer, driving to a named spot with Nav2; does not start a drive while another node can drive the robot ([ADR 7](decisions/0007-drive-to-the-spot-with-nav2.md)) |
 | MQTT bridge | `session_reporter` (ours, built for walks) | Walk, moment and session summaries as JSON on MQTT |
 | Dashboard stack | Docker Compose in [`dashboard/`](../dashboard/) (built; clip web server planned) | Mosquitto, Telegraf, InfluxDB, Grafana, and a web server for the clips ([ADR 3](decisions/0003-mqtt-and-grafana-dashboard.md)) |
@@ -80,7 +80,7 @@ Built: `/scan`, `/odom`, `/person/state`, the relearn service, `/session/walk_su
 | Topic / action | Type | From → to | Content |
 | --- | --- | --- | --- |
 | `/scan` | `sensor_msgs/LaserScan` | `turtlebot3_bringup` → `lidar_person_tracker`, Nav2 | LiDAR distances |
-| `/odom` | `nav_msgs/Odometry` | `turtlebot3_bringup` → `lidar_person_tracker`, Nav2 | Where the robot is, from its wheel turns |
+| `/odom` | `nav_msgs/Odometry` | `turtlebot3_bringup` → `lidar_person_tracker`, `walker_follower`, Nav2 | Where the robot is, from its wheel turns |
 | `/person/state` | `gait_interfaces/PersonState` | `lidar_person_tracker` → `walk_session`, `walker_follower` | Person detected, number of people, position along the path from the robot, walking speed over the floor, steps, and whether the walker is followed with the odometry (driving mode) |
 | `/lidar_person_tracker/relearn_background` | `std_srvs/srv/Trigger` | by hand (from `walk_session` later) → `lidar_person_tracker` | Learn the empty room again; called after the robot has parked |
 | `/camera/image_raw/compressed` | `sensor_msgs/CompressedImage` | `usb_cam` → `gait_monitor`, `clip_recorder` | MJPEG frames, camera timestamps |

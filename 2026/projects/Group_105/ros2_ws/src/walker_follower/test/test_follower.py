@@ -1,9 +1,11 @@
 """
 Checks of the follower on made-up tracker messages.
 
-A simple model of the robot and the walker on the path: the robot drives at
-the speed it is asked for, at once, and the tracker sees the walker exactly.
-They show that the logic works, not how well it drives the real robot.
+A simple model of the robot and the walker on the path: the robot drives and
+turns at the speeds it is asked for, at once, the tracker sees the walker
+exactly, and the odometry the robot's heading. The robot can be made to turn
+by itself while it drives, as the real one did. They show that the logic
+works, not how well it drives the real robot.
 """
 
 import math
@@ -26,13 +28,19 @@ class Path:
     when they walk.
     """
 
-    def __init__(self, walker_m=0.0, facing_angle_rad=LEFT, config=None, stand_first=True):
+    def __init__(self, walker_m=0.0, facing_angle_rad=LEFT, config=None, stand_first=True,
+                 heading_rad=0.0, drift_deg_per_m=0.0):
         config = config or FollowerConfig(facing_angle_rad=facing_angle_rad)
         self.follower = WalkerFollower(config)
         self.forward_along = -math.sin(config.facing_angle_rad)
         self.time_s = 0.0
         self.robot_m = 0.0
         self.walker_m = walker_m
+        self.path_heading_rad = heading_rad  # the robot starts parallel to the path
+        self.heading_rad = heading_rad  # from the odometry
+        self.heading_known = True
+        self.drift_rad_per_m = math.radians(drift_deg_per_m)  # clockwise, while it drives
+        self.side_m = 0.0  # how far the robot has moved off its line, sideways
         self.drives = []
         if stand_first:
             self.walk(0.0, READY_AFTER_S + 0.5)
@@ -42,10 +50,20 @@ class Path:
             self.time_s += PERIOD_S
             self.walker_m += speed_mps * PERIOD_S
             position = self.walker_m - self.robot_m if seen else math.nan
-            drive = self.follower.update(Seen(self.time_s, following, 1 if seen else 0,
-                                              position, speed_mps if seen else math.nan))
-            self.robot_m += drive.speed_mps * self.forward_along * PERIOD_S
+            drive = self.follower.update(Seen(
+                self.time_s, following, 1 if seen else 0, position,
+                speed_mps if seen else math.nan,
+                self.heading_rad if self.heading_known else math.nan))
+            driven_m = drive.speed_mps * PERIOD_S
+            self.robot_m += driven_m * self.forward_along * math.cos(self.off_rad)
+            self.side_m += driven_m * math.sin(self.off_rad)
+            self.heading_rad += drive.turn_rps * PERIOD_S - self.drift_rad_per_m * abs(driven_m)
             self.drives.append(drive)
+
+    @property
+    def off_rad(self):
+        """How far the robot is turned from the path's direction."""
+        return math.remainder(self.heading_rad - self.path_heading_rad, math.tau)
 
     @property
     def gap_m(self):
@@ -227,6 +245,69 @@ def test_stop_stands_still():
     assert path.last.speed_mps == 0
 
 
+@pytest.mark.parametrize('heading_rad', [0.0, 2.0, math.pi - 0.02])  # also across +-pi
+def test_holds_its_heading_against_a_drift(heading_rad):
+    path = Path(heading_rad=heading_rad, drift_deg_per_m=4.0)  # as on 2026-12-02
+    path.walk(-0.15, 30.0)
+    # It stays turned by about its tolerance of 1 degree: 8 cm off its line after 4.5 m.
+    assert abs(math.degrees(path.off_rad)) < 1.5
+    assert abs(path.side_m) < 0.1
+    assert path.gap_m == pytest.approx(LEAD_M, abs=0.05)
+
+
+def test_without_holding_the_heading_it_turns_with_the_drift():
+    path = Path(config=FollowerConfig(facing_angle_rad=LEFT, hold_heading=False),
+                drift_deg_per_m=4.0)
+    path.walk(-0.15, 30.0)
+    assert all(drive.turn_rps == 0 for drive in path.drives)
+    assert math.degrees(path.off_rad) < -15
+    assert abs(path.side_m) > 0.5
+
+
+def test_turns_back_slowly_after_a_knock():
+    path = Path()
+    path.walk(-0.15, 5.0)
+    path.heading_rad -= math.radians(20)
+    path.walk(-0.15, 0.11)
+    assert path.last.turn_rps == pytest.approx(0.1)  # its limit, counter-clockwise
+    path.walk(-0.15, 10.0)
+    assert max(abs(drive.turn_rps) for drive in path.drives) == pytest.approx(0.1)
+    assert abs(math.degrees(path.off_rad)) <= 1
+
+
+def test_sends_no_turn_within_a_degree():
+    path = Path()
+    path.walk(-0.15, 5.0)
+    path.heading_rad -= math.radians(0.9)
+    path.walk(-0.15, 3.0)
+    assert all(drive.turn_rps == 0 for drive in path.drives)
+
+
+def test_does_not_turn_before_it_follows():
+    path = Path()  # stands, waits for the walker, gets ready
+    path.heading_rad += 0.3  # knocked while it waits: the new heading counts
+    path.walk(0.0, 1.0)
+    path.walk(-0.15, 5.0)
+    assert all(drive.turn_rps == 0 for drive in path.drives)
+
+
+def test_does_not_turn_without_the_odometry():
+    path = Path(drift_deg_per_m=4.0)
+    path.heading_known = False
+    path.walk(-0.15, 10.0)
+    assert all(drive.turn_rps == 0 for drive in path.drives)
+
+
+def test_stops_turning_when_it_stops_for_the_walker_or_loses_them():
+    path = Path()
+    path.walk(-0.15, 5.0)
+    path.heading_rad -= math.radians(20)
+    path.walk(-0.15, 0.66, seen=False)
+    assert path.last.state == UNSEEN and path.last.turn_rps == 0
+    path.walk(-0.15, 0.11, following=False)
+    assert path.last.state == NOT_FOLLOWING and path.last.turn_rps == 0
+
+
 @pytest.mark.parametrize('settings', [
     {'facing_angle_rad': 0.0},  # path in front of the robot
     {'facing_angle_rad': math.pi},  # behind it
@@ -237,6 +318,10 @@ def test_stop_stands_still():
     {'unseen_stop_s': math.inf},
     {'start_zone_m': 0.0},
     {'ready_after_s': math.nan},
+    {'heading_gain_per_s': 0.0},
+    {'max_turn_rps': -0.1},
+    {'max_turn_rps': math.inf},
+    {'heading_tolerance_rad': -0.01},
 ])
 def test_wrong_settings_are_refused(settings):
     with pytest.raises(ValueError):

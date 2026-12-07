@@ -1,9 +1,9 @@
 """
-ROS 2 node: the walker's state in, the robot's speed commands out, to drive_guard on the robot.
+ROS 2 node: the walker's state and the odometry in, the robot's speed commands out, to drive_guard.
 
 It sends a command for each tracker message while the tracker follows the
 walker, and one stop when it no longer does; drive_guard stops the robot
-when the commands stop arriving.
+when the commands stop arriving. The heading to hold comes from /odom.
 """
 
 from dataclasses import fields
@@ -13,14 +13,17 @@ import time
 
 from gait_interfaces.msg import PersonState
 from geometry_msgs.msg import TwistStamped
+from nav_msgs.msg import Odometry
 import rclpy
 from rclpy.clock import Clock, ClockType
 from rclpy.node import Node
+from rclpy.qos import qos_profile_sensor_data
 from rclpy.signals import SignalHandlerOptions
 from walker_follower.follower import (BESIDE, FollowerConfig, NOT_FOLLOWING, READY, Seen,
                                       UNSEEN, WAITING, WalkerFollower)
 
 CHECK_PERIOD_S = 0.1
+HEADING_TIMEOUT_S = 0.5  # older odometry gives no heading: the robot does not turn
 STOP_SIGNALS = (signal.SIGINT, signal.SIGTERM, signal.SIGHUP)
 
 STATE_LOGS = {
@@ -30,6 +33,12 @@ STATE_LOGS = {
     READY: 'ready: walk when you like',
     BESIDE: 'driving beside the walker',
 }
+
+
+def yaw_of(orientation):
+    """Return the heading (rad, counter-clockwise) of a quaternion that turns about z."""
+    q = orientation
+    return math.atan2(2 * (q.w * q.z + q.x * q.y), 1 - 2 * (q.y * q.y + q.z * q.z))
 
 
 class FollowerNode(Node):
@@ -45,30 +54,45 @@ class FollowerNode(Node):
         if not math.isfinite(self._state_timeout_s) or self._state_timeout_s <= 0:
             raise ValueError(
                 f'state_timeout_s must be a positive number, got {self._state_timeout_s}')
+        self._hold_heading = config.hold_heading
         self._follower = WalkerFollower(config)
         self._state = None
-        self._sent_mps = None  # the last speed sent
+        self._sent = None  # the last (speed, turn) sent
         self._last_message = None  # when the last tracker message arrived, monotonic
+        self._heading = None  # (heading, when it arrived, monotonic) from the last odometry
 
         self._publisher = self.create_publisher(TwistStamped, '/drive_guard/cmd_vel', 10)
         self.create_subscription(PersonState, '/person/state', self._on_state, 10)
+        self.create_subscription(Odometry, '/odom', self._on_odometry, qos_profile_sensor_data)
         # Steady, as the times it checks: it also runs when the other clock stands still.
         self.create_timer(CHECK_PERIOD_S, self._check_states,
                           clock=Clock(clock_type=ClockType.STEADY_TIME))
-        self.get_logger().info('Sending speed commands to /drive_guard/cmd_vel')
+        self.get_logger().info(
+            'Sending speed commands to /drive_guard/cmd_vel'
+            + (', holding the heading from /odom' if self._hold_heading else ''))
+
+    def _on_odometry(self, odometry):
+        self._heading = (yaw_of(odometry.pose.pose.orientation), time.monotonic())
 
     def _on_state(self, state):
         self._last_message = time.monotonic()
         stamp_s = state.header.stamp.sec + state.header.stamp.nanosec * 1e-9
+        heading_rad = math.nan
+        if self._heading is not None \
+                and self._last_message - self._heading[1] <= HEADING_TIMEOUT_S:
+            heading_rad = self._heading[0]
         drive = self._follower.update(Seen(stamp_s, state.following, state.people_count,
-                                           state.position_m, state.speed_mps))
+                                           state.position_m, state.speed_mps, heading_rad))
         if drive.state != self._state:
             self._log_state(drive.state)
             self._state = drive.state
+        if drive.state == BESIDE and self._hold_heading and math.isnan(heading_rad):
+            self.get_logger().warn('No odometry: not holding the heading',
+                                   throttle_duration_sec=5.0)
         # While the tracker does not follow anybody, one stop is enough: the
         # guard stops the robot when nothing comes.
-        if drive.state != NOT_FOLLOWING or self._sent_mps != 0.0:
-            self._send(drive.speed_mps)
+        if drive.state != NOT_FOLLOWING or self._sent != (0.0, 0.0):
+            self._send(drive.speed_mps, drive.turn_rps)
 
     def _log_state(self, state):
         text = STATE_LOGS[state]
@@ -85,18 +109,19 @@ class FollowerNode(Node):
                                    throttle_duration_sec=5.0)
             return
         silent_s = time.monotonic() - self._last_message
-        if silent_s > self._state_timeout_s and self._sent_mps not in (None, 0.0):
+        if silent_s > self._state_timeout_s and self._sent not in (None, (0.0, 0.0)):
             self._follower.stop()
             self._send(0.0)
             self._state = None  # so that the log says when it drives on
             self.get_logger().warn(f'Stopped: no walker state for {silent_s:.1f} s')
 
-    def _send(self, speed_mps):
+    def _send(self, speed_mps, turn_rps=0.0):
         message = TwistStamped()
         message.header.stamp = self.get_clock().now().to_msg()
         message.twist.linear.x = speed_mps
+        message.twist.angular.z = turn_rps
         self._publisher.publish(message)
-        self._sent_mps = speed_mps
+        self._sent = (speed_mps, turn_rps)
 
     def stop_robot(self):
         self._send(0.0)
