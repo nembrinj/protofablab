@@ -8,6 +8,10 @@ date;person;contribution
 2026-11-08;Andriana;Designed the servo mount and camera holder in Fusion 360 and prepared the 3D models for printing.
 2026-11-12;Andriana;Integrated the ROS 2 workflow, connected robot components, implemented launch files, debugged communication, and documented the system.
 2026-11-18;Andriana;Worked on the training dashboard and designed the Node-RED dashboard for the live training metrics and the training history.
-2026-11-25;Andriana;"Reworked robot positioning (separate servo_tilt and robot_base nodes, 1 m distance from the shoulder width, added thumbs up/down gestures to start and stop the exercise, a heart-rate simulator with heart-rate checks and feedback levels in the training logic, connected the Node-RED dashboard to ROS 2 through rosbridge."
-2026-11-26;Andriana;"Replaced the training dashboard with a camera view node, heart-rate scenarios with warnings instead of stopping, recorded the demo videos and adjusted the deliverables."
-2026-12-03;Andriana;"Added exercise sets, Start/Stop control and a heart-rate check before the exercise starts, updated the Node-RED dashboard"
+2026-11-25;Andriana;Reworked robot positioning (servo_tilt and robot_base), added thumbs up/down gestures, a heart-rate simulator with checks and feedback levels, and connected Node-RED to ROS 2 through rosbridge.
+2026-11-26;Andriana;Replaced the training dashboard with a camera view node, heart-rate scenarios with warnings instead of stopping, recorded the demo videos and adjusted the deliverables.
+2026-12-03;Andriana;Added exercise sets, Start/Stop control and a heart-rate check before the exercise starts, updated the Node-RED dashboard
+2026-12-10;Andriana;Added exercise, break and voice settings to the dashboard, switched the voice to Piper, simplified the code and integrated the LiDAR person detection package.
+2026-12-11;Andriana;Redesigned the speaker holder in Fusion 360 and added the emergency alert: a heart rate below 40 bpm for 10 s stops the session and simulates an ambulance call, spoken by the robot and shown on the dashboard.
+2026-12-14;Andriana;Mounted all the components on the robot, recorded the demo videos and cut them into a 2-minute demo, and prepared the final presentation.
+2026-12-15;Andriana;Uploaded the demo videos to YouTube, added the system and session-state diagrams, the printed-parts GIF and the STL files to the report, and simplified the code and the repository structure.
