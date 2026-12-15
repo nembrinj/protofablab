@@ -31,3 +31,7 @@ walker_follower:
     heading_tolerance_rad: 0.017  # 1 degree; within it no turn, so the guard sees a plain stop
     unseen_stop_s: 0.5          # walker not seen for this long: stop
     state_timeout_s: 0.5        # no message from the tracker for this long: stop
+    # It drives only while the session runs. Nothing from it for this long, over
+    # the Wi-Fi from the laptop, and the robot stops and waits for the walker to
+    # stand beside it again. Longer than the Wi-Fi's pauses (up to 1.4 s in the lab).
+    session_timeout_s: 3.0

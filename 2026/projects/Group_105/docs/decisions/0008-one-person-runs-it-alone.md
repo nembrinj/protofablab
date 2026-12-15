@@ -1,7 +1,7 @@
 # 8. One person runs and tests the robot alone
 
 - Status: accepted
-- Date: 2026-12-02
+- Date: 2026-12-02, updated 2026-12-11
 
 ## Context
 
@@ -13,7 +13,7 @@ Every run of the robot and every manual test is written for one person, who is a
 
 | Needed | Alone |
 | --- | --- |
-| Stop the robot while it drives beside you | Stop walking: it stops about 0.3 m ahead of you. Step away, out of its view: it stops within 0.5 s. You carry the laptop: Ctrl+C in the launch terminal, or its Wi-Fi off. Last resort: lift the robot (about 1 kg), wheels off the floor |
+| Stop the robot while it drives beside you | Stop walking: it stops about 0.3 m ahead of you. Step away, out of its view: it stops within 0.5 s. You carry the laptop: Ctrl+C in the session's terminal stops it at once; with the laptop's Wi-Fi off it stops within 3 s, since it drives only while it hears the session ([ADR 2](0002-what-runs-on-robot-and-laptop.md)). Last resort: lift the robot (about 1 kg), wheels off the floor |
 | The guard dies without its own stop (`kill -9`, a crash) | Its launch file starts it again, and the new guard sends a stop: 2.1 s after the kill on the robot, 0.45 s in the VM ([ADR 6](0006-a-guard-on-the-robot-stops-it.md)) |
 | A second person in the zone | A chair put on the path after the room is learned: for the LiDAR, a new thing on the path is a person |
 | A hand step count and the time of a walk | A phone on a stand films the walk; the steps are counted from the video afterwards. The time comes from the recording |

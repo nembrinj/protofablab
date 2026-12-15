@@ -49,7 +49,7 @@ Start the session (`walk_session`) only once the robot stands on the spot: the t
 
 ## Clocks
 
-Nav2 compares the times in the robot's messages with the clock of the laptop. In the simulation, with the laptop's clock shifted (2026-12-01):
+Nav2 compares the times in the robot's messages with the clock of the laptop. In the simulation, with the laptop's clock shifted:
 
 | Laptop's clock, compared with the robot's | Result |
 | --- | --- |
@@ -62,17 +62,9 @@ So before a drive, check the difference on the laptop, with the robot's drivers 
 
 `colcon test --packages-select drive_to_spot` runs the tests and the lint: the spots, and that Nav2's speeds and message types fit the guard. Without ROS, from this folder: `PYTHONPATH=. python3 -m pytest test/test_spots.py test/test_config.py` (needs `pytest` and `pyyaml`; with `../drive_guard` in `PYTHONPATH` as well, or the comparison with the guard is skipped).
 
-## First runs, in the simulation (2026-12-01)
+## How we know it works
 
-| What | Result |
-| --- | --- |
-| Map of the simulated room, from a recording of the four topics | Walls within 5 cm of where they are |
-| Map from the first lab drive (2026-11-27, real robot) | The room can be made out; some walls are doubled (a short straight drive, a gap of 2.5 s in the odometry, a person walking) |
-| Five drives between home and start, 6.5 m | 0.1–0.4 degrees and up to 0.17 m from the spot, in truth; 54–64 s each |
-| First settings, before the arrival was made slower and stricter | 9.7 degrees off, while the robot saw 0 |
-| A person standing on the way | Driven around, 0.75 m between the middles |
-| Nav2 killed while driving at 0.18 m/s | `Stopped: no command for 0.5 s`; the robot stood within 1 s |
-| Home → start → follow a walk (session) → home | Worked with the session stopped before the drive home. With the session running, follower and Nav2 both sent commands: `go_to_spot` now refuses |
+In the simulation: a map from a recording of the simulated room has its walls within 5 cm; five drives of 6.5 m ended 0.1–0.4 degrees and at most 0.17 m from the spot; a person standing on the way was driven around, 0.75 m between the middles; with Nav2 killed while driving at 0.18 m/s, the guard stopped the robot within 1 s. A map from a lab recording shows the room, with some walls doubled. Not yet run on the real robot.
 
 ## Manual test on the real robot
 

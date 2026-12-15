@@ -13,13 +13,14 @@ pause behavior, and Grafana fields. LiDAR still defines the walks and stop cues.
 | Publishes | `/session/walk_summary` | `gait_interfaces/WalkSummary`, when a walk ends |
 | Publishes | `/session/cue` | `std_msgs/String`, the text to speak |
 | Publishes | `/walk_session/panel` | `rviz_2d_overlay_msgs/OverlayText`, the session's panel for RViz |
+| Publishes | `/session/running` | `std_msgs/Bool`: true 5 times a second while the node runs, false when it stops; [`walker_follower`](../walker_follower/README.md) drives only while it hears true |
 
 - `walk_session/session.py`: the logic, without ROS.
 - `walk_session/session_node.py`: the ROS 2 node around it.
 - `walk_session/view.py`: the panel's text, without ROS.
 - `walk_session/cue_speaker.py`: speaks `/session/cue` on the laptop, until `audio_cues` speaks it on the robot.
 - `config/params.yaml`: all parameters, with their meaning.
-- `launch/session.launch.py`: the whole laptop side of a session: `lidar_person_tracker`, this node, `cue_speaker` and `session_reporter`; RViz with `rviz:=true`; [`walker_follower`](../walker_follower/README.md) with `follow:=true`; `gait_monitor` with `with_camera:=true`.
+- `launch/session.launch.py`: the whole laptop side of a session: `lidar_person_tracker`, this node, `cue_speaker` and `session_reporter`; RViz with `rviz:=true`; [`walker_follower`](../walker_follower/README.md) with `follow:=true`; `gait_monitor` with `with_camera:=true`. With `on_robot:=true`, the tracker and the follower run on the robot instead, and neither starts here.
 - `rviz/session.rviz`: the RViz layout.
 
 ## Walks and stops
@@ -33,7 +34,7 @@ A walk is one way along the path. With the robot parked, the LiDAR only sees the
 | Stop | During a walk: slower than 0.15 m/s, and no new step, for 3 s. Spoken once: "Take your time, start again when ready". |
 | Not measured | Two people were seen during the walk, or the walker was lost nearer than 1.8 m to the middle of the zone, not at its edge. While the robot drives beside them, always when they are lost: so the last walk of a session is measured only if they turn round at its end |
 
-While the robot drives beside the walker (`following` in `PersonState`), the walker walks at the robot's speed or slower, at most 0.21 m/s. Then a walk starts above 0.1 m/s, and a stop is slower than 0.08 m/s (`following_walk_speed_mps`, `following_stop_speed_mps`); the rest is the same. How these were chosen: [Speeds beside the driving robot](#speeds-beside-the-driving-robot-2026-12-07).
+While the robot drives beside the walker (`following` in `PersonState`), the walker walks at the robot's speed or slower, at most 0.21 m/s. Then a walk starts above 0.1 m/s, and a stop is slower than 0.08 m/s (`following_walk_speed_mps`, `following_stop_speed_mps`); the rest is the same. How these were chosen: [How we know it works](#how-we-know-it-works).
 
 The numbers of a walk:
 
@@ -53,7 +54,7 @@ On the laptop, in a terminal of the desktop (the speech needs the desktop's soun
 ros2 launch walk_session session.launch.py broker_host:=<IP of the computer with the dashboard>
 ```
 
-`broker_host` defaults to `localhost`. When the path is not in front of the robot, add its direction for the tracker, `facing_angle_rad:=<radians>` ([tracker README](../lidar_person_tracker/README.md#run)). To drive the robot beside the walker, add `follow:=true`, with the path at the robot's side and [`drive_guard`](../drive_guard/README.md) running on the robot ([`walker_follower`](../walker_follower/README.md#run)). When `audio_cues` speaks the cues on the robot, add `speak_on_laptop:=false`. `cue_speaker` uses `spd-say` from Ubuntu Desktop; set `speech_command` to use another program.
+`broker_host` defaults to `localhost`. When the path is not in front of the robot, add its direction for the tracker, `facing_angle_rad:=<radians>` ([tracker README](../lidar_person_tracker/README.md#run)). To drive the robot beside the walker, the tracker and the follower run on the robot, and the session gets `on_robot:=true` ([`walker_follower`](../walker_follower/README.md#run)); `follow:=true` runs them here instead, for a replay or the simulation. When `audio_cues` speaks the cues on the robot, add `speak_on_laptop:=false`. `cue_speaker` uses `spd-say` from Ubuntu Desktop; set `speech_command` to use another program.
 
 To try it without the robot, start the launch command, then replay a recording in a second terminal: `ros2 bag play ~/walk_test2 --topics /scan`. The tracker learns the empty room from the first 2 s of the recording. `walk_test3` was recorded with the path behind the robot: add `facing_angle_rad:=3.14159` to the launch command.
 
@@ -74,44 +75,11 @@ A walk that has ended can have a step or two fewer than the panel showed while i
 
 Without ROS, from this folder: `PYTHONPATH=. python3 -m pytest test/test_session.py test/test_view.py` (needs `pytest`).
 
-## Replays of the first recordings (2026-11-20)
+## How we know it works
 
-The recordings of 2026-11-12, replayed through the whole launch file, with the dashboard running:
+Replays of lab recordings through the whole launch file, with the dashboard: walks and stops as the walker did them; 86–96 steps per minute at 0.63–0.80 m/s, and 49–78 in a slow walk; a walk with a second person not measured. Not yet compared with a hand count (manual test step 9).
 
-| Recording | Walks | What the session saw |
-| --- | --- | --- |
-| `walk_test2` | 4 measured | Walk 1: walked in, stood still for 5 s (one stop, spoken), walked on. Walks 2 to 4: 86–96 steps per minute, 0.63–0.80 m/s |
-| `walk_test4` | 4 measured | A slow walk: 49–78 steps per minute, 0.35–0.60 m/s, one stop in walk 3 |
-| `walk_test3` | 2 measured, 2 not measured | Not measured: a second person walked in. From 72 s on, short moves and pauses of 1–3 s, which make one long walk without a stop |
-
-## Distance beside the driving robot (2026-11-30)
-
-The first driving recording (2026-11-27, robot driving from 14 s), through the tracker in driving mode and the session, with the walk and stop speeds lowered to 0.1 and 0.05 m/s, over the 24 s the walker was followed:
-
-| | |
-| --- | --- |
-| Added-up distance against the walker's position from the odometry | 0.11 m apart at the end, at most 0.31 m on the way: the speed is fitted over 1 s, so it lags when they walk fast |
-| Walk along the robot's front | 2.14 m; from the odometry 2.1 m |
-| Turn before it | Noticed several seconds late: the walker then walked at about 0.12 m/s, close to the 0.1 m/s |
-
-## Speeds beside the driving robot (2026-12-07)
-
-The tracker's messages of the two following runs on the real robot (2026-12-02) and of the `follow` scenario in the [simulation](../walk_simulation/README.md), through the session. How fast a walker seems while they stand, beside the robot:
-
-| The robot | The walker's speed over the floor, while they stand |
-| --- | --- |
-| Stands | Within 0.03 m/s |
-| Still drives, to catch up with them | Up to 0.17 m/s, for single scans |
-
-What the session finds, with the parked speeds (0.3 and 0.15 m/s) and with the speeds for following (0.1 and 0.08 m/s):
-
-| Run | What the walker did | Parked speeds | Speeds for following |
-| --- | --- | --- | --- |
-| `lab_follow_2`, 110 s, robot driving | 8 times one way at 0.13–0.66 m/s, with stands of 1–18 s | The first 3 ways are one walk: the slower parts are not walking | All 8 walks. 5 stops, 3–4 s after the walker stood still; one stand of 5 s not a stop, while the robot still drove to catch up |
-| `lab_follow_1`, 85 s, robot standing (the guard was not found) | Back and forth beside it | 1 walk | 4 walks and one not ended; 3 stops |
-| Simulation, `follow` | 4 m at 0.12 m/s with a stop of 6 s, then back 2.8 m, then 2.8 m at 0.4 m/s | Only the fast one is a walk | Walks of 3.94 m and 2.83 m at 0.12 m/s; all 3 stops, 3–4 s after the walker stood still |
-
-A walker much slower than 0.1 m/s is not walking for the session; one at about 0.12 m/s is noticed late now and then ([above](#distance-beside-the-driving-robot-2026-11-30)). In the lab, walk at about 0.15 m/s.
+Beside the driving robot, from a driving recording: the distance added up from the walker's speed ended 0.11 m from the odometry's, and was at most 0.31 m off on the way, because the speed is fitted over 1 s. The walk and stop speeds there come from the tracker's messages of the lab following runs and of the `follow` [simulation](../walk_simulation/README.md): while the robot still drives to catch up, a standing walker seems to move at up to 0.17 m/s for single scans; once it stands, within 0.03 m/s. With 0.1 and 0.08 m/s, all 8 walks of a following run were found, each stop 3–4 s after the walker stood still; with the parked speeds, its first three walks were one. A walker much slower than 0.1 m/s is not walking for the session, and one at about 0.12 m/s is noticed late now and then: in the lab, walk at about 0.15 m/s.
 
 ## Manual test on the real robot
 

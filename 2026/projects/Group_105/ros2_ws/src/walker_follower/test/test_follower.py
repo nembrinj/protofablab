@@ -237,6 +237,19 @@ def test_a_replay_that_starts_again_starts_from_standing():
     assert drive.speed_mps == 0 and drive.state == WAITING
 
 
+def test_after_a_restart_it_waits_for_the_walker_to_stand_beside_it_again():
+    # As when the session on the laptop stops while the robot follows.
+    path = Path()
+    path.walk(-0.15, 10.0)
+    path.follower.restart()
+    path.walk(-0.15, 3.0)
+    assert path.last.state == WAITING
+    assert all(drive.speed_mps == 0 for drive in path.drives[-27:])
+    path.walk(0.0, READY_AFTER_S + 0.5)
+    path.walk(-0.15, 3.0)
+    assert path.last.state == BESIDE and path.last.speed_mps != 0
+
+
 def test_stop_stands_still():
     path = Path()
     path.walk(-0.15, 10.0)

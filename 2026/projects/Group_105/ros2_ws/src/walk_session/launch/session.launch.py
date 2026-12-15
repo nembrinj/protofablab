@@ -1,9 +1,11 @@
 """
-Everything on one processing computer: tracker, camera, session, reporter, speaker.
+The session on the processing computer: tracker, camera, session, reporter, speaker.
 
 With rviz:=true, RViz shows the scan and what the tracker and the session see.
 With follow:=true, the tracker follows the walker in driving mode, and walker_follower
-drives the robot beside them, through drive_guard on the robot.
+drives the robot beside them, through drive_guard on the robot (follow.launch.py).
+With on_robot:=true, the tracker and the follower run on the robot instead, and
+neither starts here.
 """
 
 from pathlib import Path
@@ -13,7 +15,8 @@ from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
 from launch.conditions import IfCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
-from launch.substitutions import LaunchConfiguration, PathJoinSubstitution, PythonExpression
+from launch.substitutions import (AndSubstitution, LaunchConfiguration, NotSubstitution,
+                                  OrSubstitution, PathJoinSubstitution)
 from launch_ros.actions import Node
 from launch_ros.parameter_descriptions import ParameterValue
 from launch_ros.substitutions import FindPackageShare
@@ -27,9 +30,8 @@ def generate_launch_description():
     session_params = str(share('walk_session') / 'config' / 'params.yaml')
     reporter_params = str(share('session_reporter') / 'config' / 'params.yaml')
     rviz_config = str(share('walk_session') / 'rviz' / 'session.rviz')
-    follower_params = str(share('walker_follower') / 'config' / 'params.yaml')
     follow = LaunchConfiguration('follow')
-    facing_angle_rad = ParameterValue(LaunchConfiguration('facing_angle_rad'), value_type=float)
+    on_robot = LaunchConfiguration('on_robot')
     # Given to each node, not with SetParameter: that makes the values of the
     # params.yaml files win over the launch arguments, without an error.
     sim_time = {'use_sim_time': ParameterValue(
@@ -68,6 +70,10 @@ def generate_launch_description():
             'hold_heading', default_value='true',
             description="with follow:=true, turn the robot back to the path's direction "
                         'while it follows'),
+        DeclareLaunchArgument(
+            'on_robot', default_value='false',
+            description='the tracker, and with follow:=true the follower, run on the robot '
+                        '(walker_follower follow.launch.py there); start neither here'),
         IncludeLaunchDescription(
             # Looked up only with the camera, so that the LiDAR runs without it.
             PythonLaunchDescriptionSource(PathJoinSubstitution(
@@ -89,22 +95,19 @@ def generate_launch_description():
                 'facing_angle_rad': LaunchConfiguration('facing_angle_rad'),
                 'zone_half_length_m': LaunchConfiguration('zone_half_length_m'),
                 'use_sim_time': LaunchConfiguration('use_sim_time'),
-                # The values that IfCondition takes as true, for walker_follower below.
-                'mode': PythonExpression(
-                    ["'driving' if '", follow, "'.lower() in ('true', '1') else 'static'"]),
-            }.items()),
-        Node(
-            package='walker_follower',
-            executable='follower_node',
-            name='walker_follower',
-            parameters=[follower_params, sim_time, {
-                'facing_angle_rad': facing_angle_rad,
-                'hold_heading': ParameterValue(
-                    LaunchConfiguration('hold_heading'), value_type=bool),
-            }],
-            output='screen',
-            condition=IfCondition(follow),
-        ),
+                'mode': 'static',
+            }.items(),
+            condition=IfCondition(NotSubstitution(OrSubstitution(follow, on_robot)))),
+        IncludeLaunchDescription(
+            PythonLaunchDescriptionSource(
+                str(share('walker_follower') / 'launch' / 'follow.launch.py')),
+            launch_arguments={
+                'facing_angle_rad': LaunchConfiguration('facing_angle_rad'),
+                'hold_heading': LaunchConfiguration('hold_heading'),
+                'zone_half_length_m': LaunchConfiguration('zone_half_length_m'),
+                'use_sim_time': LaunchConfiguration('use_sim_time'),
+            }.items(),
+            condition=IfCondition(AndSubstitution(follow, NotSubstitution(on_robot)))),
         Node(
             package='walk_session',
             executable='session_node',

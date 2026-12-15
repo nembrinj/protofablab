@@ -4,6 +4,10 @@ ROS 2 node: the walker's state and the odometry in, the robot's speed commands o
 It sends a command for each tracker message while the tracker follows the
 walker, and one stop when it no longer does; drive_guard stops the robot
 when the commands stop arriving. The heading to hold comes from /odom.
+
+It drives only while the session runs, on the laptop or on the same
+computer (/session/running): when it stops or is no longer heard, the robot
+stops and waits for the walker to stand beside it again.
 """
 
 from dataclasses import fields
@@ -19,6 +23,7 @@ from rclpy.clock import Clock, ClockType
 from rclpy.node import Node
 from rclpy.qos import qos_profile_sensor_data
 from rclpy.signals import SignalHandlerOptions
+from std_msgs.msg import Bool
 from walker_follower.follower import (BESIDE, FollowerConfig, NOT_FOLLOWING, READY, Seen,
                                       UNSEEN, WAITING, WalkerFollower)
 
@@ -51,19 +56,24 @@ class FollowerNode(Node):
             for field in fields(FollowerConfig)
         })
         self._state_timeout_s = self.declare_parameter('state_timeout_s', 0.5).value
-        if not math.isfinite(self._state_timeout_s) or self._state_timeout_s <= 0:
-            raise ValueError(
-                f'state_timeout_s must be a positive number, got {self._state_timeout_s}')
+        self._session_timeout_s = self.declare_parameter('session_timeout_s', 3.0).value
+        for name, value in (('state_timeout_s', self._state_timeout_s),
+                            ('session_timeout_s', self._session_timeout_s)):
+            if not math.isfinite(value) or value <= 0:
+                raise ValueError(f'{name} must be a positive number, got {value}')
         self._hold_heading = config.hold_heading
         self._follower = WalkerFollower(config)
         self._state = None
         self._sent = None  # the last (speed, turn) sent
         self._last_message = None  # when the last tracker message arrived, monotonic
         self._heading = None  # (heading, when it arrived, monotonic) from the last odometry
+        self._session = None  # (running, when it arrived, monotonic) from the session
+        self._session_was_running = False
 
         self._publisher = self.create_publisher(TwistStamped, '/drive_guard/cmd_vel', 10)
         self.create_subscription(PersonState, '/person/state', self._on_state, 10)
         self.create_subscription(Odometry, '/odom', self._on_odometry, qos_profile_sensor_data)
+        self.create_subscription(Bool, '/session/running', self._on_session, 10)
         # Steady, as the times it checks: it also runs when the other clock stands still.
         self.create_timer(CHECK_PERIOD_S, self._check_states,
                           clock=Clock(clock_type=ClockType.STEADY_TIME))
@@ -74,8 +84,38 @@ class FollowerNode(Node):
     def _on_odometry(self, odometry):
         self._heading = (yaw_of(odometry.pose.pose.orientation), time.monotonic())
 
+    def _on_session(self, running):
+        self._session = (running.data, time.monotonic())
+        self._check_session()
+
+    def _session_running(self):
+        if self._session is None:
+            return False
+        running, arrived = self._session
+        return running and time.monotonic() - arrived <= self._session_timeout_s
+
+    def _check_session(self):
+        """Stop and wait for the walker again when the session stops; return whether it runs."""
+        running = self._session_running()
+        if running and not self._session_was_running:
+            self.get_logger().info('The session runs: following the walker')
+        elif not running and self._session_was_running:
+            self._follower.restart()
+            self._state = None  # so that the log says when it drives again
+            if self._sent not in (None, (0.0, 0.0)):
+                self._send(0.0)
+                self.get_logger().warn('Stopped: the session no longer runs')
+            else:
+                self.get_logger().info('The session no longer runs')
+        self._session_was_running = running
+        return running
+
     def _on_state(self, state):
         self._last_message = time.monotonic()
+        if not self._check_session():
+            self.get_logger().info('Waiting for the session (/session/running) before driving',
+                                   throttle_duration_sec=10.0)
+            return
         stamp_s = state.header.stamp.sec + state.header.stamp.nanosec * 1e-9
         heading_rad = math.nan
         if self._heading is not None \
@@ -104,6 +144,7 @@ class FollowerNode(Node):
             self.get_logger().info(text[0].upper() + text[1:])
 
     def _check_states(self):
+        self._check_session()
         if self._last_message is None:
             self.get_logger().warn('No walker state yet; is lidar_person_tracker running?',
                                    throttle_duration_sec=5.0)

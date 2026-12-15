@@ -54,6 +54,7 @@ class TrackerNode(Node):
         self.add_on_set_parameters_callback(self._on_parameters)
         self._ready = False
         self._following = False
+        self._searching = False
         self._last_scan = self.get_clock().now()
         self._last_odometry = None
         self._scan_frame = None  # the frame walking_path was published in
@@ -120,6 +121,11 @@ class TrackerNode(Node):
             self._following = estimate.following
             self.get_logger().info('Following the walker' if estimate.following
                                    else 'Walker lost, no longer following')
+        if estimate.searching != self._searching:
+            self._searching = estimate.searching
+            if estimate.searching:
+                self.get_logger().info(
+                    'The robot has moved: looking for the walker again on their line')
         if estimate.moved:
             self.get_logger().warn(
                 'The robot has moved since it learned the empty room, so nobody is reported. '

@@ -133,6 +133,10 @@ class WalkerFollower:
         """Stand still from now on, until the next message says otherwise."""
         self._speed_mps = 0.0
 
+    def restart(self):
+        """Stand still, and wait again for the walker to stand beside the robot."""
+        self._reset()
+
     def update(self, seen):
         """Take one message of the tracker and return how the robot should drive."""
         config = self._config

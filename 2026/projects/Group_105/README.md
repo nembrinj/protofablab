@@ -60,7 +60,7 @@ Later, outside the proof of concept: heart rate from a chest strap, noticing a s
 
 ![System architecture](docs/img/architecture.svg)
 
-A webcam on the robot streams video to a laptop. The robot's LiDAR finds where the walker is and how fast they walk. The laptop counts the steps, runs the session logic, sends spoken feedback to a speaker on the robot, records the video, and cuts the clips of flagged moments. In stage 2 it also drives the robot beside the walker. Results and clips go to a Grafana dashboard over MQTT. See [docs/architecture.md](docs/architecture.md) for the components and interfaces, and [docs/decisions/](docs/decisions/) for the design decisions.
+A webcam on the robot streams video to a laptop. The robot's LiDAR finds where the walker is and how fast they walk. The laptop counts the steps, runs the session logic, sends spoken feedback to a speaker on the robot, records the video, and cuts the clips of flagged moments. In stage 2 the robot drives beside the walker: the tracker and the follower then run on the robot, so the following does not wait for the Wi-Fi. Results and clips go to a Grafana dashboard over MQTT. See [docs/architecture.md](docs/architecture.md) for the components and interfaces, and [docs/decisions/](docs/decisions/) for the design decisions.
 
 ## Build and test
 

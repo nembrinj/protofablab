@@ -27,7 +27,7 @@ The limit is far above the drift (under 1° per second at the robot's top speed)
 - What the robot has already moved sideways stays: it does not drive back to its line.
 - It trusts the odometry's heading. On 2026-12-02 that matched the scans within 4° over 108 s; a part of a turn that the odometry misses stays. If the odometry's heading drifted while the robot did not turn, the robot would turn away from the path; the tracker would then be wrong as well, as it puts the scans into the odometry's frame.
 - A robot knocked off its heading turns back within a few seconds: in the simulation, knocked by 14° in the middle of the `demo` walk, it was back to 3° after 3 s and within 1° after 5 s, 8 cm nearer the path; both walks were measured as before. Without the correction, the same knock left it turned by 18°, 0.78 m nearer the path 20 s later.
-- First run on the real robot on 2026-12-10. If it misbehaves there, `hold_heading:=false` gives the robot of 2026-12-02 back.
+- On the real robot on 2026-12-09, the heading stayed within 3.3° over 6.45 m of driving (forward, back, forward again); the room's scans agree with the odometry within 0.5°. On 2026-12-02, without the correction: 44°. `hold_heading:=false` gives the robot of 2026-12-02 back.
 
 ## Alternatives considered
 

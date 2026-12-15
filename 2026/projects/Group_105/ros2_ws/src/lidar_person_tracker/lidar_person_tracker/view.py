@@ -72,7 +72,12 @@ def status_lines(estimate, mode):
         seen = 'Nobody'
     lines = [seen, f'{estimate.steps} step{"" if estimate.steps == 1 else "s"} total']
     if mode == 'driving':
-        lines.append('Driving, following' if estimate.following else 'Driving')
+        if estimate.following:
+            lines.append('Driving, following')
+        elif estimate.searching:
+            lines.append('Driving, searching')
+        else:
+            lines.append('Driving')
     return lines
 
 

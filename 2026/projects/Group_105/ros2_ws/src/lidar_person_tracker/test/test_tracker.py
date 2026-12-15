@@ -431,23 +431,151 @@ def test_a_short_gap_keeps_following():
     assert not math.isnan(after[0].speed_mps)
 
 
-def test_a_lost_walker_is_not_found_again_once_the_robot_has_moved():
+def test_a_gap_in_the_scans_of_1_2_s_keeps_following():
+    # As over the lab's Wi-Fi on 2026-12-09: no walker for 1.2 s, then found where they walked to.
     robot = driving_robot()
     walk_beside(robot, start_m=-1.0, speed_mps=0.8, duration_s=2.0)
-    gone = walk_beside(robot, start_m=0.6, speed_mps=0.8, duration_s=1.5, walker=False)
+    gap = walk_beside(robot, start_m=0.6, speed_mps=0.8, duration_s=1.2, walker=False)
+    assert all(estimate.following for estimate in gap)
+    after = walk_beside(robot, start_m=1.56, speed_mps=0.8, duration_s=1.0)
+    assert all(estimate.following and estimate.people_count == 1 for estimate in after)
+
+
+LOST_AT_M = 0.5  # where lose_walker_after_driving() last sees the walker, along the path
+
+
+def lose_walker_after_driving(furniture=()):
+    """Return a robot that followed the walker for 1.5 m, lost them at LOST_AT_M and drove on."""
+    robot = driving_robot(furniture=furniture)
+    followed(walk_beside(robot, start_m=-1.0, speed_mps=0.8, duration_s=1.9))
+    gone = walk_beside(robot, start_m=0.6, speed_mps=0.8, duration_s=2.0, robot_speed_mps=0.4,
+                       walker=False)
     assert not gone[-1].following
-    assert gone[-1].moved
-    back = walk_beside(robot, start_m=1.8, speed_mps=0.8, duration_s=1.0)
-    assert all(estimate.people_count == 0 and estimate.moved for estimate in back)
+    return robot
+
+
+def stand(robot, position_m, duration_s, across_m=PATH_M):
+    """Let a person stand on the path while the robot stands; return the estimates."""
+    return [robot.scan(legs(position_m, across_m=across_m))
+            for _ in range(round(duration_s / SCAN_PERIOD_S))]
+
+
+def test_a_lost_walker_is_looked_for_once_the_robot_has_moved():
+    robot = lose_walker_after_driving()
+    estimate = robot.scan()
+    assert estimate.searching and not estimate.moved
+    assert estimate.people_count == 0
+
+
+def test_a_lost_walker_is_found_again_near_where_they_were_lost_after_a_few_scans():
+    robot = lose_walker_after_driving()
+    back = stand(robot, LOST_AT_M + 0.3, 1.0)
+    refind = TrackerConfig().refind_scans
+    assert all(estimate.searching and estimate.people_count == 1 and not estimate.following
+               for estimate in back[:refind - 1])
+    for estimate in followed(back[refind - 1:]):
+        assert not estimate.searching
+        assert estimate.position_m == pytest.approx(LOST_AT_M + 0.3 - robot.pose[1], abs=0.15)
+
+
+def test_further_away_only_a_walking_person_is_taken_for_the_walker():
+    # Furniture the robot could not see while it learned the room stands still.
+    robot = lose_walker_after_driving()
+    far_m = LOST_AT_M + TrackerConfig().refind_near_m + 0.5
+    still = stand(robot, far_m, 2.0)
+    assert all(estimate.searching and estimate.people_count == 1 for estimate in still)
+    walking = walk_beside(robot, start_m=far_m, speed_mps=-0.5, duration_s=1.5,
+                          robot_speed_mps=0.0)
+    assert walking[-1].following
+    assert walking[0].searching
+
+
+def test_the_steps_go_on_once_the_walker_is_found_again():
+    robot = lose_walker_after_driving()
+    before = robot.scan().steps
+    stand(robot, LOST_AT_M, 1.0)
+    walked = followed(walk_beside(robot, start_m=LOST_AT_M, speed_mps=0.8, duration_s=3.0))
+    assert walked[-1].steps - before == pytest.approx(steps_taken(1.8, 3.0), abs=1)
+
+
+def test_the_walkers_line_is_where_they_walked_not_where_they_left_it():
+    robot = driving_robot()
+    followed(walk_beside(robot, start_m=-1.0, speed_mps=0.8, duration_s=1.9))
+    away = [robot.scan(legs(LOST_AT_M, across_m=PATH_M - 0.1 * scan)) for scan in range(15)]
+    assert away[-1].following  # followed across the path, to 1.1 m from it
+    gone = [robot.scan() for _ in range(20)]
+    assert gone[-1].searching
+    back = stand(robot, LOST_AT_M, 1.0)
+    assert back[-1].following and not back[-1].searching
+
+
+def test_while_searching_a_person_off_the_walkers_line_is_not_taken_for_them():
+    robot = lose_walker_after_driving()
+    beside = stand(robot, LOST_AT_M, 1.0, across_m=PATH_M - 0.9)
+    assert all(estimate.searching and estimate.people_count == 0 for estimate in beside)
+
+
+def test_while_searching_two_people_who_both_fit_are_not_taken_for_the_walker():
+    robot = lose_walker_after_driving()
+    both = [robot.scan(legs(LOST_AT_M - 0.5) + legs(LOST_AT_M + 0.5)) for _ in range(10)]
+    assert all(estimate.searching and estimate.people_count == 2 for estimate in both)
+
+
+def test_while_searching_something_still_further_away_does_not_hide_the_walker():
+    # A wall or furniture that the robot only sees once it has driven on.
+    robot = lose_walker_after_driving()
+    still_m = LOST_AT_M + TrackerConfig().refind_near_m + 0.8
+    before = [robot.scan(legs(still_m)) for _ in range(10)]
+    assert all(estimate.searching and estimate.people_count == 1 for estimate in before)
+    back = [robot.scan(legs(LOST_AT_M) + legs(still_m)) for _ in range(10)]
+    refind = TrackerConfig().refind_scans
+    assert all(estimate.searching and estimate.people_count == 2 for estimate in back[:refind - 1])
+    for estimate in followed(back[refind - 1:]):
+        assert estimate.position_m == pytest.approx(LOST_AT_M - robot.pose[1], abs=0.15)
+    assert np.all(np.abs(back[refind - 1].points_m[:, 0] - (LOST_AT_M - robot.pose[1])) < 0.2)
+
+
+def test_while_searching_a_still_thing_whose_points_come_and_go_is_not_taken_to_walk():
+    robot = lose_walker_after_driving()
+    far_m = LOST_AT_M + TrackerConfig().refind_near_m + 0.5
+    # Its middle shifts by 0.3 m now and then, as one side of it is seen or not.
+    estimates = [robot.scan(legs(far_m + (0.3 if scan % 7 == 6 else 0.0)))
+                 for scan in range(60)]
+    assert all(estimate.searching and estimate.people_count == 1 for estimate in estimates)
+
+
+def test_while_searching_someone_new_next_to_something_still_is_not_taken_for_the_walker():
+    robot = lose_walker_after_driving()
+    far_m = LOST_AT_M + TrackerConfig().refind_near_m + 0.3
+    alone = [robot.scan(legs(far_m + 1.0)) for _ in range(10)]
+    both = [robot.scan(legs(far_m) + legs(far_m + 1.0)) for _ in range(10)]
+    assert all(estimate.searching for estimate in alone + both)
+    assert both[-1].people_count == 2
+
+
+def test_while_searching_the_room_learned_is_left_out():
+    # Seen while the room was learned, 0.35 m off the walker's line.
+    robot = lose_walker_after_driving(furniture=[(2.85, 1.2, 0.05)])
+    estimates = [robot.scan() for _ in range(10)]
+    assert all(estimate.searching and estimate.people_count == 0 for estimate in estimates)
+
+
+def test_relearning_or_the_static_mode_ends_the_search():
+    robot = lose_walker_after_driving()
+    robot.tracker.set_mode('static')
+    estimate = robot.scan(legs(LOST_AT_M))
+    assert estimate.moved and not estimate.searching
+    robot = lose_walker_after_driving()
     robot.tracker.relearn()
     robot.learn()
-    assert robot.scan(legs(robot.pose[1] + 1.0)).people_count == 1
+    estimate = robot.scan(legs(robot.pose[1] + 1.0))
+    assert estimate.people_count == 1 and estimate.following and not estimate.searching
 
 
 def test_a_parked_robot_in_driving_mode_finds_the_walker_again():
     robot = driving_robot()
     walk_beside(robot, start_m=-1.5, speed_mps=0.8, duration_s=2.0, robot_speed_mps=0.0)
-    gone = walk_beside(robot, start_m=0.1, speed_mps=0.8, duration_s=1.5, robot_speed_mps=0.0,
+    gone = walk_beside(robot, start_m=0.1, speed_mps=0.8, duration_s=2.0, robot_speed_mps=0.0,
                        walker=False)
     assert not gone[-1].following and not gone[-1].moved
     back = walk_beside(robot, start_m=1.0, speed_mps=-0.8, duration_s=1.0, robot_speed_mps=0.0)

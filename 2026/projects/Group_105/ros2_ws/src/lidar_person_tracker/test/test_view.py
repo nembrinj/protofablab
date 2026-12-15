@@ -37,9 +37,9 @@ def test_the_strip_lies_below_the_robot():
 
 
 def estimate(people_count=1, position_m=0.4, speed_mps=0.72, steps=26, ready=True,
-             following=False, moved=False):
+             following=False, moved=False, searching=False):
     return PersonEstimate(ready, people_count, position_m, speed_mps, steps, 0.3, following,
-                          moved)
+                          moved, searching=searching)
 
 
 @pytest.mark.parametrize('seen, mode, lines', [
@@ -56,6 +56,10 @@ def estimate(people_count=1, position_m=0.4, speed_mps=0.72, steps=26, ready=Tru
      ['Out of sight', '26 steps total', 'Driving, following']),
     (estimate(ready=False), 'static', ['Learning the room']),
     (estimate(people_count=0, moved=True), 'static', ['Robot moved: relearn']),
+    (estimate(people_count=0, searching=True), 'driving',
+     ['Nobody', '26 steps total', 'Driving, searching']),
+    (estimate(speed_mps=math.nan, searching=True), 'driving',
+     ['+0.4 m', '26 steps total', 'Driving, searching']),
 ])
 def test_status_lines(seen, mode, lines):
     assert view.status_lines(seen, mode) == lines

@@ -70,7 +70,7 @@ def replay(bag, tracker, rows):
                 rosbag2_py.ConverterOptions('', ''))
     if rows:
         rows.writerow(['time_s', 'people', 'position_m', 'speed_mps', 'spread_m', 'steps',
-                       'following', 'moved'])
+                       'following', 'moved', 'searching'])
     start_s, last_print_s, counts, steps, odometry = None, None, {}, 0, 0
     while reader.has_next():
         topic, data, _ = reader.read_next()
@@ -103,14 +103,15 @@ def replay(bag, tracker, rows):
             rows.writerow([f'{stamp_s - start_s:.3f}', estimate.people_count,
                            f'{estimate.position_m:.3f}', f'{estimate.speed_mps:.3f}',
                            f'{estimate.spread_m:.3f}', estimate.steps, int(estimate.following),
-                           int(estimate.moved)])
+                           int(estimate.moved), int(estimate.searching)])
         if last_print_s is None or stamp_s - last_print_s >= PRINT_EVERY_S:
             last_print_s = stamp_s
             print(f'{stamp_s - start_s:6.1f} s  people={estimate.people_count}  '
                   f'position={estimate.position_m:6.2f} m  speed={estimate.speed_mps:6.2f} m/s  '
                   f'steps={estimate.steps}'
                   + ('  following' if estimate.following else '')
-                  + ('  robot moved' if estimate.moved else ''))
+                  + ('  robot moved' if estimate.moved else '')
+                  + ('  searching' if estimate.searching else ''))
     if start_s is None:
         sys.exit(f'no /scan messages in {bag}')
     print('scans with 0, 1, 2 ... people:', dict(sorted(counts.items())))

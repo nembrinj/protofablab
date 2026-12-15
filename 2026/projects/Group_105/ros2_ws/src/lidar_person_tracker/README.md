@@ -1,6 +1,6 @@
 # lidar_person_tracker
 
-Finds a walking person in the LiDAR scans and publishes where they are along the walking path, how fast they move, and how many steps they took. It works with the robot parked, and has a second mode for while it drives beside the walker. How it works and why: [ADR 4](../../../docs/decisions/0004-find-the-walker-against-the-empty-room.md) (parked) and [ADR 5](../../../docs/decisions/0005-follow-the-walker-with-the-odometry.md) (driving).
+Finds a walking person in the LiDAR scans and publishes where they are along the walking path, how fast they move, and how many steps they took. It works with the robot parked, and has a second mode for while it drives beside the walker; then it runs on the robot, with [`walker_follower`](../walker_follower/README.md#run). How it works and why: [ADR 4](../../../docs/decisions/0004-find-the-walker-against-the-empty-room.md) (parked) and [ADR 5](../../../docs/decisions/0005-follow-the-walker-with-the-odometry.md) (driving).
 
 | | Name | Type |
 | --- | --- | --- |
@@ -41,18 +41,20 @@ The `mode` setting chooses how the walker is found. Set it at start-up with `mod
 | `static` (default) | Parked | In every scan, against the empty room |
 | `driving` | Parked until the walker is found, then driving | Found against the empty room, then followed: in each scan, only the points within 0.6 m of where the walker should be and not part of the empty room, placed in the odom frame with the odometry |
 
-In driving mode, `position_m` is from the robot and `speed_mps` is over the floor, so the walker's speed does not change when the robot drives. When the walker is not seen for 1 s, they are lost.
+In driving mode, `position_m` is from the robot and `speed_mps` is over the floor, so the walker's speed does not change when the robot drives. When the walker is not seen for 1.5 s, they are lost: over the lab's Wi-Fi the scans sometimes stopped for 1.0–1.4 s.
 
-The empty room is placed in the odom frame too, and its points (within `follow_room_margin_m`, 0.15 m) are left out, so the track does not move onto the furniture the walker passes ([First driving recording](#first-driving-recording-2026-11-27)). What the robot did not see when it learned the room, for example something moved in later or a part of the room it only sees once it has driven on, is not left out ([ADR 5](../../../docs/decisions/0005-follow-the-walker-with-the-odometry.md)). When no `/odom` arrives for 1 s, the walker is lost.
+The empty room is placed in the odom frame too, and its points (within `follow_room_margin_m`, 0.15 m) are left out, so the track does not move onto the furniture the walker passes ([How we know it works](#how-we-know-it-works)). What the robot did not see when it learned the room, for example something moved in later or a part of the room it only sees once it has driven on, is not left out ([ADR 5](../../../docs/decisions/0005-follow-the-walker-with-the-odometry.md)). When no `/odom` arrives for 1 s, the walker is lost.
 
 In both modes, the empty room is only used while `/odom` shows the robot within 5 cm and about 6° of where it learned it (the heading in the odometry can drift a little while the robot stands still). Once it has moved, the node reports nobody and warns until the room is learned again (robot parked, path clear, `relearn_background`). Without any `/odom`, the robot is taken to be parked.
+
+One exception, in driving mode: when the walker is lost after the robot has moved, the tracker looks for them again (`searching` in the estimate, "Driving, searching" in RViz). It looks on the walker's line (where across the path they were seen most often), 0.5 m to either side, within the watched length of the path from the robot, and leaves out the room placed in the odom frame. It follows each group of points there from scan to scan, and takes one for the walker once seen in 5 scans in a row: at once within 1 m of where the walker was lost, further away only once it has walked 0.2 m along the path from where it was first seen (in 5 scans in a row), so that furniture the robot did not see while it learned the room is not taken. If more than one fits, it takes none. The robot stands meanwhile, and drives on once the walker has stood beside it again ([`walker_follower`](../walker_follower/README.md)). `relearn_background` or `mode static` ends the search.
 
 ## In RViz
 
 While RViz (or anything else) listens, the node shows what it sees in each scan:
 
 - on `/lidar_person_tracker/markers`, the watched strip, in blue, and the points it found people from: green for one person, orange when there are more (not measured);
-- on `/lidar_person_tracker/panel`, a short status panel in the top right corner of the view: where the walker is along the path and how fast (or "Nobody", "2 people"), the steps counted since the room was learned, and in driving mode whether it follows the walker. While it learns the empty room, or once the robot has moved, it says so instead.
+- on `/lidar_person_tracker/panel`, a short status panel in the top right corner of the view: where the walker is along the path and how fast (or "Nobody", "2 people"), the steps counted since the room was learned, and in driving mode whether it follows the walker or looks for them again. While it learns the empty room, or once the robot has moved without a walker to look for, it says so instead.
 
 The panel needs `rviz_2d_overlay_plugins` (`rosdep install` installs it): RViz's own text markers draw every space several letters wide.
 
@@ -76,7 +78,7 @@ Record `ros2 bag record -o walk_test /scan /odom /person/state` on the robot, th
 ros2 run lidar_person_tracker replay_bag ~/walk_test path_distance_m=1.2 facing_angle_rad=3.14159
 ```
 
-It prints what the tracker would have said every half second, how many scans showed 0, 1, 2 ... people, and how many steps it counted. Add `--csv walk_test.csv` to also write every scan (people, position, speed, spread of the feet, steps, following, robot moved) to a file, for plots. Add `--mode driving` to try the driving mode on a recording with `/odom`. The options go after the settings.
+It prints what the tracker would have said every half second, how many scans showed 0, 1, 2 ... people, and how many steps it counted. Add `--csv walk_test.csv` to also write every scan (people, position, speed, spread of the feet, steps, following, robot moved, searching) to a file, for plots. Add `--mode driving` to try the driving mode on a recording with `/odom`. The options go after the settings.
 
 ## Manual test on the real robot
 
@@ -101,44 +103,19 @@ Setup: as above, with the camera side of the robot towards the path (`facing_ang
 2. With the robot parked, let the walker walk in front of it. Expected: "Following the walker".
 3. Drive beside the walker at about their speed, forward, then backward on the walk back. Expected: `people_count: 1` all along; `position_m` changes only as much as the gap between the robot and the walker; `speed_mps` is the walker's speed, not the difference to the robot's.
 4. Stop the robot while the walker walks on. Expected: `position_m` grows; `speed_mps` stays the walker's speed.
-5. Let the walker step out of the LiDAR's view while the robot drives. Expected: within about 1 s "Walker lost", then the robot-moved warning.
-6. With a chair standing right beside the path before the room is learned, drive beside the walker past it. Expected: in RViz, only the walker's points are green, the chair's stay grey, and `people_count: 1` follows the walker on past the chair.
-7. Record `ros2 bag record /scan /odom` during steps 3, 4 and 6, and replay it with `--mode driving` to set `follow_radius_m`, `follow_lost_s` and `follow_room_margin_m`.
+5. Let the walker step out of the LiDAR's view while the robot drives. Expected: within about 1.5 s "Walker lost", then "looking for the walker again on their line"; RViz says "Driving, searching".
+6. Come back to the path where you left it and stand there. Expected: within about 0.5 s "Following the walker". Then step out again, and come back 2 m further along the path, walking. Expected: followed again once you have walked a few steps on the path, not while you stand.
+7. With a chair standing right beside the path before the room is learned, drive beside the walker past it. Expected: in RViz, only the walker's points are green, the chair's stay grey, and `people_count: 1` follows the walker on past the chair.
+8. Record `ros2 bag record /scan /odom` during steps 3 to 7, and replay it with `--mode driving` to set `follow_radius_m`, `follow_lost_s`, `follow_room_margin_m` and the `refind_` settings.
 
-### First results (2026-11-12)
+## How we know it works
 
-A first, informal test in the lab: four recordings of 43 to 118 s. Robot: LDS-02 LiDAR, about 9 scans per second, 240 beams (1.5° apart). The person walked 1.0–1.9 m from the robot. The results below come from replaying the recordings with the default settings (`facing_angle_rad` 3.14159 for the third recording, where the robot faced away from the path).
+From replays of lab recordings, the robot parked: one walker tracked through every pass, never lost in the middle of the zone; standing still, the position steady within ±0.01 m and the speed at 0; nobody in the empty room; a second person who walked in gave two people. Steps on the straight parts: 0.39–0.52 m per step, 90–107 per minute, none while standing; not yet compared with a hand count. While the robot drove: the walker 0.1–0.4 m ahead of it, at 0.15 m/s over the floor, the robot's speed (the odometry takes the robot's own movement out), until the odometry stopped for 2.5 s over the Wi-Fi. Lost after the robot had moved, someone was found again each of the 12 times in four lab recordings, within 1 m of where the walker was lost; not always the walker ([ADR 5](../../../docs/decisions/0005-follow-the-walker-with-the-odometry.md)). In the simulation (`comes_back`), the walker was found again 2 m from where they were lost, once they walked.
 
-- One person walking back and forth: tracked through every pass, never lost in the middle of the zone. Position moves smoothly from one end of the zone to the other.
-- Standing still: position steady within ±0.01 m, speed 0.00 m/s.
-- Walking speed: 0.6–0.95 m/s on the straight part, near 0 at the turns.
-- Empty room: no person reported in any scan.
-- At 1–2 m a person gives 4–14 points. How many at 2.5–3.5 m is still unknown; the beams are 6.5 cm apart at 2.5 m and 9 cm apart at 3.5 m.
-- A second person walked in by accident during the third recording. The tracker reported two people for those scans (134 of about 1100), and one person in the other three recordings throughout.
-- During the test itself the node watched only 1.75–3.25 m in front of the robot, so it reported nobody. The default strip was widened to 0.5–3.5 m because of this.
+Where it fails:
 
-Steps, from the same replays (2026-11-20). There is no hand count for these recordings yet, so this shows that the count is plausible, not how accurate it is:
-
-- On the straight parts of a walk, each time the feet open and close again is counted once. In `walk_test2`, the three walks through the zone gave 7, 7 and 6 steps over 2.8–3.1 m: 0.39–0.52 m per step, 90–107 steps per minute.
-- Standing still: no steps, also with the feet apart (`walk_test2`, 9–14 s).
 - Steps while turning at the ends are mostly not counted.
-- Steps shorter than about 0.15 m (`step_min_move_m`) are not counted. Walking slowly or shuffling, steps can be that short: the setting has to be checked on recordings of slow walks.
-- Scans where the points spread more than 1 m (a second person or an object right next to the walker) are skipped.
-
-Still to do: steps 1–9 above live on the robot with the current settings (so far only seen in replays), and walks with a hand step count.
-
-### First driving recording (2026-11-27)
-
-One recording in the lab: the path on the robot's left (`facing_angle_rad` 1.5708), the robot parked for 14 s, then driving straight along the path at 0.15 m/s, the walker beside it. Replayed with `--mode driving`.
-
-Before the points of the empty room were left out:
-
-- At 5.4 s, as the walker passed a corner of the room 2.4–3.0 m ahead, the track moved onto the corner and stayed on it for about 20 s: while the robot was still parked, nearly all the points it followed lay within about 10 cm of the scan of the empty room. It reported one person standing still, while the walker had walked on.
-
-With them left out:
-
-- The walker is found at 4.7 s, comes up to the robot, and is followed until 29.2 s, when `/odom` stopped arriving for 2.5 s (Wi-Fi). From a margin of 3 cm up the result is the same.
-- While the robot drove (15–28 s), the walker stayed 0.1–0.4 m ahead of it, with a speed over the floor of 0.15 m/s on average, the robot's speed: the odometry takes the robot's own movement out.
-- 8 steps counted while walking beside the robot; there is no hand count for this recording.
-
-Still to do: the driving-mode steps 1–6 above, live on the robot.
+- Steps shorter than about 0.15 m (`step_min_move_m`) are not counted: a slow or shuffling walker can take steps that short.
+- Scans where the points spread over more than 1 m (a second person or an object right next to the walker) are skipped.
+- At 1–2 m a person gives 4–14 points; at 2.5–3.5 m, where the beams are 6.5–9 cm apart, not yet known.
+- After the robot has driven, something still on the walker's line that it did not see while it learned the room (a bag on the floor) is taken for the walker when it is within 1 m of where they were lost; until the room is learned again, the walker is not followed.

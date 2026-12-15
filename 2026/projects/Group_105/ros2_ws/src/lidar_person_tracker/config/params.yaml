@@ -33,8 +33,16 @@ lidar_person_tracker:
 
     # Driving mode.
     follow_radius_m: 0.6        # the walker's points are looked for this close to where the walker should be
-    follow_lost_s: 1.0          # no points there for this long, and the walker is lost
+    follow_lost_s: 1.5          # no points there for this long, and the walker is lost; the lab Wi-Fi left gaps of 1.0-1.4 s
     follow_room_margin_m: 0.15  # points this close to the empty room are the room, not the walker
+    # A walker lost after the robot has moved is looked for again on their own line,
+    # with the room placed by the odometry; followed again once seen in refind_scans
+    # scans in a row (about 0.5 s): near where they were lost at once, further away
+    # only once they walk (furniture the room did not show stands still).
+    refind_half_width_m: 0.5    # how far to either side of their line
+    refind_scans: 5
+    refind_near_m: 1.0          # along the path, from where they were lost
+    refind_move_m: 0.2          # further away: how far they must have walked, in refind_scans scans in a row
     # The empty room is only used while the robot is this close to where it learned it.
     # The heading in the odometry can drift a little while the robot stands still.
     parked_m: 0.05

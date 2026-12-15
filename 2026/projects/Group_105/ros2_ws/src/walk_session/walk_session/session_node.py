@@ -1,22 +1,30 @@
 """
 ROS 2 node: the walker's state in, walk summaries and spoken cues out.
 
-Also shows a panel of the session in RViz (see view.py).
+Also shows a panel of the session in RViz (see view.py), and says that it
+runs on /session/running: walker_follower drives the robot only while it does.
 """
 
 from dataclasses import fields
 import math
+import signal
 import time
 
 from gait_interfaces.msg import GaitState, PersonState, StepEvent, WalkSummary
 import rclpy
+from rclpy.clock import Clock, ClockType
 from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
+from rclpy.signals import SignalHandlerOptions
 from rviz_2d_overlay_msgs.msg import OverlayText
-from std_msgs.msg import ColorRGBA, String
+from std_msgs.msg import Bool, ColorRGBA, String
 from walk_session import view
 from walk_session.camera import CameraFrame, CameraHistory, CameraStep
 from walk_session.session import Seen, SessionConfig, WalkSession
+
+RUNNING_PERIOD_S = 0.2
+ENDED_REPEATS = 3  # the end is said this often, 0.05 s apart, in case one is lost over Wi-Fi
+STOP_SIGNALS = (signal.SIGINT, signal.SIGTERM, signal.SIGHUP)
 
 
 class SessionNode(Node):
@@ -58,6 +66,10 @@ class SessionNode(Node):
         self._summaries = self.create_publisher(WalkSummary, '/session/walk_summary', 10)
         self._cues = self.create_publisher(String, '/session/cue', 10)
         self._panel = self.create_publisher(OverlayText, '~/panel', 10)
+        self._running = self.create_publisher(Bool, '/session/running', 10)
+        # Steady, so that it also runs while a replay's clock stands still.
+        self.create_timer(RUNNING_PERIOD_S, lambda: self.say_running(True),
+                          clock=Clock(clock_type=ClockType.STEADY_TIME))
         self.create_subscription(PersonState, '/person/state', self._on_state, 10)
         if self._camera_enabled:
             self.create_subscription(GaitState, '/gait/state', self._on_camera, 10)
@@ -145,8 +157,15 @@ class SessionNode(Node):
             f'{walk.duration_s:.1f} s, {walk.steps} steps, {walk.cadence_spm:.0f} steps/min, '
             f'{walk.speed_mps:.2f} m/s, {walk.stops} stops')
 
+    def say_running(self, running):
+        self._running.publish(Bool(data=running))
+
     def destroy_node(self):
         if self.context.ok():
+            # The follower stops at once, not only once it no longer hears the session.
+            for _ in range(ENDED_REPEATS):
+                self.say_running(False)
+                time.sleep(0.05)
             for walk, header, _ in self._pending:
                 self._publish_walk(walk, header)
         elif self._pending:
@@ -201,8 +220,20 @@ class SessionNode(Node):
             self._publish_walk(walk, header)
 
 
+def _raise_interrupt(*_):
+    # Only the first signal may interrupt: the next must not cancel the
+    # messages that the first one leads to.
+    for number in STOP_SIGNALS:
+        signal.signal(number, signal.SIG_IGN)
+    raise KeyboardInterrupt
+
+
 def main(args=None):
-    rclpy.init(args=args)
+    # The node handles the signals itself, so that ROS still runs when it
+    # says that the session ends and sends the walks still pending.
+    rclpy.init(args=args, signal_handler_options=SignalHandlerOptions.NO)
+    for number in STOP_SIGNALS:
+        signal.signal(number, _raise_interrupt)
     node = SessionNode()
     try:
         rclpy.spin(node)

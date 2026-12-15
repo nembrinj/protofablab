@@ -1,0 +1,20 @@
+# The walker walks to the far end, then walks out of the LiDAR's range (3.5 m) while
+# the robot is far from where it learned the room, along the wall, and comes back to
+# the path 2 m from where they were lost: the tracker finds them again on their line
+# once they walk along it, and the robot follows once they have stood beside it again.
+start: [-1.6, 3.1]
+legs:
+  - {name: hidden, wait_s: 2}
+  - {name: to the door, to: [-2.6, 3.1], speed_mps: 0.4}
+  - {name: enters, to: [-2.6, 0], speed_mps: 0.4}
+  - {name: stands, wait_s: 5}
+  - {name: walks there, to: [0.4, 0], speed_mps: 0.15}
+  - {name: stops, wait_s: 3}
+  - {name: walks away, to: [0.4, 2.2], speed_mps: 0.4}
+  - {name: along the wall, to: [-1.6, 2.2], speed_mps: 0.4}
+  - {name: comes back, to: [-1.6, 0], speed_mps: 0.4}
+  - {name: stands on the path, wait_s: 3}
+  - {name: walks up to the robot, to: [0.4, 0], speed_mps: 0.15}
+  - {name: stands beside it, wait_s: 5}
+  - {name: walks back, to: [-1.6, 0], speed_mps: 0.15}
+  - {name: stands at the end, wait_s: 4}
