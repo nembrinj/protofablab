@@ -16,6 +16,9 @@ source /opt/ros/jazzy/setup.bash
 /usr/bin/python3 -m venv --system-site-packages "$project_root/.venv-ros"
 source "$project_root/.venv-ros/bin/activate"
 python -m pip install -e "$project_root/walk_analysis_with_camera" colcon-common-extensions
+# The camera's default pose model, YOLOv8n Pose: PyTorch for the CPU only (no CUDA download).
+python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+python -m pip install "$(grep '^ultralytics' "$project_root/walk_analysis_with_camera/requirements-pose.txt")"
 cd "$project_root/ros2_ws"
 rosdep install --from-paths src --ignore-src -y
 # Use this interpreter even when colcon was already installed by apt.

@@ -43,7 +43,7 @@ if [[ -z "$side" ]]; then
 fi
 
 # This laptop's settings: where the dashboard runs (BROKER_HOST), the Python
-# environment with MediaPipe (VENV), the camera's models (MODEL_DIR), where the
+# environment with the pose model's packages (VENV), the camera's models (MODEL_DIR), where the
 # recordings go (RECORDINGS).
 BROKER_HOST=localhost
 VENV="$HOME/.venv-ros"

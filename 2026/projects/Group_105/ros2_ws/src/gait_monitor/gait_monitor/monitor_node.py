@@ -28,12 +28,14 @@ class MonitorNode(Node):
             field.name: self.declare_parameter(field.name, field.default).value
             for field in fields(StreamConfig)
         })
-        model = self.declare_parameter('model', 'lite').value
+        model = self.declare_parameter('model', 'yolov8n').value
         model_dir = Path(self.declare_parameter('model_dir', '').value).expanduser()
         if model not in MODEL_SPECS:
             raise ValueError(f'unknown model {model!r}; choose from {list(MODEL_SPECS)}')
         if not (model_dir / MODEL_SPECS[model]['file']).is_file():
-            raise ValueError('set model_dir to a directory containing the downloaded pose model')
+            raise ValueError(
+                f'no {MODEL_SPECS[model]["file"]} in model_dir ({model_dir}): set model_dir, '
+                f'or download it: python -m walk_analysis download-model --model {model}')
         self._model = model
         self._timeout = self.declare_parameter('camera_timeout_s', 2.0).value
         if not np.isfinite(self._timeout) or self._timeout <= 0:

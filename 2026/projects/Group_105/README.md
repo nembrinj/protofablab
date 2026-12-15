@@ -71,7 +71,7 @@ The ROS 2 packages are in [`ros2_ws/`](ros2_ws/) and need ROS 2 Jazzy on Ubuntu 
 | LiDAR, session, dashboard, driving beside the walker, driving to the spot, simulation | Without the camera, below |
 | The camera as well (`with_camera:=true`) | With the camera, below: the pose model needs Python packages that ROS does not bring, so they get an environment of their own |
 
-Built without the camera, `gait_monitor` starts but processes no images: `No module named 'mediapipe'`.
+Built without the camera, `gait_monitor` starts but processes no images: `No module named 'ultralytics'`.
 
 The [combined runtime guide](ros2_ws/README.md) covers camera and LiDAR processing in one environment, the camera on the robot, watching it in RViz, and recording and replaying it.
 
@@ -96,7 +96,7 @@ source .venv-ros/bin/activate
 source ros2_ws/install/setup.bash
 ```
 
-Needs `python3-venv` (`python3.12-venv` on Ubuntu 24.04), and `rosdep` set up (`sudo rosdep init` once, then `rosdep update`). The script builds the workspace with the environment's Python, so the nodes find the pose model's packages; a later plain `colcon build` loses that. Then download the model: `python -m walk_analysis download-model --model lite`. If `import mediapipe` fails with a `numpy` error, a newer `numpy` in `~/.local` is in the way: `export PYTHONNOUSERSITE=1`.
+Needs `python3-venv` (`python3.12-venv` on Ubuntu 24.04), and `rosdep` set up (`sudo rosdep init` once, then `rosdep update`). The script builds the workspace with the environment's Python, so the nodes find the pose model's packages; a later plain `colcon build` loses that. Then download the model: `python -m walk_analysis download-model --model yolov8n` (`--model lite` too, to try MediaPipe: `camera_model:=lite`). If `import mediapipe` fails with a `numpy` error, a newer `numpy` in `~/.local` is in the way: `export PYTHONNOUSERSITE=1`.
 
 ### Tests
 

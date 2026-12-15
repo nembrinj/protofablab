@@ -46,11 +46,12 @@ bash scripts/setup_ros.sh
 source /opt/ros/jazzy/setup.bash
 source .venv-ros/bin/activate
 source ros2_ws/install/setup.bash
-python -m walk_analysis download-model --model lite
+python -m walk_analysis download-model --model yolov8n
 ```
 
 The setup script creates `.venv-ros` with access to ROS system packages, installs
-the shared library's runtime dependencies and colcon there, installs ROS
+the shared library's runtime dependencies, PyTorch for the CPU, Ultralytics (for
+the default pose model, YOLOv8n Pose) and colcon there, installs ROS
 dependencies with rosdep, and builds all packages together. For the optional
 notebooks, plots, and video downloaders:
 

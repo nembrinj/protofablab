@@ -19,7 +19,7 @@ This laptop's own settings, in `~/.config/group105/demo.env` (all optional):
 
 ```bash
 BROKER_HOST=<the dashboard's computer>   # default localhost
-VENV=$HOME/.venv-ros                     # Python environment with MediaPipe, for the camera
+VENV=$HOME/.venv-ros                     # Python environment with the pose model, for the camera
 MODEL_DIR=<the camera's models>          # default walk_analysis_with_camera/models
 RECORDINGS=$HOME/recordings              # where the recordings are copied
 ```
