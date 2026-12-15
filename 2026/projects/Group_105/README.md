@@ -105,7 +105,7 @@ cd ros2_ws
 colcon test; colcon test-result --verbose   # tests and lint
 ```
 
-`colcon test` reports `gait_monitor` and `walk_analysis` as failed, because it finds no tests in them; `check_logic.py` runs theirs.
+`colcon test` reports `walk_analysis` as failed, because it finds no tests in it; `check_logic.py` runs them (the step counting).
 
 Without ROS, run `python scripts/check_logic.py` and `python scripts/demo_combined.py` from this folder. The demo passes synthetic camera and LiDAR measurements through the actual session and MQTT serialization code.
 

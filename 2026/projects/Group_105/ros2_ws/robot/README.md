@@ -19,7 +19,7 @@ This laptop's own settings, in `~/.config/group105/demo.env` (all optional):
 
 ```bash
 BROKER_HOST=<the dashboard's computer>   # default localhost
-VENV=$HOME/.venv-ros                     # Python environment with the pose model, for the camera
+VENV=<the camera's environment>          # default .venv-ros, made by scripts/setup_ros.sh
 MODEL_DIR=<the camera's models>          # default walk_analysis_with_camera/models
 RECORDINGS=$HOME/recordings              # where the recordings are copied
 ```

@@ -177,8 +177,8 @@ about a step, because `gait_monitor` skips frames while it is busy.
   found: [`gait_monitor` README](src/gait_monitor/README.md#how-it-counts-steps).
 - `/gait/state` carries acquisition time, model, algorithm, leg quality, candidate
   count, and rolling cadence. Both knees and ankles must be inside the image and
-  meet the configured native score threshold. Full-body framing is the baseline;
-  legs-only framing still needs real recordings for validation.
+  meet the configured native score threshold. The camera on the robot sees the
+  walker from the hips down; YOLO finds the legs there ([ADR 11](../docs/decisions/0011-the-camera-finds-the-legs-with-yolo.md)).
 - `/gait/health` distinguishes no pose, unusable legs, processing errors, stale
   timestamps, and stream/processing timeout. Inference runs on a separate worker;
   waiting input is replaced with the latest frame, while completed events are kept.

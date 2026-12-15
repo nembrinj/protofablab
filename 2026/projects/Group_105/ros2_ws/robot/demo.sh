@@ -46,7 +46,7 @@ fi
 # environment with the pose model's packages (VENV), the camera's models (MODEL_DIR), where the
 # recordings go (RECORDINGS).
 BROKER_HOST=localhost
-VENV="$HOME/.venv-ros"
+VENV="$(dirname "$ws")/.venv-ros"
 MODEL_DIR="$(dirname "$ws")/walk_analysis_with_camera/models"
 RECORDINGS="$HOME/recordings"
 if [[ -f "$settings" ]]; then
