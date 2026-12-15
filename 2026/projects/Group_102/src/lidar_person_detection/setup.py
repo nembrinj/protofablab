@@ -12,13 +12,8 @@ setup(
     ],
     install_requires=["setuptools"],
     zip_safe=True,
-    maintainer="ubuntu",
-    maintainer_email="ubuntu@localhost",
-    description="LiDAR geometric person detection and cautious following for TurtleBot3",
+    maintainer="Group 102",
+    maintainer_email="group102@example.com",
+    description="LiDAR leg detection (clusters, legs, people)",
     license="Apache-2.0",
-    entry_points={
-        "console_scripts": [
-            "lidar_node = lidar_person_detection.lidar_node:main",
-        ],
-    },
 )

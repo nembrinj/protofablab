@@ -1,0 +1,42 @@
+import os
+from glob import glob
+
+from setuptools import find_packages, setup
+
+package_name = "adaptive_training_assistance"
+
+setup(
+    name=package_name,
+    version="0.0.0",
+    packages=find_packages(),
+    data_files=[
+        (
+            "share/ament_index/resource_index/packages",
+            ["resource/" + package_name],
+        ),
+        ("share/" + package_name, ["package.xml"]),
+        (
+            os.path.join("share", package_name, "launch"),
+            glob("launch/*.launch.py"),
+        ),
+    ],
+    install_requires=["setuptools"],
+    zip_safe=True,
+    maintainer="Group 102",
+    maintainer_email="group102@example.com",
+    description="Adaptive Training Assistant",
+    license="Apache-2.0",
+    entry_points={
+        "console_scripts": [
+            "person_detection = adaptive_training_assistance.person_detection_node:main",
+            "servo_tilt = adaptive_training_assistance.servo_tilt_node:main",
+            "robot_base = adaptive_training_assistance.robot_base_node:main",
+            "exercise_counter = adaptive_training_assistance.exercise_counter_node:main",
+            "gesture = adaptive_training_assistance.gesture_node:main",
+            "training_logic = adaptive_training_assistance.training_logic_node:main",
+            "heart_rate = adaptive_training_assistance.heart_rate_node:main",
+            "heart_rate_sim = adaptive_training_assistance.heart_rate_sim_node:main",
+            "lidar_distance = adaptive_training_assistance.lidar_distance_node:main",
+        ],
+    },
+)
