@@ -1,0 +1,10 @@
+# A user service on the robot, started and stopped by demo.sh on the laptop: the
+# camera, with the settings in camera.yaml.
+[Unit]
+Description=Camera driver
+
+[Service]
+EnvironmentFile=/etc/default/group105_robot
+ExecStart=/bin/bash -c 'source /opt/ros/jazzy/setup.bash && exec ros2 run usb_cam usb_cam_node_exe --ros-args -r __ns:=/camera -r __node:=usb_cam --params-file %h/group105_ws/robot/camera.yaml'
+KillSignal=SIGINT
+TimeoutStopSec=10

@@ -1,0 +1,19 @@
+[Unit]
+Description=TurtleBot3 drivers: wheels, LiDAR, odometry
+Documentation=file:///home/ubuntu/group105_ws/robot/README.md
+
+[Service]
+User=ubuntu
+EnvironmentFile=/etc/default/group105_robot
+ExecStartPre=/home/ubuntu/group105_ws/robot/wait_for_network.sh
+ExecStart=/bin/bash -c 'source /opt/ros/jazzy/setup.bash && source /home/ubuntu/turtlebot3_ws/install/setup.bash && exec ros2 launch turtlebot3_bringup robot.launch.py'
+TimeoutStartSec=0
+# As Ctrl+C in a terminal.
+KillSignal=SIGINT
+TimeoutStopSec=15
+# With a flat battery the driver dies at start: try again until it runs.
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

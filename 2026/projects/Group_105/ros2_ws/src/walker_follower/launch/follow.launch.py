@@ -2,22 +2,31 @@
 The tracker in driving mode and the follower: on the robot, or with everything on one computer.
 
 On the robot, the scans, the odometry and the speed commands stay on the
-robot, so the following does not wait for the Wi-Fi.
+robot, so the following does not wait for the Wi-Fi. When the follower ends,
+for example after a minute without the session, the tracker ends with it,
+and so does the robot's service that runs them.
 """
 
 from pathlib import Path
 
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
+from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, Shutdown
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
 from launch_ros.parameter_descriptions import ParameterValue
+import yaml
 
 
 def share(package):
     return Path(get_package_share_directory(package))
+
+
+def tracker_setting(name):
+    """Return one of the tracker's settings, from its parameter file."""
+    with open(share('lidar_person_tracker') / 'config' / 'params.yaml') as file:
+        return yaml.safe_load(file)['lidar_person_tracker']['ros__parameters'][name]
 
 
 def generate_launch_description():
@@ -50,6 +59,9 @@ def generate_launch_description():
             executable='follower_node',
             name='walker_follower',
             parameters=[follower_params, {
+                # To draw the start zone across the strip the tracker watches.
+                'path_distance_m': float(tracker_setting('path_distance_m')),
+                'corridor_half_width_m': float(tracker_setting('corridor_half_width_m')),
                 'facing_angle_rad': ParameterValue(
                     LaunchConfiguration('facing_angle_rad'), value_type=float),
                 'hold_heading': ParameterValue(
@@ -58,5 +70,6 @@ def generate_launch_description():
                     LaunchConfiguration('use_sim_time'), value_type=bool),
             }],
             output='screen',
+            on_exit=Shutdown(reason='walker_follower ended'),
         ),
     ])

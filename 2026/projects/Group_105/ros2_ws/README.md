@@ -112,26 +112,22 @@ spoken once, and a fresh walk starts when tracking returns.
 
 The camera is plugged into the robot, `usb_cam` there sends the frames, and the
 laptop processes them. The robot needs `usb_cam` and `image_transport_plugins`
-(`ros2 pkg prefix usb_cam`, `ros2 pkg prefix compressed_image_transport`). Copy
-the driver settings to the robot once, from `Group_105` on the laptop:
-
-```bash
-scp ros2_ws/src/gait_monitor/config/params.yaml ubuntu@<robot IP>:~/gait-camera.yaml
-```
-
-On the robot, next to the bringup (`v4l2-ctl --list-devices` if the camera is not
-`/dev/video0`; then add `-p video_device:=...`):
+(`ros2 pkg prefix usb_cam`, `ros2 pkg prefix compressed_image_transport`).
+[`demo.sh`](robot/README.md) starts the camera on the robot with the settings in
+`robot/camera.yaml`: 10 frames per second at JPEG quality 70, about 0.25 MB/s over
+the Wi-Fi. By hand, on the robot, next to the bringup (`v4l2-ctl --list-devices`
+if the camera is not `/dev/video0`; then add `-p video_device:=...`):
 
 ```bash
 ros2 run usb_cam usb_cam_node_exe --ros-args -r __ns:=/camera -r __node:=usb_cam \
-  --params-file ~/gait-camera.yaml
+  --params-file ~/group105_ws/robot/camera.yaml
 ```
 
 On the laptop, before starting the session:
 
 | Check | Must be |
 | --- | --- |
-| `ros2 topic hz /camera/image_raw/compressed` | About 15 per second. Nothing at all although `ping` reaches the robot: [Run](src/walker_follower/README.md#run) in the `walker_follower` README |
+| `ros2 topic hz /camera/image_raw/compressed` | About 10 per second. Nothing at all although `ping` reaches the robot: [Run](src/walker_follower/README.md#run) in the `walker_follower` README |
 | `ros2 topic delay /scan` | Under 1 s. `gait_monitor` drops frames more than `camera_timeout_s` (2 s) off the laptop's clock: set the robot's clock (`sudo date -s '<n> seconds'` on the robot) |
 
 Then the launch above with `start_camera:=false`. Override `image_topic:=...` if
@@ -150,9 +146,11 @@ Wi-Fi: close it if frames start to drop.
 
 ### Record and replay
 
-Set the robot's clock first (table above): on replay, `gait_monitor` compares each
-frame's time with the recording's clock, and drops the frames of a recording made
-with a wrong clock. On the laptop:
+`demo.sh` records on the robot, copies the recording to the laptop at the end,
+deletes it on the robot, and makes the camera's video in the recording's folder
+([robot README](robot/README.md)). By hand: set the robot's clock first (table
+above): on replay, `gait_monitor` compares each frame's time with the recording's
+clock, and drops the frames of a recording made with a wrong clock. On the laptop:
 
 ```bash
 ros2 bag record -o <name> /scan /odom /camera/image_raw/compressed

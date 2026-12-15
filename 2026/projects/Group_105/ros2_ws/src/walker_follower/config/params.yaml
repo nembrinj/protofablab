@@ -17,8 +17,12 @@ walker_follower:
     walking_speed_mps: 0.1      # faster than this, the walker walks, and the robot starts
     # ...but only once the walker has stood still beside the robot, no further
     # than start_zone_m along the path, for ready_after_s: walking to that
-    # place does not start it.
-    start_zone_m: 0.6
+    # place does not start it. RViz shows that place as a box (yellow, then
+    # green), across the strip the tracker watches: path_distance_m and
+    # corridor_half_width_m come from the tracker's settings, in the launch file.
+    # 0.6 m until 2026-12-15. Wider starts the robot further from the walker;
+    # the box shows where to stand (README, "Where to stand, in RViz").
+    start_zone_m: 1.0
     ready_after_s: 2.0
     # While it follows, the robot turns back to the heading it had when it found
     # the walker, the path's direction (from /odom): heading_gain_per_s times the
@@ -35,3 +39,9 @@ walker_follower:
     # the Wi-Fi from the laptop, and the robot stops and waits for the walker to
     # stand beside it again. Longer than the Wi-Fi's pauses (up to 1.4 s in the lab).
     session_timeout_s: 3.0
+    # Nothing from the session for this long, counted from the start too, and the
+    # follower ends, with the tracker: a demo that lost the robot at its end left
+    # them running, and they would follow the walker in a later session. Longer
+    # than demo.sh takes from starting the follower to starting the session (3 s
+    # in the simulation, at most about 45 s).
+    end_without_session_s: 60.0

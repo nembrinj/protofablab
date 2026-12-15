@@ -60,7 +60,7 @@ Later, outside the proof of concept: heart rate from a chest strap, noticing a s
 
 ![System architecture](docs/img/architecture.svg)
 
-A webcam on the robot streams video to a laptop. The robot's LiDAR finds where the walker is and how fast they walk. The laptop counts the steps, runs the session logic, sends spoken feedback to a speaker on the robot, records the video, and cuts the clips of flagged moments. In stage 2 the robot drives beside the walker: the tracker and the follower then run on the robot, so the following does not wait for the Wi-Fi. Results and clips go to a Grafana dashboard over MQTT. See [docs/architecture.md](docs/architecture.md) for the components and interfaces, and [docs/decisions/](docs/decisions/) for the design decisions.
+A webcam on the robot streams video to a laptop. The robot's LiDAR finds where the walker is and how fast they walk. The robot records the session, video included, and the laptop gets the recording at the end. The laptop counts the steps, runs the session logic, sends spoken feedback to a speaker on the robot, and cuts the clips of flagged moments. In stage 2 the robot drives beside the walker: the tracker and the follower then run on the robot, so the following does not wait for the Wi-Fi. Results and clips go to a Grafana dashboard over MQTT. See [docs/architecture.md](docs/architecture.md) for the components and interfaces, and [docs/decisions/](docs/decisions/) for the design decisions.
 
 ## Build and test
 
@@ -109,7 +109,7 @@ colcon test; colcon test-result --verbose   # tests and lint
 
 Without ROS, run `python scripts/check_logic.py` and `python scripts/demo_combined.py` from this folder. The demo passes synthetic camera and LiDAR measurements through the actual session and MQTT serialization code.
 
-How to run each package, and the test steps for the real robot, are in the package READMEs: [`lidar_person_tracker`](ros2_ws/src/lidar_person_tracker/README.md), [`gait_monitor`](ros2_ws/src/gait_monitor/README.md) (steps from the camera), [`walk_session`](ros2_ws/src/walk_session/README.md) (also starts a whole session, and RViz to watch it), [`session_reporter`](ros2_ws/src/session_reporter/README.md), [`walker_follower`](ros2_ws/src/walker_follower/README.md) and [`drive_guard`](ros2_ws/src/drive_guard/README.md), which runs on the robot. To try the driving without a robot, [`walk_simulation`](ros2_ws/src/walk_simulation/README.md) simulates it in Gazebo, with a walking person. [`drive_to_spot`](ros2_ws/src/drive_to_spot/README.md) maps a room and drives the robot to its spot. The dashboard runs in Docker: see [`dashboard/`](dashboard/README.md). The offline video prototype has its own [README](walk_analysis_with_camera/README.md).
+A demo with the robot is one command on the laptop, `ros2_ws/robot/demo.sh left` (or `right`, the side of the path), on ProFab or a phone's hotspot: [robot README](ros2_ws/robot/README.md) ([ADR 10](docs/decisions/0010-one-command-starts-the-demo.md)). How to run each package, and the test steps for the real robot, are in the package READMEs: [`lidar_person_tracker`](ros2_ws/src/lidar_person_tracker/README.md), [`gait_monitor`](ros2_ws/src/gait_monitor/README.md) (steps from the camera), [`walk_session`](ros2_ws/src/walk_session/README.md) (also starts a whole session, and RViz to watch it), [`session_reporter`](ros2_ws/src/session_reporter/README.md), [`walker_follower`](ros2_ws/src/walker_follower/README.md) and [`drive_guard`](ros2_ws/src/drive_guard/README.md), which runs on the robot. To try the driving without a robot, [`walk_simulation`](ros2_ws/src/walk_simulation/README.md) simulates it in Gazebo, with a walking person. [`drive_to_spot`](ros2_ws/src/drive_to_spot/README.md) maps a room and drives the robot to its spot. The dashboard runs in Docker: see [`dashboard/`](dashboard/README.md). The offline video prototype has its own [README](walk_analysis_with_camera/README.md).
 
 ## Hardware
 
@@ -133,6 +133,7 @@ To be added.
 │   ├── decisions/               # Design decision records
 │   └── img/                     # Diagrams
 ├── dashboard/                   # Physiotherapist dashboard (Docker Compose)
+├── ros2_ws/robot/               # One command for a demo; what starts on the robot
 ├── ros2_ws/src/
 │   ├── gait_interfaces/         # Messages shared by our nodes
 │   ├── lidar_person_tracker/    # Finds the walker in the LiDAR scan

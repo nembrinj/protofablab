@@ -1,0 +1,16 @@
+# A user service on the robot, started and stopped by demo.sh on the laptop:
+# the tracker and the follower, with the walking path on the robot's left or right
+# (walker_follower@left, walker_follower@right). FOLLOW_ARGS, set by demo.sh, adds
+# launch arguments, for example zone_half_length_m:=1.5.
+[Unit]
+Description=Tracker and follower, the path on the robot's %i
+
+[Service]
+EnvironmentFile=/etc/default/group105_robot
+ExecStart=/bin/bash -c 'case %i in left) angle=1.5708 ;; right) angle=-1.5708 ;; *) echo "left or right, not %i" >&2; exit 2 ;; esac; source /opt/ros/jazzy/setup.bash && source %h/group105_ws/install/setup.bash && exec ros2 launch walker_follower follow.launch.py facing_angle_rad:=$$angle $${FOLLOW_ARGS:-}'
+# As Ctrl+C in a terminal: the follower stops the robot before it ends.
+KillSignal=SIGINT
+TimeoutStopSec=15
+# Once it has ended, also by itself after a minute without the session, the
+# camera and the recording of its demo end too.
+ExecStopPost=-/usr/bin/systemctl --user --no-block stop robot_camera.service robot_record@*.service

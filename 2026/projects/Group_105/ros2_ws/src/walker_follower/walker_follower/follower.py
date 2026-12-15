@@ -64,7 +64,7 @@ class FollowerConfig:
     max_accel_mps2: float = 0.4
     walking_speed_mps: float = 0.1
     unseen_stop_s: float = 0.5
-    start_zone_m: float = 0.6
+    start_zone_m: float = 1.0
     ready_after_s: float = 2.0
     hold_heading: bool = True
     heading_gain_per_s: float = 1.0

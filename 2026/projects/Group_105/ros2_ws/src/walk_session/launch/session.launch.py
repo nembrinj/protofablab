@@ -3,7 +3,8 @@ The session on the processing computer: tracker, camera, session, reporter, spea
 
 With rviz:=true, RViz shows the scan and what the tracker and the session see.
 With follow:=true, the tracker follows the walker in driving mode, and walker_follower
-drives the robot beside them, through drive_guard on the robot (follow.launch.py).
+drives the robot beside them, through drive_guard on the robot (follow.launch.py);
+when the follower ends, everything here ends with it.
 With on_robot:=true, the tracker and the follower run on the robot instead, and
 neither starts here.
 """

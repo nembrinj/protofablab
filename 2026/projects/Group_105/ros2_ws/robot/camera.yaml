@@ -1,0 +1,13 @@
+# The camera on the robot (robot_camera.service). 10 frames per second at JPEG
+# quality 70: about 0.25 MB/s over the Wi-Fi, a third of 15 at the default 95,
+# which made the lab's shared Wi-Fi slow. The step count needs about 10.
+/camera/usb_cam:
+  ros__parameters:
+    video_device: /dev/video0
+    image_width: 640
+    image_height: 480
+    framerate: 10.0
+    pixel_format: mjpeg2rgb
+    io_method: mmap
+    frame_id: camera_optical_frame
+    .image_raw.compressed.jpeg_quality: 70  # the leading dot is part of the name

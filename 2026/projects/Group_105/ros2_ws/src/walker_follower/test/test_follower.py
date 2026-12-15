@@ -94,8 +94,8 @@ def test_waits_while_the_walker_walks_up_to_it_and_follows_once_they_stood_besid
     assert path.last.state == BESIDE and path.last.speed_mps > 0
 
 
-@pytest.mark.parametrize('walker_m, ready', [(-0.5, True), (0.0, True), (0.5, True),
-                                             (-0.8, False), (0.8, False)])
+@pytest.mark.parametrize('walker_m, ready', [(-0.9, True), (0.0, True), (0.9, True),
+                                             (-1.2, False), (1.2, False)])
 def test_gets_ready_only_for_a_walker_standing_beside_its_middle(walker_m, ready):
     path = Path(walker_m=walker_m, stand_first=False)
     path.walk(0.0, READY_AFTER_S + 0.5)

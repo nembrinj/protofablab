@@ -29,7 +29,11 @@ def main():
               flush=True)
     tests += [str(path) for path in sorted(src.glob('*/test/test_*.py'))
               if path.name not in ('test_flake8.py', 'test_pep257.py')]
-    return pytest.main(['-q', '--import-mode=importlib', '-p', 'no:cacheprovider', *tests])
+    # With ROS sourced, its launch_testing plugin imports each test file itself,
+    # ignoring importlib mode, so two packages' test_view.py clash. These tests
+    # need no launch_testing; colcon test runs the launch tests.
+    return pytest.main(['-q', '--import-mode=importlib', '-p', 'no:cacheprovider',
+                        '-p', 'no:launch_testing', '-p', 'no:launch_ros', *tests])
 
 
 if __name__ == '__main__':

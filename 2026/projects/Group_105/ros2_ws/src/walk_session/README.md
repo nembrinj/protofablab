@@ -65,6 +65,7 @@ Add `rviz:=true` to the launch command to watch the session. RViz shows it from 
 - The robot's axes (red ahead, green to its left) and the LiDAR's points, in grey.
 - From the tracker: the watched strip, the walker's points, and its status panel in the top right corner.
 - From this node, a panel in the top left corner: the walk in progress, walking or stopped, with its steps and stops so far. Between walks, how many are done.
+- From the [follower](../walker_follower/README.md#where-to-stand-in-rviz), while the robot waits to drive: where the walker stands to start it, a box on the path (yellow, green once ready), and a panel at the top in the middle ("Stand here", "Ready: walk").
 - **Camera**, off until ticked in the Displays: the camera's frames in a panel of their own, with `with_camera:=true` or a recording with the camera. Each viewer gets its own copy of the frames over the Wi-Fi.
 
 A walk that has ended can have a step or two fewer than the panel showed while it was in progress: a walk ends where the walker turned, so the steps after the turn go to the next walk.
