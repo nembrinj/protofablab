@@ -20,8 +20,8 @@ pause behavior, and Grafana fields. LiDAR still defines the walks and stop cues.
 - `walk_session/view.py`: the panel's text, without ROS.
 - `walk_session/cue_speaker.py`: speaks `/session/cue` on the laptop, until `audio_cues` speaks it on the robot.
 - `config/params.yaml`: all parameters, with their meaning.
-- `launch/session.launch.py`: the whole laptop side of a session: `lidar_person_tracker`, this node, `cue_speaker` and `session_reporter`; RViz with `rviz:=true`; [`walker_follower`](../walker_follower/README.md) with `follow:=true`; `gait_monitor` with `with_camera:=true`. With `on_robot:=true`, the tracker and the follower run on the robot instead, and neither starts here.
-- `rviz/session.rviz`: the RViz layout.
+- `launch/session.launch.py`: the whole laptop side of a session: `lidar_person_tracker`, this node, `cue_speaker` and `session_reporter`; RViz with `rviz:=true`, in one of two [views](#in-rviz); [`walker_follower`](../walker_follower/README.md) with `follow:=true`; `gait_monitor` with `with_camera:=true`. With `on_robot:=true`, the tracker and the follower run on the robot instead, and neither starts here; `redraw:=true` as well starts them here only to draw, for a replay of a recording without their drawings ([robot README](../../robot/README.md#replay)).
+- `rviz/full.rviz`, `rviz/demo.rviz`: RViz's two views. `walk_session/rviz_views.py` picks one, and turns the camera on in the full view.
 
 ## Walks and stops
 
@@ -56,7 +56,7 @@ ros2 launch walk_session session.launch.py broker_host:=<IP of the computer with
 
 `broker_host` defaults to `localhost`. When the path is not in front of the robot, add its direction for the tracker, `facing_angle_rad:=<radians>` ([tracker README](../lidar_person_tracker/README.md#run)). To drive the robot beside the walker, the tracker and the follower run on the robot, and the session gets `on_robot:=true` ([`walker_follower`](../walker_follower/README.md#run)); `follow:=true` runs them here instead, for a replay or the simulation. When `audio_cues` speaks the cues on the robot, add `speak_on_laptop:=false`. `cue_speaker` uses `spd-say` from Ubuntu Desktop; set `speech_command` to use another program.
 
-To try it without the robot, start the launch command, then replay a recording in a second terminal: `ros2 bag play ~/walk_test2 --topics /scan`. The tracker learns the empty room from the first 2 s of the recording. `walk_test3` was recorded with the path behind the robot: add `facing_angle_rad:=3.14159` to the launch command.
+To try it without the robot, start the launch command, then replay a recording in a second terminal: `ros2 bag play ~/walk_test2 --topics /scan`. A demo's recording plays again with one command, as the demo ran: `demo.sh --replay` ([robot README](../../robot/README.md#replay)). The tracker learns the empty room from the first 2 s of the recording. `walk_test3` was recorded with the path behind the robot: add `facing_angle_rad:=3.14159` to the launch command.
 
 ### In RViz
 
@@ -66,7 +66,17 @@ Add `rviz:=true` to the launch command to watch the session. RViz shows it from 
 - From the tracker: the watched strip, the walker's points, and its status panel in the top right corner.
 - From this node, a panel in the top left corner: the walk in progress, walking or stopped, with its steps and stops so far. Between walks, how many are done.
 - From the [follower](../walker_follower/README.md#where-to-stand-in-rviz), while the robot waits to drive: where the walker stands to start it, a box on the path (yellow, green once ready), and a panel at the top in the middle ("Stand here", "Ready: walk").
-- **Camera**, off until ticked in the Displays: the camera's frames in a panel of their own, with `with_camera:=true` or a recording with the camera. Each viewer gets its own copy of the frames over the Wi-Fi.
+- **Camera**: the camera's frames in a panel on the right, with `with_camera:=true` or a recording with the camera. Each viewer gets its own copy of the frames over the Wi-Fi.
+
+Two views: `view:=full`, the default, to run a session, and `view:=demo`, for an audience (`demo.sh --view demo`).
+
+| | `full` | `demo` |
+| --- | --- | --- |
+| Scan, the walker's points and the watched strip, the robot's axes, the session's and the tracker's panels | Yes | Yes |
+| Camera | Off until ticked; on with `rviz_camera:=true` (`demo.sh --replay` sets it) | On, large, beside the map |
+| The start box and its panel, the grid, the Displays list | Yes | No |
+
+Where the camera's panel docks is in the files' `QMainWindow State`, made with Qt's `saveState`: RViz on its own docks it on the left, over the Displays list. To change a view, arrange it in RViz and save it over the file with File > Save Config As; RViz then drops the files' comments.
 
 A walk that has ended can have a step or two fewer than the panel showed while it was in progress: a walk ends where the walker turned, so the steps after the turn go to the next walk.
 
@@ -74,11 +84,11 @@ A walk that has ended can have a step or two fewer than the panel showed while i
 
 `colcon test --packages-select walk_session` runs the tests and the lint. The tests use made-up tracker messages.
 
-Without ROS, from this folder: `PYTHONPATH=. python3 -m pytest test/test_session.py test/test_view.py` (needs `pytest`).
+Without ROS, from this folder: `PYTHONPATH=. python3 -m pytest test/test_session.py test/test_view.py test/test_rviz_views.py` (needs `pytest` and `PyYAML`).
 
 ## How we know it works
 
-Replays of lab recordings through the whole launch file, with the dashboard: walks and stops as the walker did them; 86–96 steps per minute at 0.63–0.80 m/s, and 49–78 in a slow walk; a walk with a second person not measured. Not yet compared with a hand count (manual test step 9).
+Replays of lab recordings through the whole launch file, with the dashboard: walks and stops as the walker did them; a demo's recording replayed with `demo.sh --replay` gives the demo's walks, to the step; 86–96 steps per minute at 0.63–0.80 m/s, and 49–78 in a slow walk; a walk with a second person not measured. Not yet compared with a hand count (manual test step 9).
 
 Beside the driving robot, from a driving recording: the distance added up from the walker's speed ended 0.11 m from the odometry's, and was at most 0.31 m off on the way, because the speed is fitted over 1 s. The walk and stop speeds there come from the tracker's messages of the lab following runs and of the `follow` [simulation](../walk_simulation/README.md): while the robot still drives to catch up, a standing walker seems to move at up to 0.17 m/s for single scans; once it stands, within 0.03 m/s. With 0.1 and 0.08 m/s, all 8 walks of a following run were found, each stop 3–4 s after the walker stood still; with the parked speeds, its first three walks were one. A walker much slower than 0.1 m/s is not walking for the session, and one at about 0.12 m/s is noticed late now and then: in the lab, walk at about 0.15 m/s.
 

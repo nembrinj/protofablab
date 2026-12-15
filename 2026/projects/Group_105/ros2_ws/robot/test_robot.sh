@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
-# Checks of check_cmd_vel and fetch_recordings in robot.sh, without ROS and
-# without the robot. check_cmd_vel: what ROS answers here and on the robot is
-# made up, and the clock (SECONDS) moves on only when the check waits.
-# fetch_recordings: the robot's home is a folder here.
+# Checks of check_cmd_vel and fetch_recordings in robot.sh, and of replay.sh,
+# without ROS and without the robot. check_cmd_vel: what ROS answers here and on
+# the robot is made up, and the clock (SECONDS) moves on only when the check
+# waits. fetch_recordings: the robot's home is a folder here. replay.sh: a
+# recording made up in that folder, and the session's start made up as well.
 # Run from anywhere: bash ros2_ws/robot/test_robot.sh
 set -uo pipefail
 
@@ -27,7 +28,7 @@ answer() {
 
 # The made-up ROS: HERE and THERE are the senders seen on the laptop and on the
 # robot; THERE_FROM_S is when the robot first answers; THERE_FAILS makes it fail.
-# shellcheck disable=SC2086  # HERE and THERE are lists of senders
+# shellcheck disable=SC2086,SC2317  # HERE and THERE are lists of senders; replaced for replay.sh
 ros2() { answer $HERE; }
 robot() {
     if [[ $THERE_FAILS == true ]] || (( SECONDS - start_s < THERE_FROM_S )); then
@@ -162,6 +163,83 @@ on_robot demo_5
 copy_stopped=true fetch_recordings >/dev/null 2>&1
 expect 'after Ctrl+C nothing more is copied' test ! -e "$RECORDINGS/demo_5"
 expect '...or deleted on the robot' test -e "$robot_home/recordings/demo_5/demo_5_0.mcap"
+
+# replay.sh, with a recording in RECORDINGS: its metadata only.
+# shellcheck source=replay.sh
+source "$here_dir/replay.sh"
+mkdir -p "$RECORDINGS/demo_6"
+cat > "$RECORDINGS/demo_6/metadata.yaml" <<'YAML'
+rosbag2_bagfile_information:
+  version: 9
+  storage_identifier: mcap
+  duration:
+    nanoseconds: 127960586249
+  starting_time:
+    nanoseconds_since_epoch: 1797352920722955536
+  message_count: 2
+  topics_with_message_count:
+    - topic_metadata:
+        name: /camera/image_raw/compressed
+        type: sensor_msgs/msg/CompressedImage
+      message_count: 1
+    - topic_metadata:
+        name: /scan
+        type: sensor_msgs/msg/LaserScan
+      message_count: 1
+YAML
+not() { ! "$@"; }
+
+expect 'a recording is found by its name in RECORDINGS' \
+    test "$(recording_folder demo_6)" == "$RECORDINGS/demo_6"
+expect '...or by its folder' test "$(recording_folder "$RECORDINGS/demo_6/")" == "$RECORDINGS/demo_6"
+said="$(recording_folder demo_7 2>&1)"
+expect 'one that is not there is refused' \
+    test "$said" == "No recording demo_7: give its folder, or its name in $RECORDINGS."
+mkdir "$RECORDINGS/demo_8"
+expect '...and so is a folder without a recording' not recording_folder demo_8 2>/dev/null
+expect 'the camera in a recording is seen' recorded "$RECORDINGS/demo_6" /camera/image_raw/compressed
+expect '...and a topic it lacks' not recorded "$RECORDINGS/demo_6" /camera/camera_info
+expect '...even one whose name begins the same' not recorded "$RECORDINGS/demo_6" /camera
+expect 'its length' test "$(recording_length "$RECORDINGS/demo_6")" == '2 min 7 s'
+
+# What ROS here answers to ros2 topic info: something listens from LISTENING_FROM_S,
+# and before, the topic is not known; the session's process ends at SESSION_ENDS_S.
+ros2() {
+    if (( SECONDS - start_s < LISTENING_FROM_S )); then
+        echo "Unknown topic '$3'" >&2
+        return 1
+    fi
+    echo 'Type: sensor_msgs/msg/LaserScan'
+    echo 'Publisher count: 0'
+    echo 'Subscription count: 2'
+}
+# shellcheck disable=SC2317  # called by wait_for_listeners
+kill() { [[ "$1" == -0 ]] && (( SECONDS - start_s < SESSION_ENDS_S )); }
+
+# listen NAME EXPECTED_STATUS EXPECTED_TEXT: runs wait_for_listeners on two
+# topics, with set -e as in demo.sh.
+listen() {
+    local name="$1" status_wanted="$2" text_wanted="$3" said status
+    start_s=$SECONDS
+    said="$(set -e; wait_for_listeners 4242 /person/state /scan 2>&1; echo 'went on')"
+    status=$?
+    if [[ $status -ne $status_wanted || "$said" != *"$text_wanted"* ]]; then
+        echo "FAIL $name: status $status (wanted $status_wanted), said: ${said:-nothing}"
+        failures=$(( failures + 1 ))
+    else
+        echo "ok   $name"
+    fi
+}
+
+LISTENING_FROM_S=0 SESSION_ENDS_S=1000
+listen 'a session that listens already is played to at once' 0 'went on'
+LISTENING_FROM_S=60
+listen 'a session that takes a minute to start is waited for' 0 'went on'
+LISTENING_FROM_S=1000
+listen 'one that never listens is given up' 1 'Nothing here listens to /person/state after 90 s'
+SESSION_ENDS_S=5
+listen 'one that ends is given up at once' 1 'The session ended before the replay could start'
+unset -f kill ros2
 
 if (( failures )); then
     echo "$failures failed."

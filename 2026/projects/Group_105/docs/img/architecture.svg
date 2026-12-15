@@ -1,181 +1,116 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1840 960" width="1840" height="960" font-family="Inter, Helvetica, Arial, sans-serif">
-  <title>System architecture: robot, laptop and dashboard stack</title>
-  <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#374151"/>
-    </marker>
-    <style>
-      .group { stroke: #d1d5db; stroke-width: 1.5; }
-      .title { font-size: 20px; font-weight: 700; fill: #111827; }
-      .ours { fill: #ffffff; stroke: #2563eb; stroke-width: 2.5; }
-      .matin { fill: #ffffff; stroke: #9333ea; stroke-width: 2.5; }
-      .agree { fill: #ffffff; stroke: #0d9488; stroke-width: 2.5; stroke-dasharray: 8 5; }
-      .existing { fill: #ffffff; stroke: #9ca3af; stroke-width: 1.5; }
-      .person { fill: #fef3c7; stroke: #d97706; stroke-width: 1.5; }
-      .name { font-family: Menlo, Consolas, monospace; font-size: 17px; font-weight: 700; fill: #111827; }
-      .plain { font-size: 18px; font-weight: 700; fill: #111827; }
-      .sub { font-size: 14px; fill: #4b5563; }
-      .edge { stroke: #374151; stroke-width: 2; fill: none; }
-      .label { font-family: Menlo, Consolas, monospace; font-size: 13px; fill: #1f2937; }
-      .note { font-size: 15px; fill: #6b7280; font-style: italic; }
-    </style>
-  </defs>
-
-  <rect width="1840" height="960" fill="#ffffff"/>
-
-  <!-- Groups -->
-  <rect class="group" x="40" y="150" width="660" height="660" rx="14" fill="#eff6ff"/>
-  <text class="title" x="60" y="185">Robot · Raspberry Pi</text>
-  <rect class="group" x="880" y="150" width="560" height="660" rx="14" fill="#f9fafb"/>
-  <text class="title" x="900" y="185">Laptop · ROS 2 Jazzy</text>
-  <rect class="group" x="1500" y="150" width="300" height="570" rx="14" fill="#f0fdf4"/>
-  <text class="title" x="1520" y="185">Docker Compose · laptop</text>
-  <text class="note" x="790" y="140" text-anchor="middle">Wi-Fi · ROS 2</text>
-  <line x1="790" y1="150" x2="790" y2="810" stroke="#d1d5db" stroke-width="1.5" stroke-dasharray="6 6"/>
-
-  <!-- People -->
-  <rect class="person" x="70" y="40" width="340" height="56" rx="28"/>
-  <text class="plain" x="240" y="75" text-anchor="middle">Patient walks back and forth</text>
-  <rect class="person" x="1530" y="750" width="240" height="56" rx="28"/>
-  <text class="plain" x="1650" y="785" text-anchor="middle">Physio</text>
-
-  <!-- Robot nodes -->
-  <rect class="existing" x="70" y="220" width="290" height="80" rx="10"/>
-  <text class="name" x="90" y="253">usb_cam</text>
-  <text class="sub" x="90" y="280">USB webcam on 3D-printed mount</text>
-
-  <rect class="matin" x="70" y="380" width="290" height="80" rx="10"/>
-  <text class="name" x="90" y="413">audio_cues</text>
-  <text class="sub" x="90" y="440">USB speaker · spoken feedback</text>
-
-  <rect class="existing" x="70" y="520" width="290" height="80" rx="10"/>
-  <text class="name" x="90" y="553">turtlebot3_bringup</text>
-  <text class="sub" x="90" y="580">LiDAR · motors · odometry</text>
-
-  <rect class="ours" x="70" y="680" width="290" height="80" rx="10"/>
-  <text class="name" x="90" y="713">drive_guard</text>
-  <text class="sub" x="90" y="740">stops when commands stop</text>
-
-  <rect class="ours" x="420" y="520" width="250" height="80" rx="10"/>
-  <text class="name" x="436" y="553" font-size="15">lidar_person_tracker</text>
-  <text class="sub" x="436" y="580">position, speed, steps</text>
-
-  <rect class="ours" x="420" y="680" width="250" height="80" rx="10"/>
-  <text class="name" x="440" y="713">walker_follower</text>
-  <text class="sub" x="440" y="740">stage 2 · drives beside</text>
-
-  <!-- Laptop nodes -->
-  <rect class="ours" x="910" y="220" width="240" height="80" rx="10"/>
-  <text class="name" x="930" y="253">gait_monitor</text>
-  <text class="sub" x="930" y="280">pose → legs in view, steps</text>
-
-  <rect class="agree" x="1190" y="220" width="220" height="80" rx="10"/>
-  <text class="name" x="1210" y="253">clip_recorder</text>
-  <text class="sub" x="1210" y="280">records · cuts clips</text>
-
-  <rect class="ours" x="910" y="380" width="240" height="80" rx="10"/>
-  <text class="name" x="930" y="413">walk_session</text>
-  <text class="sub" x="930" y="440">session flow · flags moments</text>
-
-  <rect class="ours" x="1190" y="380" width="220" height="80" rx="10"/>
-  <text class="name" x="1210" y="413">session_reporter</text>
-  <text class="sub" x="1210" y="440">ROS 2 → MQTT JSON</text>
-
-  <rect class="existing" x="910" y="700" width="240" height="80" rx="10"/>
-  <text class="name" x="930" y="733">Nav2 · SLAM</text>
-  <text class="sub" x="930" y="760">drive_to_spot: map, drive there</text>
-
-  <!-- Dashboard nodes -->
-  <rect class="existing" x="1530" y="228" width="240" height="64" rx="10"/>
-  <text class="plain" x="1550" y="257">Web server</text>
-  <text class="sub" x="1550" y="279">clip files</text>
-  <rect class="existing" x="1530" y="330" width="240" height="64" rx="10"/>
-  <text class="plain" x="1550" y="359">Mosquitto</text>
-  <text class="sub" x="1550" y="381">MQTT broker</text>
-  <rect class="existing" x="1530" y="432" width="240" height="64" rx="10"/>
-  <text class="plain" x="1550" y="461">Telegraf</text>
-  <text class="sub" x="1550" y="483">MQTT → database</text>
-  <rect class="existing" x="1530" y="534" width="240" height="64" rx="10"/>
-  <text class="plain" x="1550" y="563">InfluxDB</text>
-  <text class="sub" x="1550" y="585">results over time</text>
-  <rect class="existing" x="1530" y="636" width="240" height="64" rx="10"/>
-  <text class="plain" x="1550" y="665">Grafana</text>
-  <text class="sub" x="1550" y="687">dashboard, links to clips</text>
-
-  <!-- Edges: patient and robot -->
-  <path class="edge" d="M330,96 L330,220" marker-end="url(#arrow)"/>
-  <text class="sub" x="322" y="130" text-anchor="end">filmed</text>
-  <path class="edge" d="M70,420 L55,420 L55,68 L70,68" marker-end="url(#arrow)"/>
-  <text class="sub" x="62" y="125">hears</text>
-
-  <!-- Edges: inside the robot -->
-  <path class="edge" d="M360,560 L420,560" marker-end="url(#arrow)"/>
-  <text class="label" x="390" y="550" text-anchor="middle">/scan</text>
-  <text class="label" x="390" y="580" text-anchor="middle">/odom</text>
-  <path class="edge" d="M545,600 L545,680" marker-end="url(#arrow)"/>
-  <text class="label" x="555" y="628">/person/state</text>
-  <path class="edge" d="M545,760 L545,785 L215,785 L215,760" marker-end="url(#arrow)"/>
-  <text class="label" x="380" y="802" text-anchor="middle">/drive_guard/cmd_vel</text>
-  <path class="edge" d="M215,680 L215,600" marker-end="url(#arrow)"/>
-  <text class="label" x="225" y="645">/cmd_vel</text>
-
-  <!-- Edges: between robot and laptop -->
-  <path class="edge" d="M360,260 L910,260" marker-end="url(#arrow)"/>
-  <rect x="675" y="268" width="230" height="18" fill="#ffffff"/>
-  <text class="label" x="790" y="282" text-anchor="middle">/camera/image_raw/compressed</text>
-  <path class="edge" d="M860,260 L860,203 L1300,203 L1300,220" marker-end="url(#arrow)"/>
-
-  <path class="edge" d="M910,420 L360,420" marker-end="url(#arrow)"/>
-  <rect x="720" y="396" width="140" height="18" fill="#ffffff"/>
-  <text class="label" x="790" y="410" text-anchor="middle">/session/cue</text>
-
-  <path class="edge" d="M670,545 L950,545 L950,460" marker-end="url(#arrow)"/>
-  <rect x="735" y="521" width="110" height="18" fill="#ffffff"/>
-  <text class="label" x="790" y="535" text-anchor="middle">/person/state</text>
-
-  <path class="edge" d="M1070,460 L1070,664 L630,664 L630,680" marker-end="url(#arrow)"/>
-  <rect x="725" y="640" width="130" height="18" fill="#ffffff"/>
-  <text class="label" x="790" y="654" text-anchor="middle">/session/running</text>
-
-  <path class="edge" d="M910,740 L860,740 L860,785 L545,785"/>
-
-  <path class="edge" d="M70,580 L48,580 L48,835 L1030,835 L1030,780" marker-end="url(#arrow)"/>
-  <rect x="730" y="826" width="120" height="18" fill="#ffffff"/>
-  <text class="label" x="790" y="840" text-anchor="middle">/scan · /odom</text>
-
-  <!-- Edges: inside the laptop -->
-  <path class="edge" d="M1030,300 L1030,380" marker-end="url(#arrow)"/>
-  <text class="label" x="1020" y="335" text-anchor="end">/gait/steps</text>
-  <text class="label" x="1020" y="353" text-anchor="end">/gait/state</text>
-
-  <path class="edge" d="M1120,380 L1120,340 L1270,340 L1270,300" marker-end="url(#arrow)"/>
-  <text class="label" x="1195" y="332" text-anchor="middle">/session/moment</text>
-
-  <path class="edge" d="M1150,420 L1190,420" marker-end="url(#arrow)"/>
-  <text class="label" x="1300" y="482" text-anchor="middle">/session/walk_summary</text>
-  <text class="label" x="1300" y="499" text-anchor="middle">/session/moment</text>
-
-  <!-- Edges: laptop to dashboard -->
-  <path class="edge" d="M1410,260 L1530,260" marker-end="url(#arrow)"/>
-  <text class="label" x="1470" y="252" text-anchor="middle">clips</text>
-  <path class="edge" d="M1410,420 L1470,420 L1470,362 L1530,362" marker-end="url(#arrow)"/>
-  <rect x="1448" y="378" width="44" height="18" fill="#ffffff"/>
-  <text class="label" x="1470" y="392" text-anchor="middle">MQTT</text>
-  <path class="edge" d="M1650,394 L1650,432" marker-end="url(#arrow)"/>
-  <path class="edge" d="M1650,496 L1650,534" marker-end="url(#arrow)"/>
-  <path class="edge" d="M1650,598 L1650,636" marker-end="url(#arrow)"/>
-  <path class="edge" d="M1650,700 L1650,750" marker-end="url(#arrow)"/>
-  <path class="edge" d="M1770,260 L1788,260 L1788,778 L1770,778" marker-end="url(#arrow)"/>
-  <text class="label" x="1782" y="730" text-anchor="end">clips</text>
-
-  <!-- Legend -->
-  <rect class="ours" x="190" y="880" width="36" height="24" rx="5"/>
-  <text class="sub" x="238" y="898" font-size="16">Leonid: LiDAR, camera steps, driving, session, dashboard</text>
-  <rect class="matin" x="860" y="880" width="36" height="24" rx="5"/>
-  <text class="sub" x="908" y="898" font-size="16">Matin: camera mount, audio</text>
-  <rect class="agree" x="1110" y="880" width="36" height="24" rx="5"/>
-  <text class="sub" x="1158" y="898" font-size="16">to agree</text>
-  <rect class="existing" x="1290" y="880" width="36" height="24" rx="5"/>
-  <text class="sub" x="1338" y="898" font-size="16">existing software</text>
-  <text class="note" x="920" y="940" text-anchor="middle">Built: lidar_person_tracker, gait_monitor, walk_session, session_reporter, the dashboard without clips; walker_follower and drive_guard (first runs on the robot); drive_to_spot (simulation only). With the robot parked, the tracker can run on the laptop.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2050 1090" width="2050" height="1090" font-family="Inter, Helvetica, Arial, sans-serif">
+<title>System architecture: robot, laptop and dashboard stack</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8A9BB8"/></marker></defs>
+<rect width="2050" height="1090" fill="#FFFFFF"/>
+<rect x="70" y="110" width="740" height="866" rx="0" fill="#F6F8FB" stroke="#D5DCE8" stroke-width="2"/>
+<rect x="870" y="110" width="700" height="866" rx="0" fill="#F6F8FB" stroke="#D5DCE8" stroke-width="2"/>
+<rect x="1640" y="110" width="380" height="866" rx="0" fill="#F6F8FB" stroke="#D5DCE8" stroke-width="2"/>
+<text x="110" y="154" font-size="28" fill="#636F84" font-weight="700" text-anchor="start">Robot · Raspberry Pi</text>
+<text x="910" y="154" font-size="28" fill="#636F84" font-weight="700" text-anchor="start">Laptop · ROS 2 Jazzy</text>
+<text x="1680" y="154" font-size="28" fill="#636F84" font-weight="700" text-anchor="start">Docker Compose · laptop</text>
+<text x="840" y="96" font-size="18" fill="#636F84" font-weight="700" letter-spacing="1.5" text-anchor="middle">WI-FI</text>
+<line x1="840" y1="110" x2="840" y2="976" stroke="#D5DCE8" stroke-width="2" stroke-dasharray="10 10"/>
+<rect x="250" y="28" width="380" height="56" rx="28" fill="#FCEFD9"/>
+<text x="440" y="63" font-size="20" fill="#1F2328" font-weight="700" text-anchor="middle">Patient walks back and forth</text>
+<path d="M106,418 L45,418 L45,56 L246,56" fill="none" stroke="#8A9BB8" stroke-width="2.5" marker-end="url(#arr)"/>
+<text x="147" y="47" font-size="17" fill="#636F84" font-weight="400" text-anchor="middle">hears</text>
+<path d="M440,88 L440,232 L394,232" fill="none" stroke="#8A9BB8" stroke-width="2.5" marker-end="url(#arr)"/>
+<text x="452" y="103" font-size="17" fill="#636F84" font-weight="400" text-anchor="start">filmed</text>
+<rect x="1700" y="1006" width="240" height="56" rx="28" fill="#FCEFD9"/>
+<text x="1820" y="1041" font-size="20" fill="#1F2328" font-weight="700" text-anchor="middle">Physio</text>
+<rect x="110" y="210" width="280" height="96" rx="0" fill="#FFFFFF" stroke="#D5DCE8" stroke-width="2"/>
+<text x="250" y="251" font-family="Menlo, Consolas, monospace" font-size="19" fill="#1F2328" font-weight="700" text-anchor="middle">usb_cam</text>
+<text x="250" y="282" font-size="17" fill="#636F84" font-weight="400" text-anchor="middle">webcam on 3D-printed mount</text>
+<rect x="110" y="370" width="280" height="96" rx="0" fill="#ECE2FC"/>
+<text x="250" y="411" font-family="Menlo, Consolas, monospace" font-size="19" fill="#1F2328" font-weight="700" text-anchor="middle">audio_cues</text>
+<text x="250" y="442" font-size="17" fill="#636F84" font-weight="400" text-anchor="middle">speaker · spoken feedback</text>
+<rect x="110" y="530" width="280" height="96" rx="0" fill="#FFFFFF" stroke="#D5DCE8" stroke-width="2"/>
+<text x="250" y="571" font-family="Menlo, Consolas, monospace" font-size="19" fill="#1F2328" font-weight="700" text-anchor="middle">turtlebot3_bringup</text>
+<text x="250" y="602" font-size="17" fill="#636F84" font-weight="400" text-anchor="middle">LiDAR · motors · odometry</text>
+<rect x="490" y="530" width="280" height="96" rx="0" fill="#E6ECFB"/>
+<text x="630" y="571" font-family="Menlo, Consolas, monospace" font-size="19" fill="#1F2328" font-weight="700" text-anchor="middle">lidar_person_tracker</text>
+<text x="630" y="602" font-size="17" fill="#636F84" font-weight="400" text-anchor="middle">position, speed, steps</text>
+<rect x="110" y="690" width="280" height="96" rx="0" fill="#E6ECFB"/>
+<text x="250" y="731" font-family="Menlo, Consolas, monospace" font-size="19" fill="#1F2328" font-weight="700" text-anchor="middle">drive_guard</text>
+<text x="250" y="762" font-size="17" fill="#636F84" font-weight="400" text-anchor="middle">stops when commands stop</text>
+<rect x="490" y="690" width="280" height="96" rx="0" fill="#E6ECFB"/>
+<text x="630" y="731" font-family="Menlo, Consolas, monospace" font-size="19" fill="#1F2328" font-weight="700" text-anchor="middle">walker_follower</text>
+<text x="630" y="762" font-size="17" fill="#636F84" font-weight="400" text-anchor="middle">stage 2 · drives beside</text>
+<rect x="910" y="210" width="280" height="96" rx="0" fill="#E6ECFB"/>
+<text x="1050" y="251" font-family="Menlo, Consolas, monospace" font-size="19" fill="#1F2328" font-weight="700" text-anchor="middle">gait_monitor</text>
+<text x="1050" y="282" font-size="17" fill="#636F84" font-weight="400" text-anchor="middle">pose → legs in view, steps</text>
+<rect x="1250" y="210" width="280" height="96" rx="0" fill="#FFFFFF" stroke="#8A9BB8" stroke-width="2" stroke-dasharray="8 8"/>
+<text x="1390" y="251" font-family="Menlo, Consolas, monospace" font-size="19" fill="#1F2328" font-weight="700" text-anchor="middle">clip_recorder</text>
+<text x="1390" y="282" font-size="17" fill="#636F84" font-weight="400" text-anchor="middle">records · cuts clips</text>
+<rect x="910" y="370" width="280" height="96" rx="0" fill="#E6ECFB"/>
+<text x="1050" y="411" font-family="Menlo, Consolas, monospace" font-size="19" fill="#1F2328" font-weight="700" text-anchor="middle">walk_session</text>
+<text x="1050" y="442" font-size="17" fill="#636F84" font-weight="400" text-anchor="middle">session flow · flags moments</text>
+<rect x="1250" y="370" width="280" height="96" rx="0" fill="#E6ECFB"/>
+<text x="1390" y="411" font-family="Menlo, Consolas, monospace" font-size="19" fill="#1F2328" font-weight="700" text-anchor="middle">session_reporter</text>
+<text x="1390" y="442" font-size="17" fill="#636F84" font-weight="400" text-anchor="middle">ROS 2 → MQTT JSON</text>
+<rect x="910" y="690" width="280" height="96" rx="0" fill="#FFFFFF" stroke="#D5DCE8" stroke-width="2"/>
+<text x="1050" y="732" font-size="22" fill="#1F2328" font-weight="700" text-anchor="middle">Nav2 · SLAM</text>
+<text x="1050" y="762" font-size="17" fill="#636F84" font-weight="400" text-anchor="middle">drive_to_spot: map, drive there</text>
+<rect x="1680" y="210" width="280" height="96" rx="0" fill="#FFFFFF" stroke="#D5DCE8" stroke-width="2"/>
+<text x="1820" y="252" font-size="22" fill="#1F2328" font-weight="700" text-anchor="middle">Web server</text>
+<text x="1820" y="282" font-size="17" fill="#636F84" font-weight="400" text-anchor="middle">clip files</text>
+<rect x="1680" y="370" width="280" height="96" rx="0" fill="#FFFFFF" stroke="#D5DCE8" stroke-width="2"/>
+<text x="1820" y="412" font-size="22" fill="#1F2328" font-weight="700" text-anchor="middle">Mosquitto</text>
+<text x="1820" y="442" font-size="17" fill="#636F84" font-weight="400" text-anchor="middle">MQTT broker</text>
+<rect x="1680" y="530" width="280" height="96" rx="0" fill="#FFFFFF" stroke="#D5DCE8" stroke-width="2"/>
+<text x="1820" y="572" font-size="22" fill="#1F2328" font-weight="700" text-anchor="middle">Telegraf</text>
+<text x="1820" y="602" font-size="17" fill="#636F84" font-weight="400" text-anchor="middle">MQTT → database</text>
+<rect x="1680" y="690" width="280" height="96" rx="0" fill="#FFFFFF" stroke="#D5DCE8" stroke-width="2"/>
+<text x="1820" y="732" font-size="22" fill="#1F2328" font-weight="700" text-anchor="middle">InfluxDB</text>
+<text x="1820" y="762" font-size="17" fill="#636F84" font-weight="400" text-anchor="middle">results over time</text>
+<rect x="1680" y="850" width="280" height="96" rx="0" fill="#FFFFFF" stroke="#D5DCE8" stroke-width="2"/>
+<text x="1820" y="892" font-size="22" fill="#1F2328" font-weight="700" text-anchor="middle">Grafana</text>
+<text x="1820" y="922" font-size="17" fill="#636F84" font-weight="400" text-anchor="middle">dashboard, links to clips</text>
+<path d="M394,578 L486,578" fill="none" stroke="#8A9BB8" stroke-width="2.5" marker-end="url(#arr)"/>
+<text x="440" y="566" font-family="Menlo, Consolas, monospace" font-size="15" fill="#636F84" font-weight="400" text-anchor="middle">/scan</text>
+<text x="440" y="602" font-family="Menlo, Consolas, monospace" font-size="15" fill="#636F84" font-weight="400" text-anchor="middle">/odom</text>
+<path d="M630,630 L630,686" fill="none" stroke="#8A9BB8" stroke-width="2.5" marker-end="url(#arr)"/>
+<text x="618" y="665" font-family="Menlo, Consolas, monospace" font-size="15" fill="#636F84" font-weight="400" text-anchor="end">/person/state</text>
+<path d="M250,686 L250,630" fill="none" stroke="#8A9BB8" stroke-width="2.5" marker-end="url(#arr)"/>
+<text x="262" y="665" font-family="Menlo, Consolas, monospace" font-size="15" fill="#636F84" font-weight="400" text-anchor="start">/cmd_vel</text>
+<path d="M394,258 L906,258" fill="none" stroke="#8A9BB8" stroke-width="2.5" marker-end="url(#arr)"/>
+<text x="595" y="246" font-family="Menlo, Consolas, monospace" font-size="15" fill="#636F84" font-weight="400" text-anchor="middle">/camera/image_raw/compressed</text>
+<path d="M750,258 L750,180 L1390,180 L1390,206" fill="none" stroke="#8A9BB8" stroke-width="2.5" marker-end="url(#arr)"/>
+<path d="M906,418 L394,418" fill="none" stroke="#8A9BB8" stroke-width="2.5" marker-end="url(#arr)"/>
+<text x="630" y="406" font-family="Menlo, Consolas, monospace" font-size="15" fill="#636F84" font-weight="400" text-anchor="middle">/session/cue</text>
+<path d="M774,560 L970,560 L970,470" fill="none" stroke="#8A9BB8" stroke-width="2.5" marker-end="url(#arr)"/>
+<text x="982" y="506" font-family="Menlo, Consolas, monospace" font-size="15" fill="#636F84" font-weight="400" text-anchor="start">/person/state</text>
+<path d="M1130,470 L1130,662 L720,662 L720,686" fill="none" stroke="#8A9BB8" stroke-width="2.5" marker-end="url(#arr)"/>
+<text x="1142" y="600" font-family="Menlo, Consolas, monospace" font-size="15" fill="#636F84" font-weight="400" text-anchor="start">/session/running</text>
+<path d="M630,786 L630,822 L250,822 L250,790" fill="none" stroke="#8A9BB8" stroke-width="2.5" marker-end="url(#arr)"/>
+<path d="M960,786 L960,822 L630,822" fill="none" stroke="#8A9BB8" stroke-width="2.5"/>
+<text x="440" y="844" font-family="Menlo, Consolas, monospace" font-size="15" fill="#636F84" font-weight="400" text-anchor="middle">/drive_guard/cmd_vel</text>
+<path d="M106,578 L90,578 L90,902 L1050,902 L1050,790" fill="none" stroke="#8A9BB8" stroke-width="2.5" marker-end="url(#arr)"/>
+<text x="630" y="892" font-family="Menlo, Consolas, monospace" font-size="15" fill="#636F84" font-weight="400" text-anchor="middle">/scan · /odom</text>
+<path d="M1050,310 L1050,366" fill="none" stroke="#8A9BB8" stroke-width="2.5" marker-end="url(#arr)"/>
+<text x="1038" y="334" font-family="Menlo, Consolas, monospace" font-size="15" fill="#636F84" font-weight="400" text-anchor="end">/gait/steps</text>
+<text x="1038" y="353" font-family="Menlo, Consolas, monospace" font-size="15" fill="#636F84" font-weight="400" text-anchor="end">/gait/state</text>
+<path d="M1135,366 L1135,338 L1390,338 L1390,310" fill="none" stroke="#8A9BB8" stroke-width="2.5" marker-end="url(#arr)"/>
+<text x="1272" y="329" font-family="Menlo, Consolas, monospace" font-size="15" fill="#636F84" font-weight="400" text-anchor="middle">/session/moment</text>
+<path d="M1194,418 L1246,418" fill="none" stroke="#8A9BB8" stroke-width="2.5" marker-end="url(#arr)"/>
+<text x="1390" y="492" font-family="Menlo, Consolas, monospace" font-size="15" fill="#636F84" font-weight="400" text-anchor="middle">/session/walk_summary</text>
+<text x="1390" y="511" font-family="Menlo, Consolas, monospace" font-size="15" fill="#636F84" font-weight="400" text-anchor="middle">/session/moment</text>
+<path d="M1534,258 L1676,258" fill="none" stroke="#8A9BB8" stroke-width="2.5" marker-end="url(#arr)"/>
+<text x="1605" y="246" font-family="Menlo, Consolas, monospace" font-size="15" fill="#636F84" font-weight="400" text-anchor="middle">clips</text>
+<path d="M1534,418 L1676,418" fill="none" stroke="#8A9BB8" stroke-width="2.5" marker-end="url(#arr)"/>
+<text x="1605" y="406" font-family="Menlo, Consolas, monospace" font-size="15" fill="#636F84" font-weight="400" text-anchor="middle">MQTT</text>
+<path d="M1820,470 L1820,526" fill="none" stroke="#8A9BB8" stroke-width="2.5" marker-end="url(#arr)"/>
+<path d="M1820,630 L1820,686" fill="none" stroke="#8A9BB8" stroke-width="2.5" marker-end="url(#arr)"/>
+<path d="M1820,790 L1820,846" fill="none" stroke="#8A9BB8" stroke-width="2.5" marker-end="url(#arr)"/>
+<path d="M1820,950 L1820,1002" fill="none" stroke="#8A9BB8" stroke-width="2.5" marker-end="url(#arr)"/>
+<path d="M1964,258 L1990,258 L1990,1034 L1944,1034" fill="none" stroke="#8A9BB8" stroke-width="2.5" marker-end="url(#arr)"/>
+<text x="1982" y="997" font-family="Menlo, Consolas, monospace" font-size="15" fill="#636F84" font-weight="400" text-anchor="end">clips</text>
+<rect x="110" y="1022" width="26" height="26" rx="0" fill="#E6ECFB"/>
+<text x="148" y="1042" font-size="20" fill="#1F2328" font-weight="400" text-anchor="start">Leonid: LiDAR, camera steps, driving, session, dashboard</text>
+<rect x="751" y="1022" width="26" height="26" rx="0" fill="#ECE2FC"/>
+<text x="789" y="1042" font-size="20" fill="#1F2328" font-weight="400" text-anchor="start">Matin: camera mount, audio</text>
+<rect x="1108" y="1022" width="26" height="26" rx="0" fill="#FFFFFF" stroke="#8A9BB8" stroke-width="2" stroke-dasharray="8 8"/>
+<text x="1146" y="1042" font-size="20" fill="#1F2328" font-weight="400" text-anchor="start">to agree</text>
+<rect x="1278" y="1022" width="26" height="26" rx="0" fill="#FFFFFF" stroke="#D5DCE8" stroke-width="2"/>
+<text x="1316" y="1042" font-size="20" fill="#1F2328" font-weight="400" text-anchor="start">existing software</text>
 </svg>

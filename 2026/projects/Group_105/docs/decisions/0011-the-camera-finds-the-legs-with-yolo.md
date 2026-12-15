@@ -29,7 +29,7 @@ The same frames of the best run, replayed through `gait_monitor`:
 | Keep MediaPipe Lite | Finds no one in most frames of this camera |
 | MediaPipe Full or Heavy | The same search for a whole person first; not tried on these frames |
 | YOLO11n Pose | The same kind of model, not compared on these frames; YOLOv8n is the one we have numbers for |
-| The camera higher, to see the whole body | The camera and its mount are Matin's part; the legs would be smaller in the picture |
+| The camera higher, to see the whole body | The legs would be smaller in the picture, and the mount would have to be redesigned and printed again |
 
 ## Consequences
 

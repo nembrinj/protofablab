@@ -60,7 +60,7 @@ The panel needs `rviz_2d_overlay_plugins` (`rosdep install` installs it): RViz's
 
 It draws the strip and the points in the `walking_path` frame, which it places on the scan's frame (`base_scan` on the TurtleBot3): the same point, turned so that x runs along the path, the same way as `position_m`, and y points away from the path. Seen from above, the path then lies across the screen below the robot, whichever way the robot faces it.
 
-The RViz layout comes with `walk_session`, together with the session's panel: `ros2 launch walk_session session.launch.py rviz:=true`. For the tracker alone: `rviz2 -d $(ros2 pkg prefix walk_session)/share/walk_session/rviz/session.rviz`.
+The RViz layout comes with `walk_session`, together with the session's panel: `ros2 launch walk_session session.launch.py rviz:=true`. For the tracker alone: `rviz2 -d $(ros2 pkg prefix walk_session)/share/walk_session/rviz/full.rviz`.
 
 ## Tests
 

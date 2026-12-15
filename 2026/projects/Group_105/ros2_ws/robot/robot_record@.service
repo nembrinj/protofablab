@@ -1,13 +1,14 @@
 # A user service on the robot, started and stopped by demo.sh on the laptop: a
 # recording in ~/recordings/<name> (robot_record@<name>, the name without "-"),
-# made on the robot so that the camera's frames cross the Wi-Fi only once.
+# made on the robot so that the camera's frames cross the Wi-Fi only once. The
+# tracker's and the follower's drawings too, for RViz in a replay (demo.sh --replay).
 [Unit]
 Description=Recording %i
 
 [Service]
 EnvironmentFile=/etc/default/group105_robot
 ExecStartPre=/bin/mkdir -p %h/recordings
-ExecStart=/bin/bash -c 'source /opt/ros/jazzy/setup.bash && source %h/group105_ws/install/setup.bash && exec ros2 bag record -o "%h/recordings/%i" /scan /odom /tf /tf_static /person/state /drive_guard/cmd_vel /cmd_vel /camera/image_raw/compressed /camera/camera_info /session/running /session/walk_summary /session/cue /gait/state /gait/steps'
+ExecStart=/bin/bash -c 'source /opt/ros/jazzy/setup.bash && source %h/group105_ws/install/setup.bash && exec ros2 bag record -o "%h/recordings/%i" /scan /odom /tf /tf_static /person/state /drive_guard/cmd_vel /cmd_vel /camera/image_raw/compressed /camera/camera_info /session/running /session/walk_summary /session/cue /gait/state /gait/steps /lidar_person_tracker/markers /lidar_person_tracker/panel /walker_follower/markers /walker_follower/panel'
 # As Ctrl+C in a terminal: the recording is closed properly.
 KillSignal=SIGINT
 TimeoutStopSec=30

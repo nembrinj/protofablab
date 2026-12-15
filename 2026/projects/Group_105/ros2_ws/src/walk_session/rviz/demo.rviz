@@ -1,20 +1,11 @@
-# The scan, the tracker, the session and where to stand for the follower, seen
-# from above in the walking_path frame: the path runs across the screen below
-# the robot, whichever way the robot faces it. The camera's frames in a panel
-# of their own, when ticked.
-Panels:
-  - Class: rviz_common/Displays
-    Name: Displays
+# The view for an audience: from above, the robot, the scan, the walker's points
+# and the two panels (the walk; the walker's place, speed and steps); the
+# camera's frames beside it. No grid and no start box: those are in full.rviz.
+# No Displays panel either: Panels > Add New Panel brings it back.
+Panels: []
 Visualization Manager:
   Class: ""
   Displays:
-    - Class: rviz_default_plugins/Grid
-      Name: Grid (0.5 m)
-      Enabled: true
-      Cell Size: 0.5
-      Plane Cell Count: 20
-      Color: 80; 80; 90
-      Reference Frame: <Fixed Frame>
     - Class: rviz_default_plugins/Axes
       Name: Robot (red ahead, green left)
       Enabled: true
@@ -47,19 +38,9 @@ Visualization Manager:
       Enabled: true
       Topic:
         Value: /lidar_person_tracker/panel
-    - Class: rviz_default_plugins/MarkerArray
-      Name: Start zone
-      Enabled: true
-      Topic:
-        Value: /walker_follower/markers
-    - Class: rviz_2d_overlay_plugins/TextOverlay
-      Name: Follower panel
-      Enabled: true
-      Topic:
-        Value: /walker_follower/panel
     - Class: rviz_default_plugins/Image
       Name: Camera
-      Enabled: false  # each viewer gets its own copy of the frames over the Wi-Fi
+      Enabled: true
       Topic:
         Value: /camera/image_raw/compressed
         Reliability Policy: Best Effort
@@ -74,5 +55,12 @@ Visualization Manager:
       X: 0
       Y: -1.4
 Window Geometry:
-  Width: 1200
-  Height: 760
+  # The camera docked on the right, 520 pixels wide; the map takes the rest.
+  # Made with Qt's QMainWindow.saveState: RViz's own setting places it on the left.
+  X: 0
+  Y: 0
+  Width: 1600
+  Height: 900
+  QMainWindow State: 000000ff00000000fd00000001000000010000020800000384fc0200000001fb0000000c00430061006d0065007200610100000000000003840000001a00ffffff000004320000038400000004000000040000000800000008fc00000000
+  Camera:
+    collapsed: false

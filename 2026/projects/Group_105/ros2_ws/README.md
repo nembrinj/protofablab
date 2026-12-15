@@ -149,7 +149,8 @@ Wi-Fi: close it if frames start to drop.
 
 `demo.sh` records on the robot, copies the recording to the laptop at the end,
 deletes it on the robot, and makes the camera's video in the recording's folder
-([robot README](robot/README.md)). By hand: set the robot's clock first (table
+([robot README](robot/README.md)); `demo.sh --replay <name>` plays it again as
+the demo ran ([Replay](robot/README.md#replay)). By hand: set the robot's clock first (table
 above): on replay, `gait_monitor` compares each frame's time with the recording's
 clock, and drops the frames of a recording made with a wrong clock. On the laptop:
 

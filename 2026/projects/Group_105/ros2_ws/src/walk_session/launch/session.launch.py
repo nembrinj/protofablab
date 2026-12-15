@@ -1,36 +1,74 @@
 """
 The session on the processing computer: tracker, camera, session, reporter, speaker.
 
-With rviz:=true, RViz shows the scan and what the tracker and the session see.
+With rviz:=true, RViz shows the scan and what the tracker and the session see:
+view:=full to run a session, view:=demo for an audience (rviz/*.rviz).
 With follow:=true, the tracker follows the walker in driving mode, and walker_follower
 drives the robot beside them, through drive_guard on the robot (follow.launch.py);
 when the follower ends, everything here ends with it.
 With on_robot:=true, the tracker and the follower run on the robot instead, and
-neither starts here.
+neither starts here. With redraw:=true as well, for a replay of a recording
+without their drawings, they run here only to draw: what they work out and send
+goes to topics nobody reads.
 """
 
 from pathlib import Path
 
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
-from launch.conditions import IfCondition
+from launch.actions import (DeclareLaunchArgument, GroupAction, IncludeLaunchDescription,
+                            OpaqueFunction)
+from launch.conditions import evaluate_condition_expression, IfCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import (AndSubstitution, LaunchConfiguration, NotSubstitution,
                                   OrSubstitution, PathJoinSubstitution)
-from launch_ros.actions import Node
+from launch_ros.actions import Node, SetRemap
 from launch_ros.parameter_descriptions import ParameterValue
 from launch_ros.substitutions import FindPackageShare
+from walk_session.rviz_views import rviz_config, VIEWS
 
 
 def share(package):
     return Path(get_package_share_directory(package))
 
 
+# Where the tracker and the follower drawing a replay send what they work out:
+# the session reads the robot's /person/state from the recording, and nothing
+# may take their speed commands.
+REDRAWN = {'/person/state': '/redraw/person/state',
+           '/drive_guard/cmd_vel': '/redraw/drive_guard/cmd_vel'}
+
+
+def follow_launch(**condition):
+    """Include walker_follower's follow.launch.py: the tracker in driving mode and the follower."""
+    return IncludeLaunchDescription(
+        PythonLaunchDescriptionSource(
+            str(share('walker_follower') / 'launch' / 'follow.launch.py')),
+        launch_arguments={
+            'facing_angle_rad': LaunchConfiguration('facing_angle_rad'),
+            'hold_heading': LaunchConfiguration('hold_heading'),
+            'zone_half_length_m': LaunchConfiguration('zone_half_length_m'),
+            'use_sim_time': LaunchConfiguration('use_sim_time'),
+        }.items(),
+        **condition)
+
+
+def rviz(context, sim_time):
+    """Start RViz with the view and the camera the launch arguments ask for."""
+    config = rviz_config(
+        share('walk_session') / 'rviz', LaunchConfiguration('view').perform(context),
+        evaluate_condition_expression(context, [LaunchConfiguration('rviz_camera')]))
+    return [Node(
+        package='rviz2',
+        executable='rviz2',
+        arguments=['-d', str(config)],
+        parameters=[sim_time],
+    )]
+
+
 def generate_launch_description():
     session_params = str(share('walk_session') / 'config' / 'params.yaml')
     reporter_params = str(share('session_reporter') / 'config' / 'params.yaml')
-    rviz_config = str(share('walk_session') / 'rviz' / 'session.rviz')
     follow = LaunchConfiguration('follow')
     on_robot = LaunchConfiguration('on_robot')
     # Given to each node, not with SetParameter: that makes the values of the
@@ -61,6 +99,14 @@ def generate_launch_description():
             'rviz', default_value='false',
             description='show the scan, the tracker and the session in RViz'),
         DeclareLaunchArgument(
+            'view', default_value='full', choices=list(VIEWS),
+            description="RViz's view: full, to run a session; demo, for an audience, "
+                        'with the camera beside the map and only the session panel'),
+        DeclareLaunchArgument(
+            'rviz_camera', default_value='false',
+            description="show the camera's frames in the full view too; each viewer gets "
+                        'its own copy of them over the Wi-Fi'),
+        DeclareLaunchArgument(
             'facing_angle_rad', default_value='0.0',
             description='direction of the walking path in the scan, for the tracker'),
         DeclareLaunchArgument(
@@ -75,6 +121,11 @@ def generate_launch_description():
             'on_robot', default_value='false',
             description='the tracker, and with follow:=true the follower, run on the robot '
                         '(walker_follower follow.launch.py there); start neither here'),
+        DeclareLaunchArgument(
+            'redraw', default_value='false',
+            description='with on_robot:=true, for a replay of a recording without their '
+                        'drawings: run the tracker and the follower here only to draw; their '
+                        f"walker state and speed commands go to {', '.join(REDRAWN.values())}"),
         IncludeLaunchDescription(
             # Looked up only with the camera, so that the LiDAR runs without it.
             PythonLaunchDescriptionSource(PathJoinSubstitution(
@@ -99,16 +150,12 @@ def generate_launch_description():
                 'mode': 'static',
             }.items(),
             condition=IfCondition(NotSubstitution(OrSubstitution(follow, on_robot)))),
-        IncludeLaunchDescription(
-            PythonLaunchDescriptionSource(
-                str(share('walker_follower') / 'launch' / 'follow.launch.py')),
-            launch_arguments={
-                'facing_angle_rad': LaunchConfiguration('facing_angle_rad'),
-                'hold_heading': LaunchConfiguration('hold_heading'),
-                'zone_half_length_m': LaunchConfiguration('zone_half_length_m'),
-                'use_sim_time': LaunchConfiguration('use_sim_time'),
-            }.items(),
-            condition=IfCondition(AndSubstitution(follow, NotSubstitution(on_robot)))),
+        follow_launch(condition=IfCondition(AndSubstitution(follow, NotSubstitution(on_robot)))),
+        GroupAction(
+            [SetRemap(src=topic, dst=redrawn) for topic, redrawn in REDRAWN.items()]
+            + [follow_launch()],
+            scoped=True,
+            condition=IfCondition(AndSubstitution(on_robot, LaunchConfiguration('redraw')))),
         Node(
             package='walk_session',
             executable='session_node',
@@ -141,11 +188,6 @@ def generate_launch_description():
                         {'broker_host': LaunchConfiguration('broker_host')}],
             output='screen',
         ),
-        Node(
-            package='rviz2',
-            executable='rviz2',
-            arguments=['-d', rviz_config],
-            parameters=[sim_time],
-            condition=IfCondition(LaunchConfiguration('rviz')),
-        ),
+        OpaqueFunction(function=rviz, args=[sim_time],
+                       condition=IfCondition(LaunchConfiguration('rviz'))),
     ])

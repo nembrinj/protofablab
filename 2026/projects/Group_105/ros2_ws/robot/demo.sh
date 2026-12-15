@@ -6,14 +6,21 @@
 # the camera's video of each in its folder.
 #
 #   ros2_ws/robot/demo.sh left|right [options] [-- more session launch arguments]
+#   ros2_ws/robot/demo.sh --replay RECORDING [left|right] [--no-camera] [--no-rviz] [--view demo]
 #
 #   left, right       the side of the robot the walking path is on
 #   --no-camera       without the camera
 #   --no-record       without a recording on the robot
 #   --no-rviz         without RViz
+#   --view demo       RViz for an audience: the camera beside the map, no grid
+#                     and no start box (--view full, the default: all of it)
 #   --robot ADDRESS   the robot's address, when it cannot be found
 #   --sim             with the simulation (walk_simulation) on this computer in
 #                     place of the robot, which it refuses
+#   --replay RECORDING
+#                     a demo again, from its recording (its folder, or its name in
+#                     RECORDINGS), on this computer alone and without the robot; the
+#                     side only if the recording does not say it
 #
 # This laptop's own settings, if any, in ~/.config/group105/demo.env (README).
 # FOLLOW_ARGS adds launch arguments for the tracker and the follower on the robot.
@@ -23,21 +30,32 @@ here="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 ws="$(dirname "$here")"
 settings="${XDG_CONFIG_HOME:-$HOME/.config}/group105/demo.env"
 
-side="" camera=true record=true rviz=true given="" sim=false
+side="" camera=true record=true rviz=true given="" sim=false view=full replay=""
 while (( $# )); do
     case "$1" in
         left|right) side="$1"; shift ;;
         --no-camera) camera=false; shift ;;
         --no-record) record=false; shift ;;
         --no-rviz) rviz=false; shift ;;
+        --view) view="${2:?--view needs full or demo}"; shift 2 ;;
         --robot) given="${2:?--robot needs an address}"; shift 2 ;;
         --sim) sim=true; shift ;;
+        --replay) replay="${2:?--replay needs a recording}"; shift 2 ;;
         --) shift; break ;;
-        -h|--help) sed -n '2,18p' "$0"; exit 0 ;;
+        -h|--help) sed -n '/^set -euo pipefail/q;2,$p' "$0"; exit 0 ;;
         *) echo "Unknown option $1 (--help)" >&2; exit 2 ;;
     esac
 done
-if [[ -z "$side" ]]; then
+if [[ $view != full && $view != demo ]]; then
+    echo "--view full or --view demo, not $view" >&2
+    exit 2
+fi
+if [[ -n "$replay" ]]; then
+    if [[ -n "$given" || $sim == true || $record == false ]]; then
+        echo '--replay runs on this computer alone: without --robot, --sim or --no-record.' >&2
+        exit 2
+    fi
+elif [[ -z "$side" ]]; then
     echo 'Say which side of the robot the walking path is on: demo.sh left or demo.sh right' >&2
     exit 2
 fi
@@ -54,6 +72,18 @@ if [[ -f "$settings" ]]; then
     source "$settings"
 fi
 
+line() { printf '%-8s %s\n' "$1" "$2"; }
+
+camera_state="$([[ $camera == true ]] && echo on || echo off)"
+if [[ -n "$replay" ]]; then
+    # shellcheck source=replay.sh
+    source "$here/replay.sh"
+    folder="$(recording_folder "$replay")"
+    if [[ $camera == true ]] && ! recorded "$folder" /camera/image_raw/compressed; then
+        camera=false camera_state='not in the recording'
+    fi
+fi
+
 set +u
 # shellcheck source=/dev/null
 source /opt/ros/jazzy/setup.bash
@@ -68,6 +98,75 @@ fi
 # shellcheck source=/dev/null
 source "$ws/install/setup.bash"
 set -u
+
+session_args=(on_robot:=true "rviz:=$rviz" "view:=$view" "broker_host:=$BROKER_HOST")
+if [[ $camera == true ]]; then
+    session_args+=(with_camera:=true start_camera:=false "model_dir:=$MODEL_DIR")
+fi
+
+# A replay (replay.sh): the robot's side from the recording, this laptop's side
+# run again, as in the demo. None of the robot's steps further down.
+if [[ -n "$replay" ]]; then
+    # Nothing may reach the robot: ROS stays on this computer, on a domain of
+    # its own (the robot is on 105, the simulation on 77, the tests on 78).
+    export ROS_DOMAIN_ID=79 ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
+    unset ROS_STATIC_PEERS FASTRTPS_DEFAULT_PROFILES_FILE
+    ros2 daemon stop >/dev/null 2>&1 || true
+    # The camera's results count only if their frames are recent: on the
+    # recording's clock, as in the demo. Its frames show in either view.
+    session_args+=(use_sim_time:=true rviz_camera:=true)
+    listeners=(/person/state)
+    [[ $camera == true ]] && listeners+=(/camera/image_raw/compressed)
+    [[ $rviz == true ]] && listeners+=(/scan)
+    if recorded "$folder" /lidar_person_tracker/markers; then
+        drawings='from the recording'
+    else
+        # Recorded before the robot kept them: the tracker and the follower draw
+        # them here, from the scans, as on the robot (session.launch.py redraw).
+        if [[ -z "$side" ]]; then
+            side="$(python3 "$here/path_side.py" "$folder")"
+        fi
+        session_args+=(redraw:=true "facing_angle_rad:=$([[ $side == left ]] && echo 1.5708 || echo -1.5708)")
+        listeners+=(/redraw/person/state)
+        drawings="drawn here from the scans, the path on the robot's $side"
+    fi
+
+    line Replay "$(basename "$folder"), $(recording_length "$folder")"
+    line Camera "$camera_state"
+    line Drawing "$drawings"
+    line RViz "$([[ $rviz == true ]] && echo "$view" || echo off)"
+    ros2 launch walk_session session.launch.py "${session_args[@]}" "$@" &
+    session=$!
+    # Ctrl+C reaches the session's nodes from the terminal. Otherwise they are
+    # sent it here; ros2 launch, which ignores it in the background, ends with them.
+    by_hand=false
+    # shellcheck disable=SC2317  # run by the trap
+    end_replay() {
+        local status=$? i
+        set +e
+        trap '' INT TERM HUP
+        [[ $by_hand == true ]] || pkill -INT -P "$session"
+        # RViz misses it while it starts: what is left after 15 s is ended.
+        for (( i = 0; i < 30; i++ )); do
+            kill -0 "$session" 2>/dev/null || break
+            sleep 0.5
+        done
+        pkill -TERM -P "$session"
+        wait "$session"
+        exit "$status"
+    }
+    trap end_replay EXIT
+    trap 'by_hand=true; exit 130' INT
+    trap 'exit 129' HUP
+    trap 'exit 143' TERM
+
+    wait_for_listeners "$session" "${listeners[@]}"
+    echo 'Ctrl+C ends the replay.'
+    ros2 bag play "$folder" --clock --topics "${REPLAY_TOPICS[@]}"
+    sleep 3  # the last walk to the dashboard: the camera's last steps, then the reporter
+    exit 0
+fi
+
 if [[ $sim == true ]]; then
     # The simulation runs on this computer: its ssh key under another name than
     # the robot's, so that --sim never gets to the robot.
@@ -76,8 +175,6 @@ if [[ $sim == true ]]; then
 fi
 # shellcheck source=robot.sh
 source "$here/robot.sh"
-
-line() { printf '%-8s %s\n' "$1" "$2"; }
 
 address="$(find_robot "$given")"
 open_robot "$address"
@@ -183,13 +280,9 @@ check_cmd_vel || exit 1
 line /cmd_vel 'only from the guard'
 
 follow_args="${FOLLOW_ARGS:-}"
-session_args=(on_robot:=true "rviz:=$rviz" "broker_host:=$BROKER_HOST")
 if [[ $sim == true ]]; then
     follow_args+=" use_sim_time:=true"
     session_args+=(use_sim_time:=true)
-fi
-if [[ $camera == true ]]; then
-    session_args+=(with_camera:=true start_camera:=false "model_dir:=$MODEL_DIR")
 fi
 
 robot "systemctl --user set-environment FOLLOW_ARGS='$follow_args'"
@@ -240,7 +333,7 @@ if [[ $sim == false ]]; then
         line Battery "$(printf '%.1f' "$volts") V"
     fi
 fi
-line Camera "$([[ $camera == true ]] && echo on || echo off)"
+line Camera "$camera_state"
 line Record "${recording:-no}"
 echo 'Ctrl+C ends the demo.'
 
