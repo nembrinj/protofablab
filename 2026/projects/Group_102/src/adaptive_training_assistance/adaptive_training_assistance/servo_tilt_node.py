@@ -18,7 +18,7 @@ from std_msgs.msg import Bool, String
 from adaptive_training_assistance.common import LATCHED_QOS, PersonConfirmation, run
 from adaptive_training_assistant_msgs.msg import PersonPosition
 
-SERVO_IP = "172.20.10.4"  # ESP32 (shown on its Serial Monitor).
+SERVO_IP = "<ESP32_IP>"  # Set to the ESP32 IP (shown on its Serial Monitor).
 SERVO_PORT = 4210  # ESP32 UDP port.
 
 CONTROL_PERIOD = 0.02  # Control loop every 20 ms.
