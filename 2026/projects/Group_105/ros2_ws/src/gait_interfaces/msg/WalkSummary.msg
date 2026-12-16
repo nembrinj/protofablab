@@ -16,7 +16,7 @@ float64 start_time_s
 float64 end_time_s
 bool camera_valid        # enough moving-time coverage, one model/run, one walker
 uint32 camera_steps      # only valid when camera_valid is true
-float32 camera_cadence_spm  # camera_steps / the same moving time as LiDAR; NaN if invalid
+float32 camera_cadence_spm  # camera_steps / the moving time the camera saw the legs; NaN if invalid
 float32 camera_coverage   # fraction of LiDAR moving time covered by usable camera legs
 string camera_model
 string camera_algorithm

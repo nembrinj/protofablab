@@ -8,9 +8,10 @@ from walk_session.camera import CameraFrame, CameraHistory, CameraStep
 from walk_session.session import Seen
 
 
-def history(hidden=False, reverse=False, missing_event=None):
-    camera = CameraHistory()
-    frames = [CameraFrame(i / 10, 'run1', not (hidden and 2 <= i / 10 < 4),
+def history(hidden=(), reverse=False, missing_event=None, **options):
+    """Six steps in 6 s, one a second; the legs not seen from hidden[0] to hidden[1] s."""
+    camera = CameraHistory(**options)
+    frames = [CameraFrame(i / 10, 'run1', not (hidden and hidden[0] <= i / 10 < hidden[1]),
                           'lite', 'ankle_lift_v1') for i in range(61)]
     for frame in reversed(frames) if reverse else frames:
         camera.add_frame(frame)
@@ -40,11 +41,23 @@ def test_turn_boundary_step_belongs_to_only_one_walk():
     assert left.steps + right.steps == 6
 
 
-def test_pose_gaps_make_camera_unmeasured_without_changing_lidar_counts():
-    metrics = history(hidden=True).summarize(0, 6, 6)
-    assert not metrics.valid
+def test_legs_seen_two_thirds_of_the_time_count_per_minute_of_that_time():
+    metrics = history(hidden=(2, 4)).summarize(0, 6, 6)
+    assert metrics.valid
     assert metrics.coverage == pytest.approx(2 / 3)
+    assert metrics.steps == 4  # at 1, 2, 5 and 6 s; the steps at 3 and 4 s were not seen
+    assert metrics.cadence_spm == pytest.approx(60)  # 4 steps in the 4 s the legs were seen
+
+
+def test_legs_seen_less_than_half_the_time_make_camera_unmeasured():
+    metrics = history(hidden=(1, 4.5)).summarize(0, 6, 6)
+    assert not metrics.valid
+    assert metrics.coverage == pytest.approx(2.5 / 6)
     assert math.isnan(metrics.cadence_spm)
+
+
+def test_the_lowest_coverage_that_counts_can_be_set():
+    assert not history(hidden=(2, 4), min_coverage=0.9).summarize(0, 6, 6).valid
 
 
 def test_epoch_change_invalidates_a_walk_even_if_the_model_does_not_change():

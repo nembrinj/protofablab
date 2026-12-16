@@ -30,9 +30,9 @@ A walk is one way along the path. With the robot parked, the LiDAR only sees the
 | What | How it is noticed (default settings) |
 | --- | --- |
 | Walk starts | One person moves faster than 0.3 m/s the same way for 1 s |
-| Walk ends | The person moves the other way for 1 s: the walk ends where they turned. Or the person is not seen for 2 s: they left the zone. |
+| Walk ends | The person moves the other way for 1 s: the walk ends where they turned. Or the person is not seen for 2 s: they left the zone. Or Ctrl+C: the walk ends where they got furthest; standing there is not a stop. |
 | Stop | During a walk: slower than 0.15 m/s, and no new step, for 3 s. Spoken once: "Take your time, start again when ready". |
-| Not measured | Two people were seen during the walk, or the walker was lost nearer than 1.8 m to the middle of the zone, not at its edge. While the robot drives beside them, always when they are lost: so the last walk of a session is measured only if they turn round at its end |
+| Not measured | Two people were seen during the walk, or the walker was lost nearer than 1.8 m to the middle of the zone, not at its edge. While the robot drives beside them, always when they are lost: so end the last walk by turning round, or with Ctrl+C while the robot still sees you |
 
 While the robot drives beside the walker (`following` in `PersonState`), the walker walks at the robot's speed or slower, at most 0.21 m/s. Then a walk starts above 0.1 m/s, and a stop is slower than 0.08 m/s (`following_walk_speed_mps`, `following_stop_speed_mps`); the rest is the same. How these were chosen: [How we know it works](#how-we-know-it-works).
 
@@ -44,7 +44,7 @@ The numbers of a walk:
 - distance, for the speed: with the robot parked, from where the walker is along the path. While the robot drives beside them (`following` in `PersonState`), that hardly changes, so their speed over the floor is added up instead;
 - stops.
 
-The session ID is the time the node started, on the laptop's clock. The times inside the session come from the scans, so a recording can be replayed. When the node stops during a walk, that walk is not sent, and the node says so.
+The session ID is the time the node started, on the laptop's clock. The times inside the session come from the scans, so a recording can be replayed. At Ctrl+C it sends the walk in progress too, unless the walker has not got any further than where it started.
 
 ## Run
 
@@ -88,7 +88,7 @@ Without ROS, from this folder: `PYTHONPATH=. python3 -m pytest test/test_session
 
 ## How we know it works
 
-Replays of lab recordings through the whole launch file, with the dashboard: walks and stops as the walker did them; a demo's recording replayed with `demo.sh --replay` gives the demo's walks, to the step; 86–96 steps per minute at 0.63–0.80 m/s, and 49–78 in a slow walk; a walk with a second person not measured. Not yet compared with a hand count (manual test step 9).
+Replays of lab recordings through the whole launch file, with the dashboard: walks and stops as the walker did them; a demo's recording replayed with `demo.sh --replay` gives the demo's walks, to the step; 86–96 steps per minute at 0.63–0.80 m/s, and 49–78 in a slow walk; a walk with a second person not measured. A walk still in progress when a replay ends is sent and reaches the broker. Not yet compared with a hand count (manual test step 9).
 
 Beside the driving robot, from a driving recording: the distance added up from the walker's speed ended 0.11 m from the odometry's, and was at most 0.31 m off on the way, because the speed is fitted over 1 s. The walk and stop speeds there come from the tracker's messages of the lab following runs and of the `follow` [simulation](../walk_simulation/README.md): while the robot still drives to catch up, a standing walker seems to move at up to 0.17 m/s for single scans; once it stands, within 0.03 m/s. With 0.1 and 0.08 m/s, all 8 walks of a following run were found, each stop 3–4 s after the walker stood still; with the parked speeds, its first three walks were one. A walker much slower than 0.1 m/s is not walking for the session, and one at about 0.12 m/s is noticed late now and then: in the lab, walk at about 0.15 m/s.
 
@@ -103,7 +103,7 @@ Setup: as in the [tracker's manual test](../lidar_person_tracker/README.md#manua
 5. Walk, pause for 2 s, walk on. Expected: no stop.
 6. Walk through the zone carrying a chair, put it down in the middle of the path, and walk on: from then on, the LiDAR sees two people ([ADR 8](../../../docs/decisions/0008-one-person-runs-it-alone.md)). Expected: the walk is not measured. Take the chair away.
 7. Stop the broker (`docker compose stop mosquitto` in `dashboard/`), do a walk, then start it again. Expected: "No MQTT broker" warnings with 1 walk waiting, then "Walk ... sent to the dashboard" once the broker is back.
-8. Press Ctrl+C in the middle of a walk. Expected: "Walk ... had not ended; it is not sent".
+8. Walk, stand still for 5 s, then press Ctrl+C. Expected: "Walk 1 ended: measured" with 0 stops, and the walk on the dashboard.
 9. Film a few walks with a phone on a stand, and count the steps and take the time in the videos. Compare those steps per minute with the walk's.
 10. Start with `rviz:=true` and do steps 2 and 4 again. Expected: the path across the screen below the robot, the walker's points green and moving the same way as you, the position in the tracker's panel going up as you walk to the robot's left, the steps going up as you walk, and the left panel showing "Walk 1: walking", then "stopped", then "1 walk done". With a chair on the path as well: orange points. Then switch the tracker to driving mode and drive the robot beside you: the robot stays in the middle, and the tracker's panel says "following".
-11. Walks beside the driving robot: start with `follow:=true` instead, set up as for the [follower's manual test](../walker_follower/README.md#manual-test-on-the-real-robot), the laptop in your hands. Stand beside the robot until the follower says `Ready: walk when you like`, then walk 2 m at about 0.15 m/s (1 m in 7 s), stand still 6 s, walk on, turn and walk back, stand still 6 s, turn and take a few steps, then Ctrl+C. Expected: "Walk 1 started" within about 2 s of walking; about 3 s after each time you stand still, "the walker stopped" and the spoken cue; at each turn "Walk ... ended: measured", with 1 stop and about 0.15 m/s; both walks on the dashboard. Standing still while the robot still drives to catch up with you can be noticed late, or not at all.
+11. Walks beside the driving robot: start with `follow:=true` instead, set up as for the [follower's manual test](../walker_follower/README.md#manual-test-on-the-real-robot), the laptop in your hands. Stand beside the robot until the follower says `Ready: walk when you like`, then walk 2 m at about 0.15 m/s (1 m in 7 s), stand still 6 s, walk on, turn and walk back, stand still 6 s, then Ctrl+C. Expected: "Walk 1 started" within about 2 s of walking; about 3 s after each time you stand still, "the walker stopped" and the spoken cue; at the turn "Walk 1 ended: measured", with 1 stop and about 0.15 m/s; at Ctrl+C "Walk 2 ended: measured", with 0 stops; both walks on the dashboard. Standing still while the robot still drives to catch up with you can be noticed late, or not at all.

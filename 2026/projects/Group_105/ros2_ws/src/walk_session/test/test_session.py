@@ -321,6 +321,69 @@ def test_forget_walk_drops_the_walk_in_progress():
     assert walker.walks == []
 
 
+def test_the_session_ending_ends_the_walk_in_progress():
+    walker = Walker(position_m=-2.2)
+    walker.walk(0.8, 3.0)
+    walk = walker.session.finish()
+    assert walk.number == 1
+    assert walk.measured
+    assert walk.duration_s == pytest.approx(3.0, abs=0.2)
+    assert walk.steps == pytest.approx(STEPS_PER_S * 3.0, abs=1)
+    assert walk.speed_mps == pytest.approx(0.8, abs=0.05)
+    assert walker.session.walk_in_progress == 0
+    assert walker.session.finish() is None
+
+
+def test_standing_until_the_session_ends_is_not_a_stop():
+    walker = Walker(position_m=-2.2)
+    walker.walk(0.8, 3.0)
+    walker.stand(5.0)
+    assert len(walker.stops) == 1  # the cue was said all the same
+    walk = walker.session.finish()
+    assert walk.stops == 0
+    assert walk.duration_s == pytest.approx(3.0, abs=0.2)
+
+
+def test_a_stop_before_the_session_ends_still_counts():
+    walker = Walker(position_m=-2.2)
+    walker.walk(0.8, 2.0)
+    walker.stand(5.0)
+    walker.walk(0.8, 1.0)
+    walk = walker.session.finish()
+    assert walk.stops == 1
+    assert walk.moving_s == pytest.approx(3.0, abs=0.2)
+
+
+def test_the_way_back_beside_the_driving_robot_when_the_session_ends():
+    walker = Walker(position_m=0.3, followed=True)
+    walker.walk(-0.15, 10.0)
+    walker.stand(2.0)
+    walker.walk(0.15, 10.0)
+    walker.stand(6.0)
+    [there] = walker.walks
+    back = walker.session.finish()
+    assert there.measured and back.measured
+    assert back.number == 2
+    assert back.distance_m == pytest.approx(1.5, abs=0.1)
+    assert back.stops == 0
+
+
+def test_a_walk_not_measured_stays_so_when_the_session_ends():
+    walker = Walker(position_m=-2.2)
+    walker.walk(0.8, 2.0)
+    walker.away(0.5, people=2)
+    walker.walk(0.8, 1.0)
+    assert not walker.session.finish().measured
+
+
+def test_a_walk_that_has_only_just_started_is_not_sent_when_the_session_ends():
+    walker = Walker()
+    while not walker.session.walk_in_progress:
+        walker.walk(0.8, PERIOD_S)
+    assert walker.session.finish() is None
+    assert walker.session.walk_in_progress == 0
+
+
 @pytest.mark.parametrize('settings', [
     {'stop_s': 0.0},
     {'lost_s': math.nan},

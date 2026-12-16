@@ -113,9 +113,10 @@ Built: the walk messages. Each walk is stored at the time it reaches the broker,
 
 Walk JSON now also carries `camera_valid`, `camera_coverage`, model and algorithm,
 and, when valid, `camera_steps` and `camera_cadence_spm`. Camera counts use the
-LiDAR walk's source-time interval and moving duration; missing camera numbers are
-omitted. The original fields retain their LiDAR meaning. Moment/session messages
-and clip URLs remain planned.
+LiDAR walk's source-time interval, camera cadence the part of its moving time in
+which the camera saw the legs (at least half); missing camera numbers are omitted.
+The original fields retain their LiDAR meaning. Moment/session messages and clip
+URLs remain planned.
 
 ## Measurements
 

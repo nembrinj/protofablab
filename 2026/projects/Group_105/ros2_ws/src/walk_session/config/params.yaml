@@ -29,7 +29,7 @@ walk_session:
     # - zone_edge_m:=1.8 (see lost_s)
     # - with_camera:=false: compare the walks with the camera
     # - require_camera:=false: true pauses/drops an open walk when legs are unavailable
-    # - camera_min_coverage:=0.9: fraction of moving time with usable camera legs
+    # - camera_min_coverage:=0.5: fraction of moving time with usable camera legs
 
 cue_speaker:
   ros__parameters:

@@ -81,7 +81,7 @@ def generate_launch_description():
             description='take the time from /clock, for a replay with ros2 bag play --clock'),
         DeclareLaunchArgument('with_camera', default_value='false'),
         DeclareLaunchArgument('require_camera', default_value='false'),
-        DeclareLaunchArgument('camera_min_coverage', default_value='0.9'),
+        DeclareLaunchArgument('camera_min_coverage', default_value='0.5'),
         DeclareLaunchArgument('zone_half_length_m', default_value='2.5'),
         DeclareLaunchArgument('zone_edge_m', default_value='1.8'),
         DeclareLaunchArgument('start_camera', default_value='false'),

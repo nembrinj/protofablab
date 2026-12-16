@@ -90,10 +90,9 @@ The walk table includes camera counts, cadence, validity, and moving-time covera
 an additional chart compares camera and LiDAR cadence on valid walks.
 
 Aim both sensors at the same walking line with one volunteer. A walk's camera
-count is valid only when the camera saw the legs for 90 % of the time the LiDAR
-saw the walker moving. By default the LiDAR watches 5 m of the path, more than
-the camera sees, and then no walk is valid. To fit the LiDAR's zone to the
-camera: start with `rviz:=true`, tick **Camera**, walk slowly along the path, and
+count is valid only when the camera saw the legs for at least half of the time
+the LiDAR saw the walker moving. By default the LiDAR watches 5 m of the path,
+more than the camera sees. To fit the LiDAR's zone to the camera: start with `rviz:=true`, tick **Camera**, walk slowly along the path, and
 on each side read your position in the tracker's panel where your legs, hips to
 ankles, leave the picture. Set `zone_half_length_m` to the smaller of the two,
 and `zone_edge_m` about 0.3 m less, so that walking out of the zone is not taken
@@ -190,11 +189,10 @@ about a step, because `gait_monitor` skips frames while it is busy.
 - The session waits `camera_wait_s` (default 1 s) after noticing a completed walk,
   then counts camera events in its exact `(start_time_s, end_time_s]` interval,
   excluding LiDAR standing intervals. Very late events are not added retroactively.
-- Camera cadence divides by the same moving duration as LiDAR cadence. Coverage
-  is the fraction of that moving time with usable camera legs, bridging at most
-  0.25 s between frames. Default minimum coverage is 90%; counts over missing
-  intervals are not extrapolated. Add `camera_min_coverage:=1.0` to the combined
-  launch when full coverage is required. Model/run changes invalidate comparison.
+- Coverage is the fraction of the LiDAR's moving time with usable camera legs,
+  bridging at most 0.25 s between frames. Camera steps are counted only in that
+  time, and camera cadence is per minute of it. Minimum coverage is 50 %
+  (`camera_min_coverage`). Model/run changes invalidate comparison.
 - `camera_valid` is separate from the existing LiDAR `measured` flag. Unavailable
   camera steps/cadence are omitted from MQTT, rather than represented as zero.
   LiDAR remains the source for session boundaries, stops, speed, and the original

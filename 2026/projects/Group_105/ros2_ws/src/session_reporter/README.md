@@ -25,7 +25,7 @@ Needs `python3-paho-mqtt` (`sudo apt install python3-paho-mqtt`, or `rosdep inst
 
 ## When the broker cannot be reached
 
-The node keeps trying to connect. Walks wait in a queue and are sent once the broker is back, so a walk is not lost when the dashboard starts late or Wi-Fi drops. While there is no broker, it warns every 10 s, with the number of walks waiting. If the node stops with walks still waiting, it names them in an error.
+The node keeps trying to connect. Walks wait in a queue and are sent once the broker is back, so a walk is not lost when the dashboard starts late or Wi-Fi drops. While there is no broker, it warns every 10 s, with the number of walks waiting. If the node stops with walks still waiting, it names them in an error. After Ctrl+C it takes walks for 2 s more, as `walk_session` sends the walk in progress when it stops, and waits up to 2 s for the broker to confirm them.
 
 ## Run
 
@@ -39,4 +39,4 @@ ros2 run session_reporter reporter_node --ros-args -p broker_host:=<IP> -p patie
 
 `colcon test --packages-select session_reporter` runs the tests and the lint. Without ROS, from this folder: `PYTHONPATH=. python3 -m pytest test/test_reporter.py`.
 
-The manual test on the real robot is part of the [`walk_session` manual test](../walk_session/README.md#manual-test-on-the-real-robot) (steps 2 and 7).
+The manual test on the real robot is part of the [`walk_session` manual test](../walk_session/README.md#manual-test-on-the-real-robot) (steps 2, 7 and 8).

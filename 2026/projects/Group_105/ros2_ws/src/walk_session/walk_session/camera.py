@@ -28,7 +28,7 @@ class CameraStep:
 
 @dataclass(frozen=True)
 class CameraMetrics:
-    """Camera counts over the same moving interval as the LiDAR summary."""
+    """Camera counts over the LiDAR's walk; per minute of the moving time the legs were seen."""
 
     valid: bool = False
     steps: int = 0
@@ -56,7 +56,7 @@ def _intersections(left, right):
 class CameraHistory:
     """Bounded acquisition-time history; accept cross-topic delivery in any order."""
 
-    def __init__(self, stop_speed_mps=0.15, max_gap_s=0.25, min_coverage=0.9,
+    def __init__(self, stop_speed_mps=0.15, max_gap_s=0.25, min_coverage=0.5,
                  history_s=300.0, max_records=20000, max_context_gap_s=2.0,
                  following_stop_speed_mps=0.08):
         if not all(math.isfinite(x) and x > 0 for x in
@@ -155,5 +155,7 @@ class CameraHistory:
             valid = valid and expected >= 0 and received == expected
         model = next(iter(identities))[1] if len(identities) == 1 else ''
         algorithm = next(iter(identities))[2] if len(identities) == 1 else ''
-        return CameraMetrics(valid, steps, steps / moving_s * 60 if valid else math.nan,
+        # Steps are counted only while the legs were seen, so they are divided by that time.
+        seen_s = coverage * moving_s
+        return CameraMetrics(valid, steps, steps / seen_s * 60 if valid else math.nan,
                              coverage, model, algorithm)

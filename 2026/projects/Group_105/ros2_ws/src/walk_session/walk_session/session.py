@@ -10,7 +10,8 @@ from it: how far they walked comes from their speed over the floor.
   walk_start_s.
 - Walk ends: the person moves the other way for walk_start_s; the walk ends
   where they turned, the furthest point they reached. Or the person is not
-  seen for lost_s, because they left the zone.
+  seen for lost_s, because they left the zone. Or the session ends: the walk
+  ends where they got furthest, and standing there is not a stop.
 - Stop: during a walk, slower than stop_speed_mps, and no new step, for stop_s.
 - Not measured: two people were seen during the walk, or the walker was lost
   in the middle of the zone, or while the robot drove beside them.
@@ -172,6 +173,22 @@ class WalkSession:
         if walk is None:
             return None
         return Progress(walk.number, self._steps - walk.start.steps, walk.stops, walk.stopped)
+
+    def finish(self):
+        """
+        End the walk in progress because the session ends; return it, or None.
+
+        It ends where the walker got furthest, as at a turn, so standing there
+        until the end is neither in its time nor a stop. None also when the
+        walker has not got any further than where the walk started.
+        """
+        walk = self._walk
+        if walk is None or walk.furthest.stamp_s <= walk.start.stamp_s:
+            self._walk = None
+            return None
+        if walk.stopped:
+            walk.stops -= 1
+        return self._end(walk.furthest)
 
     def forget_walk(self):
         """Drop the walk in progress, for example when the time went back."""

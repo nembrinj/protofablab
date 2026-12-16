@@ -13,6 +13,7 @@ import time
 from gait_interfaces.msg import GaitState, PersonState, StepEvent, WalkSummary
 import rclpy
 from rclpy.clock import Clock, ClockType
+from rclpy.duration import Duration
 from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 from rclpy.signals import SignalHandlerOptions
@@ -24,6 +25,7 @@ from walk_session.session import Seen, SessionConfig, WalkSession
 
 RUNNING_PERIOD_S = 0.2
 ENDED_REPEATS = 3  # the end is said this often, 0.05 s apart, in case one is lost over Wi-Fi
+SENT_WAIT_S = 1.0  # at the end, how long the last walks may take to reach the reporter
 STOP_SIGNALS = (signal.SIGINT, signal.SIGTERM, signal.SIGHUP)
 
 
@@ -53,8 +55,9 @@ class SessionNode(Node):
             stop_speed_mps=config.stop_speed_mps,
             following_stop_speed_mps=config.following_stop_speed_mps,
             max_context_gap_s=config.lost_s,
-            min_coverage=self.declare_parameter('camera_min_coverage', 0.9).value)
+            min_coverage=self.declare_parameter('camera_min_coverage', 0.5).value)
         self._last_person_stamp = None
+        self._last_header = None  # of the last walker state
         self._camera_received = None
         self._camera_usable = False
         self._paused = False
@@ -87,6 +90,7 @@ class SessionNode(Node):
             self._camera.reset()
             self._pending.clear()
         self._last_person_stamp = stamp_s
+        self._last_header = state.header
         seen = Seen(stamp_s, state.people_count, state.position_m, state.speed_mps, state.steps,
                     state.following)
         if self._require_camera and not self._camera_ready():
@@ -168,13 +172,23 @@ class SessionNode(Node):
                 time.sleep(0.05)
             for walk, header, _ in self._pending:
                 self._publish_walk(walk, header)
-        elif self._pending:
-            self.get_logger().warn('ROS stopped before pending camera summaries could be sent')
+            self._send_walk_in_progress()
+            # The reporter ends a little after this node, and takes them then.
+            if not self._summaries.wait_for_all_acked(Duration(seconds=SENT_WAIT_S)):
+                self.get_logger().warn('The last walks may not have reached the reporter')
+        elif self._pending or self._session.walk_in_progress:
+            self.get_logger().warn('ROS stopped before the last walks could be sent')
         self._pending.clear()
-        if self._session.walk_in_progress:
-            self.get_logger().warn(
-                f'Walk {self._session.walk_in_progress} had not ended; it is not sent')
         super().destroy_node()
+
+    def _send_walk_in_progress(self):
+        number = self._session.walk_in_progress
+        walk = self._session.finish()
+        if walk:
+            self.get_logger().info(f'Walk {number}: the session ended')
+            self._publish_walk(walk, self._last_header)
+        elif number:
+            self.get_logger().warn(f'Walk {number} had only just started; it is not sent')
 
     def _check_states(self):
         if self._require_camera and not self._camera_ready():
