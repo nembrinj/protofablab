@@ -1,0 +1,4 @@
+Live pose detection log (UTC) | camera source: webcam
+Available models: ['lite', 'full', 'heavy', 'yolov8n', 'yolo11n', 'movenet-thunder', 'rtmpose-m', 'rtmo-m'] | drawing visibility threshold: 0.5
+Each line is one processed frame. Native scores differ between families and are not accuracy.
+

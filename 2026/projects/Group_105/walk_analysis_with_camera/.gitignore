@@ -10,7 +10,7 @@ __pycache__/
 /old videos/
 .ipynb_checkpoints/
 
-/outputs/
+# /outputs/
 *.egg-info/
 /build/
 /dist/

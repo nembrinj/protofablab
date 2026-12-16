@@ -1,0 +1,8 @@
+Webcam pose detection log (UTC)
+Available models: ['lite', 'full', 'heavy'] | drawing visibility threshold: 0.5
+Each line is one processed frame. Visibility is a landmark score, not accuracy.
+
+2026-11-12T14:43:02.450+00:00 | model lite  | frame 000001 | NO POSE       | inference    8.3 ms
+2026-11-12T14:43:02.611+00:00 | model full  | frame 000002 | NO POSE       | inference    9.0 ms
+2026-11-12T14:43:02.927+00:00 | model heavy | frame 000003 | NO POSE       | inference   12.5 ms
+2026-11-12T14:43:03.083+00:00 | model lite  | frame 000004 | NO POSE       | inference   10.5 ms

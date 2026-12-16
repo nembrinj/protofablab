@@ -1,0 +1,4 @@
+Live pose detection log (UTC) | camera source: robot
+Available models: ['lite', 'full', 'heavy'] | drawing visibility threshold: 0.5
+Each line is one processed frame. Native scores differ between families and are not accuracy.
+

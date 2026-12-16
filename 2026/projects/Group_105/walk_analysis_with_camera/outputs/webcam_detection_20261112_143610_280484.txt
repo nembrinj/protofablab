@@ -1,0 +1,986 @@
+Webcam pose detection log (UTC)
+Model: pose_landmarker_lite.task | drawing visibility threshold: 0.5
+Each line is one processed frame. Visibility is a landmark score, not accuracy.
+
+2026-11-12T14:36:24.115+00:00 | frame 000001 | NO POSE       | inference   13.5 ms
+2026-11-12T14:36:24.267+00:00 | frame 000002 | NO POSE       | inference   10.8 ms
+2026-11-12T14:36:24.417+00:00 | frame 000003 | NO POSE       | inference   10.1 ms
+2026-11-12T14:36:24.569+00:00 | frame 000004 | NO POSE       | inference    9.7 ms
+2026-11-12T14:36:24.710+00:00 | frame 000005 | NO POSE       | inference    8.2 ms
+2026-11-12T14:36:24.826+00:00 | frame 000006 | NO POSE       | inference    7.8 ms
+2026-11-12T14:36:24.964+00:00 | frame 000007 | NO POSE       | inference    9.6 ms
+2026-11-12T14:36:25.104+00:00 | frame 000008 | NO POSE       | inference    9.0 ms
+2026-11-12T14:36:25.244+00:00 | frame 000009 | NO POSE       | inference    8.8 ms
+2026-11-12T14:36:25.384+00:00 | frame 000010 | NO POSE       | inference    9.0 ms
+2026-11-12T14:36:25.482+00:00 | frame 000011 | NO POSE       | inference    8.5 ms
+2026-11-12T14:36:25.638+00:00 | frame 000012 | NO POSE       | inference    9.1 ms
+2026-11-12T14:36:25.770+00:00 | frame 000013 | NO POSE       | inference    8.3 ms
+2026-11-12T14:36:25.901+00:00 | frame 000014 | NO POSE       | inference    8.2 ms
+2026-11-12T14:36:26.038+00:00 | frame 000015 | NO POSE       | inference    8.8 ms
+2026-11-12T14:36:26.179+00:00 | frame 000016 | NO POSE       | inference    9.1 ms
+2026-11-12T14:36:26.334+00:00 | frame 000017 | NO POSE       | inference    9.7 ms
+2026-11-12T14:36:26.432+00:00 | frame 000018 | NO POSE       | inference    8.9 ms
+2026-11-12T14:36:26.540+00:00 | frame 000019 | NO POSE       | inference    8.4 ms
+2026-11-12T14:36:26.687+00:00 | frame 000020 | NO POSE       | inference    8.5 ms
+2026-11-12T14:36:26.823+00:00 | frame 000021 | NO POSE       | inference    9.0 ms
+2026-11-12T14:36:26.966+00:00 | frame 000022 | NO POSE       | inference    8.8 ms
+2026-11-12T14:36:27.106+00:00 | frame 000023 | NO POSE       | inference    9.0 ms
+2026-11-12T14:36:27.205+00:00 | frame 000024 | NO POSE       | inference    8.6 ms
+2026-11-12T14:36:27.369+00:00 | frame 000025 | NO POSE       | inference   10.0 ms
+2026-11-12T14:36:27.484+00:00 | frame 000026 | NO POSE       | inference    8.4 ms
+2026-11-12T14:36:27.594+00:00 | frame 000027 | NO POSE       | inference    8.2 ms
+2026-11-12T14:36:27.746+00:00 | frame 000028 | NO POSE       | inference    8.5 ms
+2026-11-12T14:36:27.823+00:00 | frame 000029 | NO POSE       | inference    7.9 ms
+2026-11-12T14:36:27.992+00:00 | frame 000030 | NO POSE       | inference   10.0 ms
+2026-11-12T14:36:28.123+00:00 | frame 000031 | NO POSE       | inference    9.3 ms
+2026-11-12T14:36:28.225+00:00 | frame 000032 | NO POSE       | inference    9.3 ms
+2026-11-12T14:36:28.375+00:00 | frame 000033 | NO POSE       | inference   10.0 ms
+2026-11-12T14:36:28.530+00:00 | frame 000034 | NO POSE       | inference    9.7 ms
+2026-11-12T14:36:28.634+00:00 | frame 000035 | NO POSE       | inference    8.2 ms
+2026-11-12T14:36:28.794+00:00 | frame 000036 | NO POSE       | inference    8.4 ms
+2026-11-12T14:36:28.937+00:00 | frame 000037 | NO POSE       | inference    9.4 ms
+2026-11-12T14:36:29.091+00:00 | frame 000038 | NO POSE       | inference    9.7 ms
+2026-11-12T14:36:29.236+00:00 | frame 000039 | NO POSE       | inference    9.5 ms
+2026-11-12T14:36:29.376+00:00 | frame 000040 | NO POSE       | inference    9.6 ms
+2026-11-12T14:36:29.515+00:00 | frame 000041 | NO POSE       | inference    9.1 ms
+2026-11-12T14:36:29.657+00:00 | frame 000042 | NO POSE       | inference    9.4 ms
+2026-11-12T14:36:29.761+00:00 | frame 000043 | NO POSE       | inference    8.7 ms
+2026-11-12T14:36:29.919+00:00 | frame 000044 | NO POSE       | inference    9.0 ms
+2026-11-12T14:36:30.029+00:00 | frame 000045 | NO POSE       | inference    8.4 ms
+2026-11-12T14:36:30.190+00:00 | frame 000046 | NO POSE       | inference   33.5 ms
+2026-11-12T14:36:30.342+00:00 | frame 000047 | NO POSE       | inference    8.2 ms
+2026-11-12T14:36:30.433+00:00 | frame 000048 | NO POSE       | inference    8.2 ms
+2026-11-12T14:36:30.585+00:00 | frame 000049 | NO POSE       | inference    9.2 ms
+2026-11-12T14:36:30.674+00:00 | frame 000050 | NO POSE       | inference    8.3 ms
+2026-11-12T14:36:30.827+00:00 | frame 000051 | NO POSE       | inference    9.5 ms
+2026-11-12T14:36:30.920+00:00 | frame 000052 | NO POSE       | inference    8.2 ms
+2026-11-12T14:36:31.072+00:00 | frame 000053 | NO POSE       | inference    9.9 ms
+2026-11-12T14:36:31.172+00:00 | frame 000054 | NO POSE       | inference    8.9 ms
+2026-11-12T14:36:31.276+00:00 | frame 000055 | NO POSE       | inference    8.1 ms
+2026-11-12T14:36:31.406+00:00 | frame 000056 | NO POSE       | inference    8.9 ms
+2026-11-12T14:36:31.494+00:00 | frame 000057 | NO POSE       | inference    8.0 ms
+2026-11-12T14:36:31.587+00:00 | frame 000058 | NO POSE       | inference    7.7 ms
+2026-11-12T14:36:31.696+00:00 | frame 000059 | NO POSE       | inference    8.0 ms
+2026-11-12T14:36:31.840+00:00 | frame 000060 | NO POSE       | inference    8.6 ms
+2026-11-12T14:36:31.979+00:00 | frame 000061 | NO POSE       | inference    9.3 ms
+2026-11-12T14:36:32.118+00:00 | frame 000062 | NO POSE       | inference    9.3 ms
+2026-11-12T14:36:32.259+00:00 | frame 000063 | NO POSE       | inference    9.1 ms
+2026-11-12T14:36:32.401+00:00 | frame 000064 | NO POSE       | inference    9.2 ms
+2026-11-12T14:36:32.497+00:00 | frame 000065 | NO POSE       | inference    8.4 ms
+2026-11-12T14:36:32.604+00:00 | frame 000066 | NO POSE       | inference    7.8 ms
+2026-11-12T14:36:32.755+00:00 | frame 000067 | NO POSE       | inference    8.4 ms
+2026-11-12T14:36:32.851+00:00 | frame 000068 | NO POSE       | inference    8.4 ms
+2026-11-12T14:36:32.965+00:00 | frame 000069 | NO POSE       | inference    8.6 ms
+2026-11-12T14:36:33.067+00:00 | frame 000070 | NO POSE       | inference    8.1 ms
+2026-11-12T14:36:33.216+00:00 | frame 000071 | NO POSE       | inference    9.0 ms
+2026-11-12T14:36:33.353+00:00 | frame 000072 | NO POSE       | inference    9.2 ms
+2026-11-12T14:36:33.485+00:00 | frame 000073 | NO POSE       | inference    9.0 ms
+2026-11-12T14:36:33.622+00:00 | frame 000074 | NO POSE       | inference    8.8 ms
+2026-11-12T14:36:33.732+00:00 | frame 000075 | NO POSE       | inference    8.9 ms
+2026-11-12T14:36:33.886+00:00 | frame 000076 | NO POSE       | inference    8.9 ms
+2026-11-12T14:36:34.030+00:00 | frame 000077 | NO POSE       | inference    9.4 ms
+2026-11-12T14:36:34.128+00:00 | frame 000078 | NO POSE       | inference    9.0 ms
+2026-11-12T14:36:34.272+00:00 | frame 000079 | NO POSE       | inference   10.0 ms
+2026-11-12T14:36:34.368+00:00 | frame 000080 | NO POSE       | inference    8.7 ms
+2026-11-12T14:36:34.502+00:00 | frame 000081 | NO POSE       | inference    8.1 ms
+2026-11-12T14:36:34.632+00:00 | frame 000082 | NO POSE       | inference    8.4 ms
+2026-11-12T14:36:34.765+00:00 | frame 000083 | NO POSE       | inference    8.5 ms
+2026-11-12T14:36:34.902+00:00 | frame 000084 | NO POSE       | inference    8.4 ms
+2026-11-12T14:36:35.042+00:00 | frame 000085 | NO POSE       | inference    8.8 ms
+2026-11-12T14:36:35.185+00:00 | frame 000086 | NO POSE       | inference    9.0 ms
+2026-11-12T14:36:35.319+00:00 | frame 000087 | NO POSE       | inference    9.2 ms
+2026-11-12T14:36:35.458+00:00 | frame 000088 | NO POSE       | inference    8.7 ms
+2026-11-12T14:36:35.593+00:00 | frame 000089 | NO POSE       | inference    9.0 ms
+2026-11-12T14:36:35.728+00:00 | frame 000090 | NO POSE       | inference    8.6 ms
+2026-11-12T14:36:35.865+00:00 | frame 000091 | NO POSE       | inference    8.8 ms
+2026-11-12T14:36:36.004+00:00 | frame 000092 | NO POSE       | inference    8.8 ms
+2026-11-12T14:36:36.097+00:00 | frame 000093 | NO POSE       | inference    8.6 ms
+2026-11-12T14:36:36.249+00:00 | frame 000094 | NO POSE       | inference    9.4 ms
+2026-11-12T14:36:36.352+00:00 | frame 000095 | NO POSE       | inference   11.7 ms
+2026-11-12T14:36:36.501+00:00 | frame 000096 | NO POSE       | inference   10.2 ms
+2026-11-12T14:36:36.641+00:00 | frame 000097 | NO POSE       | inference    9.6 ms
+2026-11-12T14:36:36.783+00:00 | frame 000098 | NO POSE       | inference    8.2 ms
+2026-11-12T14:36:36.883+00:00 | frame 000099 | NO POSE       | inference    8.1 ms
+2026-11-12T14:36:36.989+00:00 | frame 000100 | NO POSE       | inference    7.9 ms
+2026-11-12T14:36:37.141+00:00 | frame 000101 | NO POSE       | inference    9.9 ms
+2026-11-12T14:36:37.238+00:00 | frame 000102 | NO POSE       | inference    8.8 ms
+2026-11-12T14:36:37.394+00:00 | frame 000103 | NO POSE       | inference   10.3 ms
+2026-11-12T14:36:37.500+00:00 | frame 000104 | NO POSE       | inference    8.6 ms
+2026-11-12T14:36:37.603+00:00 | frame 000105 | NO POSE       | inference    8.2 ms
+2026-11-12T14:36:37.712+00:00 | frame 000106 | NO POSE       | inference    8.0 ms
+2026-11-12T14:36:37.825+00:00 | frame 000107 | NO POSE       | inference    7.7 ms
+2026-11-12T14:36:37.917+00:00 | frame 000108 | NO POSE       | inference    7.6 ms
+2026-11-12T14:36:38.056+00:00 | frame 000109 | NO POSE       | inference    9.1 ms
+2026-11-12T14:36:38.144+00:00 | frame 000110 | NO POSE       | inference    8.2 ms
+2026-11-12T14:36:38.244+00:00 | frame 000111 | NO POSE       | inference    8.0 ms
+2026-11-12T14:36:38.397+00:00 | frame 000112 | NO POSE       | inference   10.0 ms
+2026-11-12T14:36:38.538+00:00 | frame 000113 | NO POSE       | inference   10.1 ms
+2026-11-12T14:36:38.639+00:00 | frame 000114 | NO POSE       | inference    9.0 ms
+2026-11-12T14:36:38.804+00:00 | frame 000115 | NO POSE       | inference   10.4 ms
+2026-11-12T14:36:38.910+00:00 | frame 000116 | NO POSE       | inference    8.5 ms
+2026-11-12T14:36:39.021+00:00 | frame 000117 | NO POSE       | inference    8.6 ms
+2026-11-12T14:36:39.131+00:00 | frame 000118 | NO POSE       | inference    8.0 ms
+2026-11-12T14:36:39.240+00:00 | frame 000119 | NO POSE       | inference    8.2 ms
+2026-11-12T14:36:39.381+00:00 | frame 000120 | NO POSE       | inference    9.4 ms
+2026-11-12T14:36:39.497+00:00 | frame 000121 | POSE DETECTED | inference   20.8 ms | ankle visibility L=0.49 R=0.60 | ankle xy L=(0.239, 1.027) R=(0.184, 1.032)
+2026-11-12T14:36:39.640+00:00 | frame 000122 | POSE DETECTED | inference   13.7 ms | ankle visibility L=0.46 R=0.55 | ankle xy L=(0.299, 0.975) R=(0.224, 0.984)
+2026-11-12T14:36:39.755+00:00 | frame 000123 | POSE DETECTED | inference   13.2 ms | ankle visibility L=0.44 R=0.53 | ankle xy L=(0.306, 0.921) R=(0.280, 0.930)
+2026-11-12T14:36:39.906+00:00 | frame 000124 | POSE DETECTED | inference    9.6 ms | ankle visibility L=0.43 R=0.52 | ankle xy L=(0.344, 0.939) R=(0.281, 0.948)
+2026-11-12T14:36:40.039+00:00 | frame 000125 | POSE DETECTED | inference    9.5 ms | ankle visibility L=0.45 R=0.52 | ankle xy L=(0.379, 0.951) R=(0.312, 0.953)
+2026-11-12T14:36:40.184+00:00 | frame 000126 | POSE DETECTED | inference    9.7 ms | ankle visibility L=0.49 R=0.55 | ankle xy L=(0.431, 0.951) R=(0.316, 0.941)
+2026-11-12T14:36:40.289+00:00 | frame 000127 | POSE DETECTED | inference    9.1 ms | ankle visibility L=0.52 R=0.57 | ankle xy L=(0.429, 0.948) R=(0.327, 0.941)
+2026-11-12T14:36:40.394+00:00 | frame 000128 | POSE DETECTED | inference    8.7 ms | ankle visibility L=0.54 R=0.59 | ankle xy L=(0.430, 0.951) R=(0.327, 0.964)
+2026-11-12T14:36:40.495+00:00 | frame 000129 | POSE DETECTED | inference    8.6 ms | ankle visibility L=0.57 R=0.62 | ankle xy L=(0.426, 0.956) R=(0.329, 0.964)
+2026-11-12T14:36:40.650+00:00 | frame 000130 | POSE DETECTED | inference    9.2 ms | ankle visibility L=0.60 R=0.64 | ankle xy L=(0.430, 0.960) R=(0.332, 0.956)
+2026-11-12T14:36:40.750+00:00 | frame 000131 | POSE DETECTED | inference    9.4 ms | ankle visibility L=0.62 R=0.66 | ankle xy L=(0.429, 0.959) R=(0.341, 0.983)
+2026-11-12T14:36:40.904+00:00 | frame 000132 | POSE DETECTED | inference    9.7 ms | ankle visibility L=0.62 R=0.67 | ankle xy L=(0.436, 0.963) R=(0.353, 0.982)
+2026-11-12T14:36:41.013+00:00 | frame 000133 | POSE DETECTED | inference    8.7 ms | ankle visibility L=0.63 R=0.68 | ankle xy L=(0.436, 0.962) R=(0.356, 0.982)
+2026-11-12T14:36:41.124+00:00 | frame 000134 | POSE DETECTED | inference    8.8 ms | ankle visibility L=0.63 R=0.68 | ankle xy L=(0.437, 0.970) R=(0.360, 0.981)
+2026-11-12T14:36:41.222+00:00 | frame 000135 | POSE DETECTED | inference    8.4 ms | ankle visibility L=0.64 R=0.69 | ankle xy L=(0.437, 0.987) R=(0.360, 0.984)
+2026-11-12T14:36:41.333+00:00 | frame 000136 | POSE DETECTED | inference    8.5 ms | ankle visibility L=0.66 R=0.70 | ankle xy L=(0.432, 0.943) R=(0.360, 0.973)
+2026-11-12T14:36:41.449+00:00 | frame 000137 | POSE DETECTED | inference    8.5 ms | ankle visibility L=0.69 R=0.73 | ankle xy L=(0.431, 0.924) R=(0.360, 0.952)
+2026-11-12T14:36:41.561+00:00 | frame 000138 | POSE DETECTED | inference    8.3 ms | ankle visibility L=0.70 R=0.74 | ankle xy L=(0.432, 0.930) R=(0.360, 0.949)
+2026-11-12T14:36:41.660+00:00 | frame 000139 | POSE DETECTED | inference    8.3 ms | ankle visibility L=0.73 R=0.76 | ankle xy L=(0.433, 0.928) R=(0.359, 0.926)
+2026-11-12T14:36:41.804+00:00 | frame 000140 | POSE DETECTED | inference    9.3 ms | ankle visibility L=0.75 R=0.77 | ankle xy L=(0.437, 0.920) R=(0.359, 0.918)
+2026-11-12T14:36:41.897+00:00 | frame 000141 | POSE DETECTED | inference    8.8 ms | ankle visibility L=0.76 R=0.79 | ankle xy L=(0.441, 0.920) R=(0.359, 0.912)
+2026-11-12T14:36:42.009+00:00 | frame 000142 | POSE DETECTED | inference    8.6 ms | ankle visibility L=0.78 R=0.80 | ankle xy L=(0.441, 0.923) R=(0.362, 0.914)
+2026-11-12T14:36:42.118+00:00 | frame 000143 | POSE DETECTED | inference    9.0 ms | ankle visibility L=0.79 R=0.81 | ankle xy L=(0.442, 0.925) R=(0.364, 0.915)
+2026-11-12T14:36:42.232+00:00 | frame 000144 | POSE DETECTED | inference    8.5 ms | ankle visibility L=0.80 R=0.82 | ankle xy L=(0.456, 0.924) R=(0.364, 0.934)
+2026-11-12T14:36:42.338+00:00 | frame 000145 | POSE DETECTED | inference    8.4 ms | ankle visibility L=0.81 R=0.83 | ankle xy L=(0.456, 0.930) R=(0.372, 0.934)
+2026-11-12T14:36:42.481+00:00 | frame 000146 | POSE DETECTED | inference    9.7 ms | ankle visibility L=0.82 R=0.84 | ankle xy L=(0.456, 0.919) R=(0.378, 0.924)
+2026-11-12T14:36:42.579+00:00 | frame 000147 | POSE DETECTED | inference    9.1 ms | ankle visibility L=0.83 R=0.84 | ankle xy L=(0.455, 0.922) R=(0.387, 0.931)
+2026-11-12T14:36:42.734+00:00 | frame 000148 | POSE DETECTED | inference   10.6 ms | ankle visibility L=0.82 R=0.84 | ankle xy L=(0.442, 0.918) R=(0.390, 0.932)
+2026-11-12T14:36:42.851+00:00 | frame 000149 | POSE DETECTED | inference    9.3 ms | ankle visibility L=0.83 R=0.85 | ankle xy L=(0.442, 0.921) R=(0.391, 0.940)
+2026-11-12T14:36:42.996+00:00 | frame 000150 | POSE DETECTED | inference    9.1 ms | ankle visibility L=0.84 R=0.85 | ankle xy L=(0.445, 0.921) R=(0.394, 0.934)
+2026-11-12T14:36:43.101+00:00 | frame 000151 | POSE DETECTED | inference    9.1 ms | ankle visibility L=0.85 R=0.86 | ankle xy L=(0.466, 0.913) R=(0.390, 0.929)
+2026-11-12T14:36:43.250+00:00 | frame 000152 | POSE DETECTED | inference   10.7 ms | ankle visibility L=0.85 R=0.87 | ankle xy L=(0.479, 0.914) R=(0.390, 0.922)
+2026-11-12T14:36:43.400+00:00 | frame 000153 | POSE DETECTED | inference   10.2 ms | ankle visibility L=0.86 R=0.88 | ankle xy L=(0.495, 0.899) R=(0.390, 0.914)
+2026-11-12T14:36:43.547+00:00 | frame 000154 | POSE DETECTED | inference    9.3 ms | ankle visibility L=0.87 R=0.88 | ankle xy L=(0.512, 0.863) R=(0.390, 0.889)
+2026-11-12T14:36:43.687+00:00 | frame 000155 | POSE DETECTED | inference    9.3 ms | ankle visibility L=0.88 R=0.89 | ankle xy L=(0.518, 0.842) R=(0.392, 0.877)
+2026-11-12T14:36:43.841+00:00 | frame 000156 | POSE DETECTED | inference   12.5 ms | ankle visibility L=0.88 R=0.90 | ankle xy L=(0.528, 0.848) R=(0.396, 0.873)
+2026-11-12T14:36:43.930+00:00 | frame 000157 | POSE DETECTED | inference    8.8 ms | ankle visibility L=0.89 R=0.91 | ankle xy L=(0.538, 0.853) R=(0.412, 0.879)
+2026-11-12T14:36:44.075+00:00 | frame 000158 | POSE DETECTED | inference   10.6 ms | ankle visibility L=0.89 R=0.90 | ankle xy L=(0.538, 0.885) R=(0.446, 0.901)
+2026-11-12T14:36:44.159+00:00 | frame 000159 | POSE DETECTED | inference    8.8 ms | ankle visibility L=0.88 R=0.86 | ankle xy L=(0.550, 0.894) R=(0.511, 0.895)
+2026-11-12T14:36:44.309+00:00 | frame 000160 | POSE DETECTED | inference    9.8 ms | ankle visibility L=0.87 R=0.81 | ankle xy L=(0.549, 0.907) R=(0.524, 0.887)
+2026-11-12T14:36:44.449+00:00 | frame 000161 | POSE DETECTED | inference    9.8 ms | ankle visibility L=0.85 R=0.76 | ankle xy L=(0.551, 0.913) R=(0.536, 0.880)
+2026-11-12T14:36:44.579+00:00 | frame 000162 | POSE DETECTED | inference    9.4 ms | ankle visibility L=0.85 R=0.72 | ankle xy L=(0.538, 0.917) R=(0.536, 0.884)
+2026-11-12T14:36:44.666+00:00 | frame 000163 | POSE DETECTED | inference    8.0 ms | ankle visibility L=0.85 R=0.68 | ankle xy L=(0.535, 0.911) R=(0.536, 0.885)
+2026-11-12T14:36:44.776+00:00 | frame 000164 | POSE DETECTED | inference    8.3 ms | ankle visibility L=0.84 R=0.65 | ankle xy L=(0.542, 0.919) R=(0.543, 0.908)
+2026-11-12T14:36:44.925+00:00 | frame 000165 | POSE DETECTED | inference    8.8 ms | ankle visibility L=0.84 R=0.63 | ankle xy L=(0.542, 0.924) R=(0.547, 0.910)
+2026-11-12T14:36:45.056+00:00 | frame 000166 | POSE DETECTED | inference    8.9 ms | ankle visibility L=0.84 R=0.61 | ankle xy L=(0.520, 0.936) R=(0.532, 0.912)
+2026-11-12T14:36:45.193+00:00 | frame 000167 | POSE DETECTED | inference    9.2 ms | ankle visibility L=0.84 R=0.57 | ankle xy L=(0.523, 0.936) R=(0.523, 0.913)
+2026-11-12T14:36:45.294+00:00 | frame 000168 | POSE DETECTED | inference   11.0 ms | ankle visibility L=0.84 R=0.54 | ankle xy L=(0.515, 0.947) R=(0.499, 0.932)
+2026-11-12T14:36:45.401+00:00 | frame 000169 | POSE DETECTED | inference    8.8 ms | ankle visibility L=0.82 R=0.51 | ankle xy L=(0.503, 0.952) R=(0.489, 0.930)
+2026-11-12T14:36:45.552+00:00 | frame 000170 | POSE DETECTED | inference   10.2 ms | ankle visibility L=0.82 R=0.50 | ankle xy L=(0.495, 0.944) R=(0.490, 0.929)
+2026-11-12T14:36:45.654+00:00 | frame 000171 | POSE DETECTED | inference    9.5 ms | ankle visibility L=0.80 R=0.48 | ankle xy L=(0.491, 0.944) R=(0.470, 0.936)
+2026-11-12T14:36:45.807+00:00 | frame 000172 | POSE DETECTED | inference    8.8 ms | ankle visibility L=0.80 R=0.46 | ankle xy L=(0.480, 0.974) R=(0.476, 0.958)
+2026-11-12T14:36:45.910+00:00 | frame 000173 | POSE DETECTED | inference    8.7 ms | ankle visibility L=0.80 R=0.46 | ankle xy L=(0.481, 0.971) R=(0.466, 0.956)
+2026-11-12T14:36:46.064+00:00 | frame 000174 | POSE DETECTED | inference   10.8 ms | ankle visibility L=0.80 R=0.46 | ankle xy L=(0.463, 0.970) R=(0.455, 0.949)
+2026-11-12T14:36:46.164+00:00 | frame 000175 | POSE DETECTED | inference    9.3 ms | ankle visibility L=0.81 R=0.45 | ankle xy L=(0.459, 0.962) R=(0.446, 0.937)
+2026-11-12T14:36:46.315+00:00 | frame 000176 | POSE DETECTED | inference   10.6 ms | ankle visibility L=0.81 R=0.43 | ankle xy L=(0.442, 0.951) R=(0.423, 0.933)
+2026-11-12T14:36:46.423+00:00 | frame 000177 | POSE DETECTED | inference    8.8 ms | ankle visibility L=0.81 R=0.42 | ankle xy L=(0.403, 0.942) R=(0.388, 0.909)
+2026-11-12T14:36:46.534+00:00 | frame 000178 | POSE DETECTED | inference    8.7 ms | ankle visibility L=0.82 R=0.43 | ankle xy L=(0.398, 0.963) R=(0.307, 0.951)
+2026-11-12T14:36:46.639+00:00 | frame 000179 | POSE DETECTED | inference    8.5 ms | ankle visibility L=0.81 R=0.42 | ankle xy L=(0.387, 0.985) R=(0.247, 0.951)
+2026-11-12T14:36:46.772+00:00 | frame 000180 | POSE DETECTED | inference   16.1 ms | ankle visibility L=0.81 R=0.41 | ankle xy L=(0.362, 0.984) R=(0.224, 0.933)
+2026-11-12T14:36:46.858+00:00 | frame 000181 | POSE DETECTED | inference    8.2 ms | ankle visibility L=0.81 R=0.43 | ankle xy L=(0.337, 0.985) R=(0.214, 0.941)
+2026-11-12T14:36:47.001+00:00 | frame 000182 | POSE DETECTED | inference    9.0 ms | ankle visibility L=0.81 R=0.44 | ankle xy L=(0.351, 0.991) R=(0.201, 0.954)
+2026-11-12T14:36:47.096+00:00 | frame 000183 | POSE DETECTED | inference    8.9 ms | ankle visibility L=0.80 R=0.46 | ankle xy L=(0.355, 0.994) R=(0.194, 0.960)
+2026-11-12T14:36:47.205+00:00 | frame 000184 | POSE DETECTED | inference    8.6 ms | ankle visibility L=0.79 R=0.48 | ankle xy L=(0.392, 0.993) R=(0.184, 0.989)
+2026-11-12T14:36:47.316+00:00 | frame 000185 | POSE DETECTED | inference    8.7 ms | ankle visibility L=0.78 R=0.49 | ankle xy L=(0.383, 1.016) R=(0.184, 0.993)
+2026-11-12T14:36:47.425+00:00 | frame 000186 | POSE DETECTED | inference    8.6 ms | ankle visibility L=0.78 R=0.50 | ankle xy L=(0.382, 0.970) R=(0.182, 0.992)
+2026-11-12T14:36:47.530+00:00 | frame 000187 | POSE DETECTED | inference    8.4 ms | ankle visibility L=0.79 R=0.51 | ankle xy L=(0.364, 0.957) R=(0.182, 0.958)
+2026-11-12T14:36:47.634+00:00 | frame 000188 | POSE DETECTED | inference    8.3 ms | ankle visibility L=0.79 R=0.51 | ankle xy L=(0.329, 0.992) R=(0.183, 0.963)
+2026-11-12T14:36:47.740+00:00 | frame 000189 | POSE DETECTED | inference    8.3 ms | ankle visibility L=0.80 R=0.50 | ankle xy L=(0.316, 0.981) R=(0.225, 0.944)
+2026-11-12T14:36:47.843+00:00 | frame 000190 | POSE DETECTED | inference    8.3 ms | ankle visibility L=0.81 R=0.48 | ankle xy L=(0.235, 0.973) R=(0.217, 0.935)
+2026-11-12T14:36:47.958+00:00 | frame 000191 | POSE DETECTED | inference    8.4 ms | ankle visibility L=0.78 R=0.45 | ankle xy L=(0.186, 1.002) R=(0.174, 0.956)
+2026-11-12T14:36:48.110+00:00 | frame 000192 | POSE DETECTED | inference    9.0 ms | ankle visibility L=0.79 R=0.45 | ankle xy L=(0.150, 1.018) R=(0.171, 0.976)
+2026-11-12T14:36:48.257+00:00 | frame 000193 | POSE DETECTED | inference   10.0 ms | ankle visibility L=0.80 R=0.44 | ankle xy L=(0.135, 1.008) R=(0.162, 0.962)
+2026-11-12T14:36:48.399+00:00 | frame 000194 | POSE DETECTED | inference    9.7 ms | ankle visibility L=0.81 R=0.42 | ankle xy L=(0.151, 1.004) R=(0.161, 0.962)
+2026-11-12T14:36:48.539+00:00 | frame 000195 | POSE DETECTED | inference    9.9 ms | ankle visibility L=0.81 R=0.40 | ankle xy L=(0.151, 1.006) R=(0.147, 0.967)
+2026-11-12T14:36:48.673+00:00 | frame 000196 | POSE DETECTED | inference    9.6 ms | ankle visibility L=0.80 R=0.38 | ankle xy L=(0.138, 0.995) R=(0.132, 0.961)
+2026-11-12T14:36:48.764+00:00 | frame 000197 | POSE DETECTED | inference    8.7 ms | ankle visibility L=0.78 R=0.35 | ankle xy L=(0.136, 0.997) R=(0.113, 0.961)
+2026-11-12T14:36:48.912+00:00 | frame 000198 | POSE DETECTED | inference   10.2 ms | ankle visibility L=0.77 R=0.35 | ankle xy L=(0.138, 0.995) R=(0.083, 0.958)
+2026-11-12T14:36:49.056+00:00 | frame 000199 | NO POSE       | inference    9.3 ms
+2026-11-12T14:36:49.200+00:00 | frame 000200 | NO POSE       | inference   10.5 ms
+2026-11-12T14:36:49.296+00:00 | frame 000201 | NO POSE       | inference    8.5 ms
+2026-11-12T14:36:49.431+00:00 | frame 000202 | NO POSE       | inference    9.5 ms
+2026-11-12T14:36:49.567+00:00 | frame 000203 | NO POSE       | inference    9.0 ms
+2026-11-12T14:36:49.714+00:00 | frame 000204 | NO POSE       | inference    9.3 ms
+2026-11-12T14:36:49.814+00:00 | frame 000205 | NO POSE       | inference    8.8 ms
+2026-11-12T14:36:49.973+00:00 | frame 000206 | NO POSE       | inference    9.3 ms
+2026-11-12T14:36:50.102+00:00 | frame 000207 | NO POSE       | inference    9.5 ms
+2026-11-12T14:36:50.235+00:00 | frame 000208 | NO POSE       | inference    9.0 ms
+2026-11-12T14:36:50.336+00:00 | frame 000209 | NO POSE       | inference    8.6 ms
+2026-11-12T14:36:50.454+00:00 | frame 000210 | NO POSE       | inference    8.3 ms
+2026-11-12T14:36:50.606+00:00 | frame 000211 | NO POSE       | inference    9.1 ms
+2026-11-12T14:36:50.708+00:00 | frame 000212 | NO POSE       | inference    8.9 ms
+2026-11-12T14:36:50.865+00:00 | frame 000213 | NO POSE       | inference    9.2 ms
+2026-11-12T14:36:51.015+00:00 | frame 000214 | NO POSE       | inference    9.8 ms
+2026-11-12T14:36:51.160+00:00 | frame 000215 | NO POSE       | inference    9.7 ms
+2026-11-12T14:36:51.291+00:00 | frame 000216 | NO POSE       | inference    9.3 ms
+2026-11-12T14:36:51.430+00:00 | frame 000217 | NO POSE       | inference    9.2 ms
+2026-11-12T14:36:51.578+00:00 | frame 000218 | NO POSE       | inference    9.6 ms
+2026-11-12T14:36:51.687+00:00 | frame 000219 | NO POSE       | inference    8.5 ms
+2026-11-12T14:36:51.838+00:00 | frame 000220 | NO POSE       | inference    8.9 ms
+2026-11-12T14:36:51.973+00:00 | frame 000221 | NO POSE       | inference    9.1 ms
+2026-11-12T14:36:52.064+00:00 | frame 000222 | NO POSE       | inference    8.2 ms
+2026-11-12T14:36:52.201+00:00 | frame 000223 | NO POSE       | inference    9.4 ms
+2026-11-12T14:36:52.352+00:00 | frame 000224 | NO POSE       | inference    9.5 ms
+2026-11-12T14:36:52.499+00:00 | frame 000225 | NO POSE       | inference    9.6 ms
+2026-11-12T14:36:52.631+00:00 | frame 000226 | NO POSE       | inference    8.9 ms
+2026-11-12T14:36:52.733+00:00 | frame 000227 | NO POSE       | inference    8.6 ms
+2026-11-12T14:36:52.889+00:00 | frame 000228 | NO POSE       | inference    9.8 ms
+2026-11-12T14:36:53.042+00:00 | frame 000229 | NO POSE       | inference   10.3 ms
+2026-11-12T14:36:53.183+00:00 | frame 000230 | NO POSE       | inference    9.7 ms
+2026-11-12T14:36:53.285+00:00 | frame 000231 | NO POSE       | inference    8.8 ms
+2026-11-12T14:36:53.420+00:00 | frame 000232 | NO POSE       | inference    8.9 ms
+2026-11-12T14:36:53.555+00:00 | frame 000233 | NO POSE       | inference    9.3 ms
+2026-11-12T14:36:53.665+00:00 | frame 000234 | NO POSE       | inference   10.2 ms
+2026-11-12T14:36:53.803+00:00 | frame 000235 | NO POSE       | inference    9.2 ms
+2026-11-12T14:36:53.938+00:00 | frame 000236 | NO POSE       | inference    9.0 ms
+2026-11-12T14:36:54.030+00:00 | frame 000237 | NO POSE       | inference    8.4 ms
+2026-11-12T14:36:54.181+00:00 | frame 000238 | NO POSE       | inference    9.6 ms
+2026-11-12T14:36:54.320+00:00 | frame 000239 | NO POSE       | inference    9.6 ms
+2026-11-12T14:36:54.453+00:00 | frame 000240 | NO POSE       | inference    8.9 ms
+2026-11-12T14:36:54.550+00:00 | frame 000241 | NO POSE       | inference    8.6 ms
+2026-11-12T14:36:54.691+00:00 | frame 000242 | NO POSE       | inference    8.0 ms
+2026-11-12T14:36:54.823+00:00 | frame 000243 | NO POSE       | inference    8.7 ms
+2026-11-12T14:36:54.967+00:00 | frame 000244 | NO POSE       | inference    8.9 ms
+2026-11-12T14:36:55.060+00:00 | frame 000245 | NO POSE       | inference    8.1 ms
+2026-11-12T14:36:55.210+00:00 | frame 000246 | NO POSE       | inference    9.4 ms
+2026-11-12T14:36:55.350+00:00 | frame 000247 | NO POSE       | inference    9.3 ms
+2026-11-12T14:36:55.499+00:00 | frame 000248 | NO POSE       | inference    9.4 ms
+2026-11-12T14:36:55.642+00:00 | frame 000249 | NO POSE       | inference    9.5 ms
+2026-11-12T14:36:55.739+00:00 | frame 000250 | NO POSE       | inference    8.6 ms
+2026-11-12T14:36:55.849+00:00 | frame 000251 | NO POSE       | inference    8.2 ms
+2026-11-12T14:36:55.998+00:00 | frame 000252 | NO POSE       | inference   11.1 ms
+2026-11-12T14:36:56.139+00:00 | frame 000253 | NO POSE       | inference    9.6 ms
+2026-11-12T14:36:56.248+00:00 | frame 000254 | NO POSE       | inference    8.8 ms
+2026-11-12T14:36:56.400+00:00 | frame 000255 | NO POSE       | inference    8.8 ms
+2026-11-12T14:36:56.571+00:00 | frame 000256 | NO POSE       | inference   32.0 ms
+2026-11-12T14:36:56.710+00:00 | frame 000257 | NO POSE       | inference    9.6 ms
+2026-11-12T14:36:56.846+00:00 | frame 000258 | NO POSE       | inference    8.1 ms
+2026-11-12T14:36:56.938+00:00 | frame 000259 | NO POSE       | inference    8.1 ms
+2026-11-12T14:36:57.078+00:00 | frame 000260 | NO POSE       | inference    8.5 ms
+2026-11-12T14:36:57.172+00:00 | frame 000261 | NO POSE       | inference   10.0 ms
+2026-11-12T14:36:57.300+00:00 | frame 000262 | NO POSE       | inference    8.5 ms
+2026-11-12T14:36:57.428+00:00 | frame 000263 | NO POSE       | inference   10.1 ms
+2026-11-12T14:36:57.524+00:00 | frame 000264 | NO POSE       | inference    8.8 ms
+2026-11-12T14:36:57.687+00:00 | frame 000265 | NO POSE       | inference   10.2 ms
+2026-11-12T14:36:57.842+00:00 | frame 000266 | POSE DETECTED | inference   20.6 ms | ankle visibility L=0.74 R=0.40 | ankle xy L=(0.190, 0.965) R=(0.232, 0.934)
+2026-11-12T14:36:57.991+00:00 | frame 000267 | POSE DETECTED | inference   10.1 ms | ankle visibility L=0.72 R=0.45 | ankle xy L=(0.340, 0.990) R=(0.234, 1.001)
+2026-11-12T14:36:58.097+00:00 | frame 000268 | POSE DETECTED | inference   11.1 ms | ankle visibility L=0.71 R=0.50 | ankle xy L=(0.244, 0.921) R=(0.362, 0.996)
+2026-11-12T14:36:58.258+00:00 | frame 000269 | POSE DETECTED | inference    9.5 ms | ankle visibility L=0.72 R=0.55 | ankle xy L=(0.314, 0.905) R=(0.317, 0.931)
+2026-11-12T14:36:58.404+00:00 | frame 000270 | POSE DETECTED | inference   10.2 ms | ankle visibility L=0.73 R=0.58 | ankle xy L=(0.465, 0.907) R=(0.384, 0.938)
+2026-11-12T14:36:58.549+00:00 | frame 000271 | POSE DETECTED | inference   10.5 ms | ankle visibility L=0.75 R=0.62 | ankle xy L=(0.510, 0.876) R=(0.401, 0.880)
+2026-11-12T14:36:58.689+00:00 | frame 000272 | POSE DETECTED | inference    9.6 ms | ankle visibility L=0.77 R=0.65 | ankle xy L=(0.518, 0.886) R=(0.400, 0.869)
+2026-11-12T14:36:58.829+00:00 | frame 000273 | POSE DETECTED | inference    9.6 ms | ankle visibility L=0.77 R=0.67 | ankle xy L=(0.515, 0.884) R=(0.443, 0.902)
+2026-11-12T14:36:58.971+00:00 | frame 000274 | POSE DETECTED | inference    9.5 ms | ankle visibility L=0.78 R=0.70 | ankle xy L=(0.531, 0.860) R=(0.492, 0.870)
+2026-11-12T14:36:59.106+00:00 | frame 000275 | POSE DETECTED | inference    9.3 ms | ankle visibility L=0.78 R=0.71 | ankle xy L=(0.544, 0.863) R=(0.502, 0.872)
+2026-11-12T14:36:59.242+00:00 | frame 000276 | POSE DETECTED | inference    8.3 ms | ankle visibility L=0.79 R=0.73 | ankle xy L=(0.559, 0.863) R=(0.499, 0.886)
+2026-11-12T14:36:59.385+00:00 | frame 000277 | POSE DETECTED | inference    9.3 ms | ankle visibility L=0.80 R=0.75 | ankle xy L=(0.574, 0.882) R=(0.500, 0.884)
+2026-11-12T14:36:59.517+00:00 | frame 000278 | POSE DETECTED | inference    9.3 ms | ankle visibility L=0.82 R=0.77 | ankle xy L=(0.604, 0.867) R=(0.499, 0.885)
+2026-11-12T14:36:59.655+00:00 | frame 000279 | POSE DETECTED | inference    9.2 ms | ankle visibility L=0.83 R=0.79 | ankle xy L=(0.626, 0.868) R=(0.500, 0.874)
+2026-11-12T14:36:59.800+00:00 | frame 000280 | POSE DETECTED | inference    9.8 ms | ankle visibility L=0.84 R=0.80 | ankle xy L=(0.629, 0.859) R=(0.502, 0.873)
+2026-11-12T14:36:59.899+00:00 | frame 000281 | POSE DETECTED | inference    9.7 ms | ankle visibility L=0.84 R=0.80 | ankle xy L=(0.640, 0.874) R=(0.513, 0.892)
+2026-11-12T14:37:00.033+00:00 | frame 000282 | POSE DETECTED | inference   10.4 ms | ankle visibility L=0.83 R=0.79 | ankle xy L=(0.643, 0.907) R=(0.539, 0.911)
+2026-11-12T14:37:00.168+00:00 | frame 000283 | POSE DETECTED | inference    9.6 ms | ankle visibility L=0.83 R=0.78 | ankle xy L=(0.643, 0.903) R=(0.551, 0.909)
+2026-11-12T14:37:00.264+00:00 | frame 000284 | POSE DETECTED | inference    9.0 ms | ankle visibility L=0.83 R=0.75 | ankle xy L=(0.634, 0.906) R=(0.547, 0.909)
+2026-11-12T14:37:00.399+00:00 | frame 000285 | POSE DETECTED | inference    9.8 ms | ankle visibility L=0.82 R=0.72 | ankle xy L=(0.619, 0.910) R=(0.558, 0.908)
+2026-11-12T14:37:00.498+00:00 | frame 000286 | POSE DETECTED | inference    9.0 ms | ankle visibility L=0.82 R=0.72 | ankle xy L=(0.622, 0.908) R=(0.519, 0.888)
+2026-11-12T14:37:00.613+00:00 | frame 000287 | POSE DETECTED | inference    8.6 ms | ankle visibility L=0.83 R=0.72 | ankle xy L=(0.628, 0.895) R=(0.505, 0.887)
+2026-11-12T14:37:00.760+00:00 | frame 000288 | POSE DETECTED | inference    9.2 ms | ankle visibility L=0.83 R=0.70 | ankle xy L=(0.617, 0.906) R=(0.490, 0.897)
+2026-11-12T14:37:00.877+00:00 | frame 000289 | POSE DETECTED | inference    8.7 ms | ankle visibility L=0.84 R=0.68 | ankle xy L=(0.604, 0.909) R=(0.534, 0.898)
+2026-11-12T14:37:00.972+00:00 | frame 000290 | POSE DETECTED | inference    8.5 ms | ankle visibility L=0.83 R=0.65 | ankle xy L=(0.574, 0.910) R=(0.531, 0.914)
+2026-11-12T14:37:01.125+00:00 | frame 000291 | POSE DETECTED | inference   10.2 ms | ankle visibility L=0.84 R=0.63 | ankle xy L=(0.558, 0.909) R=(0.511, 0.895)
+2026-11-12T14:37:01.277+00:00 | frame 000292 | POSE DETECTED | inference   10.5 ms | ankle visibility L=0.84 R=0.61 | ankle xy L=(0.493, 0.939) R=(0.496, 0.916)
+2026-11-12T14:37:01.419+00:00 | frame 000293 | POSE DETECTED | inference   10.1 ms | ankle visibility L=0.83 R=0.56 | ankle xy L=(0.468, 0.970) R=(0.450, 0.938)
+2026-11-12T14:37:01.568+00:00 | frame 000294 | POSE DETECTED | inference   10.3 ms | ankle visibility L=0.81 R=0.52 | ankle xy L=(0.394, 0.982) R=(0.437, 0.947)
+2026-11-12T14:37:01.699+00:00 | frame 000295 | POSE DETECTED | inference    9.6 ms | ankle visibility L=0.79 R=0.48 | ankle xy L=(0.417, 0.993) R=(0.411, 0.958)
+2026-11-12T14:37:01.839+00:00 | frame 000296 | POSE DETECTED | inference    9.4 ms | ankle visibility L=0.78 R=0.46 | ankle xy L=(0.384, 0.990) R=(0.397, 0.964)
+2026-11-12T14:37:01.973+00:00 | frame 000297 | POSE DETECTED | inference    9.5 ms | ankle visibility L=0.78 R=0.45 | ankle xy L=(0.370, 0.989) R=(0.404, 0.968)
+2026-11-12T14:37:02.102+00:00 | frame 000298 | POSE DETECTED | inference    9.2 ms | ankle visibility L=0.79 R=0.45 | ankle xy L=(0.327, 0.966) R=(0.401, 0.938)
+2026-11-12T14:37:02.197+00:00 | frame 000299 | POSE DETECTED | inference    8.7 ms | ankle visibility L=0.80 R=0.45 | ankle xy L=(0.324, 0.960) R=(0.395, 0.928)
+2026-11-12T14:37:02.343+00:00 | frame 000300 | POSE DETECTED | inference   10.1 ms | ankle visibility L=0.81 R=0.46 | ankle xy L=(0.354, 0.921) R=(0.352, 0.908)
+2026-11-12T14:37:02.458+00:00 | frame 000301 | POSE DETECTED | inference    8.9 ms | ankle visibility L=0.82 R=0.44 | ankle xy L=(0.315, 0.908) R=(0.306, 0.870)
+2026-11-12T14:37:02.608+00:00 | frame 000302 | POSE DETECTED | inference    9.8 ms | ankle visibility L=0.82 R=0.44 | ankle xy L=(0.277, 0.939) R=(0.255, 0.878)
+2026-11-12T14:37:02.750+00:00 | frame 000303 | POSE DETECTED | inference   10.0 ms | ankle visibility L=0.82 R=0.44 | ankle xy L=(0.299, 0.954) R=(0.169, 0.929)
+2026-11-12T14:37:02.857+00:00 | frame 000304 | POSE DETECTED | inference    9.1 ms | ankle visibility L=0.82 R=0.45 | ankle xy L=(0.297, 0.960) R=(0.179, 0.957)
+2026-11-12T14:37:03.011+00:00 | frame 000305 | POSE DETECTED | inference   10.7 ms | ankle visibility L=0.82 R=0.45 | ankle xy L=(0.291, 0.981) R=(0.167, 0.966)
+2026-11-12T14:37:03.161+00:00 | frame 000306 | POSE DETECTED | inference    9.6 ms | ankle visibility L=0.82 R=0.47 | ankle xy L=(0.284, 1.012) R=(0.158, 0.991)
+2026-11-12T14:37:03.299+00:00 | frame 000307 | POSE DETECTED | inference    9.7 ms | ankle visibility L=0.83 R=0.47 | ankle xy L=(0.265, 1.008) R=(0.176, 0.953)
+2026-11-12T14:37:03.440+00:00 | frame 000308 | POSE DETECTED | inference    9.4 ms | ankle visibility L=0.84 R=0.45 | ankle xy L=(0.237, 0.988) R=(0.211, 0.957)
+2026-11-12T14:37:03.549+00:00 | frame 000309 | POSE DETECTED | inference    9.3 ms | ankle visibility L=0.85 R=0.44 | ankle xy L=(0.236, 0.984) R=(0.234, 0.935)
+2026-11-12T14:37:03.649+00:00 | frame 000310 | POSE DETECTED | inference    8.7 ms | ankle visibility L=0.86 R=0.45 | ankle xy L=(0.236, 0.984) R=(0.227, 0.929)
+2026-11-12T14:37:03.803+00:00 | frame 000311 | POSE DETECTED | inference   10.6 ms | ankle visibility L=0.87 R=0.46 | ankle xy L=(0.175, 0.966) R=(0.185, 0.931)
+2026-11-12T14:37:03.941+00:00 | frame 000312 | POSE DETECTED | inference   10.0 ms | ankle visibility L=0.88 R=0.46 | ankle xy L=(0.100, 0.960) R=(0.115, 0.928)
+2026-11-12T14:37:04.078+00:00 | frame 000313 | POSE DETECTED | inference    9.7 ms | ankle visibility L=0.88 R=0.46 | ankle xy L=(0.090, 0.960) R=(0.100, 0.936)
+2026-11-12T14:37:04.214+00:00 | frame 000314 | POSE DETECTED | inference    9.5 ms | ankle visibility L=0.87 R=0.44 | ankle xy L=(0.083, 0.970) R=(0.073, 0.948)
+2026-11-12T14:37:04.348+00:00 | frame 000315 | POSE DETECTED | inference    9.6 ms | ankle visibility L=0.84 R=0.40 | ankle xy L=(0.033, 0.838) R=(0.015, 0.827)
+2026-11-12T14:37:04.499+00:00 | frame 000316 | POSE DETECTED | inference    9.2 ms | ankle visibility L=0.77 R=0.37 | ankle xy L=(0.005, 0.844) R=(-0.026, 0.857)
+2026-11-12T14:37:04.585+00:00 | frame 000317 | POSE DETECTED | inference    8.7 ms | ankle visibility L=0.71 R=0.34 | ankle xy L=(-0.023, 0.955) R=(-0.051, 0.916)
+2026-11-12T14:37:04.733+00:00 | frame 000318 | NO POSE       | inference    9.2 ms
+2026-11-12T14:37:04.840+00:00 | frame 000319 | NO POSE       | inference   10.3 ms
+2026-11-12T14:37:04.946+00:00 | frame 000320 | NO POSE       | inference    8.4 ms
+2026-11-12T14:37:05.064+00:00 | frame 000321 | NO POSE       | inference    8.2 ms
+2026-11-12T14:37:05.166+00:00 | frame 000322 | NO POSE       | inference    7.6 ms
+2026-11-12T14:37:05.312+00:00 | frame 000323 | NO POSE       | inference    9.4 ms
+2026-11-12T14:37:05.459+00:00 | frame 000324 | NO POSE       | inference    8.8 ms
+2026-11-12T14:37:05.608+00:00 | frame 000325 | POSE DETECTED | inference   18.4 ms | ankle visibility L=0.66 R=0.33 | ankle xy L=(0.148, 0.483) R=(0.125, 0.469)
+2026-11-12T14:37:05.753+00:00 | frame 000326 | POSE DETECTED | inference   10.0 ms | ankle visibility L=0.60 R=0.33 | ankle xy L=(0.194, 0.409) R=(0.161, 0.431)
+2026-11-12T14:37:05.906+00:00 | frame 000327 | POSE DETECTED | inference   10.5 ms | ankle visibility L=0.55 R=0.33 | ankle xy L=(0.269, 0.388) R=(0.232, 0.410)
+2026-11-12T14:37:06.009+00:00 | frame 000328 | POSE DETECTED | inference    9.0 ms | ankle visibility L=0.52 R=0.36 | ankle xy L=(0.319, 0.503) R=(0.310, 0.529)
+2026-11-12T14:37:06.161+00:00 | frame 000329 | POSE DETECTED | inference   11.1 ms | ankle visibility L=0.51 R=0.39 | ankle xy L=(0.371, 0.505) R=(0.378, 0.508)
+2026-11-12T14:37:06.304+00:00 | frame 000330 | POSE DETECTED | inference   10.3 ms | ankle visibility L=0.49 R=0.40 | ankle xy L=(0.409, 0.537) R=(0.408, 0.507)
+2026-11-12T14:37:06.444+00:00 | frame 000331 | POSE DETECTED | inference    9.8 ms | ankle visibility L=0.48 R=0.41 | ankle xy L=(0.494, 0.520) R=(0.476, 0.475)
+2026-11-12T14:37:06.582+00:00 | frame 000332 | POSE DETECTED | inference    9.5 ms | ankle visibility L=0.49 R=0.44 | ankle xy L=(0.529, 0.493) R=(0.528, 0.468)
+2026-11-12T14:37:06.731+00:00 | frame 000333 | POSE DETECTED | inference    9.6 ms | ankle visibility L=0.49 R=0.45 | ankle xy L=(0.555, 0.467) R=(0.584, 0.450)
+2026-11-12T14:37:06.862+00:00 | frame 000334 | POSE DETECTED | inference    8.6 ms | ankle visibility L=0.48 R=0.46 | ankle xy L=(0.598, 0.443) R=(0.601, 0.431)
+2026-11-12T14:37:06.999+00:00 | frame 000335 | POSE DETECTED | inference    9.2 ms | ankle visibility L=0.51 R=0.45 | ankle xy L=(0.623, 0.445) R=(0.614, 0.430)
+2026-11-12T14:37:07.139+00:00 | frame 000336 | POSE DETECTED | inference    8.4 ms | ankle visibility L=0.51 R=0.44 | ankle xy L=(0.670, 0.389) R=(0.609, 0.388)
+2026-11-12T14:37:07.269+00:00 | frame 000337 | POSE DETECTED | inference    8.9 ms | ankle visibility L=0.53 R=0.46 | ankle xy L=(0.649, 0.406) R=(0.634, 0.435)
+2026-11-12T14:37:07.405+00:00 | frame 000338 | NO POSE       | inference    8.9 ms
+2026-11-12T14:37:07.513+00:00 | frame 000339 | POSE DETECTED | inference   16.8 ms | ankle visibility L=0.57 R=0.50 | ankle xy L=(0.654, 0.947) R=(0.488, 0.933)
+2026-11-12T14:37:07.607+00:00 | frame 000340 | POSE DETECTED | inference    8.4 ms | ankle visibility L=0.60 R=0.54 | ankle xy L=(0.653, 0.924) R=(0.419, 0.934)
+2026-11-12T14:37:07.711+00:00 | frame 000341 | POSE DETECTED | inference    8.5 ms | ankle visibility L=0.60 R=0.56 | ankle xy L=(0.621, 0.889) R=(0.415, 0.933)
+2026-11-12T14:37:07.861+00:00 | frame 000342 | POSE DETECTED | inference   10.0 ms | ankle visibility L=0.61 R=0.59 | ankle xy L=(0.604, 0.898) R=(0.390, 0.965)
+2026-11-12T14:37:07.960+00:00 | frame 000343 | POSE DETECTED | inference    9.2 ms | ankle visibility L=0.63 R=0.62 | ankle xy L=(0.570, 0.955) R=(0.386, 0.961)
+2026-11-12T14:37:08.103+00:00 | frame 000344 | POSE DETECTED | inference   10.2 ms | ankle visibility L=0.65 R=0.64 | ankle xy L=(0.513, 0.934) R=(0.377, 0.967)
+2026-11-12T14:37:08.248+00:00 | frame 000345 | POSE DETECTED | inference    9.5 ms | ankle visibility L=0.64 R=0.63 | ankle xy L=(0.489, 0.936) R=(0.370, 0.954)
+2026-11-12T14:37:08.397+00:00 | frame 000346 | POSE DETECTED | inference    9.8 ms | ankle visibility L=0.63 R=0.63 | ankle xy L=(0.472, 0.936) R=(0.373, 0.957)
+2026-11-12T14:37:08.497+00:00 | frame 000347 | POSE DETECTED | inference    9.2 ms | ankle visibility L=0.63 R=0.62 | ankle xy L=(0.470, 0.936) R=(0.375, 0.964)
+2026-11-12T14:37:08.650+00:00 | frame 000348 | POSE DETECTED | inference   10.6 ms | ankle visibility L=0.62 R=0.61 | ankle xy L=(0.474, 0.951) R=(0.376, 0.967)
+2026-11-12T14:37:08.792+00:00 | frame 000349 | POSE DETECTED | inference    9.9 ms | ankle visibility L=0.63 R=0.62 | ankle xy L=(0.472, 0.952) R=(0.381, 0.955)
+2026-11-12T14:37:08.938+00:00 | frame 000350 | POSE DETECTED | inference    9.9 ms | ankle visibility L=0.65 R=0.65 | ankle xy L=(0.472, 0.950) R=(0.381, 0.982)
+2026-11-12T14:37:09.073+00:00 | frame 000351 | POSE DETECTED | inference    9.6 ms | ankle visibility L=0.63 R=0.64 | ankle xy L=(0.469, 0.954) R=(0.385, 0.985)
+2026-11-12T14:37:09.173+00:00 | frame 000352 | POSE DETECTED | inference    8.6 ms | ankle visibility L=0.62 R=0.65 | ankle xy L=(0.421, 0.964) R=(0.417, 0.994)
+2026-11-12T14:37:09.290+00:00 | frame 000353 | POSE DETECTED | inference    8.7 ms | ankle visibility L=0.62 R=0.65 | ankle xy L=(0.427, 0.964) R=(0.409, 0.990)
+2026-11-12T14:37:09.446+00:00 | frame 000354 | POSE DETECTED | inference    9.5 ms | ankle visibility L=0.62 R=0.65 | ankle xy L=(0.474, 0.960) R=(0.390, 0.976)
+2026-11-12T14:37:09.545+00:00 | frame 000355 | POSE DETECTED | inference    9.0 ms | ankle visibility L=0.65 R=0.68 | ankle xy L=(0.473, 0.949) R=(0.384, 0.958)
+2026-11-12T14:37:09.698+00:00 | frame 000356 | POSE DETECTED | inference   10.5 ms | ankle visibility L=0.65 R=0.67 | ankle xy L=(0.474, 0.948) R=(0.384, 0.956)
+2026-11-12T14:37:09.799+00:00 | frame 000357 | POSE DETECTED | inference    9.5 ms | ankle visibility L=0.63 R=0.66 | ankle xy L=(0.470, 0.935) R=(0.382, 0.954)
+2026-11-12T14:37:09.905+00:00 | frame 000358 | POSE DETECTED | inference    8.8 ms | ankle visibility L=0.62 R=0.65 | ankle xy L=(0.470, 0.936) R=(0.382, 0.956)
+2026-11-12T14:37:10.021+00:00 | frame 000359 | POSE DETECTED | inference    9.0 ms | ankle visibility L=0.62 R=0.64 | ankle xy L=(0.497, 0.910) R=(0.378, 0.932)
+2026-11-12T14:37:10.166+00:00 | frame 000360 | POSE DETECTED | inference    8.8 ms | ankle visibility L=0.62 R=0.64 | ankle xy L=(0.540, 0.939) R=(0.386, 0.949)
+2026-11-12T14:37:10.315+00:00 | frame 000361 | POSE DETECTED | inference   10.1 ms | ankle visibility L=0.63 R=0.65 | ankle xy L=(0.574, 0.947) R=(0.389, 0.978)
+2026-11-12T14:37:10.417+00:00 | frame 000362 | POSE DETECTED | inference    8.8 ms | ankle visibility L=0.66 R=0.68 | ankle xy L=(0.603, 0.947) R=(0.401, 0.973)
+2026-11-12T14:37:10.576+00:00 | frame 000363 | POSE DETECTED | inference    9.6 ms | ankle visibility L=0.65 R=0.64 | ankle xy L=(0.616, 0.964) R=(0.462, 0.975)
+2026-11-12T14:37:10.719+00:00 | frame 000364 | POSE DETECTED | inference   10.0 ms | ankle visibility L=0.62 R=0.60 | ankle xy L=(0.631, 0.955) R=(0.565, 0.948)
+2026-11-12T14:37:10.861+00:00 | frame 000365 | POSE DETECTED | inference    9.8 ms | ankle visibility L=0.62 R=0.56 | ankle xy L=(0.655, 0.923) R=(0.628, 0.919)
+2026-11-12T14:37:11.003+00:00 | frame 000366 | POSE DETECTED | inference   10.0 ms | ankle visibility L=0.64 R=0.53 | ankle xy L=(0.677, 0.923) R=(0.665, 0.893)
+2026-11-12T14:37:11.147+00:00 | frame 000367 | POSE DETECTED | inference    9.9 ms | ankle visibility L=0.65 R=0.49 | ankle xy L=(0.673, 0.919) R=(0.655, 0.896)
+2026-11-12T14:37:11.279+00:00 | frame 000368 | POSE DETECTED | inference    8.9 ms | ankle visibility L=0.67 R=0.48 | ankle xy L=(0.666, 0.916) R=(0.677, 0.892)
+2026-11-12T14:37:11.413+00:00 | frame 000369 | POSE DETECTED | inference    9.3 ms | ankle visibility L=0.67 R=0.45 | ankle xy L=(0.666, 0.918) R=(0.671, 0.888)
+2026-11-12T14:37:11.583+00:00 | frame 000370 | POSE DETECTED | inference   10.2 ms | ankle visibility L=0.67 R=0.43 | ankle xy L=(0.666, 0.934) R=(0.669, 0.891)
+2026-11-12T14:37:11.673+00:00 | frame 000371 | POSE DETECTED | inference    8.4 ms | ankle visibility L=0.67 R=0.41 | ankle xy L=(0.669, 0.934) R=(0.669, 0.891)
+2026-11-12T14:37:11.837+00:00 | frame 000372 | POSE DETECTED | inference   10.4 ms | ankle visibility L=0.68 R=0.39 | ankle xy L=(0.685, 0.940) R=(0.682, 0.909)
+2026-11-12T14:37:11.937+00:00 | frame 000373 | POSE DETECTED | inference    8.7 ms | ankle visibility L=0.70 R=0.37 | ankle xy L=(0.702, 0.943) R=(0.689, 0.912)
+2026-11-12T14:37:12.090+00:00 | frame 000374 | POSE DETECTED | inference   10.9 ms | ankle visibility L=0.70 R=0.36 | ankle xy L=(0.708, 0.937) R=(0.696, 0.902)
+2026-11-12T14:37:12.237+00:00 | frame 000375 | POSE DETECTED | inference   10.5 ms | ankle visibility L=0.71 R=0.35 | ankle xy L=(0.707, 0.916) R=(0.702, 0.900)
+2026-11-12T14:37:12.369+00:00 | frame 000376 | POSE DETECTED | inference    8.9 ms | ankle visibility L=0.69 R=0.34 | ankle xy L=(0.707, 0.917) R=(0.657, 0.908)
+2026-11-12T14:37:12.500+00:00 | frame 000377 | POSE DETECTED | inference    9.0 ms | ankle visibility L=0.66 R=0.31 | ankle xy L=(0.705, 0.936) R=(0.646, 0.914)
+2026-11-12T14:37:12.636+00:00 | frame 000378 | POSE DETECTED | inference    9.2 ms | ankle visibility L=0.64 R=0.29 | ankle xy L=(0.699, 0.940) R=(0.636, 0.914)
+2026-11-12T14:37:12.784+00:00 | frame 000379 | POSE DETECTED | inference    9.9 ms | ankle visibility L=0.63 R=0.27 | ankle xy L=(0.681, 0.942) R=(0.636, 0.914)
+2026-11-12T14:37:12.926+00:00 | frame 000380 | POSE DETECTED | inference    9.8 ms | ankle visibility L=0.63 R=0.26 | ankle xy L=(0.664, 0.939) R=(0.637, 0.907)
+2026-11-12T14:37:13.067+00:00 | frame 000381 | POSE DETECTED | inference    9.9 ms | ankle visibility L=0.64 R=0.26 | ankle xy L=(0.631, 0.897) R=(0.603, 0.871)
+2026-11-12T14:37:13.163+00:00 | frame 000382 | POSE DETECTED | inference    9.0 ms | ankle visibility L=0.66 R=0.27 | ankle xy L=(0.593, 0.897) R=(0.576, 0.872)
+2026-11-12T14:37:13.311+00:00 | frame 000383 | POSE DETECTED | inference    9.5 ms | ankle visibility L=0.68 R=0.28 | ankle xy L=(0.581, 0.896) R=(0.548, 0.876)
+2026-11-12T14:37:13.453+00:00 | frame 000384 | POSE DETECTED | inference    9.7 ms | ankle visibility L=0.70 R=0.29 | ankle xy L=(0.515, 0.933) R=(0.519, 0.908)
+2026-11-12T14:37:13.591+00:00 | frame 000385 | POSE DETECTED | inference    9.5 ms | ankle visibility L=0.71 R=0.29 | ankle xy L=(0.502, 0.941) R=(0.498, 0.910)
+2026-11-12T14:37:13.735+00:00 | frame 000386 | POSE DETECTED | inference    9.7 ms | ankle visibility L=0.72 R=0.31 | ankle xy L=(0.452, 0.979) R=(0.497, 0.944)
+2026-11-12T14:37:13.874+00:00 | frame 000387 | POSE DETECTED | inference    9.6 ms | ankle visibility L=0.72 R=0.29 | ankle xy L=(0.452, 0.975) R=(0.479, 0.946)
+2026-11-12T14:37:13.972+00:00 | frame 000388 | POSE DETECTED | inference    8.8 ms | ankle visibility L=0.69 R=0.28 | ankle xy L=(0.455, 0.976) R=(0.468, 0.953)
+2026-11-12T14:37:14.125+00:00 | frame 000389 | POSE DETECTED | inference   10.6 ms | ankle visibility L=0.69 R=0.27 | ankle xy L=(0.420, 0.981) R=(0.470, 0.951)
+2026-11-12T14:37:14.227+00:00 | frame 000390 | POSE DETECTED | inference    9.2 ms | ankle visibility L=0.70 R=0.27 | ankle xy L=(0.405, 0.980) R=(0.471, 0.952)
+2026-11-12T14:37:14.382+00:00 | frame 000391 | POSE DETECTED | inference   10.2 ms | ankle visibility L=0.72 R=0.30 | ankle xy L=(0.372, 0.982) R=(0.474, 0.956)
+2026-11-12T14:37:14.536+00:00 | frame 000392 | POSE DETECTED | inference   10.8 ms | ankle visibility L=0.74 R=0.31 | ankle xy L=(0.379, 0.993) R=(0.461, 0.971)
+2026-11-12T14:37:14.644+00:00 | frame 000393 | POSE DETECTED | inference    9.3 ms | ankle visibility L=0.74 R=0.30 | ankle xy L=(0.401, 0.996) R=(0.420, 0.970)
+2026-11-12T14:37:14.788+00:00 | frame 000394 | POSE DETECTED | inference    9.8 ms | ankle visibility L=0.73 R=0.29 | ankle xy L=(0.403, 0.974) R=(0.394, 0.936)
+2026-11-12T14:37:14.931+00:00 | frame 000395 | POSE DETECTED | inference    9.6 ms | ankle visibility L=0.74 R=0.30 | ankle xy L=(0.394, 0.955) R=(0.375, 0.921)
+2026-11-12T14:37:15.030+00:00 | frame 000396 | POSE DETECTED | inference    8.9 ms | ankle visibility L=0.75 R=0.29 | ankle xy L=(0.354, 0.950) R=(0.346, 0.894)
+2026-11-12T14:37:15.156+00:00 | frame 000397 | POSE DETECTED | inference    8.7 ms | ankle visibility L=0.77 R=0.31 | ankle xy L=(0.331, 0.949) R=(0.314, 0.900)
+2026-11-12T14:37:15.254+00:00 | frame 000398 | POSE DETECTED | inference    7.8 ms | ankle visibility L=0.75 R=0.30 | ankle xy L=(0.300, 0.984) R=(0.255, 0.989)
+2026-11-12T14:37:15.363+00:00 | frame 000399 | POSE DETECTED | inference    8.3 ms | ankle visibility L=0.74 R=0.32 | ankle xy L=(0.313, 0.993) R=(0.241, 1.001)
+2026-11-12T14:37:15.469+00:00 | frame 000400 | POSE DETECTED | inference    8.4 ms | ankle visibility L=0.76 R=0.34 | ankle xy L=(0.311, 1.011) R=(0.196, 0.989)
+2026-11-12T14:37:15.618+00:00 | frame 000401 | POSE DETECTED | inference   10.2 ms | ankle visibility L=0.75 R=0.33 | ankle xy L=(0.304, 1.006) R=(0.194, 0.978)
+2026-11-12T14:37:15.725+00:00 | frame 000402 | POSE DETECTED | inference    8.9 ms | ankle visibility L=0.74 R=0.33 | ankle xy L=(0.304, 1.011) R=(0.197, 0.979)
+2026-11-12T14:37:15.868+00:00 | frame 000403 | POSE DETECTED | inference    9.6 ms | ankle visibility L=0.75 R=0.35 | ankle xy L=(0.286, 1.012) R=(0.216, 1.012)
+2026-11-12T14:37:16.000+00:00 | frame 000404 | POSE DETECTED | inference    9.1 ms | ankle visibility L=0.75 R=0.33 | ankle xy L=(0.259, 1.011) R=(0.235, 0.994)
+2026-11-12T14:37:16.134+00:00 | frame 000405 | POSE DETECTED | inference    9.2 ms | ankle visibility L=0.76 R=0.34 | ankle xy L=(0.244, 0.988) R=(0.222, 0.958)
+2026-11-12T14:37:16.274+00:00 | frame 000406 | POSE DETECTED | inference    9.6 ms | ankle visibility L=0.78 R=0.34 | ankle xy L=(0.193, 0.981) R=(0.187, 0.950)
+2026-11-12T14:37:16.368+00:00 | frame 000407 | POSE DETECTED | inference    8.9 ms | ankle visibility L=0.79 R=0.35 | ankle xy L=(0.152, 0.991) R=(0.172, 0.969)
+2026-11-12T14:37:16.509+00:00 | frame 000408 | POSE DETECTED | inference    9.7 ms | ankle visibility L=0.80 R=0.36 | ankle xy L=(0.142, 1.030) R=(0.159, 0.988)
+2026-11-12T14:37:16.652+00:00 | frame 000409 | POSE DETECTED | inference    9.5 ms | ankle visibility L=0.80 R=0.36 | ankle xy L=(0.135, 1.038) R=(0.154, 0.986)
+2026-11-12T14:37:16.788+00:00 | frame 000410 | POSE DETECTED | inference    9.6 ms | ankle visibility L=0.79 R=0.34 | ankle xy L=(0.126, 1.026) R=(0.136, 0.972)
+2026-11-12T14:37:16.890+00:00 | frame 000411 | POSE DETECTED | inference    8.9 ms | ankle visibility L=0.79 R=0.33 | ankle xy L=(0.126, 1.002) R=(0.126, 0.951)
+2026-11-12T14:37:17.043+00:00 | frame 000412 | POSE DETECTED | inference   11.0 ms | ankle visibility L=0.79 R=0.32 | ankle xy L=(0.115, 1.004) R=(0.107, 0.970)
+2026-11-12T14:37:17.156+00:00 | frame 000413 | POSE DETECTED | inference    9.1 ms | ankle visibility L=0.78 R=0.31 | ankle xy L=(0.094, 0.981) R=(0.090, 0.950)
+2026-11-12T14:37:17.303+00:00 | frame 000414 | POSE DETECTED | inference    9.4 ms | ankle visibility L=0.75 R=0.30 | ankle xy L=(0.068, 0.967) R=(0.063, 0.937)
+2026-11-12T14:37:17.443+00:00 | frame 000415 | POSE DETECTED | inference    9.2 ms | ankle visibility L=0.72 R=0.29 | ankle xy L=(0.064, 0.955) R=(0.054, 0.926)
+2026-11-12T14:37:17.543+00:00 | frame 000416 | NO POSE       | inference    8.8 ms
+2026-11-12T14:37:17.699+00:00 | frame 000417 | NO POSE       | inference   10.2 ms
+2026-11-12T14:37:17.843+00:00 | frame 000418 | NO POSE       | inference    9.5 ms
+2026-11-12T14:37:17.943+00:00 | frame 000419 | NO POSE       | inference    8.8 ms
+2026-11-12T14:37:18.104+00:00 | frame 000420 | NO POSE       | inference   10.1 ms
+2026-11-12T14:37:18.256+00:00 | frame 000421 | NO POSE       | inference   10.6 ms
+2026-11-12T14:37:18.357+00:00 | frame 000422 | NO POSE       | inference    8.9 ms
+2026-11-12T14:37:18.516+00:00 | frame 000423 | NO POSE       | inference    9.4 ms
+2026-11-12T14:37:18.657+00:00 | frame 000424 | NO POSE       | inference    9.4 ms
+2026-11-12T14:37:18.770+00:00 | frame 000425 | NO POSE       | inference    8.8 ms
+2026-11-12T14:37:18.912+00:00 | frame 000426 | NO POSE       | inference    9.6 ms
+2026-11-12T14:37:19.013+00:00 | frame 000427 | NO POSE       | inference    8.8 ms
+2026-11-12T14:37:19.155+00:00 | frame 000428 | NO POSE       | inference    9.8 ms
+2026-11-12T14:37:19.297+00:00 | frame 000429 | POSE DETECTED | inference   16.4 ms | ankle visibility L=0.66 R=0.26 | ankle xy L=(0.229, 0.395) R=(0.242, 0.384)
+2026-11-12T14:37:19.385+00:00 | frame 000430 | POSE DETECTED | inference    8.4 ms | ankle visibility L=0.62 R=0.30 | ankle xy L=(0.238, 0.609) R=(0.211, 0.620)
+2026-11-12T14:37:19.545+00:00 | frame 000431 | POSE DETECTED | inference   10.4 ms | ankle visibility L=0.58 R=0.30 | ankle xy L=(0.242, 0.542) R=(0.234, 0.540)
+2026-11-12T14:37:19.643+00:00 | frame 000432 | POSE DETECTED | inference    9.2 ms | ankle visibility L=0.56 R=0.32 | ankle xy L=(0.328, 0.500) R=(0.385, 0.517)
+2026-11-12T14:37:19.796+00:00 | frame 000433 | POSE DETECTED | inference   11.0 ms | ankle visibility L=0.56 R=0.36 | ankle xy L=(0.341, 0.402) R=(0.426, 0.425)
+2026-11-12T14:37:19.952+00:00 | frame 000434 | POSE DETECTED | inference   11.3 ms | ankle visibility L=0.54 R=0.39 | ankle xy L=(0.437, 0.334) R=(0.473, 0.353)
+2026-11-12T14:37:20.099+00:00 | frame 000435 | POSE DETECTED | inference   10.2 ms | ankle visibility L=0.51 R=0.39 | ankle xy L=(0.420, 0.258) R=(0.488, 0.306)
+2026-11-12T14:37:20.199+00:00 | frame 000436 | POSE DETECTED | inference    9.3 ms | ankle visibility L=0.48 R=0.39 | ankle xy L=(0.414, 0.303) R=(0.384, 0.323)
+2026-11-12T14:37:20.298+00:00 | frame 000437 | POSE DETECTED | inference    8.7 ms | ankle visibility L=0.44 R=0.37 | ankle xy L=(0.367, 0.176) R=(0.394, 0.156)
+2026-11-12T14:37:20.457+00:00 | frame 000438 | POSE DETECTED | inference   10.1 ms | ankle visibility L=0.40 R=0.34 | ankle xy L=(0.372, 0.235) R=(0.465, 0.231)
+2026-11-12T14:37:20.554+00:00 | frame 000439 | POSE DETECTED | inference    9.0 ms | ankle visibility L=0.45 R=0.40 | ankle xy L=(0.241, 0.299) R=(0.508, 0.352)
+2026-11-12T14:37:20.668+00:00 | frame 000440 | POSE DETECTED | inference    8.8 ms | ankle visibility L=0.50 R=0.40 | ankle xy L=(0.434, 0.311) R=(0.536, 0.373)
+2026-11-12T14:37:20.775+00:00 | frame 000441 | POSE DETECTED | inference    8.8 ms | ankle visibility L=0.49 R=0.38 | ankle xy L=(0.480, 0.296) R=(0.527, 0.270)
+2026-11-12T14:37:20.925+00:00 | frame 000442 | POSE DETECTED | inference    9.5 ms | ankle visibility L=0.45 R=0.34 | ankle xy L=(0.367, 0.185) R=(0.348, 0.233)
+2026-11-12T14:37:21.025+00:00 | frame 000443 | POSE DETECTED | inference    9.1 ms | ankle visibility L=0.41 R=0.31 | ankle xy L=(0.239, 0.099) R=(0.234, 0.154)
+2026-11-12T14:37:21.131+00:00 | frame 000444 | POSE DETECTED | inference    8.9 ms | ankle visibility L=0.37 R=0.28 | ankle xy L=(0.242, 0.144) R=(0.240, 0.188)
+2026-11-12T14:37:21.287+00:00 | frame 000445 | POSE DETECTED | inference    9.9 ms | ankle visibility L=0.34 R=0.26 | ankle xy L=(0.190, 0.009) R=(0.207, 0.048)
+2026-11-12T14:37:21.424+00:00 | frame 000446 | POSE DETECTED | inference    9.4 ms | ankle visibility L=0.31 R=0.24 | ankle xy L=(0.168, 0.133) R=(0.168, 0.168)
+2026-11-12T14:37:21.524+00:00 | frame 000447 | POSE DETECTED | inference    9.2 ms | ankle visibility L=0.28 R=0.22 | ankle xy L=(0.114, -0.099) R=(0.134, -0.031)
+2026-11-12T14:37:21.635+00:00 | frame 000448 | NO POSE       | inference    8.5 ms
+2026-11-12T14:37:21.756+00:00 | frame 000449 | NO POSE       | inference    8.6 ms
+2026-11-12T14:37:21.905+00:00 | frame 000450 | NO POSE       | inference    8.7 ms
+2026-11-12T14:37:22.042+00:00 | frame 000451 | NO POSE       | inference    9.2 ms
+2026-11-12T14:37:22.159+00:00 | frame 000452 | NO POSE       | inference    8.3 ms
+2026-11-12T14:37:22.294+00:00 | frame 000453 | NO POSE       | inference    9.9 ms
+2026-11-12T14:37:22.423+00:00 | frame 000454 | NO POSE       | inference    8.3 ms
+2026-11-12T14:37:22.529+00:00 | frame 000455 | POSE DETECTED | inference   16.3 ms | ankle visibility L=0.26 R=0.21 | ankle xy L=(1.073, 1.985) R=(0.933, 1.979)
+2026-11-12T14:37:22.671+00:00 | frame 000456 | POSE DETECTED | inference   10.1 ms | ankle visibility L=0.24 R=0.20 | ankle xy L=(0.973, 1.223) R=(0.877, 1.225)
+2026-11-12T14:37:22.810+00:00 | frame 000457 | NO POSE       | inference    9.6 ms
+2026-11-12T14:37:22.919+00:00 | frame 000458 | NO POSE       | inference    8.6 ms
+2026-11-12T14:37:23.032+00:00 | frame 000459 | NO POSE       | inference    8.6 ms
+2026-11-12T14:37:23.181+00:00 | frame 000460 | NO POSE       | inference    8.8 ms
+2026-11-12T14:37:23.325+00:00 | frame 000461 | NO POSE       | inference    7.9 ms
+2026-11-12T14:37:23.455+00:00 | frame 000462 | NO POSE       | inference    8.4 ms
+2026-11-12T14:37:23.553+00:00 | frame 000463 | NO POSE       | inference    8.2 ms
+2026-11-12T14:37:23.669+00:00 | frame 000464 | NO POSE       | inference    8.1 ms
+2026-11-12T14:37:23.821+00:00 | frame 000465 | NO POSE       | inference    9.0 ms
+2026-11-12T14:37:23.968+00:00 | frame 000466 | NO POSE       | inference    8.7 ms
+2026-11-12T14:37:24.110+00:00 | frame 000467 | NO POSE       | inference    9.1 ms
+2026-11-12T14:37:24.245+00:00 | frame 000468 | NO POSE       | inference    8.9 ms
+2026-11-12T14:37:24.337+00:00 | frame 000469 | NO POSE       | inference    8.1 ms
+2026-11-12T14:37:24.449+00:00 | frame 000470 | NO POSE       | inference    8.1 ms
+2026-11-12T14:37:24.603+00:00 | frame 000471 | NO POSE       | inference    8.9 ms
+2026-11-12T14:37:24.687+00:00 | frame 000472 | NO POSE       | inference    7.5 ms
+2026-11-12T14:37:24.849+00:00 | frame 000473 | NO POSE       | inference    9.5 ms
+2026-11-12T14:37:24.957+00:00 | frame 000474 | NO POSE       | inference    8.6 ms
+2026-11-12T14:37:25.115+00:00 | frame 000475 | NO POSE       | inference    9.0 ms
+2026-11-12T14:37:25.215+00:00 | frame 000476 | NO POSE       | inference    8.1 ms
+2026-11-12T14:37:25.324+00:00 | frame 000477 | NO POSE       | inference    8.3 ms
+2026-11-12T14:37:25.472+00:00 | frame 000478 | NO POSE       | inference    8.8 ms
+2026-11-12T14:37:25.576+00:00 | frame 000479 | NO POSE       | inference    8.9 ms
+2026-11-12T14:37:25.724+00:00 | frame 000480 | NO POSE       | inference    9.7 ms
+2026-11-12T14:37:25.859+00:00 | frame 000481 | NO POSE       | inference    8.5 ms
+2026-11-12T14:37:26.086+00:00 | frame 000482 | NO POSE       | inference   31.4 ms
+2026-11-12T14:37:26.353+00:00 | frame 000483 | NO POSE       | inference    8.8 ms
+2026-11-12T14:37:26.568+00:00 | frame 000484 | NO POSE       | inference   15.7 ms
+2026-11-12T14:37:26.706+00:00 | frame 000485 | NO POSE       | inference    8.7 ms
+2026-11-12T14:37:26.849+00:00 | frame 000486 | POSE DETECTED | inference   18.0 ms | ankle visibility L=0.22 R=0.20 | ankle xy L=(1.019, 0.004) R=(1.075, -0.017)
+2026-11-12T14:37:26.997+00:00 | frame 000487 | POSE DETECTED | inference    9.9 ms | ankle visibility L=0.21 R=0.19 | ankle xy L=(1.020, 0.025) R=(1.055, 0.023)
+2026-11-12T14:37:27.147+00:00 | frame 000488 | POSE DETECTED | inference   10.3 ms | ankle visibility L=0.20 R=0.18 | ankle xy L=(1.028, 0.148) R=(1.016, 0.171)
+2026-11-12T14:37:27.289+00:00 | frame 000489 | POSE DETECTED | inference    9.9 ms | ankle visibility L=0.19 R=0.19 | ankle xy L=(1.027, 0.140) R=(1.038, 0.130)
+2026-11-12T14:37:27.392+00:00 | frame 000490 | POSE DETECTED | inference    8.6 ms | ankle visibility L=0.18 R=0.20 | ankle xy L=(0.988, 0.033) R=(1.006, 0.031)
+2026-11-12T14:37:27.540+00:00 | frame 000491 | POSE DETECTED | inference   10.4 ms | ankle visibility L=0.17 R=0.21 | ankle xy L=(0.967, 0.045) R=(0.980, 0.061)
+2026-11-12T14:37:27.679+00:00 | frame 000492 | POSE DETECTED | inference    9.6 ms | ankle visibility L=0.16 R=0.24 | ankle xy L=(0.941, 0.090) R=(0.963, 0.067)
+2026-11-12T14:37:27.774+00:00 | frame 000493 | POSE DETECTED | inference    8.9 ms | ankle visibility L=0.16 R=0.25 | ankle xy L=(0.951, 0.056) R=(0.968, 0.047)
+2026-11-12T14:37:27.878+00:00 | frame 000494 | POSE DETECTED | inference    8.4 ms | ankle visibility L=0.15 R=0.25 | ankle xy L=(0.939, 0.035) R=(0.958, 0.021)
+2026-11-12T14:37:28.037+00:00 | frame 000495 | NO POSE       | inference    9.1 ms
+2026-11-12T14:37:28.177+00:00 | frame 000496 | NO POSE       | inference    8.8 ms
+2026-11-12T14:37:28.280+00:00 | frame 000497 | NO POSE       | inference    8.6 ms
+2026-11-12T14:37:28.425+00:00 | frame 000498 | NO POSE       | inference    9.8 ms
+2026-11-12T14:37:28.565+00:00 | frame 000499 | NO POSE       | inference    9.4 ms
+2026-11-12T14:37:28.698+00:00 | frame 000500 | NO POSE       | inference    8.6 ms
+2026-11-12T14:37:28.834+00:00 | frame 000501 | NO POSE       | inference    8.9 ms
+2026-11-12T14:37:28.920+00:00 | frame 000502 | NO POSE       | inference    8.0 ms
+2026-11-12T14:37:29.069+00:00 | frame 000503 | NO POSE       | inference    9.5 ms
+2026-11-12T14:37:29.157+00:00 | frame 000504 | NO POSE       | inference    8.4 ms
+2026-11-12T14:37:29.320+00:00 | frame 000505 | NO POSE       | inference    9.4 ms
+2026-11-12T14:37:29.452+00:00 | frame 000506 | NO POSE       | inference    8.3 ms
+2026-11-12T14:37:29.597+00:00 | frame 000507 | NO POSE       | inference    9.1 ms
+2026-11-12T14:37:29.743+00:00 | frame 000508 | NO POSE       | inference    9.4 ms
+2026-11-12T14:37:29.886+00:00 | frame 000509 | NO POSE       | inference    9.6 ms
+2026-11-12T14:37:30.021+00:00 | frame 000510 | NO POSE       | inference    9.2 ms
+2026-11-12T14:37:30.152+00:00 | frame 000511 | NO POSE       | inference    9.1 ms
+2026-11-12T14:37:30.240+00:00 | frame 000512 | NO POSE       | inference    8.3 ms
+2026-11-12T14:37:30.392+00:00 | frame 000513 | NO POSE       | inference    9.0 ms
+2026-11-12T14:37:30.544+00:00 | frame 000514 | NO POSE       | inference    9.5 ms
+2026-11-12T14:37:30.685+00:00 | frame 000515 | NO POSE       | inference    9.5 ms
+2026-11-12T14:37:30.833+00:00 | frame 000516 | NO POSE       | inference    9.3 ms
+2026-11-12T14:37:30.937+00:00 | frame 000517 | NO POSE       | inference    8.9 ms
+2026-11-12T14:37:31.087+00:00 | frame 000518 | NO POSE       | inference   10.2 ms
+2026-11-12T14:37:31.240+00:00 | frame 000519 | NO POSE       | inference    9.9 ms
+2026-11-12T14:37:31.347+00:00 | frame 000520 | NO POSE       | inference    8.3 ms
+2026-11-12T14:37:31.443+00:00 | frame 000521 | NO POSE       | inference    7.8 ms
+2026-11-12T14:37:31.551+00:00 | frame 000522 | NO POSE       | inference    8.0 ms
+2026-11-12T14:37:31.666+00:00 | frame 000523 | NO POSE       | inference    8.2 ms
+2026-11-12T14:37:31.769+00:00 | frame 000524 | NO POSE       | inference    7.9 ms
+2026-11-12T14:37:31.875+00:00 | frame 000525 | NO POSE       | inference    7.9 ms
+2026-11-12T14:37:31.976+00:00 | frame 000526 | NO POSE       | inference    7.8 ms
+2026-11-12T14:37:32.082+00:00 | frame 000527 | NO POSE       | inference    7.9 ms
+2026-11-12T14:37:32.189+00:00 | frame 000528 | NO POSE       | inference    7.5 ms
+2026-11-12T14:37:32.296+00:00 | frame 000529 | NO POSE       | inference    8.0 ms
+2026-11-12T14:37:32.448+00:00 | frame 000530 | NO POSE       | inference    8.5 ms
+2026-11-12T14:37:32.542+00:00 | frame 000531 | NO POSE       | inference    8.4 ms
+2026-11-12T14:37:32.661+00:00 | frame 000532 | NO POSE       | inference    7.5 ms
+2026-11-12T14:37:32.796+00:00 | frame 000533 | NO POSE       | inference    9.3 ms
+2026-11-12T14:37:32.891+00:00 | frame 000534 | NO POSE       | inference    8.3 ms
+2026-11-12T14:37:32.993+00:00 | frame 000535 | NO POSE       | inference    8.0 ms
+2026-11-12T14:37:33.099+00:00 | frame 000536 | NO POSE       | inference    8.2 ms
+2026-11-12T14:37:33.211+00:00 | frame 000537 | NO POSE       | inference    8.3 ms
+2026-11-12T14:37:33.321+00:00 | frame 000538 | NO POSE       | inference    8.0 ms
+2026-11-12T14:37:33.426+00:00 | frame 000539 | NO POSE       | inference    8.6 ms
+2026-11-12T14:37:33.536+00:00 | frame 000540 | NO POSE       | inference    7.8 ms
+2026-11-12T14:37:33.641+00:00 | frame 000541 | NO POSE       | inference    7.9 ms
+2026-11-12T14:37:33.750+00:00 | frame 000542 | NO POSE       | inference    7.8 ms
+2026-11-12T14:37:33.893+00:00 | frame 000543 | NO POSE       | inference    9.6 ms
+2026-11-12T14:37:33.994+00:00 | frame 000544 | NO POSE       | inference    8.6 ms
+2026-11-12T14:37:34.112+00:00 | frame 000545 | NO POSE       | inference    8.7 ms
+2026-11-12T14:37:34.221+00:00 | frame 000546 | NO POSE       | inference    8.5 ms
+2026-11-12T14:37:34.365+00:00 | frame 000547 | NO POSE       | inference    9.9 ms
+2026-11-12T14:37:34.474+00:00 | frame 000548 | NO POSE       | inference   16.9 ms
+2026-11-12T14:37:34.581+00:00 | frame 000549 | NO POSE       | inference    8.2 ms
+2026-11-12T14:37:34.726+00:00 | frame 000550 | NO POSE       | inference   11.7 ms
+2026-11-12T14:37:34.868+00:00 | frame 000551 | NO POSE       | inference    9.2 ms
+2026-11-12T14:37:35.000+00:00 | frame 000552 | NO POSE       | inference    8.9 ms
+2026-11-12T14:37:35.139+00:00 | frame 000553 | NO POSE       | inference    8.9 ms
+2026-11-12T14:37:35.279+00:00 | frame 000554 | NO POSE       | inference    9.0 ms
+2026-11-12T14:37:35.374+00:00 | frame 000555 | NO POSE       | inference    8.6 ms
+2026-11-12T14:37:35.529+00:00 | frame 000556 | NO POSE       | inference    9.1 ms
+2026-11-12T14:37:35.668+00:00 | frame 000557 | NO POSE       | inference    9.6 ms
+2026-11-12T14:37:35.784+00:00 | frame 000558 | NO POSE       | inference    9.5 ms
+2026-11-12T14:37:35.887+00:00 | frame 000559 | NO POSE       | inference    8.0 ms
+2026-11-12T14:37:35.981+00:00 | frame 000560 | NO POSE       | inference    7.7 ms
+2026-11-12T14:37:36.136+00:00 | frame 000561 | NO POSE       | inference    9.5 ms
+2026-11-12T14:37:36.232+00:00 | frame 000562 | NO POSE       | inference    8.6 ms
+2026-11-12T14:37:36.393+00:00 | frame 000563 | NO POSE       | inference   10.0 ms
+2026-11-12T14:37:36.537+00:00 | frame 000564 | NO POSE       | inference   10.2 ms
+2026-11-12T14:37:36.675+00:00 | frame 000565 | NO POSE       | inference    8.7 ms
+2026-11-12T14:37:36.818+00:00 | frame 000566 | NO POSE       | inference    9.1 ms
+2026-11-12T14:37:36.961+00:00 | frame 000567 | NO POSE       | inference    9.3 ms
+2026-11-12T14:37:37.103+00:00 | frame 000568 | NO POSE       | inference    9.3 ms
+2026-11-12T14:37:37.248+00:00 | frame 000569 | NO POSE       | inference    9.4 ms
+2026-11-12T14:37:37.396+00:00 | frame 000570 | NO POSE       | inference    9.6 ms
+2026-11-12T14:37:37.533+00:00 | frame 000571 | NO POSE       | inference    8.8 ms
+2026-11-12T14:37:37.671+00:00 | frame 000572 | NO POSE       | inference    9.0 ms
+2026-11-12T14:37:37.813+00:00 | frame 000573 | NO POSE       | inference    9.3 ms
+2026-11-12T14:37:37.951+00:00 | frame 000574 | NO POSE       | inference    9.0 ms
+2026-11-12T14:37:38.084+00:00 | frame 000575 | NO POSE       | inference    9.0 ms
+2026-11-12T14:37:38.233+00:00 | frame 000576 | NO POSE       | inference    9.3 ms
+2026-11-12T14:37:38.375+00:00 | frame 000577 | NO POSE       | inference    8.8 ms
+2026-11-12T14:37:38.476+00:00 | frame 000578 | NO POSE       | inference    8.2 ms
+2026-11-12T14:37:38.637+00:00 | frame 000579 | NO POSE       | inference   10.5 ms
+2026-11-12T14:37:38.737+00:00 | frame 000580 | NO POSE       | inference    8.9 ms
+2026-11-12T14:37:38.889+00:00 | frame 000581 | NO POSE       | inference   10.0 ms
+2026-11-12T14:37:39.028+00:00 | frame 000582 | NO POSE       | inference    9.5 ms
+2026-11-12T14:37:39.166+00:00 | frame 000583 | NO POSE       | inference    9.1 ms
+2026-11-12T14:37:39.310+00:00 | frame 000584 | NO POSE       | inference    9.1 ms
+2026-11-12T14:37:39.447+00:00 | frame 000585 | NO POSE       | inference    8.1 ms
+2026-11-12T14:37:39.563+00:00 | frame 000586 | NO POSE       | inference    8.5 ms
+2026-11-12T14:37:39.659+00:00 | frame 000587 | NO POSE       | inference   16.0 ms
+2026-11-12T14:37:39.802+00:00 | frame 000588 | NO POSE       | inference    8.9 ms
+2026-11-12T14:37:39.939+00:00 | frame 000589 | NO POSE       | inference    9.2 ms
+2026-11-12T14:37:40.083+00:00 | frame 000590 | NO POSE       | inference    9.3 ms
+2026-11-12T14:37:40.234+00:00 | frame 000591 | NO POSE       | inference    9.6 ms
+2026-11-12T14:37:40.374+00:00 | frame 000592 | NO POSE       | inference    9.3 ms
+2026-11-12T14:37:40.508+00:00 | frame 000593 | NO POSE       | inference    8.8 ms
+2026-11-12T14:37:40.597+00:00 | frame 000594 | NO POSE       | inference    8.2 ms
+2026-11-12T14:37:40.746+00:00 | frame 000595 | NO POSE       | inference    9.7 ms
+2026-11-12T14:37:40.846+00:00 | frame 000596 | NO POSE       | inference    8.8 ms
+2026-11-12T14:37:41.001+00:00 | frame 000597 | NO POSE       | inference   10.0 ms
+2026-11-12T14:37:41.142+00:00 | frame 000598 | NO POSE       | inference    9.4 ms
+2026-11-12T14:37:41.275+00:00 | frame 000599 | POSE DETECTED | inference   21.3 ms | ankle visibility L=0.14 R=0.24 | ankle xy L=(0.870, 1.074) R=(0.797, 1.087)
+2026-11-12T14:37:41.389+00:00 | frame 000600 | POSE DETECTED | inference    9.2 ms | ankle visibility L=0.13 R=0.22 | ankle xy L=(0.906, 1.142) R=(0.753, 1.115)
+2026-11-12T14:37:41.539+00:00 | frame 000601 | POSE DETECTED | inference    8.0 ms | ankle visibility L=0.12 R=0.20 | ankle xy L=(0.897, 1.105) R=(0.760, 1.101)
+2026-11-12T14:37:41.639+00:00 | frame 000602 | POSE DETECTED | inference    9.4 ms | ankle visibility L=0.12 R=0.19 | ankle xy L=(0.960, 1.118) R=(0.810, 1.106)
+2026-11-12T14:37:41.801+00:00 | frame 000603 | POSE DETECTED | inference   10.3 ms | ankle visibility L=0.11 R=0.17 | ankle xy L=(0.975, 1.098) R=(0.864, 1.135)
+2026-11-12T14:37:41.947+00:00 | frame 000604 | NO POSE       | inference   10.6 ms
+2026-11-12T14:37:42.089+00:00 | frame 000605 | NO POSE       | inference    9.8 ms
+2026-11-12T14:37:42.198+00:00 | frame 000606 | NO POSE       | inference    9.0 ms
+2026-11-12T14:37:42.352+00:00 | frame 000607 | NO POSE       | inference    9.2 ms
+2026-11-12T14:37:42.450+00:00 | frame 000608 | NO POSE       | inference    8.4 ms
+2026-11-12T14:37:42.554+00:00 | frame 000609 | NO POSE       | inference    8.3 ms
+2026-11-12T14:37:42.677+00:00 | frame 000610 | POSE DETECTED | inference   16.7 ms | ankle visibility L=0.11 R=0.16 | ankle xy L=(1.114, 0.851) R=(1.058, 0.879)
+2026-11-12T14:37:42.812+00:00 | frame 000611 | POSE DETECTED | inference    8.9 ms | ankle visibility L=0.10 R=0.15 | ankle xy L=(1.110, 0.689) R=(1.057, 0.677)
+2026-11-12T14:37:42.934+00:00 | frame 000612 | POSE DETECTED | inference   11.6 ms | ankle visibility L=0.10 R=0.14 | ankle xy L=(1.098, 0.727) R=(1.057, 0.706)
+2026-11-12T14:37:43.031+00:00 | frame 000613 | POSE DETECTED | inference    8.8 ms | ankle visibility L=0.10 R=0.13 | ankle xy L=(1.155, 0.934) R=(1.091, 0.963)
+2026-11-12T14:37:43.130+00:00 | frame 000614 | POSE DETECTED | inference    8.5 ms | ankle visibility L=0.10 R=0.13 | ankle xy L=(1.127, 0.880) R=(1.088, 0.893)
+2026-11-12T14:37:43.286+00:00 | frame 000615 | NO POSE       | inference   10.6 ms
+2026-11-12T14:37:43.436+00:00 | frame 000616 | NO POSE       | inference   10.1 ms
+2026-11-12T14:37:43.542+00:00 | frame 000617 | NO POSE       | inference    8.5 ms
+2026-11-12T14:37:43.696+00:00 | frame 000618 | NO POSE       | inference    9.8 ms
+2026-11-12T14:37:43.835+00:00 | frame 000619 | NO POSE       | inference    9.7 ms
+2026-11-12T14:37:43.971+00:00 | frame 000620 | NO POSE       | inference    8.9 ms
+2026-11-12T14:37:44.077+00:00 | frame 000621 | NO POSE       | inference    8.4 ms
+2026-11-12T14:37:44.226+00:00 | frame 000622 | NO POSE       | inference    8.3 ms
+2026-11-12T14:37:44.329+00:00 | frame 000623 | NO POSE       | inference   11.4 ms
+2026-11-12T14:37:44.438+00:00 | frame 000624 | NO POSE       | inference    8.3 ms
+2026-11-12T14:37:44.586+00:00 | frame 000625 | NO POSE       | inference    9.7 ms
+2026-11-12T14:37:44.723+00:00 | frame 000626 | NO POSE       | inference    7.8 ms
+2026-11-12T14:37:44.861+00:00 | frame 000627 | NO POSE       | inference    8.6 ms
+2026-11-12T14:37:44.961+00:00 | frame 000628 | NO POSE       | inference    8.4 ms
+2026-11-12T14:37:45.071+00:00 | frame 000629 | NO POSE       | inference    8.1 ms
+2026-11-12T14:37:45.220+00:00 | frame 000630 | NO POSE       | inference    8.7 ms
+2026-11-12T14:37:45.362+00:00 | frame 000631 | NO POSE       | inference    9.2 ms
+2026-11-12T14:37:45.510+00:00 | frame 000632 | POSE DETECTED | inference   18.0 ms | ankle visibility L=0.13 R=0.13 | ankle xy L=(0.943, 0.956) R=(0.912, 0.950)
+2026-11-12T14:37:45.645+00:00 | frame 000633 | POSE DETECTED | inference    8.8 ms | ankle visibility L=0.14 R=0.12 | ankle xy L=(0.883, 0.978) R=(0.865, 0.955)
+2026-11-12T14:37:45.739+00:00 | frame 000634 | POSE DETECTED | inference    8.4 ms | ankle visibility L=0.20 R=0.13 | ankle xy L=(0.877, 0.987) R=(0.845, 0.947)
+2026-11-12T14:37:45.886+00:00 | frame 000635 | POSE DETECTED | inference   10.0 ms | ankle visibility L=0.23 R=0.13 | ankle xy L=(0.877, 0.961) R=(0.826, 0.933)
+2026-11-12T14:37:46.027+00:00 | frame 000636 | POSE DETECTED | inference    9.9 ms | ankle visibility L=0.24 R=0.13 | ankle xy L=(0.859, 0.961) R=(0.795, 0.933)
+2026-11-12T14:37:46.169+00:00 | frame 000637 | POSE DETECTED | inference    9.9 ms | ankle visibility L=0.29 R=0.13 | ankle xy L=(0.848, 0.992) R=(0.781, 0.972)
+2026-11-12T14:37:46.280+00:00 | frame 000638 | POSE DETECTED | inference    8.9 ms | ankle visibility L=0.34 R=0.16 | ankle xy L=(0.813, 0.953) R=(0.764, 0.936)
+2026-11-12T14:37:46.401+00:00 | frame 000639 | POSE DETECTED | inference    8.5 ms | ankle visibility L=0.40 R=0.19 | ankle xy L=(0.816, 0.954) R=(0.757, 0.921)
+2026-11-12T14:37:46.493+00:00 | frame 000640 | POSE DETECTED | inference    8.4 ms | ankle visibility L=0.42 R=0.19 | ankle xy L=(0.736, 0.982) R=(0.713, 0.939)
+2026-11-12T14:37:46.604+00:00 | frame 000641 | POSE DETECTED | inference    8.4 ms | ankle visibility L=0.46 R=0.20 | ankle xy L=(0.699, 0.984) R=(0.689, 0.947)
+2026-11-12T14:37:46.756+00:00 | frame 000642 | POSE DETECTED | inference    9.1 ms | ankle visibility L=0.48 R=0.20 | ankle xy L=(0.672, 0.972) R=(0.686, 0.944)
+2026-11-12T14:37:46.895+00:00 | frame 000643 | POSE DETECTED | inference    8.7 ms | ankle visibility L=0.47 R=0.18 | ankle xy L=(0.667, 1.023) R=(0.678, 0.975)
+2026-11-12T14:37:47.035+00:00 | frame 000644 | POSE DETECTED | inference    9.2 ms | ankle visibility L=0.48 R=0.18 | ankle xy L=(0.612, 1.027) R=(0.676, 1.001)
+2026-11-12T14:37:47.189+00:00 | frame 000645 | POSE DETECTED | inference   10.1 ms | ankle visibility L=0.50 R=0.19 | ankle xy L=(0.612, 1.039) R=(0.632, 1.005)
+2026-11-12T14:37:47.330+00:00 | frame 000646 | POSE DETECTED | inference    9.9 ms | ankle visibility L=0.53 R=0.20 | ankle xy L=(0.591, 1.038) R=(0.630, 0.999)
+2026-11-12T14:37:47.472+00:00 | frame 000647 | POSE DETECTED | inference   10.1 ms | ankle visibility L=0.57 R=0.22 | ankle xy L=(0.571, 0.980) R=(0.596, 0.932)
+2026-11-12T14:37:47.609+00:00 | frame 000648 | POSE DETECTED | inference    8.9 ms | ankle visibility L=0.60 R=0.24 | ankle xy L=(0.564, 0.955) R=(0.580, 0.912)
+2026-11-12T14:37:47.752+00:00 | frame 000649 | POSE DETECTED | inference    9.5 ms | ankle visibility L=0.63 R=0.25 | ankle xy L=(0.525, 0.924) R=(0.521, 0.891)
+2026-11-12T14:37:47.843+00:00 | frame 000650 | POSE DETECTED | inference    8.5 ms | ankle visibility L=0.61 R=0.24 | ankle xy L=(0.497, 0.932) R=(0.482, 0.924)
+2026-11-12T14:37:47.946+00:00 | frame 000651 | POSE DETECTED | inference    8.5 ms | ankle visibility L=0.64 R=0.26 | ankle xy L=(0.492, 0.992) R=(0.435, 0.939)
+2026-11-12T14:37:48.052+00:00 | frame 000652 | POSE DETECTED | inference    8.6 ms | ankle visibility L=0.65 R=0.27 | ankle xy L=(0.477, 1.019) R=(0.405, 0.987)
+2026-11-12T14:37:48.159+00:00 | frame 000653 | POSE DETECTED | inference    8.4 ms | ankle visibility L=0.63 R=0.26 | ankle xy L=(0.484, 1.007) R=(0.418, 0.975)
+2026-11-12T14:37:48.306+00:00 | frame 000654 | POSE DETECTED | inference    9.6 ms | ankle visibility L=0.65 R=0.26 | ankle xy L=(0.495, 0.965) R=(0.428, 0.950)
+2026-11-12T14:37:48.404+00:00 | frame 000655 | POSE DETECTED | inference   10.9 ms | ankle visibility L=0.67 R=0.28 | ankle xy L=(0.498, 0.968) R=(0.380, 0.950)
+2026-11-12T14:37:48.544+00:00 | frame 000656 | POSE DETECTED | inference   10.3 ms | ankle visibility L=0.67 R=0.27 | ankle xy L=(0.472, 0.977) R=(0.408, 0.958)
+2026-11-12T14:37:48.656+00:00 | frame 000657 | POSE DETECTED | inference    8.9 ms | ankle visibility L=0.68 R=0.28 | ankle xy L=(0.467, 0.976) R=(0.392, 0.979)
+2026-11-12T14:37:48.814+00:00 | frame 000658 | POSE DETECTED | inference    9.5 ms | ankle visibility L=0.66 R=0.26 | ankle xy L=(0.436, 0.996) R=(0.387, 0.991)
+2026-11-12T14:37:48.910+00:00 | frame 000659 | POSE DETECTED | inference    9.0 ms | ankle visibility L=0.64 R=0.25 | ankle xy L=(0.437, 1.016) R=(0.388, 1.002)
+2026-11-12T14:37:49.062+00:00 | frame 000660 | POSE DETECTED | inference   10.3 ms | ankle visibility L=0.61 R=0.25 | ankle xy L=(0.432, 0.990) R=(0.387, 0.978)
+2026-11-12T14:37:49.199+00:00 | frame 000661 | POSE DETECTED | inference   10.0 ms | ankle visibility L=0.63 R=0.27 | ankle xy L=(0.470, 0.967) R=(0.386, 0.974)
+2026-11-12T14:37:49.344+00:00 | frame 000662 | POSE DETECTED | inference    9.6 ms | ankle visibility L=0.63 R=0.31 | ankle xy L=(0.534, 0.978) R=(0.372, 1.002)
+2026-11-12T14:37:49.444+00:00 | frame 000663 | POSE DETECTED | inference    9.1 ms | ankle visibility L=0.64 R=0.35 | ankle xy L=(0.596, 0.994) R=(0.367, 1.007)
+2026-11-12T14:37:49.591+00:00 | frame 000664 | POSE DETECTED | inference   10.4 ms | ankle visibility L=0.65 R=0.39 | ankle xy L=(0.649, 1.027) R=(0.385, 1.063)
+2026-11-12T14:37:49.685+00:00 | frame 000665 | POSE DETECTED | inference    8.9 ms | ankle visibility L=0.66 R=0.43 | ankle xy L=(0.666, 1.024) R=(0.397, 1.090)
+2026-11-12T14:37:49.859+00:00 | frame 000666 | POSE DETECTED | inference    9.7 ms | ankle visibility L=0.68 R=0.48 | ankle xy L=(0.667, 1.021) R=(0.411, 1.061)
+2026-11-12T14:37:49.996+00:00 | frame 000667 | POSE DETECTED | inference   10.3 ms | ankle visibility L=0.69 R=0.50 | ankle xy L=(0.678, 1.022) R=(0.488, 1.039)
+2026-11-12T14:37:50.125+00:00 | frame 000668 | POSE DETECTED | inference    9.5 ms | ankle visibility L=0.72 R=0.54 | ankle xy L=(0.674, 1.009) R=(0.609, 0.998)
+2026-11-12T14:37:50.221+00:00 | frame 000669 | POSE DETECTED | inference    8.8 ms | ankle visibility L=0.74 R=0.56 | ankle xy L=(0.708, 0.964) R=(0.695, 0.938)
+2026-11-12T14:37:50.336+00:00 | frame 000670 | POSE DETECTED | inference    8.6 ms | ankle visibility L=0.76 R=0.59 | ankle xy L=(0.757, 0.948) R=(0.733, 0.924)
+2026-11-12T14:37:50.490+00:00 | frame 000671 | POSE DETECTED | inference    9.1 ms | ankle visibility L=0.78 R=0.62 | ankle xy L=(0.765, 0.942) R=(0.777, 0.937)
+2026-11-12T14:37:50.625+00:00 | frame 000672 | POSE DETECTED | inference    9.3 ms | ankle visibility L=0.80 R=0.65 | ankle xy L=(0.768, 0.946) R=(0.820, 0.939)
+2026-11-12T14:37:50.760+00:00 | frame 000673 | POSE DETECTED | inference    9.3 ms | ankle visibility L=0.81 R=0.67 | ankle xy L=(0.802, 0.947) R=(0.836, 0.932)
+2026-11-12T14:37:50.896+00:00 | frame 000674 | POSE DETECTED | inference    9.3 ms | ankle visibility L=0.82 R=0.67 | ankle xy L=(0.873, 0.954) R=(0.850, 0.946)
+2026-11-12T14:37:50.989+00:00 | frame 000675 | POSE DETECTED | inference    8.9 ms | ankle visibility L=0.81 R=0.64 | ankle xy L=(0.913, 0.957) R=(0.878, 0.935)
+2026-11-12T14:37:51.144+00:00 | frame 000676 | POSE DETECTED | inference   10.0 ms | ankle visibility L=0.82 R=0.65 | ankle xy L=(0.959, 0.958) R=(0.867, 0.942)
+2026-11-12T14:37:51.285+00:00 | frame 000677 | POSE DETECTED | inference   10.0 ms | ankle visibility L=0.76 R=0.62 | ankle xy L=(0.980, 0.903) R=(0.866, 0.980)
+2026-11-12T14:37:51.401+00:00 | frame 000678 | POSE DETECTED | inference    9.2 ms | ankle visibility L=0.74 R=0.63 | ankle xy L=(1.027, 0.957) R=(0.868, 0.976)
+2026-11-12T14:37:51.552+00:00 | frame 000679 | POSE DETECTED | inference    9.5 ms | ankle visibility L=0.72 R=0.63 | ankle xy L=(1.008, 0.890) R=(0.907, 0.963)
+2026-11-12T14:37:51.656+00:00 | frame 000680 | POSE DETECTED | inference    9.0 ms | ankle visibility L=0.72 R=0.65 | ankle xy L=(1.022, 0.890) R=(0.916, 0.925)
+2026-11-12T14:37:51.807+00:00 | frame 000681 | NO POSE       | inference   10.7 ms
+2026-11-12T14:37:51.961+00:00 | frame 000682 | NO POSE       | inference   10.2 ms
+2026-11-12T14:37:52.106+00:00 | frame 000683 | NO POSE       | inference    9.9 ms
+2026-11-12T14:37:52.208+00:00 | frame 000684 | NO POSE       | inference    9.0 ms
+2026-11-12T14:37:52.357+00:00 | frame 000685 | NO POSE       | inference    8.9 ms
+2026-11-12T14:37:52.491+00:00 | frame 000686 | NO POSE       | inference    8.8 ms
+2026-11-12T14:37:52.594+00:00 | frame 000687 | NO POSE       | inference    8.5 ms
+2026-11-12T14:37:52.706+00:00 | frame 000688 | NO POSE       | inference    8.1 ms
+2026-11-12T14:37:52.851+00:00 | frame 000689 | NO POSE       | inference    8.8 ms
+2026-11-12T14:37:52.959+00:00 | frame 000690 | NO POSE       | inference    8.4 ms
+2026-11-12T14:37:53.109+00:00 | frame 000691 | NO POSE       | inference    9.6 ms
+2026-11-12T14:37:53.251+00:00 | frame 000692 | NO POSE       | inference    9.3 ms
+2026-11-12T14:37:53.379+00:00 | frame 000693 | NO POSE       | inference   16.9 ms
+2026-11-12T14:37:53.500+00:00 | frame 000694 | NO POSE       | inference    8.6 ms
+2026-11-12T14:37:53.582+00:00 | frame 000695 | NO POSE       | inference    8.1 ms
+2026-11-12T14:37:53.727+00:00 | frame 000696 | NO POSE       | inference    8.5 ms
+2026-11-12T14:37:53.870+00:00 | frame 000697 | NO POSE       | inference    9.1 ms
+2026-11-12T14:37:54.018+00:00 | frame 000698 | NO POSE       | inference    9.4 ms
+2026-11-12T14:37:54.162+00:00 | frame 000699 | NO POSE       | inference    9.6 ms
+2026-11-12T14:37:54.298+00:00 | frame 000700 | NO POSE       | inference    9.0 ms
+2026-11-12T14:37:54.430+00:00 | frame 000701 | NO POSE       | inference    9.0 ms
+2026-11-12T14:37:54.565+00:00 | frame 000702 | NO POSE       | inference    8.5 ms
+2026-11-12T14:37:54.668+00:00 | frame 000703 | POSE DETECTED | inference   16.9 ms | ankle visibility L=0.65 R=0.59 | ankle xy L=(0.957, 0.204) R=(0.956, 0.191)
+2026-11-12T14:37:54.815+00:00 | frame 000704 | POSE DETECTED | inference    9.9 ms | ankle visibility L=0.60 R=0.53 | ankle xy L=(0.987, 0.197) R=(0.967, 0.181)
+2026-11-12T14:37:54.964+00:00 | frame 000705 | POSE DETECTED | inference    9.9 ms | ankle visibility L=0.54 R=0.49 | ankle xy L=(1.003, 0.197) R=(0.976, 0.196)
+2026-11-12T14:37:55.063+00:00 | frame 000706 | NO POSE       | inference    9.1 ms
+2026-11-12T14:37:55.218+00:00 | frame 000707 | NO POSE       | inference    9.3 ms
+2026-11-12T14:37:55.316+00:00 | frame 000708 | NO POSE       | inference    8.5 ms
+2026-11-12T14:37:55.467+00:00 | frame 000709 | NO POSE       | inference    9.9 ms
+2026-11-12T14:37:55.606+00:00 | frame 000710 | NO POSE       | inference    9.4 ms
+2026-11-12T14:37:55.743+00:00 | frame 000711 | NO POSE       | inference    8.5 ms
+2026-11-12T14:37:55.873+00:00 | frame 000712 | NO POSE       | inference    8.6 ms
+2026-11-12T14:37:56.014+00:00 | frame 000713 | NO POSE       | inference    9.0 ms
+2026-11-12T14:37:56.124+00:00 | frame 000714 | POSE DETECTED | inference   17.2 ms | ankle visibility L=0.51 R=0.47 | ankle xy L=(0.954, 0.966) R=(0.930, 0.994)
+2026-11-12T14:37:56.252+00:00 | frame 000715 | POSE DETECTED | inference    8.6 ms | ankle visibility L=0.48 R=0.45 | ankle xy L=(0.982, 0.946) R=(0.932, 0.978)
+2026-11-12T14:37:56.386+00:00 | frame 000716 | POSE DETECTED | inference    8.7 ms | ankle visibility L=0.47 R=0.42 | ankle xy L=(0.982, 0.887) R=(0.932, 0.864)
+2026-11-12T14:37:56.520+00:00 | frame 000717 | POSE DETECTED | inference    9.1 ms | ankle visibility L=0.49 R=0.40 | ankle xy L=(0.978, 0.932) R=(0.933, 0.872)
+2026-11-12T14:37:56.614+00:00 | frame 000718 | POSE DETECTED | inference    8.7 ms | ankle visibility L=0.52 R=0.38 | ankle xy L=(0.948, 0.942) R=(0.911, 0.910)
+2026-11-12T14:37:56.766+00:00 | frame 000719 | POSE DETECTED | inference    9.9 ms | ankle visibility L=0.55 R=0.37 | ankle xy L=(0.875, 0.994) R=(0.844, 0.981)
+2026-11-12T14:37:56.900+00:00 | frame 000720 | POSE DETECTED | inference    9.5 ms | ankle visibility L=0.58 R=0.36 | ankle xy L=(0.832, 0.996) R=(0.812, 0.976)
+2026-11-12T14:37:56.996+00:00 | frame 000721 | POSE DETECTED | inference    8.9 ms | ankle visibility L=0.60 R=0.34 | ankle xy L=(0.808, 1.017) R=(0.787, 0.979)
+2026-11-12T14:37:57.152+00:00 | frame 000722 | POSE DETECTED | inference   10.5 ms | ankle visibility L=0.60 R=0.32 | ankle xy L=(0.797, 1.034) R=(0.776, 1.001)
+2026-11-12T14:37:57.294+00:00 | frame 000723 | POSE DETECTED | inference   10.2 ms | ankle visibility L=0.60 R=0.30 | ankle xy L=(0.790, 1.043) R=(0.784, 1.013)
+2026-11-12T14:37:57.439+00:00 | frame 000724 | POSE DETECTED | inference   10.0 ms | ankle visibility L=0.60 R=0.28 | ankle xy L=(0.775, 1.064) R=(0.775, 1.031)
+2026-11-12T14:37:57.594+00:00 | frame 000725 | POSE DETECTED | inference   10.5 ms | ankle visibility L=0.61 R=0.29 | ankle xy L=(0.738, 1.060) R=(0.772, 1.040)
+2026-11-12T14:37:57.745+00:00 | frame 000726 | POSE DETECTED | inference    9.3 ms | ankle visibility L=0.62 R=0.30 | ankle xy L=(0.723, 1.043) R=(0.746, 1.030)
+2026-11-12T14:37:57.893+00:00 | frame 000727 | POSE DETECTED | inference   10.0 ms | ankle visibility L=0.63 R=0.30 | ankle xy L=(0.714, 0.987) R=(0.710, 0.966)
+2026-11-12T14:37:58.042+00:00 | frame 000728 | POSE DETECTED | inference   10.2 ms | ankle visibility L=0.64 R=0.30 | ankle xy L=(0.706, 0.988) R=(0.678, 0.959)
+2026-11-12T14:37:58.180+00:00 | frame 000729 | POSE DETECTED | inference    9.9 ms | ankle visibility L=0.64 R=0.29 | ankle xy L=(0.639, 1.013) R=(0.619, 0.964)
+2026-11-12T14:37:58.287+00:00 | frame 000730 | POSE DETECTED | inference    9.2 ms | ankle visibility L=0.67 R=0.31 | ankle xy L=(0.629, 1.011) R=(0.524, 0.944)
+2026-11-12T14:37:58.394+00:00 | frame 000731 | POSE DETECTED | inference    8.9 ms | ankle visibility L=0.69 R=0.34 | ankle xy L=(0.634, 1.016) R=(0.490, 0.945)
+2026-11-12T14:37:58.543+00:00 | frame 000732 | POSE DETECTED | inference   10.3 ms | ankle visibility L=0.71 R=0.35 | ankle xy L=(0.628, 1.044) R=(0.484, 0.950)
+2026-11-12T14:37:58.688+00:00 | frame 000733 | POSE DETECTED | inference   10.3 ms | ankle visibility L=0.72 R=0.36 | ankle xy L=(0.609, 1.041) R=(0.479, 1.010)
+2026-11-12T14:37:58.823+00:00 | frame 000734 | POSE DETECTED | inference    9.7 ms | ankle visibility L=0.72 R=0.37 | ankle xy L=(0.609, 1.040) R=(0.470, 0.996)
+2026-11-12T14:37:58.959+00:00 | frame 000735 | POSE DETECTED | inference    9.7 ms | ankle visibility L=0.71 R=0.37 | ankle xy L=(0.591, 1.045) R=(0.473, 1.047)
+2026-11-12T14:37:59.085+00:00 | frame 000736 | POSE DETECTED | inference    9.2 ms | ankle visibility L=0.68 R=0.35 | ankle xy L=(0.572, 1.045) R=(0.475, 1.036)
+2026-11-12T14:37:59.187+00:00 | frame 000737 | POSE DETECTED | inference    8.8 ms | ankle visibility L=0.69 R=0.36 | ankle xy L=(0.574, 1.038) R=(0.452, 1.035)
+2026-11-12T14:37:59.338+00:00 | frame 000738 | POSE DETECTED | inference   10.4 ms | ankle visibility L=0.68 R=0.35 | ankle xy L=(0.564, 1.029) R=(0.450, 0.996)
+2026-11-12T14:37:59.478+00:00 | frame 000739 | POSE DETECTED | inference   10.0 ms | ankle visibility L=0.67 R=0.35 | ankle xy L=(0.550, 1.029) R=(0.449, 1.035)
+2026-11-12T14:37:59.574+00:00 | frame 000740 | POSE DETECTED | inference    8.7 ms | ankle visibility L=0.66 R=0.33 | ankle xy L=(0.502, 1.057) R=(0.450, 1.053)
+2026-11-12T14:37:59.704+00:00 | frame 000741 | POSE DETECTED | inference    9.8 ms | ankle visibility L=0.66 R=0.32 | ankle xy L=(0.501, 1.044) R=(0.464, 0.983)
+2026-11-12T14:37:59.827+00:00 | frame 000742 | POSE DETECTED | inference    9.7 ms | ankle visibility L=0.62 R=0.30 | ankle xy L=(0.434, 1.103) R=(0.392, 1.057)
+2026-11-12T14:37:59.920+00:00 | frame 000743 | POSE DETECTED | inference    8.8 ms | ankle visibility L=0.62 R=0.29 | ankle xy L=(0.412, 1.101) R=(0.379, 1.052)
+2026-11-12T14:38:00.066+00:00 | frame 000744 | POSE DETECTED | inference   10.0 ms | ankle visibility L=0.61 R=0.27 | ankle xy L=(0.374, 1.097) R=(0.366, 1.050)
+2026-11-12T14:38:00.197+00:00 | frame 000745 | POSE DETECTED | inference   10.4 ms | ankle visibility L=0.61 R=0.26 | ankle xy L=(0.374, 1.100) R=(0.358, 1.049)
+2026-11-12T14:38:00.295+00:00 | frame 000746 | POSE DETECTED | inference    8.4 ms | ankle visibility L=0.62 R=0.26 | ankle xy L=(0.342, 1.109) R=(0.386, 1.061)
+2026-11-12T14:38:00.411+00:00 | frame 000747 | POSE DETECTED | inference    8.5 ms | ankle visibility L=0.63 R=0.26 | ankle xy L=(0.337, 1.098) R=(0.386, 1.050)
+2026-11-12T14:38:00.516+00:00 | frame 000748 | POSE DETECTED | inference    8.5 ms | ankle visibility L=0.64 R=0.26 | ankle xy L=(0.344, 1.068) R=(0.356, 1.030)
+2026-11-12T14:38:00.665+00:00 | frame 000749 | POSE DETECTED | inference   10.3 ms | ankle visibility L=0.63 R=0.25 | ankle xy L=(0.341, 1.063) R=(0.337, 1.007)
+2026-11-12T14:38:00.760+00:00 | frame 000750 | POSE DETECTED | inference    9.2 ms | ankle visibility L=0.60 R=0.23 | ankle xy L=(0.327, 1.064) R=(0.300, 1.003)
+2026-11-12T14:38:00.910+00:00 | frame 000751 | POSE DETECTED | inference   10.4 ms | ankle visibility L=0.58 R=0.22 | ankle xy L=(0.308, 1.064) R=(0.277, 0.995)
+2026-11-12T14:38:01.013+00:00 | frame 000752 | POSE DETECTED | inference    9.4 ms | ankle visibility L=0.57 R=0.21 | ankle xy L=(0.287, 1.030) R=(0.262, 0.964)
+2026-11-12T14:38:01.165+00:00 | frame 000753 | POSE DETECTED | inference   11.0 ms | ankle visibility L=0.55 R=0.20 | ankle xy L=(0.286, 1.028) R=(0.266, 0.971)
+2026-11-12T14:38:01.309+00:00 | frame 000754 | POSE DETECTED | inference   10.1 ms | ankle visibility L=0.53 R=0.20 | ankle xy L=(0.294, 0.990) R=(0.260, 0.969)
+2026-11-12T14:38:01.449+00:00 | frame 000755 | POSE DETECTED | inference    9.7 ms | ankle visibility L=0.53 R=0.19 | ankle xy L=(0.311, 0.980) R=(0.279, 0.949)
+2026-11-12T14:38:01.595+00:00 | frame 000756 | POSE DETECTED | inference    9.9 ms | ankle visibility L=0.52 R=0.19 | ankle xy L=(0.360, 0.980) R=(0.312, 0.950)
+2026-11-12T14:38:01.732+00:00 | frame 000757 | POSE DETECTED | inference    9.8 ms | ankle visibility L=0.48 R=0.18 | ankle xy L=(0.363, 0.907) R=(0.316, 0.882)
+2026-11-12T14:38:01.842+00:00 | frame 000758 | POSE DETECTED | inference    8.7 ms | ankle visibility L=0.46 R=0.16 | ankle xy L=(0.337, 0.974) R=(0.301, 0.940)
+2026-11-12T14:38:01.941+00:00 | frame 000759 | POSE DETECTED | inference    8.0 ms | ankle visibility L=0.43 R=0.16 | ankle xy L=(0.353, 0.705) R=(0.328, 0.717)
+2026-11-12T14:38:02.092+00:00 | frame 000760 | POSE DETECTED | inference    9.6 ms | ankle visibility L=0.40 R=0.16 | ankle xy L=(0.352, 0.723) R=(0.325, 0.708)
+2026-11-12T14:38:02.199+00:00 | frame 000761 | POSE DETECTED | inference    8.7 ms | ankle visibility L=0.37 R=0.15 | ankle xy L=(0.338, 0.756) R=(0.308, 0.741)
+2026-11-12T14:38:02.301+00:00 | frame 000762 | POSE DETECTED | inference    8.5 ms | ankle visibility L=0.35 R=0.14 | ankle xy L=(0.337, 0.628) R=(0.308, 0.572)
+2026-11-12T14:38:02.411+00:00 | frame 000763 | POSE DETECTED | inference    8.4 ms | ankle visibility L=0.32 R=0.14 | ankle xy L=(0.338, 0.498) R=(0.309, 0.473)
+2026-11-12T14:38:02.553+00:00 | frame 000764 | POSE DETECTED | inference    9.9 ms | ankle visibility L=0.30 R=0.13 | ankle xy L=(0.337, 0.674) R=(0.305, 0.707)
+2026-11-12T14:38:02.704+00:00 | frame 000765 | POSE DETECTED | inference    9.8 ms | ankle visibility L=0.27 R=0.12 | ankle xy L=(0.343, 0.573) R=(0.310, 0.531)
+2026-11-12T14:38:02.842+00:00 | frame 000766 | POSE DETECTED | inference   10.1 ms | ankle visibility L=0.25 R=0.12 | ankle xy L=(0.331, 0.573) R=(0.305, 0.542)
+2026-11-12T14:38:02.993+00:00 | frame 000767 | POSE DETECTED | inference   10.1 ms | ankle visibility L=0.23 R=0.12 | ankle xy L=(0.302, 0.465) R=(0.275, 0.441)
+2026-11-12T14:38:03.096+00:00 | frame 000768 | POSE DETECTED | inference    9.1 ms | ankle visibility L=0.21 R=0.11 | ankle xy L=(0.307, 0.610) R=(0.280, 0.533)
+2026-11-12T14:38:03.248+00:00 | frame 000769 | POSE DETECTED | inference   10.4 ms | ankle visibility L=0.20 R=0.10 | ankle xy L=(0.318, 0.658) R=(0.280, 0.656)
+2026-11-12T14:38:03.384+00:00 | frame 000770 | POSE DETECTED | inference    9.6 ms | ankle visibility L=0.19 R=0.11 | ankle xy L=(0.307, 0.785) R=(0.267, 0.777)
+2026-11-12T14:38:03.530+00:00 | frame 000771 | POSE DETECTED | inference    9.9 ms | ankle visibility L=0.18 R=0.10 | ankle xy L=(0.268, 0.583) R=(0.237, 0.523)
+2026-11-12T14:38:03.670+00:00 | frame 000772 | POSE DETECTED | inference    9.5 ms | ankle visibility L=0.20 R=0.11 | ankle xy L=(0.292, 0.822) R=(0.245, 0.797)
+2026-11-12T14:38:03.768+00:00 | frame 000773 | POSE DETECTED | inference    9.0 ms | ankle visibility L=0.21 R=0.11 | ankle xy L=(0.301, 0.900) R=(0.258, 0.877)
+2026-11-12T14:38:03.909+00:00 | frame 000774 | POSE DETECTED | inference   10.1 ms | ankle visibility L=0.24 R=0.12 | ankle xy L=(0.361, 0.963) R=(0.336, 0.924)
+2026-11-12T14:38:04.025+00:00 | frame 000775 | POSE DETECTED | inference    8.7 ms | ankle visibility L=0.27 R=0.12 | ankle xy L=(0.441, 1.001) R=(0.399, 0.973)
+2026-11-12T14:38:04.111+00:00 | frame 000776 | POSE DETECTED | inference    8.5 ms | ankle visibility L=0.32 R=0.15 | ankle xy L=(0.465, 0.980) R=(0.340, 0.963)
+2026-11-12T14:38:04.277+00:00 | frame 000777 | POSE DETECTED | inference   10.3 ms | ankle visibility L=0.33 R=0.16 | ankle xy L=(0.501, 1.001) R=(0.335, 0.979)
+2026-11-12T14:38:04.419+00:00 | frame 000778 | POSE DETECTED | inference   10.4 ms | ankle visibility L=0.36 R=0.19 | ankle xy L=(0.543, 1.030) R=(0.366, 1.024)
+2026-11-12T14:38:04.568+00:00 | frame 000779 | POSE DETECTED | inference   10.1 ms | ankle visibility L=0.40 R=0.22 | ankle xy L=(0.543, 1.046) R=(0.420, 1.032)
+2026-11-12T14:38:04.670+00:00 | frame 000780 | POSE DETECTED | inference   10.2 ms | ankle visibility L=0.44 R=0.26 | ankle xy L=(0.550, 1.017) R=(0.492, 1.009)
+2026-11-12T14:38:04.813+00:00 | frame 000781 | POSE DETECTED | inference    9.8 ms | ankle visibility L=0.49 R=0.27 | ankle xy L=(0.577, 1.039) R=(0.557, 1.031)
+2026-11-12T14:38:04.953+00:00 | frame 000782 | POSE DETECTED | inference    9.8 ms | ankle visibility L=0.52 R=0.29 | ankle xy L=(0.647, 0.984) R=(0.608, 0.966)
+2026-11-12T14:38:05.092+00:00 | frame 000783 | POSE DETECTED | inference    9.6 ms | ankle visibility L=0.55 R=0.31 | ankle xy L=(0.652, 0.991) R=(0.646, 0.989)
+2026-11-12T14:38:05.237+00:00 | frame 000784 | POSE DETECTED | inference    9.5 ms | ankle visibility L=0.59 R=0.35 | ankle xy L=(0.627, 1.002) R=(0.676, 0.996)
+2026-11-12T14:38:05.344+00:00 | frame 000785 | POSE DETECTED | inference    9.1 ms | ankle visibility L=0.62 R=0.38 | ankle xy L=(0.654, 1.008) R=(0.702, 1.005)
+2026-11-12T14:38:05.493+00:00 | frame 000786 | POSE DETECTED | inference   10.0 ms | ankle visibility L=0.65 R=0.40 | ankle xy L=(0.664, 0.971) R=(0.723, 0.970)
+2026-11-12T14:38:05.641+00:00 | frame 000787 | POSE DETECTED | inference   10.4 ms | ankle visibility L=0.67 R=0.39 | ankle xy L=(0.761, 1.017) R=(0.748, 0.975)
+2026-11-12T14:38:05.779+00:00 | frame 000788 | POSE DETECTED | inference    8.1 ms | ankle visibility L=0.69 R=0.39 | ankle xy L=(0.815, 0.979) R=(0.798, 0.953)
+2026-11-12T14:38:05.903+00:00 | frame 000789 | POSE DETECTED | inference    8.5 ms | ankle visibility L=0.71 R=0.39 | ankle xy L=(0.861, 0.973) R=(0.786, 0.951)
+2026-11-12T14:38:06.046+00:00 | frame 000790 | POSE DETECTED | inference    9.1 ms | ankle visibility L=0.72 R=0.38 | ankle xy L=(0.923, 0.984) R=(0.788, 0.953)
+2026-11-12T14:38:06.143+00:00 | frame 000791 | POSE DETECTED | inference    8.9 ms | ankle visibility L=0.74 R=0.42 | ankle xy L=(0.957, 1.007) R=(0.811, 0.977)
+2026-11-12T14:38:06.290+00:00 | frame 000792 | POSE DETECTED | inference   10.4 ms | ankle visibility L=0.74 R=0.43 | ankle xy L=(0.941, 0.992) R=(0.810, 0.977)
+2026-11-12T14:38:06.437+00:00 | frame 000793 | POSE DETECTED | inference   10.3 ms | ankle visibility L=0.75 R=0.46 | ankle xy L=(0.941, 0.980) R=(0.831, 0.973)
+2026-11-12T14:38:06.579+00:00 | frame 000794 | POSE DETECTED | inference    9.7 ms | ankle visibility L=0.76 R=0.49 | ankle xy L=(0.948, 0.980) R=(0.871, 0.947)
+2026-11-12T14:38:06.680+00:00 | frame 000795 | POSE DETECTED | inference    9.6 ms | ankle visibility L=0.77 R=0.53 | ankle xy L=(0.952, 0.967) R=(0.869, 0.949)
+2026-11-12T14:38:06.835+00:00 | frame 000796 | POSE DETECTED | inference   10.7 ms | ankle visibility L=0.78 R=0.56 | ankle xy L=(0.957, 0.970) R=(0.868, 0.941)
+2026-11-12T14:38:06.981+00:00 | frame 000797 | POSE DETECTED | inference   10.1 ms | ankle visibility L=0.79 R=0.59 | ankle xy L=(0.936, 0.952) R=(0.781, 0.943)
+2026-11-12T14:38:07.117+00:00 | frame 000798 | POSE DETECTED | inference    9.8 ms | ankle visibility L=0.80 R=0.63 | ankle xy L=(0.922, 0.926) R=(0.749, 0.920)
+2026-11-12T14:38:07.267+00:00 | frame 000799 | POSE DETECTED | inference    9.7 ms | ankle visibility L=0.80 R=0.64 | ankle xy L=(0.923, 0.981) R=(0.741, 0.944)
+2026-11-12T14:38:07.408+00:00 | frame 000800 | POSE DETECTED | inference    9.7 ms | ankle visibility L=0.81 R=0.67 | ankle xy L=(0.889, 0.929) R=(0.733, 0.946)
+2026-11-12T14:38:07.549+00:00 | frame 000801 | POSE DETECTED | inference    9.5 ms | ankle visibility L=0.82 R=0.69 | ankle xy L=(0.859, 0.935) R=(0.732, 0.943)
+2026-11-12T14:38:07.661+00:00 | frame 000802 | POSE DETECTED | inference    9.0 ms | ankle visibility L=0.83 R=0.70 | ankle xy L=(0.838, 0.924) R=(0.737, 0.921)
+2026-11-12T14:38:07.752+00:00 | frame 000803 | POSE DETECTED | inference    8.6 ms | ankle visibility L=0.84 R=0.73 | ankle xy L=(0.828, 0.901) R=(0.735, 0.894)
+2026-11-12T14:38:07.902+00:00 | frame 000804 | POSE DETECTED | inference    9.1 ms | ankle visibility L=0.85 R=0.74 | ankle xy L=(0.828, 0.906) R=(0.732, 0.904)
+2026-11-12T14:38:08.069+00:00 | frame 000805 | POSE DETECTED | inference    9.6 ms | ankle visibility L=0.85 R=0.76 | ankle xy L=(0.830, 0.911) R=(0.733, 0.921)
+2026-11-12T14:38:08.214+00:00 | frame 000806 | POSE DETECTED | inference    9.8 ms | ankle visibility L=0.85 R=0.77 | ankle xy L=(0.831, 0.924) R=(0.737, 0.951)
+2026-11-12T14:38:08.322+00:00 | frame 000807 | POSE DETECTED | inference    9.4 ms | ankle visibility L=0.86 R=0.78 | ankle xy L=(0.832, 0.924) R=(0.737, 0.943)
+2026-11-12T14:38:08.475+00:00 | frame 000808 | POSE DETECTED | inference   13.2 ms | ankle visibility L=0.86 R=0.79 | ankle xy L=(0.827, 0.945) R=(0.739, 0.951)
+2026-11-12T14:38:08.619+00:00 | frame 000809 | POSE DETECTED | inference   10.1 ms | ankle visibility L=0.87 R=0.80 | ankle xy L=(0.829, 0.918) R=(0.740, 0.941)
+2026-11-12T14:38:08.725+00:00 | frame 000810 | POSE DETECTED | inference    9.5 ms | ankle visibility L=0.87 R=0.81 | ankle xy L=(0.829, 0.912) R=(0.741, 0.900)
+2026-11-12T14:38:08.879+00:00 | frame 000811 | POSE DETECTED | inference    9.7 ms | ankle visibility L=0.88 R=0.82 | ankle xy L=(0.829, 0.891) R=(0.742, 0.902)
+2026-11-12T14:38:09.020+00:00 | frame 000812 | POSE DETECTED | inference    9.6 ms | ankle visibility L=0.88 R=0.82 | ankle xy L=(0.829, 0.912) R=(0.742, 0.904)
+2026-11-12T14:38:09.160+00:00 | frame 000813 | POSE DETECTED | inference    9.7 ms | ankle visibility L=0.88 R=0.83 | ankle xy L=(0.828, 0.933) R=(0.744, 0.914)
+2026-11-12T14:38:09.302+00:00 | frame 000814 | POSE DETECTED | inference    9.6 ms | ankle visibility L=0.88 R=0.84 | ankle xy L=(0.828, 0.928) R=(0.740, 0.927)
+2026-11-12T14:38:09.402+00:00 | frame 000815 | POSE DETECTED | inference    9.1 ms | ankle visibility L=0.89 R=0.85 | ankle xy L=(0.829, 0.909) R=(0.742, 0.911)
+2026-11-12T14:38:09.548+00:00 | frame 000816 | POSE DETECTED | inference   10.5 ms | ankle visibility L=0.89 R=0.85 | ankle xy L=(0.829, 0.909) R=(0.742, 0.912)
+2026-11-12T14:38:09.646+00:00 | frame 000817 | POSE DETECTED | inference   10.7 ms | ankle visibility L=0.88 R=0.85 | ankle xy L=(0.829, 0.916) R=(0.742, 0.916)
+2026-11-12T14:38:09.752+00:00 | frame 000818 | POSE DETECTED | inference    8.5 ms | ankle visibility L=0.89 R=0.86 | ankle xy L=(0.823, 0.855) R=(0.739, 0.897)
+2026-11-12T14:38:09.901+00:00 | frame 000819 | POSE DETECTED | inference   10.5 ms | ankle visibility L=0.88 R=0.86 | ankle xy L=(0.830, 0.884) R=(0.737, 0.915)
+2026-11-12T14:38:10.043+00:00 | frame 000820 | POSE DETECTED | inference   10.0 ms | ankle visibility L=0.88 R=0.86 | ankle xy L=(0.858, 0.900) R=(0.737, 0.911)
+2026-11-12T14:38:10.132+00:00 | frame 000821 | POSE DETECTED | inference    8.9 ms | ankle visibility L=0.88 R=0.86 | ankle xy L=(0.887, 0.922) R=(0.737, 0.919)
+2026-11-12T14:38:10.240+00:00 | frame 000822 | POSE DETECTED | inference    8.5 ms | ankle visibility L=0.89 R=0.86 | ankle xy L=(0.900, 0.944) R=(0.736, 0.918)
+2026-11-12T14:38:10.359+00:00 | frame 000823 | POSE DETECTED | inference    8.9 ms | ankle visibility L=0.89 R=0.86 | ankle xy L=(0.908, 0.954) R=(0.761, 0.926)
+2026-11-12T14:38:10.498+00:00 | frame 000824 | POSE DETECTED | inference    9.4 ms | ankle visibility L=0.89 R=0.85 | ankle xy L=(0.903, 0.968) R=(0.805, 0.956)
+2026-11-12T14:38:10.642+00:00 | frame 000825 | POSE DETECTED | inference    9.8 ms | ankle visibility L=0.87 R=0.80 | ankle xy L=(0.910, 0.971) R=(0.870, 0.954)
+2026-11-12T14:38:10.785+00:00 | frame 000826 | POSE DETECTED | inference    9.9 ms | ankle visibility L=0.85 R=0.74 | ankle xy L=(0.912, 0.942) R=(0.889, 0.912)
+2026-11-12T14:38:10.922+00:00 | frame 000827 | POSE DETECTED | inference    9.6 ms | ankle visibility L=0.84 R=0.68 | ankle xy L=(0.918, 0.948) R=(0.899, 0.900)
+2026-11-12T14:38:11.023+00:00 | frame 000828 | POSE DETECTED | inference    8.7 ms | ankle visibility L=0.84 R=0.63 | ankle xy L=(0.921, 0.950) R=(0.906, 0.903)
+2026-11-12T14:38:11.179+00:00 | frame 000829 | POSE DETECTED | inference   10.4 ms | ankle visibility L=0.83 R=0.58 | ankle xy L=(0.922, 0.965) R=(0.903, 0.931)
+2026-11-12T14:38:11.280+00:00 | frame 000830 | POSE DETECTED | inference    9.1 ms | ankle visibility L=0.82 R=0.54 | ankle xy L=(0.900, 0.984) R=(0.879, 0.953)
+2026-11-12T14:38:11.432+00:00 | frame 000831 | POSE DETECTED | inference   10.8 ms | ankle visibility L=0.81 R=0.51 | ankle xy L=(0.885, 0.984) R=(0.857, 0.950)
+2026-11-12T14:38:11.569+00:00 | frame 000832 | POSE DETECTED | inference    9.8 ms | ankle visibility L=0.81 R=0.49 | ankle xy L=(0.847, 0.988) R=(0.845, 0.986)
+2026-11-12T14:38:11.705+00:00 | frame 000833 | POSE DETECTED | inference    9.5 ms | ankle visibility L=0.80 R=0.47 | ankle xy L=(0.832, 0.998) R=(0.840, 0.980)
+2026-11-12T14:38:11.844+00:00 | frame 000834 | POSE DETECTED | inference    9.8 ms | ankle visibility L=0.80 R=0.45 | ankle xy L=(0.836, 1.013) R=(0.820, 0.989)
+2026-11-12T14:38:11.996+00:00 | frame 000835 | POSE DETECTED | inference    8.6 ms | ankle visibility L=0.79 R=0.42 | ankle xy L=(0.820, 1.016) R=(0.811, 0.990)
+2026-11-12T14:38:12.122+00:00 | frame 000836 | POSE DETECTED | inference    8.7 ms | ankle visibility L=0.78 R=0.40 | ankle xy L=(0.800, 1.024) R=(0.802, 0.998)
+2026-11-12T14:38:12.259+00:00 | frame 000837 | POSE DETECTED | inference    9.2 ms | ankle visibility L=0.78 R=0.39 | ankle xy L=(0.802, 1.023) R=(0.817, 1.010)
+2026-11-12T14:38:12.384+00:00 | frame 000838 | POSE DETECTED | inference    8.6 ms | ankle visibility L=0.79 R=0.42 | ankle xy L=(0.754, 1.026) R=(0.854, 1.012)
+2026-11-12T14:38:12.517+00:00 | frame 000839 | POSE DETECTED | inference    9.9 ms | ankle visibility L=0.80 R=0.42 | ankle xy L=(0.743, 1.021) R=(0.852, 1.012)
+2026-11-12T14:38:12.653+00:00 | frame 000840 | POSE DETECTED | inference    9.3 ms | ankle visibility L=0.80 R=0.42 | ankle xy L=(0.748, 1.016) R=(0.820, 1.007)
+2026-11-12T14:38:12.793+00:00 | frame 000841 | POSE DETECTED | inference    9.5 ms | ankle visibility L=0.81 R=0.42 | ankle xy L=(0.750, 0.992) R=(0.791, 0.962)
+2026-11-12T14:38:12.898+00:00 | frame 000842 | POSE DETECTED | inference    9.3 ms | ankle visibility L=0.80 R=0.40 | ankle xy L=(0.767, 0.969) R=(0.754, 0.944)
+2026-11-12T14:38:13.052+00:00 | frame 000843 | POSE DETECTED | inference   10.6 ms | ankle visibility L=0.79 R=0.39 | ankle xy L=(0.736, 0.964) R=(0.713, 0.923)
+2026-11-12T14:38:13.155+00:00 | frame 000844 | POSE DETECTED | inference    9.3 ms | ankle visibility L=0.79 R=0.38 | ankle xy L=(0.709, 1.006) R=(0.647, 0.967)
+2026-11-12T14:38:13.301+00:00 | frame 000845 | POSE DETECTED | inference   10.2 ms | ankle visibility L=0.78 R=0.36 | ankle xy L=(0.703, 1.015) R=(0.585, 0.948)
+2026-11-12T14:38:13.443+00:00 | frame 000846 | POSE DETECTED | inference    9.8 ms | ankle visibility L=0.78 R=0.37 | ankle xy L=(0.708, 1.057) R=(0.548, 0.983)
+2026-11-12T14:38:13.587+00:00 | frame 000847 | POSE DETECTED | inference    9.8 ms | ankle visibility L=0.79 R=0.37 | ankle xy L=(0.706, 1.048) R=(0.536, 0.979)
+2026-11-12T14:38:13.734+00:00 | frame 000848 | POSE DETECTED | inference    9.8 ms | ankle visibility L=0.80 R=0.38 | ankle xy L=(0.685, 1.041) R=(0.512, 0.968)
+2026-11-12T14:38:13.876+00:00 | frame 000849 | POSE DETECTED | inference    9.8 ms | ankle visibility L=0.79 R=0.40 | ankle xy L=(0.675, 1.041) R=(0.500, 0.972)
+2026-11-12T14:38:14.003+00:00 | frame 000850 | POSE DETECTED | inference    8.5 ms | ankle visibility L=0.79 R=0.41 | ankle xy L=(0.676, 1.040) R=(0.490, 0.966)
+2026-11-12T14:38:14.145+00:00 | frame 000851 | POSE DETECTED | inference    9.2 ms | ankle visibility L=0.78 R=0.41 | ankle xy L=(0.676, 1.049) R=(0.485, 0.995)
+2026-11-12T14:38:14.290+00:00 | frame 000852 | POSE DETECTED | inference    9.8 ms | ankle visibility L=0.76 R=0.41 | ankle xy L=(0.680, 1.020) R=(0.480, 0.994)
+2026-11-12T14:38:14.396+00:00 | frame 000853 | POSE DETECTED | inference    9.0 ms | ankle visibility L=0.77 R=0.42 | ankle xy L=(0.669, 1.024) R=(0.478, 0.993)
+2026-11-12T14:38:14.552+00:00 | frame 000854 | POSE DETECTED | inference    9.7 ms | ankle visibility L=0.77 R=0.42 | ankle xy L=(0.650, 1.023) R=(0.478, 0.994)
+2026-11-12T14:38:14.662+00:00 | frame 000855 | POSE DETECTED | inference    9.3 ms | ankle visibility L=0.76 R=0.41 | ankle xy L=(0.619, 1.030) R=(0.500, 1.013)
+2026-11-12T14:38:14.766+00:00 | frame 000856 | POSE DETECTED | inference    8.0 ms | ankle visibility L=0.73 R=0.38 | ankle xy L=(0.573, 1.014) R=(0.502, 0.971)
+2026-11-12T14:38:14.914+00:00 | frame 000857 | POSE DETECTED | inference    9.3 ms | ankle visibility L=0.70 R=0.36 | ankle xy L=(0.554, 1.010) R=(0.512, 0.973)
+2026-11-12T14:38:15.010+00:00 | frame 000858 | POSE DETECTED | inference    8.9 ms | ankle visibility L=0.66 R=0.33 | ankle xy L=(0.548, 1.010) R=(0.511, 0.995)
+2026-11-12T14:38:15.130+00:00 | frame 000859 | POSE DETECTED | inference    9.1 ms | ankle visibility L=0.65 R=0.31 | ankle xy L=(0.556, 1.011) R=(0.496, 0.999)
+2026-11-12T14:38:15.282+00:00 | frame 000860 | POSE DETECTED | inference    9.6 ms | ankle visibility L=0.65 R=0.30 | ankle xy L=(0.555, 1.013) R=(0.491, 1.000)
+2026-11-12T14:38:15.384+00:00 | frame 000861 | POSE DETECTED | inference    9.0 ms | ankle visibility L=0.63 R=0.28 | ankle xy L=(0.554, 1.013) R=(0.490, 1.003)
+2026-11-12T14:38:15.532+00:00 | frame 000862 | POSE DETECTED | inference   10.5 ms | ankle visibility L=0.62 R=0.27 | ankle xy L=(0.562, 1.009) R=(0.490, 1.002)
+2026-11-12T14:38:15.663+00:00 | frame 000863 | POSE DETECTED | inference    9.6 ms | ankle visibility L=0.61 R=0.27 | ankle xy L=(0.562, 1.011) R=(0.488, 1.002)
+2026-11-12T14:38:15.811+00:00 | frame 000864 | POSE DETECTED | inference   21.0 ms | ankle visibility L=0.59 R=0.25 | ankle xy L=(0.544, 1.031) R=(0.492, 1.006)
+2026-11-12T14:38:15.897+00:00 | frame 000865 | POSE DETECTED | inference    8.2 ms | ankle visibility L=0.57 R=0.24 | ankle xy L=(0.533, 1.030) R=(0.494, 0.997)
+2026-11-12T14:38:16.038+00:00 | frame 000866 | POSE DETECTED | inference    9.0 ms | ankle visibility L=0.57 R=0.24 | ankle xy L=(0.563, 1.001) R=(0.494, 0.957)
+2026-11-12T14:38:16.198+00:00 | frame 000867 | POSE DETECTED | inference    9.9 ms | ankle visibility L=0.59 R=0.25 | ankle xy L=(0.619, 0.964) R=(0.496, 0.964)
+2026-11-12T14:38:16.343+00:00 | frame 000868 | POSE DETECTED | inference   10.1 ms | ankle visibility L=0.62 R=0.30 | ankle xy L=(0.656, 0.959) R=(0.497, 0.984)
+2026-11-12T14:38:16.451+00:00 | frame 000869 | POSE DETECTED | inference    9.4 ms | ankle visibility L=0.65 R=0.34 | ankle xy L=(0.669, 0.975) R=(0.495, 0.962)
+2026-11-12T14:38:16.610+00:00 | frame 000870 | POSE DETECTED | inference    9.9 ms | ankle visibility L=0.67 R=0.37 | ankle xy L=(0.678, 0.996) R=(0.499, 1.002)
+2026-11-12T14:38:16.754+00:00 | frame 000871 | POSE DETECTED | inference   10.0 ms | ankle visibility L=0.68 R=0.40 | ankle xy L=(0.692, 1.018) R=(0.500, 1.000)
+2026-11-12T14:38:16.914+00:00 | frame 000872 | POSE DETECTED | inference   10.7 ms | ankle visibility L=0.69 R=0.41 | ankle xy L=(0.691, 1.011) R=(0.534, 1.004)
+2026-11-12T14:38:17.064+00:00 | frame 000873 | POSE DETECTED | inference   10.9 ms | ankle visibility L=0.71 R=0.44 | ankle xy L=(0.695, 0.996) R=(0.620, 0.983)
+2026-11-12T14:38:17.187+00:00 | frame 000874 | POSE DETECTED | inference    9.4 ms | ankle visibility L=0.72 R=0.46 | ankle xy L=(0.746, 0.982) R=(0.722, 0.977)
+2026-11-12T14:38:17.346+00:00 | frame 000875 | POSE DETECTED | inference    9.8 ms | ankle visibility L=0.73 R=0.46 | ankle xy L=(0.753, 0.972) R=(0.737, 0.953)
+2026-11-12T14:38:17.447+00:00 | frame 000876 | POSE DETECTED | inference    8.6 ms | ankle visibility L=0.73 R=0.43 | ankle xy L=(0.788, 0.986) R=(0.764, 0.976)
+2026-11-12T14:38:17.594+00:00 | frame 000877 | POSE DETECTED | inference   10.0 ms | ankle visibility L=0.75 R=0.42 | ankle xy L=(0.818, 0.965) R=(0.800, 0.964)
+2026-11-12T14:38:17.735+00:00 | frame 000878 | POSE DETECTED | inference    9.9 ms | ankle visibility L=0.75 R=0.40 | ankle xy L=(0.871, 0.966) R=(0.846, 0.942)
+2026-11-12T14:38:17.874+00:00 | frame 000879 | POSE DETECTED | inference    9.8 ms | ankle visibility L=0.73 R=0.38 | ankle xy L=(0.866, 0.900) R=(0.837, 0.875)
+2026-11-12T14:38:18.019+00:00 | frame 000880 | POSE DETECTED | inference    8.9 ms | ankle visibility L=0.70 R=0.35 | ankle xy L=(0.869, 0.914) R=(0.840, 0.889)
+2026-11-12T14:38:18.116+00:00 | frame 000881 | POSE DETECTED | inference    8.8 ms | ankle visibility L=0.64 R=0.33 | ankle xy L=(0.935, 0.841) R=(0.921, 0.791)
+2026-11-12T14:38:18.225+00:00 | frame 000882 | POSE DETECTED | inference    8.7 ms | ankle visibility L=0.58 R=0.31 | ankle xy L=(0.928, 0.587) R=(0.898, 0.558)
+2026-11-12T14:38:18.375+00:00 | frame 000883 | POSE DETECTED | inference    9.9 ms | ankle visibility L=0.53 R=0.29 | ankle xy L=(0.943, 0.615) R=(0.904, 0.586)
+2026-11-12T14:38:18.486+00:00 | frame 000884 | POSE DETECTED | inference    8.6 ms | ankle visibility L=0.48 R=0.28 | ankle xy L=(0.954, 0.643) R=(0.928, 0.620)
+2026-11-12T14:38:18.641+00:00 | frame 000885 | POSE DETECTED | inference    9.6 ms | ankle visibility L=0.44 R=0.27 | ankle xy L=(0.979, 0.758) R=(0.948, 0.716)
+2026-11-12T14:38:18.743+00:00 | frame 000886 | POSE DETECTED | inference    8.7 ms | ankle visibility L=0.40 R=0.26 | ankle xy L=(0.983, 0.709) R=(0.957, 0.670)
+2026-11-12T14:38:18.851+00:00 | frame 000887 | NO POSE       | inference    8.7 ms
+2026-11-12T14:38:18.997+00:00 | frame 000888 | NO POSE       | inference    9.6 ms
+2026-11-12T14:38:19.139+00:00 | frame 000889 | NO POSE       | inference    9.7 ms
+2026-11-12T14:38:19.272+00:00 | frame 000890 | NO POSE       | inference   16.8 ms
+2026-11-12T14:38:19.423+00:00 | frame 000891 | NO POSE       | inference    9.5 ms
+2026-11-12T14:38:19.565+00:00 | frame 000892 | NO POSE       | inference    9.3 ms
+2026-11-12T14:38:19.705+00:00 | frame 000893 | NO POSE       | inference    9.1 ms
+2026-11-12T14:38:19.857+00:00 | frame 000894 | NO POSE       | inference    9.6 ms
+2026-11-12T14:38:20.003+00:00 | frame 000895 | NO POSE       | inference    8.6 ms
+2026-11-12T14:38:20.131+00:00 | frame 000896 | NO POSE       | inference    9.3 ms
+2026-11-12T14:38:20.277+00:00 | frame 000897 | NO POSE       | inference    9.4 ms
+2026-11-12T14:38:20.420+00:00 | frame 000898 | NO POSE       | inference    9.4 ms
+2026-11-12T14:38:20.560+00:00 | frame 000899 | NO POSE       | inference    9.1 ms
+2026-11-12T14:38:20.692+00:00 | frame 000900 | NO POSE       | inference    8.6 ms
+2026-11-12T14:38:20.791+00:00 | frame 000901 | NO POSE       | inference    8.4 ms
+2026-11-12T14:38:20.953+00:00 | frame 000902 | NO POSE       | inference    9.7 ms
+2026-11-12T14:38:21.101+00:00 | frame 000903 | NO POSE       | inference   10.6 ms
+2026-11-12T14:38:21.242+00:00 | frame 000904 | NO POSE       | inference    9.4 ms
+2026-11-12T14:38:21.394+00:00 | frame 000905 | NO POSE       | inference    9.5 ms
+2026-11-12T14:38:21.533+00:00 | frame 000906 | NO POSE       | inference    9.2 ms
+2026-11-12T14:38:21.668+00:00 | frame 000907 | NO POSE       | inference    8.7 ms
+2026-11-12T14:38:21.813+00:00 | frame 000908 | NO POSE       | inference    9.2 ms
+2026-11-12T14:38:21.956+00:00 | frame 000909 | NO POSE       | inference    9.5 ms
+2026-11-12T14:38:22.095+00:00 | frame 000910 | NO POSE       | inference    8.3 ms
+2026-11-12T14:38:22.231+00:00 | frame 000911 | NO POSE       | inference    8.9 ms
+2026-11-12T14:38:22.379+00:00 | frame 000912 | NO POSE       | inference    9.2 ms
+2026-11-12T14:38:22.523+00:00 | frame 000913 | NO POSE       | inference    9.3 ms
+2026-11-12T14:38:22.661+00:00 | frame 000914 | NO POSE       | inference    9.3 ms
+2026-11-12T14:38:22.761+00:00 | frame 000915 | NO POSE       | inference    8.8 ms
+2026-11-12T14:38:22.894+00:00 | frame 000916 | NO POSE       | inference    8.5 ms
+2026-11-12T14:38:23.044+00:00 | frame 000917 | NO POSE       | inference    9.7 ms
+2026-11-12T14:38:23.196+00:00 | frame 000918 | NO POSE       | inference    9.6 ms
+2026-11-12T14:38:23.344+00:00 | frame 000919 | NO POSE       | inference    9.8 ms
+2026-11-12T14:38:23.494+00:00 | frame 000920 | NO POSE       | inference    9.9 ms
+2026-11-12T14:38:23.635+00:00 | frame 000921 | NO POSE       | inference    9.6 ms
+2026-11-12T14:38:23.770+00:00 | frame 000922 | NO POSE       | inference    9.0 ms
+2026-11-12T14:38:23.866+00:00 | frame 000923 | NO POSE       | inference    8.6 ms
+2026-11-12T14:38:24.018+00:00 | frame 000924 | NO POSE       | inference    9.5 ms
+2026-11-12T14:38:24.121+00:00 | frame 000925 | NO POSE       | inference    8.8 ms
+2026-11-12T14:38:24.263+00:00 | frame 000926 | NO POSE       | inference    9.2 ms
+2026-11-12T14:38:24.402+00:00 | frame 000927 | NO POSE       | inference    9.3 ms
+2026-11-12T14:38:24.500+00:00 | frame 000928 | NO POSE       | inference    8.4 ms
+2026-11-12T14:38:24.644+00:00 | frame 000929 | NO POSE       | inference    8.4 ms
+2026-11-12T14:38:24.750+00:00 | frame 000930 | NO POSE       | inference    8.9 ms
+2026-11-12T14:38:24.898+00:00 | frame 000931 | NO POSE       | inference    9.4 ms
+2026-11-12T14:38:25.038+00:00 | frame 000932 | NO POSE       | inference    9.7 ms
+2026-11-12T14:38:25.186+00:00 | frame 000933 | NO POSE       | inference    9.6 ms
+2026-11-12T14:38:25.294+00:00 | frame 000934 | NO POSE       | inference    9.4 ms
+2026-11-12T14:38:25.444+00:00 | frame 000935 | NO POSE       | inference    9.6 ms
+2026-11-12T14:38:25.540+00:00 | frame 000936 | NO POSE       | inference    8.8 ms
+2026-11-12T14:38:25.637+00:00 | frame 000937 | NO POSE       | inference    8.2 ms
+2026-11-12T14:38:25.745+00:00 | frame 000938 | NO POSE       | inference    7.4 ms
+2026-11-12T14:38:25.854+00:00 | frame 000939 | NO POSE       | inference    8.0 ms
+2026-11-12T14:38:25.961+00:00 | frame 000940 | NO POSE       | inference    7.9 ms
+2026-11-12T14:38:26.062+00:00 | frame 000941 | NO POSE       | inference    8.0 ms
+2026-11-12T14:38:26.168+00:00 | frame 000942 | NO POSE       | inference    7.6 ms
+2026-11-12T14:38:26.318+00:00 | frame 000943 | NO POSE       | inference    9.5 ms
+2026-11-12T14:38:26.421+00:00 | frame 000944 | NO POSE       | inference    8.4 ms
+2026-11-12T14:38:26.575+00:00 | frame 000945 | NO POSE       | inference    9.3 ms
+2026-11-12T14:38:26.724+00:00 | frame 000946 | NO POSE       | inference   10.0 ms
+2026-11-12T14:38:26.874+00:00 | frame 000947 | NO POSE       | inference    9.7 ms
+2026-11-12T14:38:27.012+00:00 | frame 000948 | NO POSE       | inference    9.4 ms
+2026-11-12T14:38:27.148+00:00 | frame 000949 | NO POSE       | inference    9.1 ms
+2026-11-12T14:38:27.242+00:00 | frame 000950 | NO POSE       | inference    8.6 ms
+2026-11-12T14:38:27.347+00:00 | frame 000951 | NO POSE       | inference    8.1 ms
+2026-11-12T14:38:27.466+00:00 | frame 000952 | NO POSE       | inference    8.3 ms
+2026-11-12T14:38:27.575+00:00 | frame 000953 | NO POSE       | inference    8.2 ms
+2026-11-12T14:38:27.680+00:00 | frame 000954 | NO POSE       | inference    7.6 ms
+2026-11-12T14:38:27.796+00:00 | frame 000955 | NO POSE       | inference    7.6 ms
+2026-11-12T14:38:27.929+00:00 | frame 000956 | NO POSE       | inference   11.7 ms
+2026-11-12T14:38:28.066+00:00 | frame 000957 | NO POSE       | inference    8.8 ms
+2026-11-12T14:38:28.206+00:00 | frame 000958 | NO POSE       | inference    8.5 ms
+2026-11-12T14:38:28.344+00:00 | frame 000959 | NO POSE       | inference    8.9 ms
+2026-11-12T14:38:28.480+00:00 | frame 000960 | NO POSE       | inference    8.5 ms
+2026-11-12T14:38:28.622+00:00 | frame 000961 | NO POSE       | inference    9.0 ms
+2026-11-12T14:38:28.763+00:00 | frame 000962 | NO POSE       | inference    9.0 ms
+2026-11-12T14:38:28.901+00:00 | frame 000963 | NO POSE       | inference    9.0 ms
+2026-11-12T14:38:29.040+00:00 | frame 000964 | NO POSE       | inference    8.9 ms
+2026-11-12T14:38:29.137+00:00 | frame 000965 | NO POSE       | inference    8.3 ms
+2026-11-12T14:38:29.290+00:00 | frame 000966 | NO POSE       | inference    9.9 ms
+2026-11-12T14:38:29.426+00:00 | frame 000967 | NO POSE       | inference    9.4 ms
+2026-11-12T14:38:29.562+00:00 | frame 000968 | NO POSE       | inference    8.8 ms
+2026-11-12T14:38:29.656+00:00 | frame 000969 | NO POSE       | inference    8.4 ms
+2026-11-12T14:38:29.810+00:00 | frame 000970 | NO POSE       | inference    9.7 ms
+2026-11-12T14:38:29.911+00:00 | frame 000971 | NO POSE       | inference   11.8 ms
+2026-11-12T14:38:30.060+00:00 | frame 000972 | NO POSE       | inference   10.0 ms
+2026-11-12T14:38:30.204+00:00 | frame 000973 | NO POSE       | inference    9.2 ms
+2026-11-12T14:38:30.351+00:00 | frame 000974 | NO POSE       | inference    9.6 ms
+2026-11-12T14:38:30.488+00:00 | frame 000975 | NO POSE       | inference    9.4 ms
+2026-11-12T14:38:30.590+00:00 | frame 000976 | NO POSE       | inference    8.6 ms
+2026-11-12T14:38:30.698+00:00 | frame 000977 | NO POSE       | inference    8.1 ms
+2026-11-12T14:38:30.801+00:00 | frame 000978 | NO POSE       | inference    8.0 ms
+2026-11-12T14:38:30.955+00:00 | frame 000979 | NO POSE       | inference    9.1 ms
+2026-11-12T14:38:31.100+00:00 | frame 000980 | NO POSE       | inference    9.4 ms
+2026-11-12T14:38:31.241+00:00 | frame 000981 | NO POSE       | inference    9.2 ms
+2026-11-12T14:38:31.332+00:00 | frame 000982 | NO POSE       | inference    8.5 ms

@@ -1,0 +1,586 @@
+Webcam pose detection log (UTC)
+Available models: ['lite', 'full', 'heavy', 'yolov8n', 'yolo11n', 'movenet-thunder', 'rtmpose-m', 'rtmo-m'] | drawing visibility threshold: 0.5
+Each line is one processed frame. Native scores differ between families and are not accuracy.
+
+2026-11-12T15:03:59.804+00:00 | model yolov8n | frame 000001 | NO POSE       | inference  726.7 ms | score_kind=keypoint_confidence
+2026-11-12T15:03:59.996+00:00 | model yolov8n | frame 000002 | NO POSE       | inference   99.2 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:00.176+00:00 | model yolov8n | frame 000003 | NO POSE       | inference   90.4 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:00.400+00:00 | model yolov8n | frame 000004 | NO POSE       | inference   91.2 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:00.575+00:00 | model yolov8n | frame 000005 | NO POSE       | inference   85.0 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:00.752+00:00 | model yolov8n | frame 000006 | NO POSE       | inference   85.4 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:00.986+00:00 | model yolov8n | frame 000007 | NO POSE       | inference  100.7 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:01.215+00:00 | model yolov8n | frame 000008 | NO POSE       | inference  105.6 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:01.396+00:00 | model yolov8n | frame 000009 | NO POSE       | inference   83.9 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:01.567+00:00 | model yolov8n | frame 000010 | NO POSE       | inference   83.7 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:01.737+00:00 | model yolov8n | frame 000011 | NO POSE       | inference   83.6 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:01.912+00:00 | model yolov8n | frame 000012 | NO POSE       | inference   87.4 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:02.144+00:00 | model yolov8n | frame 000013 | NO POSE       | inference   94.2 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:02.314+00:00 | model yolov8n | frame 000014 | NO POSE       | inference   81.8 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:02.492+00:00 | model yolov8n | frame 000015 | NO POSE       | inference   83.4 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:02.709+00:00 | model yolov8n | frame 000016 | NO POSE       | inference   87.5 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:02.926+00:00 | model yolov8n | frame 000017 | NO POSE       | inference  130.0 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:03.152+00:00 | model yolov8n | frame 000018 | NO POSE       | inference   95.7 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:03.362+00:00 | model yolov8n | frame 000019 | NO POSE       | inference   86.7 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:03.550+00:00 | model yolov8n | frame 000020 | NO POSE       | inference   97.7 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:03.767+00:00 | model yolov8n | frame 000021 | NO POSE       | inference   86.0 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:03.980+00:00 | model yolov8n | frame 000022 | NO POSE       | inference  123.9 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:04.187+00:00 | model yolov8n | frame 000023 | NO POSE       | inference   89.5 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:04.422+00:00 | model yolov8n | frame 000024 | NO POSE       | inference  108.4 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:04.629+00:00 | model yolov8n | frame 000025 | NO POSE       | inference   86.6 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:04.843+00:00 | model yolov8n | frame 000026 | NO POSE       | inference   86.6 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:05.030+00:00 | model yolov8n | frame 000027 | NO POSE       | inference  107.1 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:05.225+00:00 | model yolov8n | frame 000028 | NO POSE       | inference  110.0 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:05.388+00:00 | model yolov8n | frame 000029 | NO POSE       | inference   85.1 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:05.613+00:00 | model yolov8n | frame 000030 | NO POSE       | inference   91.3 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:05.797+00:00 | model yolov8n | frame 000031 | NO POSE       | inference   98.4 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:06.022+00:00 | model yolov8n | frame 000032 | NO POSE       | inference   94.1 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:06.261+00:00 | model yolov8n | frame 000033 | NO POSE       | inference  108.1 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:06.458+00:00 | model yolov8n | frame 000034 | NO POSE       | inference  109.1 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:06.683+00:00 | model yolov8n | frame 000035 | NO POSE       | inference  130.6 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:06.921+00:00 | model yolov8n | frame 000036 | POSE DETECTED | inference  107.6 ms | score_kind=keypoint_confidence | ankle score L=0.32 R=0.30 | ankle xy L=(0.954, 0.454) R=(0.953, 0.465) | leg scores hipL=0.30 hipR=0.29 kneeL=0.37 kneeR=0.36
+2026-11-12T15:04:07.133+00:00 | model yolov8n | frame 000037 | NO POSE       | inference   86.6 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:07.309+00:00 | model yolov8n | frame 000038 | POSE DETECTED | inference   86.7 ms | score_kind=keypoint_confidence | ankle score L=0.04 R=0.04 | ankle xy L=(0.987, 0.850) R=(0.996, 0.864) | leg scores hipL=0.52 hipR=0.50 kneeL=0.21 kneeR=0.22
+2026-11-12T15:04:07.491+00:00 | model yolov8n | frame 000039 | NO POSE       | inference   89.9 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:07.685+00:00 | model yolov8n | frame 000040 | NO POSE       | inference  102.5 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:07.920+00:00 | model yolov8n | frame 000041 | NO POSE       | inference  103.3 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:08.095+00:00 | model yolov8n | frame 000042 | NO POSE       | inference   91.8 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:08.311+00:00 | model yolov8n | frame 000043 | NO POSE       | inference   85.3 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:08.475+00:00 | model yolov8n | frame 000044 | NO POSE       | inference   84.8 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:08.717+00:00 | model yolov8n | frame 000045 | NO POSE       | inference  116.5 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:08.891+00:00 | model yolov8n | frame 000046 | NO POSE       | inference   86.6 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:09.094+00:00 | model yolov8n | frame 000047 | POSE DETECTED | inference  113.0 ms | score_kind=keypoint_confidence | ankle score L=0.05 R=0.06 | ankle xy L=(0.975, 0.999) R=(0.956, 1.000) | leg scores hipL=0.43 hipR=0.52 kneeL=0.16 kneeR=0.22
+2026-11-12T15:04:09.307+00:00 | model yolov8n | frame 000048 | NO POSE       | inference   87.6 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:09.533+00:00 | model yolov8n | frame 000049 | NO POSE       | inference   94.8 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:09.747+00:00 | model yolov8n | frame 000050 | NO POSE       | inference   86.9 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:09.968+00:00 | model yolov8n | frame 000051 | NO POSE       | inference   96.3 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:10.200+00:00 | model yolov8n | frame 000052 | NO POSE       | inference  106.1 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:10.409+00:00 | model yolov8n | frame 000053 | NO POSE       | inference   89.0 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:10.646+00:00 | model yolov8n | frame 000054 | NO POSE       | inference  110.2 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:10.857+00:00 | model yolov8n | frame 000055 | NO POSE       | inference   97.4 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:11.069+00:00 | model yolov8n | frame 000056 | NO POSE       | inference   85.9 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:11.332+00:00 | model yolov8n | frame 000057 | NO POSE       | inference  136.7 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:11.512+00:00 | model yolov8n | frame 000058 | NO POSE       | inference   85.2 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:11.729+00:00 | model yolov8n | frame 000059 | NO POSE       | inference   91.8 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:11.917+00:00 | model yolov8n | frame 000060 | NO POSE       | inference   93.7 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:12.139+00:00 | model yolov8n | frame 000061 | NO POSE       | inference   90.6 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:12.313+00:00 | model yolov8n | frame 000062 | NO POSE       | inference   89.7 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:12.528+00:00 | model yolov8n | frame 000063 | NO POSE       | inference   94.1 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:12.703+00:00 | model yolov8n | frame 000064 | POSE DETECTED | inference   84.4 ms | score_kind=keypoint_confidence | ankle score L=0.02 R=0.03 | ankle xy L=(0.985, 0.338) R=(0.958, 0.344) | leg scores hipL=0.10 hipR=0.21 kneeL=0.02 kneeR=0.05
+2026-11-12T15:04:12.879+00:00 | model yolov8n | frame 000065 | NO POSE       | inference   87.3 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:13.045+00:00 | model yolov8n | frame 000066 | NO POSE       | inference   86.7 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:13.255+00:00 | model yolov8n | frame 000067 | NO POSE       | inference  109.3 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:13.449+00:00 | model yolov8n | frame 000068 | NO POSE       | inference   99.1 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:13.660+00:00 | model yolov8n | frame 000069 | NO POSE       | inference   87.7 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:13.835+00:00 | model yolov8n | frame 000070 | NO POSE       | inference   83.7 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:14.010+00:00 | model yolov8n | frame 000071 | NO POSE       | inference   85.2 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:14.178+00:00 | model yolov8n | frame 000072 | NO POSE       | inference   85.4 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:14.370+00:00 | model yolov8n | frame 000073 | NO POSE       | inference  100.3 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:14.608+00:00 | model yolov8n | frame 000074 | NO POSE       | inference  105.4 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:14.832+00:00 | model yolov8n | frame 000075 | NO POSE       | inference  101.7 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:15.062+00:00 | model yolov8n | frame 000076 | NO POSE       | inference   99.9 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:15.273+00:00 | model yolov8n | frame 000077 | NO POSE       | inference   86.0 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:15.498+00:00 | model yolov8n | frame 000078 | NO POSE       | inference   90.0 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:15.716+00:00 | model yolov8n | frame 000079 | NO POSE       | inference   85.8 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:15.940+00:00 | model yolov8n | frame 000080 | NO POSE       | inference  117.6 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:16.113+00:00 | model yolov8n | frame 000081 | NO POSE       | inference   90.5 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:16.332+00:00 | model yolov8n | frame 000082 | NO POSE       | inference   86.5 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:16.552+00:00 | model yolov8n | frame 000083 | NO POSE       | inference   87.1 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:16.770+00:00 | model yolov8n | frame 000084 | NO POSE       | inference   89.7 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:16.981+00:00 | model yolov8n | frame 000085 | NO POSE       | inference   86.2 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:17.215+00:00 | model yolov8n | frame 000086 | NO POSE       | inference   99.6 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:17.402+00:00 | model yolov8n | frame 000087 | NO POSE       | inference   99.7 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:17.583+00:00 | model yolov8n | frame 000088 | NO POSE       | inference   93.2 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:17.797+00:00 | model yolov8n | frame 000089 | NO POSE       | inference  129.0 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:17.971+00:00 | model yolov8n | frame 000090 | NO POSE       | inference   93.4 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:18.183+00:00 | model yolov8n | frame 000091 | NO POSE       | inference   87.3 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:18.363+00:00 | model yolov8n | frame 000092 | NO POSE       | inference   95.5 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:18.582+00:00 | model yolov8n | frame 000093 | NO POSE       | inference   87.2 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:18.802+00:00 | model yolov8n | frame 000094 | NO POSE       | inference   92.3 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:18.997+00:00 | model yolov8n | frame 000095 | NO POSE       | inference  100.1 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:19.184+00:00 | model yolov8n | frame 000096 | NO POSE       | inference   88.4 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:19.404+00:00 | model yolov8n | frame 000097 | NO POSE       | inference   86.5 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:19.603+00:00 | model yolov8n | frame 000098 | NO POSE       | inference  110.0 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:19.815+00:00 | model yolov8n | frame 000099 | NO POSE       | inference   86.2 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:20.041+00:00 | model yolov8n | frame 000100 | POSE DETECTED | inference   94.6 ms | score_kind=keypoint_confidence | ankle score L=0.01 R=0.01 | ankle xy L=(0.023, 1.000) R=(0.025, 1.000) | leg scores hipL=0.55 hipR=0.69 kneeL=0.15 kneeR=0.23
+2026-11-12T15:04:20.252+00:00 | model yolov8n | frame 000101 | POSE DETECTED | inference   87.2 ms | score_kind=keypoint_confidence | ankle score L=0.00 R=0.01 | ankle xy L=(0.084, 1.000) R=(0.068, 1.000) | leg scores hipL=0.85 hipR=0.91 kneeL=0.12 kneeR=0.18
+2026-11-12T15:04:20.477+00:00 | model yolov8n | frame 000102 | POSE DETECTED | inference   87.6 ms | score_kind=keypoint_confidence | ankle score L=0.00 R=0.01 | ankle xy L=(0.197, 0.946) R=(0.239, 0.995) | leg scores hipL=0.87 hipR=0.97 kneeL=0.10 kneeR=0.36
+2026-11-12T15:04:20.696+00:00 | model yolov8n | frame 000103 | POSE DETECTED | inference   86.6 ms | score_kind=keypoint_confidence | ankle score L=0.02 R=0.03 | ankle xy L=(0.303, 1.000) R=(0.180, 1.000) | leg scores hipL=0.96 hipR=0.99 kneeL=0.36 kneeR=0.62
+2026-11-12T15:04:20.905+00:00 | model yolov8n | frame 000104 | POSE DETECTED | inference   86.1 ms | score_kind=keypoint_confidence | ankle score L=0.05 R=0.16 | ankle xy L=(0.387, 0.995) R=(0.279, 1.000) | leg scores hipL=0.96 hipR=0.99 kneeL=0.48 kneeR=0.88
+2026-11-12T15:04:21.080+00:00 | model yolov8n | frame 000105 | POSE DETECTED | inference   88.4 ms | score_kind=keypoint_confidence | ankle score L=0.02 R=0.04 | ankle xy L=(0.401, 0.989) R=(0.393, 1.000) | leg scores hipL=0.93 hipR=0.99 kneeL=0.28 kneeR=0.64
+2026-11-12T15:04:21.296+00:00 | model yolov8n | frame 000106 | POSE DETECTED | inference   87.6 ms | score_kind=keypoint_confidence | ankle score L=0.01 R=0.03 | ankle xy L=(0.530, 1.000) R=(0.412, 1.000) | leg scores hipL=0.97 hipR=0.99 kneeL=0.34 kneeR=0.62
+2026-11-12T15:04:21.498+00:00 | model yolov8n | frame 000107 | POSE DETECTED | inference  102.9 ms | score_kind=keypoint_confidence | ankle score L=0.02 R=0.02 | ankle xy L=(0.569, 1.000) R=(0.423, 1.000) | leg scores hipL=0.98 hipR=0.99 kneeL=0.47 kneeR=0.59
+2026-11-12T15:04:21.706+00:00 | model yolov8n | frame 000108 | POSE DETECTED | inference   87.0 ms | score_kind=keypoint_confidence | ankle score L=0.02 R=0.02 | ankle xy L=(0.579, 1.000) R=(0.448, 1.000) | leg scores hipL=0.99 hipR=0.99 kneeL=0.50 kneeR=0.61
+2026-11-12T15:04:21.910+00:00 | model yolov8n | frame 000109 | POSE DETECTED | inference  116.7 ms | score_kind=keypoint_confidence | ankle score L=0.01 R=0.02 | ankle xy L=(0.510, 1.000) R=(0.448, 1.000) | leg scores hipL=0.96 hipR=0.99 kneeL=0.24 kneeR=0.50
+2026-11-12T15:04:22.129+00:00 | model yolov8n | frame 000110 | POSE DETECTED | inference   87.3 ms | score_kind=keypoint_confidence | ankle score L=0.01 R=0.01 | ankle xy L=(0.464, 1.000) R=(0.494, 1.000) | leg scores hipL=0.95 hipR=0.98 kneeL=0.19 kneeR=0.43
+2026-11-12T15:04:22.361+00:00 | model yolov8n | frame 000111 | POSE DETECTED | inference   98.0 ms | score_kind=keypoint_confidence | ankle score L=0.02 R=0.03 | ankle xy L=(0.468, 0.997) R=(0.468, 1.000) | leg scores hipL=0.96 hipR=0.99 kneeL=0.38 kneeR=0.59
+2026-11-12T15:04:22.574+00:00 | model yolov8n | frame 000112 | POSE DETECTED | inference   86.2 ms | score_kind=keypoint_confidence | ankle score L=0.03 R=0.05 | ankle xy L=(0.476, 1.000) R=(0.519, 1.000) | leg scores hipL=0.96 hipR=0.99 kneeL=0.46 kneeR=0.74
+2026-11-12T15:04:22.797+00:00 | model yolov8n | frame 000113 | POSE DETECTED | inference   92.7 ms | score_kind=keypoint_confidence | ankle score L=0.02 R=0.03 | ankle xy L=(0.469, 0.998) R=(0.589, 1.000) | leg scores hipL=0.95 hipR=0.99 kneeL=0.30 kneeR=0.63
+2026-11-12T15:04:23.014+00:00 | model yolov8n | frame 000114 | POSE DETECTED | inference   86.1 ms | score_kind=keypoint_confidence | ankle score L=0.03 R=0.05 | ankle xy L=(0.466, 1.000) R=(0.600, 1.000) | leg scores hipL=0.94 hipR=0.98 kneeL=0.36 kneeR=0.67
+2026-11-12T15:04:23.202+00:00 | model yolov8n | frame 000115 | POSE DETECTED | inference  104.0 ms | score_kind=keypoint_confidence | ankle score L=0.01 R=0.02 | ankle xy L=(0.465, 1.000) R=(0.629, 1.000) | leg scores hipL=0.93 hipR=0.98 kneeL=0.29 kneeR=0.54
+2026-11-12T15:04:23.371+00:00 | model yolov8n | frame 000116 | POSE DETECTED | inference   86.5 ms | score_kind=keypoint_confidence | ankle score L=0.01 R=0.02 | ankle xy L=(0.557, 0.975) R=(0.665, 1.000) | leg scores hipL=0.86 hipR=0.96 kneeL=0.19 kneeR=0.41
+2026-11-12T15:04:23.584+00:00 | model yolov8n | frame 000117 | POSE DETECTED | inference   86.4 ms | score_kind=keypoint_confidence | ankle score L=0.03 R=0.04 | ankle xy L=(0.643, 0.986) R=(0.672, 1.000) | leg scores hipL=0.87 hipR=0.96 kneeL=0.28 kneeR=0.54
+2026-11-12T15:04:23.807+00:00 | model yolov8n | frame 000118 | POSE DETECTED | inference   92.7 ms | score_kind=keypoint_confidence | ankle score L=0.03 R=0.04 | ankle xy L=(0.597, 0.978) R=(0.672, 1.000) | leg scores hipL=0.88 hipR=0.96 kneeL=0.31 kneeR=0.56
+2026-11-12T15:04:24.038+00:00 | model yolov8n | frame 000119 | POSE DETECTED | inference  102.6 ms | score_kind=keypoint_confidence | ankle score L=0.06 R=0.10 | ankle xy L=(0.540, 0.993) R=(0.663, 1.000) | leg scores hipL=0.93 hipR=0.98 kneeL=0.47 kneeR=0.76
+2026-11-12T15:04:24.287+00:00 | model yolov8n | frame 000120 | POSE DETECTED | inference  122.7 ms | score_kind=keypoint_confidence | ankle score L=0.09 R=0.17 | ankle xy L=(0.552, 1.000) R=(0.650, 1.000) | leg scores hipL=0.92 hipR=0.98 kneeL=0.54 kneeR=0.81
+2026-11-12T15:04:24.602+00:00 | model yolov8n | frame 000121 | POSE DETECTED | inference  223.6 ms | score_kind=keypoint_confidence | ankle score L=0.14 R=0.26 | ankle xy L=(0.633, 1.000) R=(0.613, 1.000) | leg scores hipL=0.90 hipR=0.97 kneeL=0.58 kneeR=0.84
+2026-11-12T15:04:24.822+00:00 | model yolov8n | frame 000122 | POSE DETECTED | inference   88.2 ms | score_kind=keypoint_confidence | ankle score L=0.07 R=0.13 | ankle xy L=(0.621, 1.000) R=(0.601, 1.000) | leg scores hipL=0.91 hipR=0.98 kneeL=0.44 kneeR=0.74
+2026-11-12T15:04:25.043+00:00 | model yolov8n | frame 000123 | POSE DETECTED | inference   92.3 ms | score_kind=keypoint_confidence | ankle score L=0.05 R=0.08 | ankle xy L=(0.688, 1.000) R=(0.593, 1.000) | leg scores hipL=0.95 hipR=0.98 kneeL=0.50 kneeR=0.72
+2026-11-12T15:04:25.285+00:00 | model yolov8n | frame 000124 | POSE DETECTED | inference  112.1 ms | score_kind=keypoint_confidence | ankle score L=0.06 R=0.11 | ankle xy L=(0.737, 1.000) R=(0.611, 1.000) | leg scores hipL=0.95 hipR=0.98 kneeL=0.56 kneeR=0.77
+2026-11-12T15:04:25.499+00:00 | model yolov8n | frame 000125 | POSE DETECTED | inference   85.8 ms | score_kind=keypoint_confidence | ankle score L=0.05 R=0.08 | ankle xy L=(0.786, 1.000) R=(0.617, 1.000) | leg scores hipL=0.97 hipR=0.99 kneeL=0.50 kneeR=0.71
+2026-11-12T15:04:25.714+00:00 | model yolov8n | frame 000126 | POSE DETECTED | inference   86.1 ms | score_kind=keypoint_confidence | ankle score L=0.02 R=0.03 | ankle xy L=(0.823, 1.000) R=(0.634, 1.000) | leg scores hipL=0.97 hipR=0.98 kneeL=0.40 kneeR=0.54
+2026-11-12T15:04:25.899+00:00 | model yolov8n | frame 000127 | POSE DETECTED | inference   93.7 ms | score_kind=keypoint_confidence | ankle score L=0.02 R=0.03 | ankle xy L=(0.855, 1.000) R=(0.649, 1.000) | leg scores hipL=0.98 hipR=0.98 kneeL=0.44 kneeR=0.54
+2026-11-12T15:04:26.116+00:00 | model yolov8n | frame 000128 | POSE DETECTED | inference   87.4 ms | score_kind=keypoint_confidence | ankle score L=0.05 R=0.05 | ankle xy L=(0.840, 1.000) R=(0.685, 1.000) | leg scores hipL=0.99 hipR=0.99 kneeL=0.67 kneeR=0.70
+2026-11-12T15:04:26.356+00:00 | model yolov8n | frame 000129 | POSE DETECTED | inference  104.7 ms | score_kind=keypoint_confidence | ankle score L=0.03 R=0.03 | ankle xy L=(0.841, 1.000) R=(0.692, 1.000) | leg scores hipL=0.99 hipR=0.99 kneeL=0.55 kneeR=0.58
+2026-11-12T15:04:26.543+00:00 | model yolov8n | frame 000130 | POSE DETECTED | inference  103.6 ms | score_kind=keypoint_confidence | ankle score L=0.02 R=0.03 | ankle xy L=(0.831, 1.000) R=(0.680, 1.000) | leg scores hipL=0.98 hipR=0.98 kneeL=0.44 kneeR=0.53
+2026-11-12T15:04:26.759+00:00 | model yolov8n | frame 000131 | POSE DETECTED | inference   86.0 ms | score_kind=keypoint_confidence | ankle score L=0.03 R=0.04 | ankle xy L=(0.828, 1.000) R=(0.657, 1.000) | leg scores hipL=0.98 hipR=0.99 kneeL=0.51 kneeR=0.63
+2026-11-12T15:04:26.977+00:00 | model yolov8n | frame 000132 | POSE DETECTED | inference   90.8 ms | score_kind=keypoint_confidence | ankle score L=0.03 R=0.03 | ankle xy L=(0.814, 1.000) R=(0.660, 1.000) | leg scores hipL=0.98 hipR=0.99 kneeL=0.51 kneeR=0.56
+2026-11-12T15:04:27.189+00:00 | model yolov8n | frame 000133 | POSE DETECTED | inference   89.4 ms | score_kind=keypoint_confidence | ankle score L=0.04 R=0.05 | ankle xy L=(0.807, 1.000) R=(0.647, 1.000) | leg scores hipL=0.98 hipR=0.99 kneeL=0.53 kneeR=0.66
+2026-11-12T15:04:27.415+00:00 | model yolov8n | frame 000134 | POSE DETECTED | inference  115.5 ms | score_kind=keypoint_confidence | ankle score L=0.02 R=0.02 | ankle xy L=(0.800, 1.000) R=(0.625, 1.000) | leg scores hipL=0.98 hipR=0.98 kneeL=0.45 kneeR=0.47
+2026-11-12T15:04:27.587+00:00 | model yolov8n | frame 000135 | POSE DETECTED | inference   85.0 ms | score_kind=keypoint_confidence | ankle score L=0.03 R=0.03 | ankle xy L=(0.784, 1.000) R=(0.623, 1.000) | leg scores hipL=0.98 hipR=0.98 kneeL=0.51 kneeR=0.54
+2026-11-12T15:04:27.769+00:00 | model yolov8n | frame 000136 | POSE DETECTED | inference   86.2 ms | score_kind=keypoint_confidence | ankle score L=0.05 R=0.06 | ankle xy L=(0.756, 1.000) R=(0.631, 1.000) | leg scores hipL=0.98 hipR=0.99 kneeL=0.61 kneeR=0.69
+2026-11-12T15:04:27.959+00:00 | model yolov8n | frame 000137 | POSE DETECTED | inference  100.8 ms | score_kind=keypoint_confidence | ankle score L=0.05 R=0.05 | ankle xy L=(0.736, 1.000) R=(0.628, 1.000) | leg scores hipL=0.98 hipR=0.99 kneeL=0.61 kneeR=0.66
+2026-11-12T15:04:28.170+00:00 | model yolov8n | frame 000138 | POSE DETECTED | inference   87.5 ms | score_kind=keypoint_confidence | ankle score L=0.04 R=0.04 | ankle xy L=(0.720, 1.000) R=(0.640, 1.000) | leg scores hipL=0.98 hipR=0.98 kneeL=0.61 kneeR=0.57
+2026-11-12T15:04:28.393+00:00 | model yolov8n | frame 000139 | POSE DETECTED | inference   91.8 ms | score_kind=keypoint_confidence | ankle score L=0.03 R=0.03 | ankle xy L=(0.726, 1.000) R=(0.631, 1.000) | leg scores hipL=0.98 hipR=0.98 kneeL=0.50 kneeR=0.53
+2026-11-12T15:04:28.610+00:00 | model yolov8n | frame 000140 | POSE DETECTED | inference   87.1 ms | score_kind=keypoint_confidence | ankle score L=0.03 R=0.03 | ankle xy L=(0.744, 1.000) R=(0.616, 1.000) | leg scores hipL=0.99 hipR=0.99 kneeL=0.61 kneeR=0.65
+2026-11-12T15:04:28.827+00:00 | model yolov8n | frame 000141 | POSE DETECTED | inference   85.9 ms | score_kind=keypoint_confidence | ankle score L=0.02 R=0.02 | ankle xy L=(0.761, 1.000) R=(0.592, 1.000) | leg scores hipL=0.99 hipR=0.99 kneeL=0.54 kneeR=0.56
+2026-11-12T15:04:29.046+00:00 | model yolov8n | frame 000142 | POSE DETECTED | inference   93.4 ms | score_kind=keypoint_confidence | ankle score L=0.02 R=0.02 | ankle xy L=(0.762, 1.000) R=(0.606, 1.000) | leg scores hipL=0.99 hipR=0.99 kneeL=0.53 kneeR=0.55
+2026-11-12T15:04:29.261+00:00 | model yolov8n | frame 000143 | POSE DETECTED | inference   87.6 ms | score_kind=keypoint_confidence | ankle score L=0.02 R=0.02 | ankle xy L=(0.770, 1.000) R=(0.608, 1.000) | leg scores hipL=0.99 hipR=0.99 kneeL=0.50 kneeR=0.56
+2026-11-12T15:04:29.450+00:00 | model yolov8n | frame 000144 | POSE DETECTED | inference   94.1 ms | score_kind=keypoint_confidence | ankle score L=0.01 R=0.01 | ankle xy L=(0.769, 1.000) R=(0.593, 1.000) | leg scores hipL=0.99 hipR=0.99 kneeL=0.40 kneeR=0.46
+2026-11-12T15:04:29.672+00:00 | model yolov8n | frame 000145 | POSE DETECTED | inference   89.7 ms | score_kind=keypoint_confidence | ankle score L=0.01 R=0.01 | ankle xy L=(0.742, 1.000) R=(0.577, 1.000) | leg scores hipL=0.99 hipR=0.99 kneeL=0.40 kneeR=0.49
+2026-11-12T15:04:29.847+00:00 | model yolov8n | frame 000146 | POSE DETECTED | inference   85.9 ms | score_kind=keypoint_confidence | ankle score L=0.01 R=0.01 | ankle xy L=(0.733, 1.000) R=(0.537, 1.000) | leg scores hipL=0.99 hipR=0.99 kneeL=0.55 kneeR=0.59
+2026-11-12T15:04:30.024+00:00 | model yolov8n | frame 000147 | POSE DETECTED | inference   88.0 ms | score_kind=keypoint_confidence | ankle score L=0.01 R=0.01 | ankle xy L=(0.733, 1.000) R=(0.523, 1.000) | leg scores hipL=0.99 hipR=0.99 kneeL=0.36 kneeR=0.38
+2026-11-12T15:04:30.309+00:00 | model yolov8n | frame 000148 | POSE DETECTED | inference  150.2 ms | score_kind=keypoint_confidence | ankle score L=0.01 R=0.01 | ankle xy L=(0.717, 1.000) R=(0.513, 1.000) | leg scores hipL=0.99 hipR=0.99 kneeL=0.42 kneeR=0.46
+2026-11-12T15:04:30.539+00:00 | model yolov8n | frame 000149 | POSE DETECTED | inference  103.7 ms | score_kind=keypoint_confidence | ankle score L=0.01 R=0.01 | ankle xy L=(0.689, 1.000) R=(0.508, 1.000) | leg scores hipL=0.99 hipR=0.99 kneeL=0.53 kneeR=0.55
+2026-11-12T15:04:30.740+00:00 | model yolov8n | frame 000150 | POSE DETECTED | inference  107.1 ms | score_kind=keypoint_confidence | ankle score L=0.01 R=0.01 | ankle xy L=(0.694, 1.000) R=(0.495, 1.000) | leg scores hipL=0.99 hipR=0.99 kneeL=0.46 kneeR=0.46
+2026-11-12T15:04:30.930+00:00 | model yolov8n | frame 000151 | POSE DETECTED | inference  103.8 ms | score_kind=keypoint_confidence | ankle score L=0.01 R=0.01 | ankle xy L=(0.714, 1.000) R=(0.491, 1.000) | leg scores hipL=0.99 hipR=0.99 kneeL=0.42 kneeR=0.48
+2026-11-12T15:04:31.153+00:00 | model yolov8n | frame 000152 | POSE DETECTED | inference   87.9 ms | score_kind=keypoint_confidence | ankle score L=0.01 R=0.01 | ankle xy L=(0.710, 1.000) R=(0.503, 1.000) | leg scores hipL=0.99 hipR=0.99 kneeL=0.46 kneeR=0.51
+2026-11-12T15:04:31.369+00:00 | model yolov8n | frame 000153 | POSE DETECTED | inference   89.6 ms | score_kind=keypoint_confidence | ankle score L=0.01 R=0.01 | ankle xy L=(0.719, 1.000) R=(0.527, 1.000) | leg scores hipL=0.97 hipR=0.97 kneeL=0.27 kneeR=0.28
+2026-11-12T15:04:31.588+00:00 | model yolov8n | frame 000154 | POSE DETECTED | inference   88.3 ms | score_kind=keypoint_confidence | ankle score L=0.00 R=0.00 | ankle xy L=(0.687, 1.000) R=(0.586, 0.957) | leg scores hipL=0.97 hipR=0.96 kneeL=0.13 kneeR=0.12
+2026-11-12T15:04:31.773+00:00 | model yolov8n | frame 000155 | POSE DETECTED | inference   88.2 ms | score_kind=keypoint_confidence | ankle score L=0.01 R=0.00 | ankle xy L=(0.689, 1.000) R=(0.706, 1.000) | leg scores hipL=0.98 hipR=0.97 kneeL=0.30 kneeR=0.23
+2026-11-12T15:04:31.994+00:00 | model yolov8n | frame 000156 | POSE DETECTED | inference   87.2 ms | score_kind=keypoint_confidence | ankle score L=0.01 R=0.00 | ankle xy L=(0.662, 1.000) R=(0.672, 0.999) | leg scores hipL=0.97 hipR=0.91 kneeL=0.24 kneeR=0.12
+2026-11-12T15:04:32.267+00:00 | model yolov8n | frame 000157 | POSE DETECTED | inference  147.6 ms | score_kind=keypoint_confidence | ankle score L=0.02 R=0.01 | ankle xy L=(0.583, 1.000) R=(0.804, 1.000) | leg scores hipL=0.99 hipR=0.93 kneeL=0.65 kneeR=0.24
+2026-11-12T15:04:32.497+00:00 | model yolov8n | frame 000158 | POSE DETECTED | inference   92.6 ms | score_kind=keypoint_confidence | ankle score L=0.01 R=0.01 | ankle xy L=(0.637, 1.000) R=(0.779, 1.000) | leg scores hipL=0.98 hipR=0.93 kneeL=0.47 kneeR=0.18
+2026-11-12T15:04:32.676+00:00 | model yolov8n | frame 000159 | POSE DETECTED | inference   85.4 ms | score_kind=keypoint_confidence | ankle score L=0.05 R=0.03 | ankle xy L=(0.610, 1.000) R=(0.718, 1.000) | leg scores hipL=0.99 hipR=0.95 kneeL=0.72 kneeR=0.41
+2026-11-12T15:04:32.911+00:00 | model yolov8n | frame 000160 | POSE DETECTED | inference  147.7 ms | score_kind=keypoint_confidence | ankle score L=0.09 R=0.04 | ankle xy L=(0.604, 1.000) R=(0.719, 1.000) | leg scores hipL=0.99 hipR=0.95 kneeL=0.76 kneeR=0.47
+2026-11-12T15:04:33.082+00:00 | model yolov8n | frame 000161 | POSE DETECTED | inference   97.2 ms | score_kind=keypoint_confidence | ankle score L=0.06 R=0.02 | ankle xy L=(0.625, 1.000) R=(0.689, 1.000) | leg scores hipL=0.99 hipR=0.92 kneeL=0.67 kneeR=0.28
+2026-11-12T15:04:33.299+00:00 | model yolov8n | frame 000162 | POSE DETECTED | inference   88.3 ms | score_kind=keypoint_confidence | ankle score L=0.05 R=0.02 | ankle xy L=(0.599, 1.000) R=(0.720, 1.000) | leg scores hipL=0.98 hipR=0.90 kneeL=0.67 kneeR=0.30
+2026-11-12T15:04:33.529+00:00 | model yolov8n | frame 000163 | POSE DETECTED | inference   97.7 ms | score_kind=keypoint_confidence | ankle score L=0.10 R=0.04 | ankle xy L=(0.646, 0.988) R=(0.723, 1.000) | leg scores hipL=0.99 hipR=0.93 kneeL=0.70 kneeR=0.32
+2026-11-12T15:04:33.739+00:00 | model yolov8n | frame 000164 | POSE DETECTED | inference   87.4 ms | score_kind=keypoint_confidence | ankle score L=0.13 R=0.05 | ankle xy L=(0.709, 0.979) R=(0.727, 1.000) | leg scores hipL=0.98 hipR=0.91 kneeL=0.73 kneeR=0.35
+2026-11-12T15:04:33.963+00:00 | model yolov8n | frame 000165 | POSE DETECTED | inference   91.1 ms | score_kind=keypoint_confidence | ankle score L=0.07 R=0.02 | ankle xy L=(0.760, 0.968) R=(0.732, 1.000) | leg scores hipL=0.98 hipR=0.88 kneeL=0.61 kneeR=0.22
+2026-11-12T15:04:34.183+00:00 | model yolov8n | frame 000166 | POSE DETECTED | inference   87.0 ms | score_kind=keypoint_confidence | ankle score L=0.06 R=0.03 | ankle xy L=(0.778, 0.990) R=(0.764, 1.000) | leg scores hipL=0.98 hipR=0.91 kneeL=0.65 kneeR=0.32
+2026-11-12T15:04:34.399+00:00 | model yolov8n | frame 000167 | POSE DETECTED | inference   87.6 ms | score_kind=keypoint_confidence | ankle score L=0.08 R=0.04 | ankle xy L=(0.785, 0.974) R=(0.792, 1.000) | leg scores hipL=0.97 hipR=0.88 kneeL=0.59 kneeR=0.30
+2026-11-12T15:04:34.612+00:00 | model yolov8n | frame 000168 | POSE DETECTED | inference   85.7 ms | score_kind=keypoint_confidence | ankle score L=0.14 R=0.06 | ankle xy L=(0.770, 0.985) R=(0.802, 1.000) | leg scores hipL=0.98 hipR=0.90 kneeL=0.74 kneeR=0.39
+2026-11-12T15:04:34.830+00:00 | model yolov8n | frame 000169 | POSE DETECTED | inference   87.9 ms | score_kind=keypoint_confidence | ankle score L=0.15 R=0.05 | ankle xy L=(0.786, 0.989) R=(0.823, 1.000) | leg scores hipL=0.98 hipR=0.88 kneeL=0.76 kneeR=0.35
+2026-11-12T15:04:35.022+00:00 | model yolov8n | frame 000170 | POSE DETECTED | inference  107.7 ms | score_kind=keypoint_confidence | ankle score L=0.08 R=0.04 | ankle xy L=(0.829, 0.966) R=(0.824, 0.985) | leg scores hipL=0.97 hipR=0.89 kneeL=0.58 kneeR=0.32
+2026-11-12T15:04:35.233+00:00 | model yolov8n | frame 000171 | POSE DETECTED | inference  119.1 ms | score_kind=keypoint_confidence | ankle score L=0.03 R=0.01 | ankle xy L=(0.837, 0.949) R=(0.847, 0.986) | leg scores hipL=0.95 hipR=0.84 kneeL=0.35 kneeR=0.13
+2026-11-12T15:04:35.454+00:00 | model yolov8n | frame 000172 | POSE DETECTED | inference   87.1 ms | score_kind=keypoint_confidence | ankle score L=0.06 R=0.03 | ankle xy L=(0.849, 0.998) R=(0.856, 1.000) | leg scores hipL=0.98 hipR=0.93 kneeL=0.62 kneeR=0.31
+2026-11-12T15:04:35.671+00:00 | model yolov8n | frame 000173 | POSE DETECTED | inference   92.4 ms | score_kind=keypoint_confidence | ankle score L=0.09 R=0.05 | ankle xy L=(0.881, 0.980) R=(0.897, 0.997) | leg scores hipL=0.98 hipR=0.95 kneeL=0.69 kneeR=0.45
+2026-11-12T15:04:35.873+00:00 | model yolov8n | frame 000174 | POSE DETECTED | inference  110.6 ms | score_kind=keypoint_confidence | ankle score L=0.03 R=0.01 | ankle xy L=(0.927, 1.000) R=(0.924, 1.000) | leg scores hipL=0.97 hipR=0.90 kneeL=0.44 kneeR=0.19
+2026-11-12T15:04:36.126+00:00 | model yolov8n | frame 000175 | POSE DETECTED | inference  123.3 ms | score_kind=keypoint_confidence | ankle score L=0.04 R=0.02 | ankle xy L=(0.934, 0.986) R=(0.915, 1.000) | leg scores hipL=0.89 hipR=0.76 kneeL=0.34 kneeR=0.18
+2026-11-12T15:04:36.322+00:00 | model yolov8n | frame 000176 | POSE DETECTED | inference  107.3 ms | score_kind=keypoint_confidence | ankle score L=0.06 R=0.04 | ankle xy L=(0.945, 0.996) R=(0.932, 1.000) | leg scores hipL=0.85 hipR=0.72 kneeL=0.43 kneeR=0.27
+2026-11-12T15:04:36.517+00:00 | model yolov8n | frame 000177 | POSE DETECTED | inference  102.1 ms | score_kind=keypoint_confidence | ankle score L=0.08 R=0.05 | ankle xy L=(0.958, 1.000) R=(0.937, 1.000) | leg scores hipL=0.88 hipR=0.77 kneeL=0.46 kneeR=0.29
+2026-11-12T15:04:36.751+00:00 | model yolov8n | frame 000178 | POSE DETECTED | inference  100.6 ms | score_kind=keypoint_confidence | ankle score L=0.06 R=0.06 | ankle xy L=(0.957, 1.000) R=(0.939, 1.000) | leg scores hipL=0.86 hipR=0.82 kneeL=0.45 kneeR=0.38
+2026-11-12T15:04:36.959+00:00 | model yolov8n | frame 000179 | POSE DETECTED | inference   87.3 ms | score_kind=keypoint_confidence | ankle score L=0.05 R=0.04 | ankle xy L=(0.968, 1.000) R=(0.948, 1.000) | leg scores hipL=0.90 hipR=0.82 kneeL=0.40 kneeR=0.28
+2026-11-12T15:04:37.140+00:00 | model yolov8n | frame 000180 | POSE DETECTED | inference   91.7 ms | score_kind=keypoint_confidence | ankle score L=0.08 R=0.05 | ankle xy L=(0.950, 0.973) R=(0.904, 1.000) | leg scores hipL=0.91 hipR=0.84 kneeL=0.48 kneeR=0.33
+2026-11-12T15:04:37.355+00:00 | model yolov8n | frame 000181 | POSE DETECTED | inference   85.8 ms | score_kind=keypoint_confidence | ankle score L=0.09 R=0.06 | ankle xy L=(0.937, 0.995) R=(0.831, 1.000) | leg scores hipL=0.95 hipR=0.89 kneeL=0.59 kneeR=0.40
+2026-11-12T15:04:37.535+00:00 | model yolov8n | frame 000182 | POSE DETECTED | inference   87.4 ms | score_kind=keypoint_confidence | ankle score L=0.14 R=0.09 | ankle xy L=(0.930, 0.983) R=(0.855, 0.999) | leg scores hipL=0.96 hipR=0.91 kneeL=0.66 kneeR=0.48
+2026-11-12T15:04:37.759+00:00 | model yolov8n | frame 000183 | POSE DETECTED | inference   88.4 ms | score_kind=keypoint_confidence | ankle score L=0.09 R=0.03 | ankle xy L=(0.847, 0.987) R=(0.877, 1.000) | leg scores hipL=0.97 hipR=0.87 kneeL=0.63 kneeR=0.26
+2026-11-12T15:04:38.005+00:00 | model yolov8n | frame 000184 | POSE DETECTED | inference  122.0 ms | score_kind=keypoint_confidence | ankle score L=0.07 R=0.03 | ankle xy L=(0.764, 1.000) R=(0.924, 1.000) | leg scores hipL=0.98 hipR=0.88 kneeL=0.66 kneeR=0.28
+2026-11-12T15:04:38.225+00:00 | model yolov8n | frame 000185 | POSE DETECTED | inference   87.7 ms | score_kind=keypoint_confidence | ankle score L=0.07 R=0.03 | ankle xy L=(0.781, 0.994) R=(0.877, 1.000) | leg scores hipL=0.98 hipR=0.92 kneeL=0.65 kneeR=0.34
+2026-11-12T15:04:38.436+00:00 | model yolov8n | frame 000186 | POSE DETECTED | inference   86.2 ms | score_kind=keypoint_confidence | ankle score L=0.05 R=0.02 | ankle xy L=(0.774, 1.000) R=(0.844, 1.000) | leg scores hipL=0.98 hipR=0.90 kneeL=0.61 kneeR=0.25
+2026-11-12T15:04:38.652+00:00 | model yolov8n | frame 000187 | POSE DETECTED | inference   87.0 ms | score_kind=keypoint_confidence | ankle score L=0.07 R=0.03 | ankle xy L=(0.832, 1.000) R=(0.774, 1.000) | leg scores hipL=0.98 hipR=0.91 kneeL=0.66 kneeR=0.31
+2026-11-12T15:04:38.896+00:00 | model yolov8n | frame 000188 | POSE DETECTED | inference   94.0 ms | score_kind=keypoint_confidence | ankle score L=0.06 R=0.03 | ankle xy L=(0.754, 1.000) R=(0.772, 1.000) | leg scores hipL=0.97 hipR=0.89 kneeL=0.66 kneeR=0.31
+2026-11-12T15:04:39.127+00:00 | model yolov8n | frame 000189 | POSE DETECTED | inference  100.8 ms | score_kind=keypoint_confidence | ankle score L=0.12 R=0.05 | ankle xy L=(0.730, 1.000) R=(0.699, 1.000) | leg scores hipL=0.98 hipR=0.94 kneeL=0.80 kneeR=0.52
+2026-11-12T15:04:39.358+00:00 | model yolov8n | frame 000190 | POSE DETECTED | inference   99.3 ms | score_kind=keypoint_confidence | ankle score L=0.11 R=0.05 | ankle xy L=(0.709, 1.000) R=(0.647, 1.000) | leg scores hipL=0.98 hipR=0.93 kneeL=0.78 kneeR=0.52
+2026-11-12T15:04:39.593+00:00 | model yolov8n | frame 000191 | POSE DETECTED | inference  113.4 ms | score_kind=keypoint_confidence | ankle score L=0.14 R=0.06 | ankle xy L=(0.694, 1.000) R=(0.571, 1.000) | leg scores hipL=0.99 hipR=0.96 kneeL=0.82 kneeR=0.55
+2026-11-12T15:04:39.816+00:00 | model yolov8n | frame 000192 | POSE DETECTED | inference   99.4 ms | score_kind=keypoint_confidence | ankle score L=0.10 R=0.04 | ankle xy L=(0.660, 1.000) R=(0.520, 1.000) | leg scores hipL=0.99 hipR=0.95 kneeL=0.79 kneeR=0.48
+2026-11-12T15:04:40.030+00:00 | model yolov8n | frame 000193 | POSE DETECTED | inference   90.9 ms | score_kind=keypoint_confidence | ankle score L=0.11 R=0.05 | ankle xy L=(0.648, 1.000) R=(0.489, 1.000) | leg scores hipL=0.99 hipR=0.97 kneeL=0.82 kneeR=0.54
+2026-11-12T15:04:40.216+00:00 | model yolov8n | frame 000194 | POSE DETECTED | inference   92.8 ms | score_kind=keypoint_confidence | ankle score L=0.05 R=0.02 | ankle xy L=(0.626, 1.000) R=(0.453, 1.000) | leg scores hipL=0.99 hipR=0.97 kneeL=0.66 kneeR=0.37
+2026-11-12T15:04:40.454+00:00 | model yolov8n | frame 000195 | POSE DETECTED | inference  100.8 ms | score_kind=keypoint_confidence | ankle score L=0.06 R=0.03 | ankle xy L=(0.597, 1.000) R=(0.430, 1.000) | leg scores hipL=0.99 hipR=0.97 kneeL=0.72 kneeR=0.45
+2026-11-12T15:04:40.677+00:00 | model yolov8n | frame 000196 | POSE DETECTED | inference   94.4 ms | score_kind=keypoint_confidence | ankle score L=0.09 R=0.04 | ankle xy L=(0.587, 1.000) R=(0.422, 1.000) | leg scores hipL=0.99 hipR=0.97 kneeL=0.79 kneeR=0.53
+2026-11-12T15:04:40.890+00:00 | model yolov8n | frame 000197 | POSE DETECTED | inference   87.3 ms | score_kind=keypoint_confidence | ankle score L=0.10 R=0.04 | ankle xy L=(0.566, 1.000) R=(0.410, 1.000) | leg scores hipL=0.99 hipR=0.96 kneeL=0.81 kneeR=0.52
+2026-11-12T15:04:41.102+00:00 | model yolov8n | frame 000198 | POSE DETECTED | inference   86.3 ms | score_kind=keypoint_confidence | ankle score L=0.13 R=0.06 | ankle xy L=(0.542, 1.000) R=(0.390, 1.000) | leg scores hipL=0.99 hipR=0.98 kneeL=0.85 kneeR=0.60
+2026-11-12T15:04:41.314+00:00 | model yolov8n | frame 000199 | POSE DETECTED | inference   87.7 ms | score_kind=keypoint_confidence | ankle score L=0.12 R=0.05 | ankle xy L=(0.460, 1.000) R=(0.426, 1.000) | leg scores hipL=0.99 hipR=0.96 kneeL=0.82 kneeR=0.55
+2026-11-12T15:04:41.541+00:00 | model yolov8n | frame 000200 | POSE DETECTED | inference   88.8 ms | score_kind=keypoint_confidence | ankle score L=0.18 R=0.08 | ankle xy L=(0.345, 1.000) R=(0.449, 1.000) | leg scores hipL=0.99 hipR=0.96 kneeL=0.87 kneeR=0.60
+2026-11-12T15:04:41.714+00:00 | model yolov8n | frame 000201 | POSE DETECTED | inference   87.4 ms | score_kind=keypoint_confidence | ankle score L=0.08 R=0.03 | ankle xy L=(0.289, 1.000) R=(0.447, 1.000) | leg scores hipL=0.99 hipR=0.94 kneeL=0.80 kneeR=0.48
+2026-11-12T15:04:41.889+00:00 | model yolov8n | frame 000202 | POSE DETECTED | inference   86.7 ms | score_kind=keypoint_confidence | ankle score L=0.08 R=0.03 | ankle xy L=(0.265, 1.000) R=(0.445, 1.000) | leg scores hipL=0.99 hipR=0.96 kneeL=0.82 kneeR=0.52
+2026-11-12T15:04:42.111+00:00 | model yolov8n | frame 000203 | POSE DETECTED | inference   89.1 ms | score_kind=keypoint_confidence | ankle score L=0.06 R=0.02 | ankle xy L=(0.253, 1.000) R=(0.427, 1.000) | leg scores hipL=0.99 hipR=0.93 kneeL=0.75 kneeR=0.38
+2026-11-12T15:04:42.340+00:00 | model yolov8n | frame 000204 | POSE DETECTED | inference  146.6 ms | score_kind=keypoint_confidence | ankle score L=0.08 R=0.03 | ankle xy L=(0.200, 1.000) R=(0.405, 1.000) | leg scores hipL=0.99 hipR=0.94 kneeL=0.80 kneeR=0.42
+2026-11-12T15:04:42.559+00:00 | model yolov8n | frame 000205 | POSE DETECTED | inference   88.7 ms | score_kind=keypoint_confidence | ankle score L=0.07 R=0.03 | ankle xy L=(0.170, 1.000) R=(0.394, 1.000) | leg scores hipL=0.99 hipR=0.96 kneeL=0.82 kneeR=0.48
+2026-11-12T15:04:42.780+00:00 | model yolov8n | frame 000206 | POSE DETECTED | inference   87.8 ms | score_kind=keypoint_confidence | ankle score L=0.06 R=0.02 | ankle xy L=(0.168, 1.000) R=(0.377, 1.000) | leg scores hipL=0.99 hipR=0.93 kneeL=0.75 kneeR=0.39
+2026-11-12T15:04:42.993+00:00 | model yolov8n | frame 000207 | POSE DETECTED | inference   85.7 ms | score_kind=keypoint_confidence | ankle score L=0.07 R=0.03 | ankle xy L=(0.176, 1.000) R=(0.358, 1.000) | leg scores hipL=0.99 hipR=0.94 kneeL=0.76 kneeR=0.44
+2026-11-12T15:04:43.193+00:00 | model yolov8n | frame 000208 | POSE DETECTED | inference  110.9 ms | score_kind=keypoint_confidence | ankle score L=0.08 R=0.03 | ankle xy L=(0.195, 1.000) R=(0.329, 1.000) | leg scores hipL=0.99 hipR=0.95 kneeL=0.79 kneeR=0.45
+2026-11-12T15:04:43.410+00:00 | model yolov8n | frame 000209 | POSE DETECTED | inference   87.9 ms | score_kind=keypoint_confidence | ankle score L=0.11 R=0.05 | ankle xy L=(0.223, 1.000) R=(0.216, 1.000) | leg scores hipL=0.99 hipR=0.98 kneeL=0.86 kneeR=0.62
+2026-11-12T15:04:43.617+00:00 | model yolov8n | frame 000210 | POSE DETECTED | inference   86.5 ms | score_kind=keypoint_confidence | ankle score L=0.16 R=0.08 | ankle xy L=(0.210, 0.998) R=(0.100, 0.999) | leg scores hipL=1.00 hipR=0.99 kneeL=0.89 kneeR=0.72
+2026-11-12T15:04:43.833+00:00 | model yolov8n | frame 000211 | POSE DETECTED | inference   86.1 ms | score_kind=keypoint_confidence | ankle score L=0.05 R=0.03 | ankle xy L=(0.187, 1.000) R=(0.023, 1.000) | leg scores hipL=0.99 hipR=0.97 kneeL=0.69 kneeR=0.46
+2026-11-12T15:04:44.078+00:00 | model yolov8n | frame 000212 | POSE DETECTED | inference  122.2 ms | score_kind=keypoint_confidence | ankle score L=0.03 R=0.01 | ankle xy L=(0.135, 1.000) R=(0.000, 1.000) | leg scores hipL=0.99 hipR=0.98 kneeL=0.67 kneeR=0.38
+2026-11-12T15:04:44.303+00:00 | model yolov8n | frame 000213 | POSE DETECTED | inference  137.6 ms | score_kind=keypoint_confidence | ankle score L=0.03 R=0.01 | ankle xy L=(0.078, 1.000) R=(0.054, 1.000) | leg scores hipL=0.97 hipR=0.81 kneeL=0.49 kneeR=0.12
+2026-11-12T15:04:44.512+00:00 | model yolov8n | frame 000214 | POSE DETECTED | inference   86.5 ms | score_kind=keypoint_confidence | ankle score L=0.11 R=0.02 | ankle xy L=(0.030, 1.000) R=(0.043, 0.995) | leg scores hipL=0.98 hipR=0.73 kneeL=0.73 kneeR=0.15
+2026-11-12T15:04:44.738+00:00 | model yolov8n | frame 000215 | POSE DETECTED | inference   99.4 ms | score_kind=keypoint_confidence | ankle score L=0.02 R=0.00 | ankle xy L=(0.000, 1.000) R=(0.045, 1.000) | leg scores hipL=0.94 hipR=0.40 kneeL=0.42 kneeR=0.04
+2026-11-12T15:04:44.940+00:00 | model yolov8n | frame 000216 | POSE DETECTED | inference   87.2 ms | score_kind=keypoint_confidence | ankle score L=0.03 R=0.01 | ankle xy L=(0.034, 1.000) R=(0.069, 1.000) | leg scores hipL=0.93 hipR=0.43 kneeL=0.42 kneeR=0.05
+2026-11-12T15:04:45.220+00:00 | model yolov8n | frame 000217 | POSE DETECTED | inference  151.1 ms | score_kind=keypoint_confidence | ankle score L=0.01 R=0.00 | ankle xy L=(0.093, 1.000) R=(0.000, 1.000) | leg scores hipL=0.90 hipR=0.72 kneeL=0.16 kneeR=0.06
+2026-11-12T15:04:45.455+00:00 | model yolov8n | frame 000218 | POSE DETECTED | inference  103.3 ms | score_kind=keypoint_confidence | ankle score L=0.02 R=0.00 | ankle xy L=(0.074, 1.000) R=(0.063, 0.999) | leg scores hipL=0.95 hipR=0.70 kneeL=0.36 kneeR=0.06
+2026-11-12T15:04:45.630+00:00 | model yolov8n | frame 000219 | POSE DETECTED | inference   89.9 ms | score_kind=keypoint_confidence | ankle score L=0.04 R=0.01 | ankle xy L=(0.203, 1.000) R=(0.063, 1.000) | leg scores hipL=0.97 hipR=0.82 kneeL=0.56 kneeR=0.15
+2026-11-12T15:04:45.848+00:00 | model yolov8n | frame 000220 | POSE DETECTED | inference   87.6 ms | score_kind=keypoint_confidence | ankle score L=0.05 R=0.02 | ankle xy L=(0.280, 1.000) R=(0.112, 1.000) | leg scores hipL=0.98 hipR=0.91 kneeL=0.66 kneeR=0.25
+2026-11-12T15:04:46.029+00:00 | model yolov8n | frame 000221 | POSE DETECTED | inference   90.6 ms | score_kind=keypoint_confidence | ankle score L=0.01 R=0.00 | ankle xy L=(0.383, 1.000) R=(0.138, 1.000) | leg scores hipL=0.97 hipR=0.90 kneeL=0.37 kneeR=0.15
+2026-11-12T15:04:46.227+00:00 | model yolov8n | frame 000222 | POSE DETECTED | inference  105.9 ms | score_kind=keypoint_confidence | ankle score L=0.01 R=0.00 | ankle xy L=(0.497, 0.971) R=(0.203, 0.987) | leg scores hipL=0.93 hipR=0.88 kneeL=0.20 kneeR=0.13
+2026-11-12T15:04:46.404+00:00 | model yolov8n | frame 000223 | POSE DETECTED | inference   87.4 ms | score_kind=keypoint_confidence | ankle score L=0.02 R=0.01 | ankle xy L=(0.650, 0.942) R=(0.353, 0.883) | leg scores hipL=0.98 hipR=0.96 kneeL=0.50 kneeR=0.37
+2026-11-12T15:04:46.599+00:00 | model yolov8n | frame 000224 | POSE DETECTED | inference  106.6 ms | score_kind=keypoint_confidence | ankle score L=0.02 R=0.03 | ankle xy L=(0.624, 1.000) R=(0.339, 0.982) | leg scores hipL=0.85 hipR=0.87 kneeL=0.27 kneeR=0.34
+2026-11-12T15:04:46.816+00:00 | model yolov8n | frame 000225 | POSE DETECTED | inference   89.5 ms | score_kind=keypoint_confidence | ankle score L=0.04 R=0.06 | ankle xy L=(0.765, 0.971) R=(0.652, 0.915) | leg scores hipL=0.70 hipR=0.80 kneeL=0.31 kneeR=0.41
+2026-11-12T15:04:47.033+00:00 | model yolov8n | frame 000226 | NO POSE       | inference   87.8 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:47.211+00:00 | model yolov8n | frame 000227 | NO POSE       | inference   87.0 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:47.385+00:00 | model yolov8n | frame 000228 | NO POSE       | inference   90.2 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:47.602+00:00 | model yolov8n | frame 000229 | NO POSE       | inference   88.8 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:47.820+00:00 | model yolov8n | frame 000230 | NO POSE       | inference   88.7 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:47.993+00:00 | model yolov8n | frame 000231 | NO POSE       | inference   87.2 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:48.171+00:00 | model yolov8n | frame 000232 | NO POSE       | inference   86.8 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:48.403+00:00 | model yolov8n | frame 000233 | NO POSE       | inference  103.8 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:48.621+00:00 | model yolov8n | frame 000234 | NO POSE       | inference   90.2 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:48.844+00:00 | model yolov8n | frame 000235 | NO POSE       | inference   93.5 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:49.068+00:00 | model yolov8n | frame 000236 | POSE DETECTED | inference  141.9 ms | score_kind=keypoint_confidence | ankle score L=0.01 R=0.03 | ankle xy L=(0.869, 0.966) R=(0.891, 0.919) | leg scores hipL=0.67 hipR=0.95 kneeL=0.06 kneeR=0.31
+2026-11-12T15:04:49.284+00:00 | model yolov8n | frame 000237 | NO POSE       | inference   86.5 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:49.530+00:00 | model yolov8n | frame 000238 | NO POSE       | inference  120.6 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:49.771+00:00 | model yolov8n | frame 000239 | NO POSE       | inference  114.1 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:49.942+00:00 | model yolov8n | frame 000240 | POSE DETECTED | inference   95.8 ms | score_kind=keypoint_confidence | ankle score L=0.02 R=0.02 | ankle xy L=(0.865, 0.960) R=(0.865, 0.939) | leg scores hipL=0.37 hipR=0.58 kneeL=0.05 kneeR=0.10
+2026-11-12T15:04:50.117+00:00 | model yolov8n | frame 000241 | NO POSE       | inference   88.0 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:50.352+00:00 | model yolov8n | frame 000242 | NO POSE       | inference   99.3 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:50.531+00:00 | model yolov8n | frame 000243 | NO POSE       | inference   92.0 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:50.737+00:00 | model yolov8n | frame 000244 | NO POSE       | inference  110.2 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:50.955+00:00 | model yolov8n | frame 000245 | NO POSE       | inference   88.6 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:51.212+00:00 | model yolov8n | frame 000246 | NO POSE       | inference  125.0 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:51.433+00:00 | model yolov8n | frame 000247 | POSE DETECTED | inference   88.9 ms | score_kind=keypoint_confidence | ankle score L=0.01 R=0.01 | ankle xy L=(0.907, 0.937) R=(0.879, 0.918) | leg scores hipL=0.20 hipR=0.55 kneeL=0.02 kneeR=0.06
+2026-11-12T15:04:51.650+00:00 | model yolov8n | frame 000248 | NO POSE       | inference   85.7 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:51.829+00:00 | model yolov8n | frame 000249 | NO POSE       | inference   97.6 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:52.001+00:00 | model yolov8n | frame 000250 | NO POSE       | inference   85.2 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:52.190+00:00 | model yolov8n | frame 000251 | NO POSE       | inference   93.0 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:52.446+00:00 | model yolov8n | frame 000252 | NO POSE       | inference  121.7 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:52.677+00:00 | model yolov8n | frame 000253 | NO POSE       | inference  114.7 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:52.899+00:00 | model yolov8n | frame 000254 | POSE DETECTED | inference   89.1 ms | score_kind=keypoint_confidence | ankle score L=0.02 R=0.03 | ankle xy L=(0.978, 0.997) R=(0.969, 0.995) | leg scores hipL=0.25 hipR=0.27 kneeL=0.11 kneeR=0.12
+2026-11-12T15:04:53.073+00:00 | model yolov8n | frame 000255 | NO POSE       | inference   85.7 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:53.287+00:00 | model yolov8n | frame 000256 | POSE DETECTED | inference   85.4 ms | score_kind=keypoint_confidence | ankle score L=0.03 R=0.04 | ankle xy L=(0.845, 1.000) R=(0.835, 1.000) | leg scores hipL=0.37 hipR=0.48 kneeL=0.24 kneeR=0.34
+2026-11-12T15:04:53.517+00:00 | model yolov8n | frame 000257 | POSE DETECTED | inference   94.9 ms | score_kind=keypoint_confidence | ankle score L=0.03 R=0.03 | ankle xy L=(0.867, 1.000) R=(0.833, 1.000) | leg scores hipL=0.83 hipR=0.83 kneeL=0.53 kneeR=0.55
+2026-11-12T15:04:53.733+00:00 | model yolov8n | frame 000258 | POSE DETECTED | inference   86.8 ms | score_kind=keypoint_confidence | ankle score L=0.09 R=0.09 | ankle xy L=(0.848, 1.000) R=(0.839, 1.000) | leg scores hipL=0.82 hipR=0.79 kneeL=0.72 kneeR=0.69
+2026-11-12T15:04:53.900+00:00 | model yolov8n | frame 000259 | POSE DETECTED | inference   86.6 ms | score_kind=keypoint_confidence | ankle score L=0.02 R=0.03 | ankle xy L=(0.884, 1.000) R=(0.812, 1.000) | leg scores hipL=0.83 hipR=0.94 kneeL=0.33 kneeR=0.59
+2026-11-12T15:04:54.080+00:00 | model yolov8n | frame 000260 | POSE DETECTED | inference   88.0 ms | score_kind=keypoint_confidence | ankle score L=0.05 R=0.16 | ankle xy L=(0.894, 1.000) R=(0.774, 1.000) | leg scores hipL=0.92 hipR=0.99 kneeL=0.56 kneeR=0.90
+2026-11-12T15:04:54.316+00:00 | model yolov8n | frame 000261 | POSE DETECTED | inference  114.5 ms | score_kind=keypoint_confidence | ankle score L=0.03 R=0.14 | ankle xy L=(0.988, 1.000) R=(0.823, 1.000) | leg scores hipL=0.80 hipR=0.98 kneeL=0.31 kneeR=0.86
+2026-11-12T15:04:54.535+00:00 | model yolov8n | frame 000262 | POSE DETECTED | inference   92.7 ms | score_kind=keypoint_confidence | ankle score L=0.03 R=0.14 | ankle xy L=(0.977, 1.000) R=(0.832, 1.000) | leg scores hipL=0.78 hipR=0.98 kneeL=0.30 kneeR=0.86
+2026-11-12T15:04:54.761+00:00 | model yolov8n | frame 000263 | POSE DETECTED | inference   91.2 ms | score_kind=keypoint_confidence | ankle score L=0.04 R=0.19 | ankle xy L=(0.989, 1.000) R=(0.852, 1.000) | leg scores hipL=0.70 hipR=0.97 kneeL=0.27 kneeR=0.85
+2026-11-12T15:04:54.979+00:00 | model yolov8n | frame 000264 | POSE DETECTED | inference   88.1 ms | score_kind=keypoint_confidence | ankle score L=0.02 R=0.10 | ankle xy L=(0.993, 1.000) R=(0.878, 1.000) | leg scores hipL=0.57 hipR=0.95 kneeL=0.17 kneeR=0.75
+2026-11-12T15:04:55.227+00:00 | model yolov8n | frame 000265 | POSE DETECTED | inference  117.9 ms | score_kind=keypoint_confidence | ankle score L=0.02 R=0.09 | ankle xy L=(0.994, 1.000) R=(0.877, 1.000) | leg scores hipL=0.62 hipR=0.96 kneeL=0.17 kneeR=0.74
+2026-11-12T15:04:55.497+00:00 | model yolov8n | frame 000266 | POSE DETECTED | inference  155.2 ms | score_kind=keypoint_confidence | ankle score L=0.02 R=0.09 | ankle xy L=(0.997, 1.000) R=(0.873, 1.000) | leg scores hipL=0.70 hipR=0.97 kneeL=0.20 kneeR=0.76
+2026-11-12T15:04:55.669+00:00 | model yolov8n | frame 000267 | POSE DETECTED | inference   90.4 ms | score_kind=keypoint_confidence | ankle score L=0.01 R=0.06 | ankle xy L=(0.876, 1.000) R=(0.877, 1.000) | leg scores hipL=0.66 hipR=0.96 kneeL=0.16 kneeR=0.71
+2026-11-12T15:04:55.891+00:00 | model yolov8n | frame 000268 | POSE DETECTED | inference   90.3 ms | score_kind=keypoint_confidence | ankle score L=0.01 R=0.04 | ankle xy L=(0.896, 1.000) R=(0.896, 1.000) | leg scores hipL=0.52 hipR=0.95 kneeL=0.10 kneeR=0.61
+2026-11-12T15:04:56.123+00:00 | model yolov8n | frame 000269 | POSE DETECTED | inference  106.2 ms | score_kind=keypoint_confidence | ankle score L=0.01 R=0.03 | ankle xy L=(0.916, 1.000) R=(0.909, 1.000) | leg scores hipL=0.48 hipR=0.90 kneeL=0.09 kneeR=0.46
+2026-11-12T15:04:56.345+00:00 | model yolov8n | frame 000270 | POSE DETECTED | inference   90.4 ms | score_kind=keypoint_confidence | ankle score L=0.01 R=0.01 | ankle xy L=(0.952, 1.000) R=(0.950, 1.000) | leg scores hipL=0.44 hipR=0.63 kneeL=0.09 kneeR=0.16
+2026-11-12T15:04:56.530+00:00 | model yolov8n | frame 000271 | NO POSE       | inference   94.7 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:56.702+00:00 | model yolov8n | frame 000272 | NO POSE       | inference   83.7 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:56.876+00:00 | model yolov8n | frame 000273 | NO POSE       | inference   85.3 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:57.097+00:00 | model yolov8n | frame 000274 | NO POSE       | inference   85.8 ms | score_kind=keypoint_confidence
+2026-11-12T15:04:57.316+00:00 | model yolov8n | frame 000275 | POSE DETECTED | inference   86.1 ms | score_kind=keypoint_confidence | ankle score L=0.01 R=0.02 | ankle xy L=(0.973, 0.980) R=(0.970, 1.000) | leg scores hipL=0.21 hipR=0.60 kneeL=0.04 kneeR=0.18
+2026-11-12T15:04:57.580+00:00 | model yolov8n | frame 000276 | POSE DETECTED | inference  127.7 ms | score_kind=keypoint_confidence | ankle score L=0.01 R=0.02 | ankle xy L=(0.866, 1.000) R=(0.853, 1.000) | leg scores hipL=0.62 hipR=0.85 kneeL=0.15 kneeR=0.34
+2026-11-12T15:04:57.798+00:00 | model yolov8n | frame 000277 | POSE DETECTED | inference   88.5 ms | score_kind=keypoint_confidence | ankle score L=0.01 R=0.04 | ankle xy L=(1.000, 1.000) R=(0.816, 1.000) | leg scores hipL=0.71 hipR=0.97 kneeL=0.12 kneeR=0.65
+2026-11-12T15:04:58.023+00:00 | model yolov8n | frame 000278 | POSE DETECTED | inference   87.3 ms | score_kind=keypoint_confidence | ankle score L=0.01 R=0.06 | ankle xy L=(1.000, 1.000) R=(0.810, 1.000) | leg scores hipL=0.82 hipR=0.98 kneeL=0.20 kneeR=0.75
+2026-11-12T15:04:58.239+00:00 | model yolov8n | frame 000279 | POSE DETECTED | inference   87.3 ms | score_kind=keypoint_confidence | ankle score L=0.03 R=0.14 | ankle xy L=(0.941, 1.000) R=(0.801, 1.000) | leg scores hipL=0.91 hipR=0.99 kneeL=0.40 kneeR=0.88
+2026-11-12T15:04:58.432+00:00 | model yolov8n | frame 000280 | POSE DETECTED | inference  101.4 ms | score_kind=keypoint_confidence | ankle score L=0.05 R=0.17 | ankle xy L=(0.949, 1.000) R=(0.798, 1.000) | leg scores hipL=0.94 hipR=0.99 kneeL=0.50 kneeR=0.90
+2026-11-12T15:04:58.651+00:00 | model yolov8n | frame 000281 | POSE DETECTED | inference   89.0 ms | score_kind=keypoint_confidence | ankle score L=0.03 R=0.12 | ankle xy L=(0.952, 1.000) R=(0.804, 1.000) | leg scores hipL=0.92 hipR=0.99 kneeL=0.39 kneeR=0.87
+2026-11-12T15:04:58.876+00:00 | model yolov8n | frame 000282 | POSE DETECTED | inference   97.6 ms | score_kind=keypoint_confidence | ankle score L=0.03 R=0.14 | ankle xy L=(0.954, 1.000) R=(0.781, 1.000) | leg scores hipL=0.90 hipR=0.99 kneeL=0.36 kneeR=0.87
+2026-11-12T15:04:59.099+00:00 | model yolov8n | frame 000283 | POSE DETECTED | inference   88.4 ms | score_kind=keypoint_confidence | ankle score L=0.04 R=0.18 | ankle xy L=(0.941, 1.000) R=(0.724, 1.000) | leg scores hipL=0.95 hipR=1.00 kneeL=0.49 kneeR=0.92
+2026-11-12T15:04:59.314+00:00 | model yolov8n | frame 000284 | POSE DETECTED | inference   89.6 ms | score_kind=keypoint_confidence | ankle score L=0.04 R=0.09 | ankle xy L=(0.907, 1.000) R=(0.685, 1.000) | leg scores hipL=0.99 hipR=1.00 kneeL=0.74 kneeR=0.90
+2026-11-12T15:04:59.535+00:00 | model yolov8n | frame 000285 | POSE DETECTED | inference   87.7 ms | score_kind=keypoint_confidence | ankle score L=0.11 R=0.13 | ankle xy L=(0.886, 1.000) R=(0.666, 1.000) | leg scores hipL=1.00 hipR=1.00 kneeL=0.91 kneeR=0.94
+2026-11-12T15:04:59.747+00:00 | model yolov8n | frame 000286 | POSE DETECTED | inference   86.3 ms | score_kind=keypoint_confidence | ankle score L=0.10 R=0.13 | ankle xy L=(0.854, 1.000) R=(0.648, 1.000) | leg scores hipL=1.00 hipR=1.00 kneeL=0.90 kneeR=0.93
+2026-11-12T15:04:59.968+00:00 | model yolov8n | frame 000287 | POSE DETECTED | inference   88.1 ms | score_kind=keypoint_confidence | ankle score L=0.14 R=0.18 | ankle xy L=(0.823, 1.000) R=(0.645, 1.000) | leg scores hipL=1.00 hipR=1.00 kneeL=0.93 kneeR=0.95
+2026-11-12T15:05:00.147+00:00 | model yolov8n | frame 000288 | POSE DETECTED | inference   96.8 ms | score_kind=keypoint_confidence | ankle score L=0.12 R=0.14 | ankle xy L=(0.810, 1.000) R=(0.646, 1.000) | leg scores hipL=1.00 hipR=1.00 kneeL=0.92 kneeR=0.93
+2026-11-12T15:05:00.359+00:00 | model yolov8n | frame 000289 | POSE DETECTED | inference   86.6 ms | score_kind=keypoint_confidence | ankle score L=0.10 R=0.12 | ankle xy L=(0.803, 1.000) R=(0.665, 1.000) | leg scores hipL=1.00 hipR=1.00 kneeL=0.91 kneeR=0.93
+2026-11-12T15:05:00.636+00:00 | model yolov8n | frame 000290 | POSE DETECTED | inference  140.0 ms | score_kind=keypoint_confidence | ankle score L=0.12 R=0.14 | ankle xy L=(0.811, 1.000) R=(0.661, 1.000) | leg scores hipL=1.00 hipR=1.00 kneeL=0.92 kneeR=0.94
+2026-11-12T15:05:00.826+00:00 | model yolov8n | frame 000291 | POSE DETECTED | inference   93.0 ms | score_kind=keypoint_confidence | ankle score L=0.23 R=0.26 | ankle xy L=(0.806, 1.000) R=(0.644, 1.000) | leg scores hipL=1.00 hipR=1.00 kneeL=0.95 kneeR=0.96
+2026-11-12T15:05:01.033+00:00 | model yolov8n | frame 000292 | POSE DETECTED | inference   85.5 ms | score_kind=keypoint_confidence | ankle score L=0.21 R=0.24 | ankle xy L=(0.814, 1.000) R=(0.646, 1.000) | leg scores hipL=1.00 hipR=1.00 kneeL=0.95 kneeR=0.96
+2026-11-12T15:05:01.264+00:00 | model yolov8n | frame 000293 | POSE DETECTED | inference   87.1 ms | score_kind=keypoint_confidence | ankle score L=0.15 R=0.17 | ankle xy L=(0.820, 1.000) R=(0.651, 1.000) | leg scores hipL=1.00 hipR=1.00 kneeL=0.94 kneeR=0.95
+2026-11-12T15:05:01.440+00:00 | model yolov8n | frame 000294 | POSE DETECTED | inference   85.1 ms | score_kind=keypoint_confidence | ankle score L=0.11 R=0.13 | ankle xy L=(0.834, 1.000) R=(0.655, 1.000) | leg scores hipL=1.00 hipR=1.00 kneeL=0.92 kneeR=0.94
+2026-11-12T15:05:01.652+00:00 | model yolov8n | frame 000295 | POSE DETECTED | inference   87.0 ms | score_kind=keypoint_confidence | ankle score L=0.11 R=0.13 | ankle xy L=(0.837, 1.000) R=(0.663, 1.000) | leg scores hipL=1.00 hipR=1.00 kneeL=0.91 kneeR=0.93
+2026-11-12T15:05:01.876+00:00 | model yolov8n | frame 000296 | POSE DETECTED | inference   89.2 ms | score_kind=keypoint_confidence | ankle score L=0.10 R=0.12 | ankle xy L=(0.829, 1.000) R=(0.665, 1.000) | leg scores hipL=1.00 hipR=1.00 kneeL=0.90 kneeR=0.93
+2026-11-12T15:05:02.107+00:00 | model yolov8n | frame 000297 | POSE DETECTED | inference  102.2 ms | score_kind=keypoint_confidence | ankle score L=0.09 R=0.12 | ankle xy L=(0.836, 1.000) R=(0.683, 1.000) | leg scores hipL=1.00 hipR=1.00 kneeL=0.88 kneeR=0.92
+2026-11-12T15:05:02.284+00:00 | model yolov8n | frame 000298 | POSE DETECTED | inference   91.8 ms | score_kind=keypoint_confidence | ankle score L=0.11 R=0.28 | ankle xy L=(0.835, 1.000) R=(0.668, 1.000) | leg scores hipL=0.98 hipR=1.00 kneeL=0.79 kneeR=0.96
+2026-11-12T15:05:02.510+00:00 | model yolov8n | frame 000299 | POSE DETECTED | inference   98.2 ms | score_kind=keypoint_confidence | ankle score L=0.10 R=0.30 | ankle xy L=(0.862, 1.000) R=(0.673, 1.000) | leg scores hipL=0.98 hipR=1.00 kneeL=0.77 kneeR=0.96
+2026-11-12T15:05:02.725+00:00 | model yolov8n | frame 000300 | POSE DETECTED | inference   87.2 ms | score_kind=keypoint_confidence | ankle score L=0.07 R=0.25 | ankle xy L=(0.858, 1.000) R=(0.699, 1.000) | leg scores hipL=0.93 hipR=0.99 kneeL=0.65 kneeR=0.94
+2026-11-12T15:05:02.955+00:00 | model yolov8n | frame 000301 | POSE DETECTED | inference  102.9 ms | score_kind=keypoint_confidence | ankle score L=0.09 R=0.25 | ankle xy L=(0.853, 1.000) R=(0.698, 1.000) | leg scores hipL=0.94 hipR=0.99 kneeL=0.70 kneeR=0.94
+2026-11-12T15:05:03.139+00:00 | model yolov8n | frame 000302 | POSE DETECTED | inference   93.3 ms | score_kind=keypoint_confidence | ankle score L=0.07 R=0.19 | ankle xy L=(0.824, 1.000) R=(0.701, 1.000) | leg scores hipL=0.94 hipR=0.99 kneeL=0.69 kneeR=0.93
+2026-11-12T15:05:03.314+00:00 | model yolov8n | frame 000303 | POSE DETECTED | inference   88.0 ms | score_kind=keypoint_confidence | ankle score L=0.16 R=0.32 | ankle xy L=(0.817, 1.000) R=(0.698, 1.000) | leg scores hipL=0.97 hipR=0.99 kneeL=0.83 kneeR=0.95
+2026-11-12T15:05:03.530+00:00 | model yolov8n | frame 000304 | POSE DETECTED | inference   87.3 ms | score_kind=keypoint_confidence | ankle score L=0.17 R=0.34 | ankle xy L=(0.810, 1.000) R=(0.678, 1.000) | leg scores hipL=0.97 hipR=0.99 kneeL=0.85 kneeR=0.96
+2026-11-12T15:05:03.710+00:00 | model yolov8n | frame 000305 | POSE DETECTED | inference   93.9 ms | score_kind=keypoint_confidence | ankle score L=0.31 R=0.45 | ankle xy L=(0.818, 1.000) R=(0.653, 1.000) | leg scores hipL=0.97 hipR=0.99 kneeL=0.91 kneeR=0.97
+2026-11-12T15:05:03.938+00:00 | model yolov8n | frame 000306 | POSE DETECTED | inference   86.5 ms | score_kind=keypoint_confidence | ankle score L=0.25 R=0.36 | ankle xy L=(0.808, 1.000) R=(0.675, 1.000) | leg scores hipL=0.98 hipR=0.99 kneeL=0.90 kneeR=0.95
+2026-11-12T15:05:04.116+00:00 | model yolov8n | frame 000307 | POSE DETECTED | inference   86.4 ms | score_kind=keypoint_confidence | ankle score L=0.26 R=0.34 | ankle xy L=(0.826, 1.000) R=(0.650, 1.000) | leg scores hipL=0.96 hipR=0.97 kneeL=0.90 kneeR=0.94
+2026-11-12T15:05:04.297+00:00 | model yolov8n | frame 000308 | POSE DETECTED | inference   85.7 ms | score_kind=keypoint_confidence | ankle score L=0.16 R=0.25 | ankle xy L=(0.851, 1.000) R=(0.661, 1.000) | leg scores hipL=0.96 hipR=0.98 kneeL=0.86 kneeR=0.93
+2026-11-12T15:05:04.514+00:00 | model yolov8n | frame 000309 | POSE DETECTED | inference   86.9 ms | score_kind=keypoint_confidence | ankle score L=0.10 R=0.15 | ankle xy L=(0.879, 1.000) R=(0.656, 1.000) | leg scores hipL=0.97 hipR=0.98 kneeL=0.83 kneeR=0.90
+2026-11-12T15:05:04.759+00:00 | model yolov8n | frame 000310 | POSE DETECTED | inference  108.2 ms | score_kind=keypoint_confidence | ankle score L=0.07 R=0.11 | ankle xy L=(0.893, 0.972) R=(0.639, 1.000) | leg scores hipL=0.96 hipR=0.98 kneeL=0.75 kneeR=0.87
+2026-11-12T15:05:05.022+00:00 | model yolov8n | frame 000311 | POSE DETECTED | inference  138.7 ms | score_kind=keypoint_confidence | ankle score L=0.04 R=0.07 | ankle xy L=(0.916, 0.992) R=(0.643, 1.000) | leg scores hipL=0.95 hipR=0.97 kneeL=0.68 kneeR=0.81
+2026-11-12T15:05:05.242+00:00 | model yolov8n | frame 000312 | POSE DETECTED | inference   85.3 ms | score_kind=keypoint_confidence | ankle score L=0.03 R=0.08 | ankle xy L=(0.912, 1.000) R=(0.645, 1.000) | leg scores hipL=0.78 hipR=0.92 kneeL=0.48 kneeR=0.78
+2026-11-12T15:05:05.464+00:00 | model yolov8n | frame 000313 | POSE DETECTED | inference   88.1 ms | score_kind=keypoint_confidence | ankle score L=0.02 R=0.06 | ankle xy L=(0.954, 0.995) R=(0.680, 1.000) | leg scores hipL=0.67 hipR=0.88 kneeL=0.40 kneeR=0.72
+2026-11-12T15:05:05.686+00:00 | model yolov8n | frame 000314 | POSE DETECTED | inference   88.0 ms | score_kind=keypoint_confidence | ankle score L=0.07 R=0.16 | ankle xy L=(0.989, 0.959) R=(0.700, 1.000) | leg scores hipL=0.67 hipR=0.87 kneeL=0.60 kneeR=0.84
+2026-11-12T15:05:05.864+00:00 | model yolov8n | frame 000315 | POSE DETECTED | inference   92.4 ms | score_kind=keypoint_confidence | ankle score L=0.06 R=0.16 | ankle xy L=(0.974, 1.000) R=(0.712, 1.000) | leg scores hipL=0.41 hipR=0.74 kneeL=0.48 kneeR=0.79
+2026-11-12T15:05:06.082+00:00 | model yolov8n | frame 000316 | POSE DETECTED | inference   86.7 ms | score_kind=keypoint_confidence | ankle score L=0.02 R=0.04 | ankle xy L=(0.993, 1.000) R=(0.709, 1.000) | leg scores hipL=0.23 hipR=0.58 kneeL=0.21 kneeR=0.52
+2026-11-12T15:05:06.313+00:00 | model yolov8n | frame 000317 | POSE DETECTED | inference   98.3 ms | score_kind=keypoint_confidence | ankle score L=0.05 R=0.09 | ankle xy L=(0.880, 1.000) R=(0.688, 1.000) | leg scores hipL=0.44 hipR=0.63 kneeL=0.52 kneeR=0.68
+2026-11-12T15:05:06.526+00:00 | model yolov8n | frame 000318 | POSE DETECTED | inference   87.0 ms | score_kind=keypoint_confidence | ankle score L=0.06 R=0.08 | ankle xy L=(0.692, 1.000) R=(0.687, 1.000) | leg scores hipL=0.54 hipR=0.65 kneeL=0.58 kneeR=0.66
+2026-11-12T15:05:06.740+00:00 | model yolov8n | frame 000319 | POSE DETECTED | inference   86.6 ms | score_kind=keypoint_confidence | ankle score L=0.09 R=0.06 | ankle xy L=(0.740, 0.985) R=(0.770, 0.974) | leg scores hipL=0.66 hipR=0.53 kneeL=0.70 kneeR=0.52
+2026-11-12T15:05:06.952+00:00 | model yolov8n | frame 000320 | POSE DETECTED | inference  113.3 ms | score_kind=keypoint_confidence | ankle score L=0.06 R=0.05 | ankle xy L=(0.861, 1.000) R=(0.869, 1.000) | leg scores hipL=0.43 hipR=0.31 kneeL=0.52 kneeR=0.35
+2026-11-12T15:05:07.202+00:00 | model yolov8n | frame 000321 | POSE DETECTED | inference  113.5 ms | score_kind=keypoint_confidence | ankle score L=0.06 R=0.03 | ankle xy L=(0.827, 1.000) R=(0.853, 1.000) | leg scores hipL=0.54 hipR=0.34 kneeL=0.58 kneeR=0.34
+2026-11-12T15:05:07.436+00:00 | model yolov8n | frame 000322 | POSE DETECTED | inference  100.3 ms | score_kind=keypoint_confidence | ankle score L=0.15 R=0.18 | ankle xy L=(0.822, 0.982) R=(0.825, 0.973) | leg scores hipL=0.43 hipR=0.47 kneeL=0.69 kneeR=0.70
+2026-11-12T15:05:07.652+00:00 | model yolov8n | frame 000323 | POSE DETECTED | inference   87.4 ms | score_kind=keypoint_confidence | ankle score L=0.07 R=0.07 | ankle xy L=(0.839, 1.000) R=(0.878, 0.982) | leg scores hipL=0.48 hipR=0.42 kneeL=0.59 kneeR=0.52
+2026-11-12T15:05:07.882+00:00 | model yolov8n | frame 000324 | POSE DETECTED | inference  102.3 ms | score_kind=keypoint_confidence | ankle score L=0.03 R=0.07 | ankle xy L=(0.933, 1.000) R=(0.912, 1.000) | leg scores hipL=0.36 hipR=0.64 kneeL=0.34 kneeR=0.60
+2026-11-12T15:05:08.096+00:00 | model yolov8n | frame 000325 | POSE DETECTED | inference   86.6 ms | score_kind=keypoint_confidence | ankle score L=0.03 R=0.07 | ankle xy L=(0.939, 1.000) R=(0.939, 1.000) | leg scores hipL=0.44 hipR=0.78 kneeL=0.32 kneeR=0.65
+2026-11-12T15:05:08.314+00:00 | model yolov8n | frame 000326 | POSE DETECTED | inference   86.8 ms | score_kind=keypoint_confidence | ankle score L=0.01 R=0.01 | ankle xy L=(0.954, 1.000) R=(0.917, 1.000) | leg scores hipL=0.30 hipR=0.54 kneeL=0.15 kneeR=0.30
+2026-11-12T15:05:08.536+00:00 | model yolov8n | frame 000327 | POSE DETECTED | inference   87.5 ms | score_kind=keypoint_confidence | ankle score L=0.01 R=0.03 | ankle xy L=(0.983, 1.000) R=(0.951, 1.000) | leg scores hipL=0.21 hipR=0.48 kneeL=0.14 kneeR=0.35
+2026-11-12T15:05:08.752+00:00 | model yolov8n | frame 000328 | POSE DETECTED | inference   87.1 ms | score_kind=keypoint_confidence | ankle score L=0.01 R=0.02 | ankle xy L=(0.955, 1.000) R=(0.940, 1.000) | leg scores hipL=0.20 hipR=0.33 kneeL=0.17 kneeR=0.27
+2026-11-12T15:05:08.983+00:00 | model yolov8n | frame 000329 | NO POSE       | inference  102.0 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:09.198+00:00 | model yolov8n | frame 000330 | NO POSE       | inference   86.2 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:09.409+00:00 | model yolov8n | frame 000331 | NO POSE       | inference   86.7 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:09.581+00:00 | model yolov8n | frame 000332 | NO POSE       | inference   85.6 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:09.809+00:00 | model yolov8n | frame 000333 | NO POSE       | inference   87.0 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:10.033+00:00 | model yolov8n | frame 000334 | NO POSE       | inference   99.0 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:10.248+00:00 | model yolov8n | frame 000335 | NO POSE       | inference   95.2 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:10.420+00:00 | model yolov8n | frame 000336 | NO POSE       | inference   86.4 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:10.597+00:00 | model yolov8n | frame 000337 | NO POSE       | inference   83.4 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:10.772+00:00 | model yolov8n | frame 000338 | NO POSE       | inference   85.6 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:11.011+00:00 | model yolov8n | frame 000339 | NO POSE       | inference  100.0 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:11.192+00:00 | model yolov8n | frame 000340 | NO POSE       | inference   85.0 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:11.423+00:00 | model yolov8n | frame 000341 | NO POSE       | inference   98.6 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:11.630+00:00 | model yolov8n | frame 000342 | NO POSE       | inference   84.3 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:11.856+00:00 | model yolov8n | frame 000343 | NO POSE       | inference  138.0 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:12.086+00:00 | model yolov8n | frame 000344 | NO POSE       | inference  108.2 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:12.256+00:00 | model yolov8n | frame 000345 | NO POSE       | inference   88.9 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:12.451+00:00 | model yolov8n | frame 000346 | NO POSE       | inference  104.3 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:12.623+00:00 | model yolov8n | frame 000347 | NO POSE       | inference   95.8 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:12.802+00:00 | model yolov8n | frame 000348 | NO POSE       | inference   91.4 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:12.989+00:00 | model yolov8n | frame 000349 | NO POSE       | inference   96.1 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:13.278+00:00 | model yolov8n | frame 000350 | NO POSE       | inference  156.1 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:13.509+00:00 | model yolov8n | frame 000351 | NO POSE       | inference  106.2 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:13.666+00:00 | model yolov8n | frame 000352 | NO POSE       | inference   87.9 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:13.837+00:00 | model yolov8n | frame 000353 | NO POSE       | inference  103.8 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:14.012+00:00 | model yolov8n | frame 000354 | NO POSE       | inference  105.9 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:14.212+00:00 | model yolov8n | frame 000355 | NO POSE       | inference   87.8 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:14.421+00:00 | model yolov8n | frame 000356 | NO POSE       | inference   90.3 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:14.671+00:00 | model yolov8n | frame 000357 | NO POSE       | inference  130.5 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:14.877+00:00 | model yolov8n | frame 000358 | NO POSE       | inference   91.7 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:15.110+00:00 | model yolov8n | frame 000359 | NO POSE       | inference  103.8 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:15.335+00:00 | model yolov8n | frame 000360 | NO POSE       | inference  103.1 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:15.509+00:00 | model yolov8n | frame 000361 | NO POSE       | inference   94.1 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:15.680+00:00 | model yolov8n | frame 000362 | NO POSE       | inference   91.6 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:15.890+00:00 | model yolov8n | frame 000363 | NO POSE       | inference   94.0 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:16.051+00:00 | model yolov8n | frame 000364 | NO POSE       | inference   89.5 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:16.280+00:00 | model yolov8n | frame 000365 | NO POSE       | inference   92.7 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:16.559+00:00 | model yolov8n | frame 000366 | NO POSE       | inference  160.1 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:16.784+00:00 | model yolov8n | frame 000367 | NO POSE       | inference  134.4 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:17.012+00:00 | model yolov8n | frame 000368 | NO POSE       | inference  143.6 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:17.264+00:00 | model yolov8n | frame 000369 | NO POSE       | inference  127.5 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:17.465+00:00 | model yolov8n | frame 000370 | NO POSE       | inference  128.2 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:17.675+00:00 | model yolov8n | frame 000371 | NO POSE       | inference  126.2 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:17.907+00:00 | model yolov8n | frame 000372 | NO POSE       | inference  163.9 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:18.152+00:00 | model yolov8n | frame 000373 | NO POSE       | inference  129.3 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:18.364+00:00 | model yolov8n | frame 000374 | NO POSE       | inference  133.9 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:18.604+00:00 | model yolov8n | frame 000375 | NO POSE       | inference  128.3 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:18.809+00:00 | model yolov8n | frame 000376 | NO POSE       | inference  125.1 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:19.073+00:00 | model yolov8n | frame 000377 | NO POSE       | inference  130.6 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:19.244+00:00 | model yolov8n | frame 000378 | NO POSE       | inference   96.5 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:19.467+00:00 | model yolov8n | frame 000379 | NO POSE       | inference   98.6 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:19.691+00:00 | model yolov8n | frame 000380 | NO POSE       | inference   86.0 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:19.861+00:00 | model yolov8n | frame 000381 | NO POSE       | inference   87.3 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:20.081+00:00 | model yolov8n | frame 000382 | NO POSE       | inference   87.9 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:20.255+00:00 | model yolov8n | frame 000383 | NO POSE       | inference   87.3 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:20.468+00:00 | model yolov8n | frame 000384 | NO POSE       | inference   86.1 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:20.722+00:00 | model yolov8n | frame 000385 | NO POSE       | inference  121.9 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:20.937+00:00 | model yolov8n | frame 000386 | NO POSE       | inference   87.2 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:21.203+00:00 | model yolov8n | frame 000387 | NO POSE       | inference  130.9 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:21.417+00:00 | model yolov8n | frame 000388 | NO POSE       | inference   87.3 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:21.600+00:00 | model yolov8n | frame 000389 | NO POSE       | inference   85.7 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:21.847+00:00 | model yolov8n | frame 000390 | NO POSE       | inference  117.0 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:22.056+00:00 | model yolov8n | frame 000391 | NO POSE       | inference   87.3 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:22.290+00:00 | model yolov8n | frame 000392 | NO POSE       | inference   94.3 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:22.498+00:00 | model yolov8n | frame 000393 | NO POSE       | inference   87.3 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:22.709+00:00 | model yolov8n | frame 000394 | NO POSE       | inference   89.2 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:22.927+00:00 | model yolov8n | frame 000395 | NO POSE       | inference   88.4 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:23.128+00:00 | model yolov8n | frame 000396 | NO POSE       | inference  109.2 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:23.333+00:00 | model yolov8n | frame 000397 | NO POSE       | inference   84.7 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:23.569+00:00 | model yolov8n | frame 000398 | NO POSE       | inference  104.6 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:23.784+00:00 | model yolov8n | frame 000399 | NO POSE       | inference   88.1 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:24.023+00:00 | model yolov8n | frame 000400 | NO POSE       | inference  112.0 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:24.235+00:00 | model yolov8n | frame 000401 | NO POSE       | inference   86.8 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:24.453+00:00 | model yolov8n | frame 000402 | NO POSE       | inference   86.8 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:24.666+00:00 | model yolov8n | frame 000403 | NO POSE       | inference   86.0 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:24.847+00:00 | model yolov8n | frame 000404 | POSE DETECTED | inference   91.4 ms | score_kind=keypoint_confidence | ankle score L=0.55 R=0.64 | ankle xy L=(0.968, 0.635) R=(0.964, 0.632) | leg scores hipL=0.01 hipR=0.01 kneeL=0.28 kneeR=0.37
+2026-11-12T15:05:25.042+00:00 | model yolov8n | frame 000405 | POSE DETECTED | inference  101.4 ms | score_kind=keypoint_confidence | ankle score L=0.55 R=0.65 | ankle xy L=(0.869, 0.689) R=(0.865, 0.687) | leg scores hipL=0.07 hipR=0.10 kneeL=0.52 kneeR=0.64
+2026-11-12T15:05:25.247+00:00 | model yolov8n | frame 000406 | POSE DETECTED | inference  122.3 ms | score_kind=keypoint_confidence | ankle score L=0.63 R=0.73 | ankle xy L=(0.839, 0.715) R=(0.849, 0.715) | leg scores hipL=0.03 hipR=0.04 kneeL=0.44 kneeR=0.60
+2026-11-12T15:05:25.461+00:00 | model yolov8n | frame 000407 | POSE DETECTED | inference   88.5 ms | score_kind=keypoint_confidence | ankle score L=0.61 R=0.65 | ankle xy L=(0.836, 0.730) R=(0.846, 0.728) | leg scores hipL=0.01 hipR=0.01 kneeL=0.35 kneeR=0.37
+2026-11-12T15:05:25.696+00:00 | model yolov8n | frame 000408 | POSE DETECTED | inference  113.6 ms | score_kind=keypoint_confidence | ankle score L=0.82 R=0.87 | ankle xy L=(0.834, 0.715) R=(0.845, 0.717) | leg scores hipL=0.03 hipR=0.04 kneeL=0.65 kneeR=0.72
+2026-11-12T15:05:25.921+00:00 | model yolov8n | frame 000409 | POSE DETECTED | inference   92.7 ms | score_kind=keypoint_confidence | ankle score L=0.85 R=0.85 | ankle xy L=(0.836, 0.712) R=(0.848, 0.707) | leg scores hipL=0.03 hipR=0.03 kneeL=0.70 kneeR=0.66
+2026-11-12T15:05:26.136+00:00 | model yolov8n | frame 000410 | POSE DETECTED | inference   90.0 ms | score_kind=keypoint_confidence | ankle score L=0.87 R=0.88 | ankle xy L=(0.841, 0.713) R=(0.846, 0.710) | leg scores hipL=0.05 hipR=0.05 kneeL=0.76 kneeR=0.78
+2026-11-12T15:05:26.351+00:00 | model yolov8n | frame 000411 | POSE DETECTED | inference   87.3 ms | score_kind=keypoint_confidence | ankle score L=0.91 R=0.89 | ankle xy L=(0.846, 0.709) R=(0.851, 0.698) | leg scores hipL=0.05 hipR=0.03 kneeL=0.83 kneeR=0.74
+2026-11-12T15:05:26.576+00:00 | model yolov8n | frame 000412 | POSE DETECTED | inference   92.1 ms | score_kind=keypoint_confidence | ankle score L=0.75 R=0.66 | ankle xy L=(0.851, 0.728) R=(0.860, 0.706) | leg scores hipL=0.09 hipR=0.04 kneeL=0.76 kneeR=0.58
+2026-11-12T15:05:26.752+00:00 | model yolov8n | frame 000413 | POSE DETECTED | inference   89.6 ms | score_kind=keypoint_confidence | ankle score L=0.90 R=0.88 | ankle xy L=(0.863, 0.704) R=(0.920, 0.682) | leg scores hipL=0.09 hipR=0.06 kneeL=0.83 kneeR=0.76
+2026-11-12T15:05:26.971+00:00 | model yolov8n | frame 000414 | POSE DETECTED | inference   88.3 ms | score_kind=keypoint_confidence | ankle score L=0.88 R=0.87 | ankle xy L=(0.839, 0.689) R=(0.979, 0.600) | leg scores hipL=0.03 hipR=0.03 kneeL=0.67 kneeR=0.59
+2026-11-12T15:05:27.154+00:00 | model yolov8n | frame 000415 | POSE DETECTED | inference   94.1 ms | score_kind=keypoint_confidence | ankle score L=0.87 R=0.87 | ankle xy L=(0.840, 0.715) R=(0.845, 0.707) | leg scores hipL=0.06 hipR=0.06 kneeL=0.79 kneeR=0.77
+2026-11-12T15:05:27.382+00:00 | model yolov8n | frame 000416 | POSE DETECTED | inference   96.2 ms | score_kind=keypoint_confidence | ankle score L=0.97 R=0.98 | ankle xy L=(0.850, 0.699) R=(0.655, 0.654) | leg scores hipL=0.59 hipR=0.65 kneeL=0.96 kneeR=0.97
+2026-11-12T15:05:27.561+00:00 | model yolov8n | frame 000417 | POSE DETECTED | inference   87.0 ms | score_kind=keypoint_confidence | ankle score L=0.99 R=0.98 | ankle xy L=(0.590, 0.684) R=(0.849, 0.718) | leg scores hipL=0.14 hipR=0.12 kneeL=0.96 kneeR=0.95
+2026-11-12T15:05:27.795+00:00 | model yolov8n | frame 000418 | POSE DETECTED | inference  119.7 ms | score_kind=keypoint_confidence | ankle score L=0.98 R=0.98 | ankle xy L=(0.583, 0.714) R=(0.848, 0.705) | leg scores hipL=0.18 hipR=0.15 kneeL=0.96 kneeR=0.95
+2026-11-12T15:05:27.968+00:00 | model yolov8n | frame 000419 | POSE DETECTED | inference   85.5 ms | score_kind=keypoint_confidence | ankle score L=0.99 R=0.99 | ankle xy L=(0.567, 0.695) R=(0.849, 0.715) | leg scores hipL=0.27 hipR=0.23 kneeL=0.98 kneeR=0.97
+2026-11-12T15:05:28.145+00:00 | model yolov8n | frame 000420 | POSE DETECTED | inference   92.2 ms | score_kind=keypoint_confidence | ankle score L=0.99 R=0.99 | ankle xy L=(0.570, 0.684) R=(0.845, 0.724) | leg scores hipL=0.20 hipR=0.15 kneeL=0.98 kneeR=0.97
+2026-11-12T15:05:28.334+00:00 | model yolov8n | frame 000421 | POSE DETECTED | inference   93.5 ms | score_kind=keypoint_confidence | ankle score L=0.99 R=0.99 | ankle xy L=(0.565, 0.714) R=(0.841, 0.721) | leg scores hipL=0.24 hipR=0.18 kneeL=0.97 kneeR=0.96
+2026-11-12T15:05:28.557+00:00 | model yolov8n | frame 000422 | POSE DETECTED | inference   86.6 ms | score_kind=keypoint_confidence | ankle score L=0.99 R=0.99 | ankle xy L=(0.659, 0.717) R=(0.639, 0.697) | leg scores hipL=0.21 hipR=0.18 kneeL=0.97 kneeR=0.96
+2026-11-12T15:05:28.776+00:00 | model yolov8n | frame 000423 | POSE DETECTED | inference   89.0 ms | score_kind=keypoint_confidence | ankle score L=0.99 R=0.99 | ankle xy L=(0.576, 0.708) R=(0.816, 0.693) | leg scores hipL=0.10 hipR=0.08 kneeL=0.96 kneeR=0.95
+2026-11-12T15:05:28.998+00:00 | model yolov8n | frame 000424 | POSE DETECTED | inference   89.6 ms | score_kind=keypoint_confidence | ankle score L=1.00 R=0.99 | ankle xy L=(0.692, 0.702) R=(0.644, 0.695) | leg scores hipL=0.06 hipR=0.05 kneeL=0.96 kneeR=0.95
+2026-11-12T15:05:29.228+00:00 | model yolov8n | frame 000425 | POSE DETECTED | inference   97.4 ms | score_kind=keypoint_confidence | ankle score L=1.00 R=0.99 | ankle xy L=(0.708, 0.691) R=(0.638, 0.688) | leg scores hipL=0.12 hipR=0.09 kneeL=0.97 kneeR=0.96
+2026-11-12T15:05:29.409+00:00 | model yolov8n | frame 000426 | POSE DETECTED | inference   92.4 ms | score_kind=keypoint_confidence | ankle score L=0.99 R=0.99 | ankle xy L=(0.620, 0.668) R=(0.746, 0.655) | leg scores hipL=0.05 hipR=0.06 kneeL=0.92 kneeR=0.91
+2026-11-12T15:05:29.622+00:00 | model yolov8n | frame 000427 | POSE DETECTED | inference   85.6 ms | score_kind=keypoint_confidence | ankle score L=0.97 R=0.97 | ankle xy L=(0.665, 0.638) R=(0.623, 0.642) | leg scores hipL=0.03 hipR=0.04 kneeL=0.80 kneeR=0.82
+2026-11-12T15:05:29.856+00:00 | model yolov8n | frame 000428 | POSE DETECTED | inference  139.3 ms | score_kind=keypoint_confidence | ankle score L=0.98 R=0.98 | ankle xy L=(0.538, 0.655) R=(0.593, 0.644) | leg scores hipL=0.04 hipR=0.03 kneeL=0.92 kneeR=0.90
+2026-11-12T15:05:30.027+00:00 | model yolov8n | frame 000429 | POSE DETECTED | inference   86.9 ms | score_kind=keypoint_confidence | ankle score L=0.99 R=0.99 | ankle xy L=(0.364, 0.717) R=(0.564, 0.686) | leg scores hipL=0.20 hipR=0.17 kneeL=0.97 kneeR=0.96
+2026-11-12T15:05:30.247+00:00 | model yolov8n | frame 000430 | POSE DETECTED | inference   87.4 ms | score_kind=keypoint_confidence | ankle score L=0.98 R=0.99 | ankle xy L=(0.322, 0.719) R=(0.559, 0.678) | leg scores hipL=0.05 hipR=0.05 kneeL=0.93 kneeR=0.93
+2026-11-12T15:05:30.422+00:00 | model yolov8n | frame 000431 | POSE DETECTED | inference   94.5 ms | score_kind=keypoint_confidence | ankle score L=0.97 R=0.98 | ankle xy L=(0.299, 0.705) R=(0.556, 0.681) | leg scores hipL=0.07 hipR=0.08 kneeL=0.93 kneeR=0.93
+2026-11-12T15:05:30.611+00:00 | model yolov8n | frame 000432 | POSE DETECTED | inference   92.5 ms | score_kind=keypoint_confidence | ankle score L=0.98 R=0.98 | ankle xy L=(0.294, 0.708) R=(0.565, 0.678) | leg scores hipL=0.04 hipR=0.05 kneeL=0.92 kneeR=0.92
+2026-11-12T15:05:30.829+00:00 | model yolov8n | frame 000433 | POSE DETECTED | inference   85.6 ms | score_kind=keypoint_confidence | ankle score L=0.98 R=0.98 | ankle xy L=(0.292, 0.717) R=(0.559, 0.668) | leg scores hipL=0.05 hipR=0.05 kneeL=0.91 kneeR=0.92
+2026-11-12T15:05:31.007+00:00 | model yolov8n | frame 000434 | POSE DETECTED | inference   87.0 ms | score_kind=keypoint_confidence | ankle score L=0.98 R=0.99 | ankle xy L=(0.300, 0.725) R=(0.565, 0.672) | leg scores hipL=0.02 hipR=0.03 kneeL=0.90 kneeR=0.91
+2026-11-12T15:05:31.235+00:00 | model yolov8n | frame 000435 | POSE DETECTED | inference   91.8 ms | score_kind=keypoint_confidence | ankle score L=0.70 R=0.74 | ankle xy L=(0.935, 0.776) R=(0.550, 0.722) | leg scores hipL=0.03 hipR=0.04 kneeL=0.42 kneeR=0.44
+2026-11-12T15:05:31.458+00:00 | model yolov8n | frame 000436 | POSE DETECTED | inference  129.7 ms | score_kind=keypoint_confidence | ankle score L=0.98 R=0.98 | ankle xy L=(0.308, 0.710) R=(0.550, 0.660) | leg scores hipL=0.06 hipR=0.06 kneeL=0.91 kneeR=0.91
+2026-11-12T15:05:31.679+00:00 | model yolov8n | frame 000437 | POSE DETECTED | inference   87.9 ms | score_kind=keypoint_confidence | ankle score L=0.97 R=0.97 | ankle xy L=(0.303, 0.660) R=(0.550, 0.645) | leg scores hipL=0.05 hipR=0.06 kneeL=0.89 kneeR=0.91
+2026-11-12T15:05:31.883+00:00 | model yolov8n | frame 000438 | POSE DETECTED | inference  116.6 ms | score_kind=keypoint_confidence | ankle score L=0.99 R=0.99 | ankle xy L=(0.280, 0.699) R=(0.549, 0.649) | leg scores hipL=0.04 hipR=0.04 kneeL=0.93 kneeR=0.92
+2026-11-12T15:05:32.098+00:00 | model yolov8n | frame 000439 | POSE DETECTED | inference   88.5 ms | score_kind=keypoint_confidence | ankle score L=0.99 R=0.99 | ankle xy L=(0.298, 0.674) R=(0.514, 0.612) | leg scores hipL=0.08 hipR=0.08 kneeL=0.94 kneeR=0.94
+2026-11-12T15:05:32.314+00:00 | model yolov8n | frame 000440 | POSE DETECTED | inference   85.8 ms | score_kind=keypoint_confidence | ankle score L=0.98 R=0.98 | ankle xy L=(0.296, 0.705) R=(0.426, 0.534) | leg scores hipL=0.02 hipR=0.02 kneeL=0.79 kneeR=0.76
+2026-11-12T15:05:32.527+00:00 | model yolov8n | frame 000441 | POSE DETECTED | inference   85.4 ms | score_kind=keypoint_confidence | ankle score L=0.94 R=0.94 | ankle xy L=(0.248, 0.706) R=(0.269, 0.686) | leg scores hipL=0.02 hipR=0.01 kneeL=0.72 kneeR=0.67
+2026-11-12T15:05:32.744+00:00 | model yolov8n | frame 000442 | POSE DETECTED | inference   93.8 ms | score_kind=keypoint_confidence | ankle score L=0.98 R=0.98 | ankle xy L=(0.134, 0.687) R=(0.276, 0.689) | leg scores hipL=0.06 hipR=0.08 kneeL=0.91 kneeR=0.92
+2026-11-12T15:05:32.916+00:00 | model yolov8n | frame 000443 | POSE DETECTED | inference   89.0 ms | score_kind=keypoint_confidence | ankle score L=0.99 R=0.99 | ankle xy L=(0.272, 0.680) R=(0.131, 0.676) | leg scores hipL=0.09 hipR=0.09 kneeL=0.92 kneeR=0.91
+2026-11-12T15:05:33.133+00:00 | model yolov8n | frame 000444 | POSE DETECTED | inference   89.4 ms | score_kind=keypoint_confidence | ankle score L=0.98 R=0.98 | ankle xy L=(0.279, 0.679) R=(0.138, 0.681) | leg scores hipL=0.03 hipR=0.03 kneeL=0.82 kneeR=0.82
+2026-11-12T15:05:33.419+00:00 | model yolov8n | frame 000445 | POSE DETECTED | inference  146.9 ms | score_kind=keypoint_confidence | ankle score L=0.98 R=0.98 | ankle xy L=(0.193, 0.680) R=(0.249, 0.683) | leg scores hipL=0.03 hipR=0.04 kneeL=0.85 kneeR=0.87
+2026-11-12T15:05:33.638+00:00 | model yolov8n | frame 000446 | POSE DETECTED | inference   92.1 ms | score_kind=keypoint_confidence | ankle score L=0.98 R=0.98 | ankle xy L=(0.294, 0.697) R=(0.123, 0.682) | leg scores hipL=0.07 hipR=0.06 kneeL=0.91 kneeR=0.90
+2026-11-12T15:05:33.848+00:00 | model yolov8n | frame 000447 | POSE DETECTED | inference   91.4 ms | score_kind=keypoint_confidence | ankle score L=0.97 R=0.97 | ankle xy L=(0.274, 0.711) R=(0.215, 0.695) | leg scores hipL=0.05 hipR=0.03 kneeL=0.86 kneeR=0.79
+2026-11-12T15:05:34.025+00:00 | model yolov8n | frame 000448 | POSE DETECTED | inference   86.1 ms | score_kind=keypoint_confidence | ankle score L=0.98 R=0.98 | ankle xy L=(0.285, 0.695) R=(0.392, 0.673) | leg scores hipL=0.02 hipR=0.02 kneeL=0.85 kneeR=0.84
+2026-11-12T15:05:34.246+00:00 | model yolov8n | frame 000449 | POSE DETECTED | inference   87.8 ms | score_kind=keypoint_confidence | ankle score L=0.99 R=0.99 | ankle xy L=(0.293, 0.696) R=(0.510, 0.605) | leg scores hipL=0.05 hipR=0.05 kneeL=0.91 kneeR=0.92
+2026-11-12T15:05:34.479+00:00 | model yolov8n | frame 000450 | POSE DETECTED | inference   93.4 ms | score_kind=keypoint_confidence | ankle score L=0.98 R=0.98 | ankle xy L=(0.277, 0.702) R=(0.560, 0.669) | leg scores hipL=0.03 hipR=0.03 kneeL=0.90 kneeR=0.91
+2026-11-12T15:05:34.645+00:00 | model yolov8n | frame 000451 | POSE DETECTED | inference   85.0 ms | score_kind=keypoint_confidence | ankle score L=0.98 R=0.99 | ankle xy L=(0.295, 0.721) R=(0.577, 0.679) | leg scores hipL=0.03 hipR=0.03 kneeL=0.92 kneeR=0.92
+2026-11-12T15:05:34.827+00:00 | model yolov8n | frame 000452 | POSE DETECTED | inference   92.4 ms | score_kind=keypoint_confidence | ankle score L=0.99 R=0.99 | ankle xy L=(0.299, 0.727) R=(0.585, 0.670) | leg scores hipL=0.04 hipR=0.04 kneeL=0.92 kneeR=0.92
+2026-11-12T15:05:35.006+00:00 | model yolov8n | frame 000453 | POSE DETECTED | inference   97.8 ms | score_kind=keypoint_confidence | ankle score L=0.98 R=0.98 | ankle xy L=(0.297, 0.731) R=(0.584, 0.686) | leg scores hipL=0.06 hipR=0.05 kneeL=0.93 kneeR=0.92
+2026-11-12T15:05:35.210+00:00 | model yolov8n | frame 000454 | POSE DETECTED | inference  119.7 ms | score_kind=keypoint_confidence | ankle score L=0.99 R=0.99 | ankle xy L=(0.325, 0.711) R=(0.585, 0.673) | leg scores hipL=0.08 hipR=0.09 kneeL=0.94 kneeR=0.94
+2026-11-12T15:05:35.388+00:00 | model yolov8n | frame 000455 | POSE DETECTED | inference   86.0 ms | score_kind=keypoint_confidence | ankle score L=0.99 R=0.99 | ankle xy L=(0.426, 0.680) R=(0.597, 0.683) | leg scores hipL=0.19 hipR=0.20 kneeL=0.97 kneeR=0.97
+2026-11-12T15:05:35.615+00:00 | model yolov8n | frame 000456 | POSE DETECTED | inference   86.8 ms | score_kind=keypoint_confidence | ankle score L=0.96 R=0.96 | ankle xy L=(0.584, 0.657) R=(0.593, 0.684) | leg scores hipL=0.03 hipR=0.03 kneeL=0.85 kneeR=0.85
+2026-11-12T15:05:35.836+00:00 | model yolov8n | frame 000457 | POSE DETECTED | inference  134.6 ms | score_kind=keypoint_confidence | ankle score L=0.99 R=0.99 | ankle xy L=(0.731, 0.684) R=(0.609, 0.698) | leg scores hipL=0.04 hipR=0.05 kneeL=0.91 kneeR=0.91
+2026-11-12T15:05:36.054+00:00 | model yolov8n | frame 000458 | POSE DETECTED | inference  135.9 ms | score_kind=keypoint_confidence | ankle score L=1.00 R=1.00 | ankle xy L=(0.619, 0.703) R=(0.774, 0.698) | leg scores hipL=0.03 hipR=0.03 kneeL=0.95 kneeR=0.95
+2026-11-12T15:05:36.246+00:00 | model yolov8n | frame 000459 | POSE DETECTED | inference  107.5 ms | score_kind=keypoint_confidence | ankle score L=0.99 R=0.99 | ankle xy L=(0.737, 0.733) R=(0.618, 0.712) | leg scores hipL=0.28 hipR=0.30 kneeL=0.98 kneeR=0.98
+2026-11-12T15:05:36.428+00:00 | model yolov8n | frame 000460 | POSE DETECTED | inference   89.6 ms | score_kind=keypoint_confidence | ankle score L=0.98 R=0.99 | ankle xy L=(0.582, 0.755) R=(0.815, 0.732) | leg scores hipL=0.13 hipR=0.13 kneeL=0.96 kneeR=0.95
+2026-11-12T15:05:36.596+00:00 | model yolov8n | frame 000461 | POSE DETECTED | inference   86.6 ms | score_kind=keypoint_confidence | ankle score L=0.98 R=0.98 | ankle xy L=(0.588, 0.724) R=(0.843, 0.768) | leg scores hipL=0.24 hipR=0.19 kneeL=0.97 kneeR=0.96
+2026-11-12T15:05:36.769+00:00 | model yolov8n | frame 000462 | POSE DETECTED | inference   86.4 ms | score_kind=keypoint_confidence | ankle score L=0.99 R=0.99 | ankle xy L=(0.647, 0.694) R=(0.835, 0.769) | leg scores hipL=0.26 hipR=0.22 kneeL=0.98 kneeR=0.97
+2026-11-12T15:05:36.978+00:00 | model yolov8n | frame 000463 | POSE DETECTED | inference   86.4 ms | score_kind=keypoint_confidence | ankle score L=0.97 R=0.98 | ankle xy L=(0.833, 0.747) R=(0.736, 0.675) | leg scores hipL=0.34 hipR=0.47 kneeL=0.94 kneeR=0.96
+2026-11-12T15:05:37.161+00:00 | model yolov8n | frame 000464 | POSE DETECTED | inference   88.7 ms | score_kind=keypoint_confidence | ankle score L=0.96 R=0.97 | ankle xy L=(0.839, 0.711) R=(0.941, 0.679) | leg scores hipL=0.01 hipR=0.02 kneeL=0.76 kneeR=0.80
+2026-11-12T15:05:37.385+00:00 | model yolov8n | frame 000465 | POSE DETECTED | inference  100.0 ms | score_kind=keypoint_confidence | ankle score L=0.91 R=0.92 | ankle xy L=(0.841, 0.706) R=(0.928, 0.682) | leg scores hipL=0.05 hipR=0.06 kneeL=0.79 kneeR=0.80
+2026-11-12T15:05:37.605+00:00 | model yolov8n | frame 000466 | POSE DETECTED | inference   89.0 ms | score_kind=keypoint_confidence | ankle score L=0.82 R=0.85 | ankle xy L=(0.845, 0.720) R=(0.889, 0.717) | leg scores hipL=0.05 hipR=0.07 kneeL=0.66 kneeR=0.72
+2026-11-12T15:05:37.784+00:00 | model yolov8n | frame 000467 | POSE DETECTED | inference   88.8 ms | score_kind=keypoint_confidence | ankle score L=0.75 R=0.77 | ankle xy L=(0.833, 0.728) R=(0.897, 0.721) | leg scores hipL=0.04 hipR=0.04 kneeL=0.56 kneeR=0.58
+2026-11-12T15:05:38.009+00:00 | model yolov8n | frame 000468 | POSE DETECTED | inference   89.1 ms | score_kind=keypoint_confidence | ankle score L=0.61 R=0.72 | ankle xy L=(0.845, 0.737) R=(0.843, 0.734) | leg scores hipL=0.02 hipR=0.04 kneeL=0.38 kneeR=0.54
+2026-11-12T15:05:38.225+00:00 | model yolov8n | frame 000469 | POSE DETECTED | inference   85.9 ms | score_kind=keypoint_confidence | ankle score L=0.53 R=0.58 | ankle xy L=(0.843, 0.737) R=(0.847, 0.732) | leg scores hipL=0.01 hipR=0.01 kneeL=0.28 kneeR=0.32
+2026-11-12T15:05:38.441+00:00 | model yolov8n | frame 000470 | POSE DETECTED | inference   85.8 ms | score_kind=keypoint_confidence | ankle score L=0.60 R=0.74 | ankle xy L=(0.847, 0.710) R=(0.858, 0.719) | leg scores hipL=0.01 hipR=0.03 kneeL=0.34 kneeR=0.55
+2026-11-12T15:05:38.665+00:00 | model yolov8n | frame 000471 | POSE DETECTED | inference   89.1 ms | score_kind=keypoint_confidence | ankle score L=0.29 R=0.39 | ankle xy L=(0.992, 0.648) R=(0.988, 0.652) | leg scores hipL=0.07 hipR=0.12 kneeL=0.34 kneeR=0.48
+2026-11-12T15:05:38.892+00:00 | model yolov8n | frame 000472 | NO POSE       | inference   88.5 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:39.111+00:00 | model yolov8n | frame 000473 | NO POSE       | inference   87.1 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:39.355+00:00 | model yolov8n | frame 000474 | NO POSE       | inference  109.9 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:39.580+00:00 | model yolov8n | frame 000475 | NO POSE       | inference   89.5 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:39.755+00:00 | model yolov8n | frame 000476 | NO POSE       | inference   95.2 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:39.924+00:00 | model yolov8n | frame 000477 | NO POSE       | inference   86.6 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:40.125+00:00 | model yolov8n | frame 000478 | NO POSE       | inference  108.7 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:40.342+00:00 | model yolov8n | frame 000479 | NO POSE       | inference   97.5 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:40.534+00:00 | model yolov8n | frame 000480 | NO POSE       | inference  107.3 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:40.748+00:00 | model yolov8n | frame 000481 | NO POSE       | inference   85.6 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:40.956+00:00 | model yolov8n | frame 000482 | NO POSE       | inference   87.4 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:41.185+00:00 | model yolov8n | frame 000483 | NO POSE       | inference   87.5 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:41.418+00:00 | model yolov8n | frame 000484 | NO POSE       | inference  109.9 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:41.629+00:00 | model yolov8n | frame 000485 | NO POSE       | inference   86.3 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:41.861+00:00 | model yolov8n | frame 000486 | NO POSE       | inference  101.4 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:42.099+00:00 | model yolov8n | frame 000487 | NO POSE       | inference  109.5 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:42.324+00:00 | model yolov8n | frame 000488 | NO POSE       | inference   99.0 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:42.518+00:00 | model yolov8n | frame 000489 | NO POSE       | inference   98.2 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:42.735+00:00 | model yolov8n | frame 000490 | NO POSE       | inference   85.7 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:42.943+00:00 | model yolov8n | frame 000491 | NO POSE       | inference   85.1 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:43.163+00:00 | model yolov8n | frame 000492 | NO POSE       | inference   91.4 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:43.365+00:00 | model yolov8n | frame 000493 | POSE DETECTED | inference  109.1 ms | score_kind=keypoint_confidence | ankle score L=0.55 R=0.64 | ankle xy L=(0.951, 0.622) R=(0.951, 0.622) | leg scores hipL=0.03 hipR=0.05 kneeL=0.43 kneeR=0.54
+2026-11-12T15:05:43.579+00:00 | model yolov8n | frame 000494 | POSE DETECTED | inference   97.0 ms | score_kind=keypoint_confidence | ankle score L=0.66 R=0.69 | ankle xy L=(0.860, 0.708) R=(0.871, 0.701) | leg scores hipL=0.01 hipR=0.01 kneeL=0.43 kneeR=0.44
+2026-11-12T15:05:43.816+00:00 | model yolov8n | frame 000495 | POSE DETECTED | inference  109.5 ms | score_kind=keypoint_confidence | ankle score L=0.80 R=0.81 | ankle xy L=(0.852, 0.713) R=(0.863, 0.695) | leg scores hipL=0.02 hipR=0.02 kneeL=0.55 kneeR=0.54
+2026-11-12T15:05:44.025+00:00 | model yolov8n | frame 000496 | POSE DETECTED | inference   88.2 ms | score_kind=keypoint_confidence | ankle score L=0.83 R=0.85 | ankle xy L=(0.855, 0.704) R=(0.866, 0.697) | leg scores hipL=0.03 hipR=0.03 kneeL=0.64 kneeR=0.63
+2026-11-12T15:05:44.275+00:00 | model yolov8n | frame 000497 | POSE DETECTED | inference  128.2 ms | score_kind=keypoint_confidence | ankle score L=0.83 R=0.86 | ankle xy L=(0.851, 0.703) R=(0.865, 0.698) | leg scores hipL=0.02 hipR=0.03 kneeL=0.61 kneeR=0.64
+2026-11-12T15:05:44.490+00:00 | model yolov8n | frame 000498 | POSE DETECTED | inference   92.1 ms | score_kind=keypoint_confidence | ankle score L=0.80 R=0.81 | ankle xy L=(0.857, 0.706) R=(0.867, 0.697) | leg scores hipL=0.04 hipR=0.05 kneeL=0.64 kneeR=0.65
+2026-11-12T15:05:44.703+00:00 | model yolov8n | frame 000499 | POSE DETECTED | inference  114.3 ms | score_kind=keypoint_confidence | ankle score L=0.81 R=0.82 | ankle xy L=(0.856, 0.714) R=(0.867, 0.715) | leg scores hipL=0.07 hipR=0.07 kneeL=0.72 kneeR=0.72
+2026-11-12T15:05:44.913+00:00 | model yolov8n | frame 000500 | POSE DETECTED | inference   87.4 ms | score_kind=keypoint_confidence | ankle score L=0.87 R=0.93 | ankle xy L=(0.888, 0.693) R=(0.882, 0.693) | leg scores hipL=0.01 hipR=0.03 kneeL=0.54 kneeR=0.75
+2026-11-12T15:05:45.121+00:00 | model yolov8n | frame 000501 | POSE DETECTED | inference  114.0 ms | score_kind=keypoint_confidence | ankle score L=0.91 R=0.91 | ankle xy L=(0.875, 0.662) R=(0.882, 0.673) | leg scores hipL=0.01 hipR=0.01 kneeL=0.60 kneeR=0.58
+2026-11-12T15:05:45.358+00:00 | model yolov8n | frame 000502 | POSE DETECTED | inference  152.6 ms | score_kind=keypoint_confidence | ankle score L=0.98 R=0.98 | ankle xy L=(0.676, 0.717) R=(0.861, 0.707) | leg scores hipL=0.19 hipR=0.18 kneeL=0.96 kneeR=0.96
+2026-11-12T15:05:45.540+00:00 | model yolov8n | frame 000503 | POSE DETECTED | inference   99.2 ms | score_kind=keypoint_confidence | ankle score L=0.97 R=0.97 | ankle xy L=(0.606, 0.734) R=(0.853, 0.696) | leg scores hipL=0.09 hipR=0.09 kneeL=0.91 kneeR=0.90
+2026-11-12T15:05:45.769+00:00 | model yolov8n | frame 000504 | POSE DETECTED | inference  140.2 ms | score_kind=keypoint_confidence | ankle score L=0.98 R=0.98 | ankle xy L=(0.588, 0.753) R=(0.853, 0.697) | leg scores hipL=0.05 hipR=0.04 kneeL=0.90 kneeR=0.88
+2026-11-12T15:05:45.958+00:00 | model yolov8n | frame 000505 | POSE DETECTED | inference   94.7 ms | score_kind=keypoint_confidence | ankle score L=0.98 R=0.98 | ankle xy L=(0.576, 0.741) R=(0.858, 0.689) | leg scores hipL=0.03 hipR=0.03 kneeL=0.89 kneeR=0.89
+2026-11-12T15:05:46.132+00:00 | model yolov8n | frame 000506 | POSE DETECTED | inference   87.8 ms | score_kind=keypoint_confidence | ankle score L=0.98 R=0.98 | ankle xy L=(0.577, 0.752) R=(0.856, 0.696) | leg scores hipL=0.06 hipR=0.06 kneeL=0.92 kneeR=0.93
+2026-11-12T15:05:46.363+00:00 | model yolov8n | frame 000507 | POSE DETECTED | inference   97.4 ms | score_kind=keypoint_confidence | ankle score L=0.98 R=0.98 | ankle xy L=(0.564, 0.752) R=(0.853, 0.687) | leg scores hipL=0.03 hipR=0.03 kneeL=0.90 kneeR=0.90
+2026-11-12T15:05:46.570+00:00 | model yolov8n | frame 000508 | POSE DETECTED | inference   85.1 ms | score_kind=keypoint_confidence | ankle score L=0.98 R=0.98 | ankle xy L=(0.564, 0.753) R=(0.843, 0.682) | leg scores hipL=0.03 hipR=0.03 kneeL=0.90 kneeR=0.90
+2026-11-12T15:05:46.788+00:00 | model yolov8n | frame 000509 | POSE DETECTED | inference   88.5 ms | score_kind=keypoint_confidence | ankle score L=0.99 R=0.99 | ankle xy L=(0.565, 0.723) R=(0.837, 0.685) | leg scores hipL=0.04 hipR=0.03 kneeL=0.93 kneeR=0.91
+2026-11-12T15:05:47.013+00:00 | model yolov8n | frame 000510 | POSE DETECTED | inference   88.6 ms | score_kind=keypoint_confidence | ankle score L=0.99 R=0.99 | ankle xy L=(0.561, 0.713) R=(0.821, 0.670) | leg scores hipL=0.03 hipR=0.02 kneeL=0.92 kneeR=0.89
+2026-11-12T15:05:47.208+00:00 | model yolov8n | frame 000511 | POSE DETECTED | inference  105.9 ms | score_kind=keypoint_confidence | ankle score L=0.99 R=0.99 | ankle xy L=(0.568, 0.717) R=(0.740, 0.626) | leg scores hipL=0.02 hipR=0.02 kneeL=0.90 kneeR=0.90
+2026-11-12T15:05:47.425+00:00 | model yolov8n | frame 000512 | POSE DETECTED | inference   88.3 ms | score_kind=keypoint_confidence | ankle score L=0.97 R=0.97 | ankle xy L=(0.571, 0.736) R=(0.568, 0.718) | leg scores hipL=0.02 hipR=0.02 kneeL=0.86 kneeR=0.80
+2026-11-12T15:05:47.637+00:00 | model yolov8n | frame 000513 | POSE DETECTED | inference   84.8 ms | score_kind=keypoint_confidence | ankle score L=0.99 R=0.98 | ankle xy L=(0.576, 0.727) R=(0.427, 0.654) | leg scores hipL=0.08 hipR=0.05 kneeL=0.93 kneeR=0.87
+2026-11-12T15:05:47.850+00:00 | model yolov8n | frame 000514 | POSE DETECTED | inference   86.6 ms | score_kind=keypoint_confidence | ankle score L=0.99 R=0.99 | ankle xy L=(0.551, 0.697) R=(0.376, 0.678) | leg scores hipL=0.06 hipR=0.05 kneeL=0.94 kneeR=0.92
+2026-11-12T15:05:48.029+00:00 | model yolov8n | frame 000515 | POSE DETECTED | inference   97.5 ms | score_kind=keypoint_confidence | ankle score L=0.99 R=0.99 | ankle xy L=(0.472, 0.702) R=(0.413, 0.702) | leg scores hipL=0.26 hipR=0.19 kneeL=0.97 kneeR=0.95
+2026-11-12T15:05:48.214+00:00 | model yolov8n | frame 000516 | POSE DETECTED | inference   86.5 ms | score_kind=keypoint_confidence | ankle score L=0.99 R=0.99 | ankle xy L=(0.400, 0.708) R=(0.482, 0.692) | leg scores hipL=0.15 hipR=0.11 kneeL=0.97 kneeR=0.95
+2026-11-12T15:05:48.386+00:00 | model yolov8n | frame 000517 | POSE DETECTED | inference   85.6 ms | score_kind=keypoint_confidence | ankle score L=0.99 R=0.99 | ankle xy L=(0.360, 0.699) R=(0.563, 0.688) | leg scores hipL=0.08 hipR=0.07 kneeL=0.96 kneeR=0.95
+2026-11-12T15:05:48.611+00:00 | model yolov8n | frame 000518 | POSE DETECTED | inference  129.3 ms | score_kind=keypoint_confidence | ankle score L=0.99 R=0.99 | ankle xy L=(0.368, 0.695) R=(0.564, 0.680) | leg scores hipL=0.03 hipR=0.03 kneeL=0.92 kneeR=0.91
+2026-11-12T15:05:48.823+00:00 | model yolov8n | frame 000519 | POSE DETECTED | inference   86.4 ms | score_kind=keypoint_confidence | ankle score L=0.99 R=0.99 | ankle xy L=(0.381, 0.693) R=(0.546, 0.683) | leg scores hipL=0.03 hipR=0.03 kneeL=0.89 kneeR=0.89
+2026-11-12T15:05:49.031+00:00 | model yolov8n | frame 000520 | POSE DETECTED | inference   87.0 ms | score_kind=keypoint_confidence | ankle score L=0.99 R=0.99 | ankle xy L=(0.470, 0.672) R=(0.443, 0.691) | leg scores hipL=0.02 hipR=0.03 kneeL=0.86 kneeR=0.87
+2026-11-12T15:05:49.266+00:00 | model yolov8n | frame 000521 | POSE DETECTED | inference  104.1 ms | score_kind=keypoint_confidence | ankle score L=0.95 R=0.94 | ankle xy L=(0.443, 0.651) R=(0.379, 0.637) | leg scores hipL=0.03 hipR=0.02 kneeL=0.75 kneeR=0.69
+2026-11-12T15:05:49.435+00:00 | model yolov8n | frame 000522 | POSE DETECTED | inference   86.6 ms | score_kind=keypoint_confidence | ankle score L=0.96 R=0.95 | ankle xy L=(0.317, 0.679) R=(0.326, 0.665) | leg scores hipL=0.01 hipR=0.01 kneeL=0.73 kneeR=0.61
+2026-11-12T15:05:49.637+00:00 | model yolov8n | frame 000523 | POSE DETECTED | inference  120.4 ms | score_kind=keypoint_confidence | ankle score L=0.98 R=0.98 | ankle xy L=(0.216, 0.810) R=(0.353, 0.676) | leg scores hipL=0.08 hipR=0.09 kneeL=0.94 kneeR=0.94
+2026-11-12T15:05:49.802+00:00 | model yolov8n | frame 000524 | POSE DETECTED | inference   86.1 ms | score_kind=keypoint_confidence | ankle score L=0.77 R=0.74 | ankle xy L=(0.232, 0.831) R=(0.299, 0.685) | leg scores hipL=0.01 hipR=0.01 kneeL=0.50 kneeR=0.37
+2026-11-12T15:05:50.023+00:00 | model yolov8n | frame 000525 | POSE DETECTED | inference   89.1 ms | score_kind=keypoint_confidence | ankle score L=0.83 R=0.77 | ankle xy L=(0.227, 0.852) R=(0.195, 0.758) | leg scores hipL=0.03 hipR=0.01 kneeL=0.64 kneeR=0.46
+2026-11-12T15:05:50.214+00:00 | model yolov8n | frame 000526 | POSE DETECTED | inference   87.5 ms | score_kind=keypoint_confidence | ankle score L=0.85 R=0.73 | ankle xy L=(0.223, 0.848) R=(0.151, 0.775) | leg scores hipL=0.03 hipR=0.01 kneeL=0.63 kneeR=0.32
+2026-11-12T15:05:50.426+00:00 | model yolov8n | frame 000527 | POSE DETECTED | inference   86.9 ms | score_kind=keypoint_confidence | ankle score L=0.85 R=0.85 | ankle xy L=(0.217, 0.831) R=(0.217, 0.801) | leg scores hipL=0.01 hipR=0.01 kneeL=0.50 kneeR=0.44
+2026-11-12T15:05:50.638+00:00 | model yolov8n | frame 000528 | POSE DETECTED | inference   86.2 ms | score_kind=keypoint_confidence | ankle score L=0.63 R=0.57 | ankle xy L=(0.206, 0.835) R=(0.206, 0.822) | leg scores hipL=0.17 hipR=0.09 kneeL=0.68 kneeR=0.56
+2026-11-12T15:05:50.914+00:00 | model yolov8n | frame 000529 | NO POSE       | inference  143.5 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:51.127+00:00 | model yolov8n | frame 000530 | NO POSE       | inference   85.4 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:51.297+00:00 | model yolov8n | frame 000531 | NO POSE       | inference   87.7 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:51.472+00:00 | model yolov8n | frame 000532 | NO POSE       | inference   86.4 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:51.693+00:00 | model yolov8n | frame 000533 | NO POSE       | inference   90.6 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:51.883+00:00 | model yolov8n | frame 000534 | NO POSE       | inference  103.3 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:52.064+00:00 | model yolov8n | frame 000535 | NO POSE       | inference   97.4 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:52.279+00:00 | model yolov8n | frame 000536 | NO POSE       | inference   86.3 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:52.453+00:00 | model yolov8n | frame 000537 | NO POSE       | inference   89.3 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:52.673+00:00 | model yolov8n | frame 000538 | NO POSE       | inference   89.6 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:52.839+00:00 | model yolov8n | frame 000539 | NO POSE       | inference   90.9 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:53.037+00:00 | model yolov8n | frame 000540 | NO POSE       | inference  106.6 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:53.257+00:00 | model yolov8n | frame 000541 | NO POSE       | inference   88.1 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:53.467+00:00 | model yolov8n | frame 000542 | NO POSE       | inference   86.0 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:53.682+00:00 | model yolov8n | frame 000543 | NO POSE       | inference   87.4 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:53.902+00:00 | model yolov8n | frame 000544 | NO POSE       | inference   86.5 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:54.105+00:00 | model yolov8n | frame 000545 | NO POSE       | inference   86.8 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:54.318+00:00 | model yolov8n | frame 000546 | NO POSE       | inference   86.5 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:54.491+00:00 | model yolov8n | frame 000547 | NO POSE       | inference   86.3 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:54.665+00:00 | model yolov8n | frame 000548 | NO POSE       | inference   86.5 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:54.884+00:00 | model yolov8n | frame 000549 | NO POSE       | inference   87.7 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:55.108+00:00 | model yolov8n | frame 000550 | NO POSE       | inference   89.1 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:55.318+00:00 | model yolov8n | frame 000551 | NO POSE       | inference   85.9 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:55.493+00:00 | model yolov8n | frame 000552 | NO POSE       | inference   86.6 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:55.718+00:00 | model yolov8n | frame 000553 | NO POSE       | inference   92.5 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:55.929+00:00 | model yolov8n | frame 000554 | NO POSE       | inference   86.5 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:56.149+00:00 | model yolov8n | frame 000555 | NO POSE       | inference   92.7 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:56.366+00:00 | model yolov8n | frame 000556 | NO POSE       | inference   88.1 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:56.583+00:00 | model yolov8n | frame 000557 | NO POSE       | inference   92.1 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:56.752+00:00 | model yolov8n | frame 000558 | NO POSE       | inference   84.6 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:56.968+00:00 | model yolov8n | frame 000559 | NO POSE       | inference   88.0 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:57.182+00:00 | model yolov8n | frame 000560 | NO POSE       | inference   87.9 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:57.383+00:00 | model yolov8n | frame 000561 | NO POSE       | inference  114.8 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:57.626+00:00 | model yolov8n | frame 000562 | NO POSE       | inference  101.9 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:57.808+00:00 | model yolov8n | frame 000563 | NO POSE       | inference   94.6 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:57.992+00:00 | model yolov8n | frame 000564 | NO POSE       | inference   93.2 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:58.239+00:00 | model yolov8n | frame 000565 | NO POSE       | inference  115.1 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:58.414+00:00 | model yolov8n | frame 000566 | NO POSE       | inference   90.5 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:58.593+00:00 | model yolov8n | frame 000567 | NO POSE       | inference   93.1 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:58.805+00:00 | model yolov8n | frame 000568 | NO POSE       | inference   87.1 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:58.993+00:00 | model yolov8n | frame 000569 | NO POSE       | inference   95.4 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:59.204+00:00 | model yolov8n | frame 000570 | NO POSE       | inference   90.7 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:59.431+00:00 | model yolov8n | frame 000571 | NO POSE       | inference   88.3 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:59.699+00:00 | model yolov8n | frame 000572 | NO POSE       | inference  141.9 ms | score_kind=keypoint_confidence
+2026-11-12T15:05:59.914+00:00 | model yolov8n | frame 000573 | NO POSE       | inference   87.1 ms | score_kind=keypoint_confidence
+2026-11-12T15:06:00.124+00:00 | model yolov8n | frame 000574 | NO POSE       | inference   87.0 ms | score_kind=keypoint_confidence
+2026-11-12T15:06:00.339+00:00 | model yolov8n | frame 000575 | NO POSE       | inference   86.8 ms | score_kind=keypoint_confidence
+2026-11-12T15:06:00.511+00:00 | model yolov8n | frame 000576 | NO POSE       | inference   87.5 ms | score_kind=keypoint_confidence
+2026-11-12T15:06:00.689+00:00 | model yolov8n | frame 000577 | NO POSE       | inference   85.1 ms | score_kind=keypoint_confidence
+2026-11-12T15:06:00.910+00:00 | model yolov8n | frame 000578 | NO POSE       | inference   93.1 ms | score_kind=keypoint_confidence
+2026-11-12T15:06:01.127+00:00 | model yolov8n | frame 000579 | NO POSE       | inference   86.4 ms | score_kind=keypoint_confidence
+2026-11-12T15:06:01.356+00:00 | model yolov8n | frame 000580 | NO POSE       | inference   88.3 ms | score_kind=keypoint_confidence
+2026-11-12T15:06:01.526+00:00 | model yolov8n | frame 000581 | NO POSE       | inference   84.9 ms | score_kind=keypoint_confidence
+2026-11-12T15:06:01.763+00:00 | model yolov8n | frame 000582 | NO POSE       | inference  107.1 ms | score_kind=keypoint_confidence

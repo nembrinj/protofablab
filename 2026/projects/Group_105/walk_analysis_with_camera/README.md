@@ -15,6 +15,14 @@ sources, checkpoint hashes, score definitions, and preliminary camera results.
 | --- | --- | --- | --- |
 | Saved-video walking analysis | [01_walk_experiment](notebooks/01_walk_experiment.ipynb) | MediaPipe task bundles; Lite by default | Candidate steps, cadence, plots, debug video/CSV |
 | Live camera comparison | [02_live_webcam_pose](notebooks/02_live_webcam_pose.ipynb) | MediaPipe Lite/Full/Heavy, YOLOv8n, YOLO11n, MoveNet Thunder, RTMPose-m, RTMO-m | Skeleton overlay and per-frame text logs |
+| Robot camera, live | [03_robot_live_steps](notebooks/03_robot_live_steps.ipynb) | YOLOv8n, YOLO11n | Skeleton, steps and cadence in the browser; step log |
+| Recorded robot video | [04_video_steps](notebooks/04_video_steps.ipynb) | YOLO11n, YOLOv8n | Debug video with skeleton, steps, cadence and foot-motion graph; steps and per-frame CSV |
+
+Notebooks 03 and 04 count steps with `foot_motion` ([foot_motion.py](src/walk_analysis/foot_motion.py)):
+optical flow around the feet, minus the camera's own motion, so a foot on the ground reads zero even
+while the robot turns, and each lift-swing-land burst is one step. On the hand-labelled demo recording
+([ground truth](docs/demo_20261215_174156_ground_truth.csv)) it found 25 of 27 clear landings with
+0–2 extra steps; the earlier ankle-distance counter (`ankle_spread`) counted 68–71 with 43–44 extra.
 
 The five additional options are a practical comparison set, not a measured
 popularity ranking. All include hips, knees and ankles; only the MediaPipe options
