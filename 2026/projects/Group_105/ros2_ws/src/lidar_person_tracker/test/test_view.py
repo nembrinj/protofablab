@@ -42,27 +42,32 @@ def estimate(people_count=1, position_m=0.4, speed_mps=0.72, steps=26, ready=Tru
                           moved, searching=searching)
 
 
-@pytest.mark.parametrize('seen, mode, lines', [
-    (estimate(), 'static', ['+0.4 m, 0.72 m/s', '26 steps total']),
-    (estimate(speed_mps=-0.72), 'static', ['+0.4 m, 0.72 m/s', '26 steps total']),
-    (estimate(speed_mps=math.nan), 'static', ['+0.4 m', '26 steps total']),
-    (estimate(people_count=2), 'static', ['2 people', '26 steps total']),
-    (estimate(people_count=0), 'static', ['Nobody', '26 steps total']),
-    (estimate(people_count=0, steps=1), 'static', ['Nobody', '1 step total']),
-    (estimate(people_count=0), 'driving', ['Nobody', '26 steps total', 'Driving']),
-    (estimate(following=True), 'driving',
-     ['+0.4 m, 0.72 m/s', '26 steps total', 'Driving, following']),
-    (estimate(people_count=0, following=True), 'driving',
-     ['Out of sight', '26 steps total', 'Driving, following']),
-    (estimate(ready=False), 'static', ['Learning the room']),
-    (estimate(people_count=0, moved=True), 'static', ['Robot moved: relearn']),
-    (estimate(people_count=0, searching=True), 'driving',
-     ['Nobody', '26 steps total', 'Driving, searching']),
-    (estimate(speed_mps=math.nan, searching=True), 'driving',
-     ['+0.4 m', '26 steps total', 'Driving, searching']),
+DRIVING = 0.3  # m/s, the robot's speed from the odometry while it follows
+STANDING = 0.01  # m/s, the odometry's noise while it stands
+
+
+@pytest.mark.parametrize('seen, robot_speed_mps, lines', [
+    (estimate(), math.nan, ['+0.4 m, 0.72 m/s', '26 steps total']),
+    (estimate(speed_mps=-0.72), math.nan, ['+0.4 m, 0.72 m/s', '26 steps total']),
+    (estimate(speed_mps=math.nan), math.nan, ['+0.4 m', '26 steps total']),
+    (estimate(people_count=2), math.nan, ['2 people', '26 steps total']),
+    (estimate(people_count=0), math.nan, ['Nobody', '26 steps total']),
+    (estimate(people_count=0, steps=1), math.nan, ['Nobody', '1 step total']),
+    (estimate(ready=False), math.nan, ['Learning the room']),
+    (estimate(people_count=0, moved=True), math.nan, ['Robot moved: relearn']),
+    # Driving mode: "Following" only while the robot drives after the walker.
+    (estimate(following=True), DRIVING,
+     ['+0.4 m, 0.72 m/s', '26 steps total', 'Following']),
+    (estimate(people_count=0, following=True), DRIVING,
+     ['Out of sight', '26 steps total', 'Following']),
+    (estimate(following=True), STANDING, ['+0.4 m, 0.72 m/s', '26 steps total']),
+    (estimate(following=True), math.nan, ['+0.4 m, 0.72 m/s', '26 steps total']),
+    (estimate(), DRIVING, ['+0.4 m, 0.72 m/s', '26 steps total']),
+    (estimate(people_count=0), DRIVING, ['Nobody', '26 steps total']),
+    (estimate(people_count=0, searching=True), STANDING, ['Nobody', '26 steps total']),
 ])
-def test_status_lines(seen, mode, lines):
-    assert view.status_lines(seen, mode) == lines
+def test_status_lines(seen, robot_speed_mps, lines):
+    assert view.status_lines(seen, robot_speed_mps) == lines
 
 
 def test_the_panel_has_a_line_per_item_and_is_read_as_html():

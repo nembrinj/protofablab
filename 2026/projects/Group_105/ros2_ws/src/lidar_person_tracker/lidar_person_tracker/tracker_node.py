@@ -108,7 +108,7 @@ class TrackerNode(Node):
         if self._markers.get_subscription_count() > 0:
             self._markers.publish(self._draw(scan.header.stamp, estimate))
         if self._panel.get_subscription_count() > 0:
-            self._panel.publish(self._status_panel(estimate))
+            self._panel.publish(self._status_panel(estimate, stamp_s))
         if not estimate.ready:
             self.get_logger().info(
                 'Learning the empty room, keep the walking path clear',
@@ -169,9 +169,9 @@ class TrackerNode(Node):
             people.action = Marker.DELETE
         return MarkerArray(markers=[strip, people])
 
-    def _status_panel(self, estimate):
+    def _status_panel(self, estimate, stamp_s):
         """Return the status panel, in the top right corner of the RViz view."""
-        lines = view.status_lines(estimate, self._tracker.mode)
+        lines = view.status_lines(estimate, self._tracker.robot_speed_mps(stamp_s))
         return OverlayText(
             action=OverlayText.ADD,
             width=view.PANEL_WIDTH_PX, height=view.panel_height_px(lines),

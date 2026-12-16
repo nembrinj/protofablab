@@ -29,6 +29,11 @@ PANEL_MARGIN_PX = 10  # from the edges of the view
 PANEL_LINE_PX = 20
 PANEL_TEXT_PT = 11
 
+# The panel says "Following" while the odometry has the robot driving faster than
+# this over the last 2 s (odometry.SPEED_OVER_S): 10 cm. The follower drives at
+# the walker's 0.2-0.4 m/s, and stands for about a second at a turn of the walk.
+ROBOT_MOVING_MPS = 0.05
+
 
 def frame_yaw(facing_angle_rad):
     """Return how far the walking_path frame is turned from the LiDAR's frame."""
@@ -54,8 +59,13 @@ def people_rgb(estimate):
     return WALKER_RGB if estimate.people_count <= 1 else CROWD_RGB
 
 
-def status_lines(estimate, mode):
-    """Return the lines of the status panel: what the tracker sees in this scan, in few words."""
+def status_lines(estimate, robot_speed_mps=math.nan):
+    """
+    Return the lines of the status panel: what the tracker sees in this scan, in few words.
+
+    "Following" only while the robot drives after the walker: the tracker has
+    the walker's points, and the odometry shows the robot moving.
+    """
     if not estimate.ready:
         return ['Learning the room']
     if estimate.moved:
@@ -71,13 +81,8 @@ def status_lines(estimate, mode):
     else:
         seen = 'Nobody'
     lines = [seen, f'{estimate.steps} step{"" if estimate.steps == 1 else "s"} total']
-    if mode == 'driving':
-        if estimate.following:
-            lines.append('Driving, following')
-        elif estimate.searching:
-            lines.append('Driving, searching')
-        else:
-            lines.append('Driving')
+    if estimate.following and robot_speed_mps >= ROBOT_MOVING_MPS:
+        lines.append('Following')
     return lines
 
 

@@ -248,6 +248,10 @@ class PersonTracker:
     def mode(self):
         return self._mode
 
+    def robot_speed_mps(self, stamp_s):
+        """Return the distance driven per second, from the odometry; NaN if unknown."""
+        return self._poses.speed_mps(stamp_s)
+
     def set_mode(self, mode):
         """Choose 'static' (robot parked) or 'driving'; raise ValueError on another mode."""
         if mode not in MODES:

@@ -12,8 +12,9 @@ from collections import deque
 from dataclasses import dataclass
 import math
 
-KEEP_S = 2.0  # how much odometry is kept
+KEEP_S = 3.0  # how much odometry is kept
 MAX_GAP_S = 0.25  # no pose is given further than this before the first or after the last message
+SPEED_OVER_S = 2.0  # the robot's speed is how far it drove over this time
 
 
 @dataclass(frozen=True)
@@ -69,3 +70,19 @@ class PoseHistory:
                             start.y_m + share * (end.y_m - start.y_m),
                             start.yaw_rad + share * turn)
         return None
+
+    def speed_mps(self, stamp_s):
+        """
+        Return how fast (m/s) the robot drove over SPEED_OVER_S up to then; NaN if unknown.
+
+        The distance driven, not from where it was: driving forward, then back
+        at a turn of the walk, is not standing still.
+        """
+        start_s = stamp_s - SPEED_OVER_S
+        first, last = self.at(start_s), self.at(stamp_s)
+        if first is None or last is None:
+            return math.nan
+        path = [first] + [pose for time_s, pose in self._poses if start_s < time_s < stamp_s]
+        path.append(last)
+        return sum(after.moved_from(before)[0] for before, after in zip(path, path[1:])) \
+            / SPEED_OVER_S
