@@ -22,17 +22,17 @@ ros2 launch gait_monitor camera.launch.py model_dir:=/absolute/path/to/models
 ```
 
 Add `start_camera:=true camera_device:=/dev/video0` for a local USB camera.
-The pose model is YOLOv8n Pose (`model:=yolov8n`, [ADR 11](../../../docs/decisions/0011-the-camera-finds-the-legs-with-yolo.md)):
+The pose model is YOLO11n Pose (`model:=yolo11n`, [ADR 11](../../../docs/decisions/0011-the-camera-finds-the-legs-with-yolo.md)):
 the camera on the robot sees the walker from the hips down, and YOLO finds legs
 without the upper body, where MediaPipe often finds no one. The other choices of
-the adapter work with `model:=...` (`lite` for MediaPipe Lite), with their own
+the adapter work with `model:=...` (`yolov8n` for YOLOv8n Pose, `lite` for MediaPipe Lite), with their own
 dependencies and weights.
 
 To see what YOLO finds in a recording, draw its points on the recording's video
 (`demo.sh` makes it), in the camera's environment:
 
 ```bash
-yolo pose predict model=<models>/yolov8n-pose.pt source=<recording>/<name>_camera.mp4 save=True project=/tmp/skeleton
+yolo pose predict model=<models>/yolo11n-pose.pt source=<recording>/<name>_camera.mp4 save=True project=/tmp/skeleton
 ```
 
 It writes `/tmp/skeleton/predict/<name>_camera.avi` (about a minute for 2 minutes
@@ -58,7 +58,7 @@ Seen from the side, the ankles are furthest apart when a foot lands, and pass ea
 
 The settings are in `config/params.yaml`, set for small steps (from about 0.2 m). For healthy walkers only, `spread_open: 0.25` and `min_rise: 0.15` ignore more jitter of the pose points while standing.
 
-How we know it is accurate: not yet. The tests in `walk_analysis_with_camera/tests/test_streaming.py` use made-up ankle tracks. The whole session ran in ROS with MediaPipe Lite on looped frames of a public-domain side-view walk (Muybridge, 1887; 2 steps per 1.2 s) and a LiDAR replay: each walk had a valid camera count of 96–101 steps per minute, for 100 expected, and no step was missed between the first and the last. That shows the chain works, not the accuracy on real walks: the count has not been compared with a hand count yet (manual test step 3). On a recording from the robot in the lab (3 walks, about 24 s each, the camera from the hips down), YOLOv8n found the legs in 49–77 % of the frames of each walk, MediaPipe Lite in 22–53 %; neither reached the 90 % a walk needs to count (`camera_valid`), and their step counts (5, 13, 18 and 6, 10, 12) differ from each other and from the LiDAR's (7, 8, 9). Over the 47 s where YOLO saw the legs without a break, it counted 47 steps per minute, the LiDAR 23.
+How we know it is accurate: not yet. The tests in `walk_analysis_with_camera/tests/test_streaming.py` use made-up ankle tracks. The whole session ran in ROS with MediaPipe Lite on looped frames of a public-domain side-view walk (Muybridge, 1887; 2 steps per 1.2 s) and a LiDAR replay: each walk had a valid camera count of 96–101 steps per minute, for 100 expected, and no step was missed between the first and the last. That shows the chain works, not the accuracy on real walks: the count has not been compared with a hand count yet (manual test step 3). On a recording from the robot in the lab (3 walks, about 24 s each, the camera from the hips down), YOLO11n found the legs in 48–79 % of the frames of each walk, YOLOv8n in 49–78 %, MediaPipe Lite in 22–53 %; none reached the 90 % a walk needs to count (`camera_valid`), and the step counts of YOLOv8n and MediaPipe (5, 13, 18 and 6, 10, 12) differ from each other and from the LiDAR's (7, 8, 9). Over the 49 s where YOLO11n saw the legs without a break, it counted 51 steps per minute, YOLOv8n 50, the LiDAR 23.
 
 ## Manual test on the real robot
 

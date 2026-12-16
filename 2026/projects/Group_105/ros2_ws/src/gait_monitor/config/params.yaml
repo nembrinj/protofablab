@@ -1,6 +1,6 @@
 gait_monitor:
   ros__parameters:
-    model: yolov8n  # finds legs without the upper body (ADR 11); lite was the default
+    model: yolo11n  # finds legs without the upper body, in under 100 ms a frame (ADR 11)
     model_dir: ""  # required: absolute directory containing downloaded model files
     image_topic: /camera/image_raw/compressed
     camera_timeout_s: 2.0
