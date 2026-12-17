@@ -1,6 +1,6 @@
 # Architecture
 
-How the system is built: what runs where, what the parts send each other, and how each number is measured. For the project as a whole, see the [README](../README.md); for why it is built this way, the [design decisions](decisions/).
+How the system is built: what runs where, what the parts send each other, and how each number is measured. For the project as a whole, see the [report](../report.md); for why it is built this way, the [design decisions](decisions/).
 
 - [Overview](#overview)
 - [Physical setup](#physical-setup)
@@ -134,7 +134,7 @@ A number that is not known is left out of the message, not sent as zero. Each wa
 
 The LiDAR's count is the main one, because the LiDAR sees the whole walk. The camera counts only while the legs are in its picture, and its count is used when that was at least half of the time the walker moved.
 
-Speed and steps are independent: the speed is how fast the position changes, not the number of steps. How well each number was checked, and where it fails, is in the package READMEs and in the [README](../README.md).
+Speed and steps are independent: the speed is how fast the position changes, not the number of steps. How well each number was checked, and where it fails, is in the package READMEs and in the [results](../report.md#discussion-of-achieved-results).
 
 ## Safety
 

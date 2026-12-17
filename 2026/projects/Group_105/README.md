@@ -2,12 +2,12 @@
 
 Monitoring and therapist feedback between physiotherapy sessions, using a TurtleBot3 Burger.
 
-Group 105 project for the Prototyping and Fabrication course.
+Group 105 project for the Prototyping and Fabrication course. **[Project report](report.md)** · [Video of the final demo](https://youtu.be/BsxJ3i3dZbc)
 
 ## Team
 
 - Leonid Pomortsev: LiDAR, camera step count, navigation, session logic, and dashboard
-- Matin Mahmoudzadeh: camera mount and its driver on the robot, and audio cues
+- Matin Mahmoudzadeh: camera mount, the camera on the robot, and the first step counter from video
 
 ## Presentations
 
@@ -15,7 +15,7 @@ Group 105 project for the Prototyping and Fabrication course.
 | ------------ | ---------------------------------------------------- |
 | Initial      | [presentation_initial.pdf](presentation_initial.pdf) |
 | Mid-term     | [presentation_midterm.pdf](presentation_midterm.pdf) |
-| Final        | To be added                                          |
+| Final        | [presentation_final.pdf](presentation_final.pdf)     |
 
 ## Problem
 
@@ -27,26 +27,29 @@ A robot that films and watches the walking exercise at home, between appointment
 
 - **follows**: drives beside the patient, a little ahead, and keeps their legs in the camera picture;
 - **measures**: steps per minute, walking speed and stops, with its LiDAR and the camera;
-- **gives feedback**: speaks to the patient when they stop or slow down;
-- **reports**: flags the moments that matter, cuts a short clip of each, and sends it to the physiotherapist's dashboard with the numbers that triggered it and a short note.
+- **gives feedback**: speaks to the patient when they stop;
+- **reports**: sends the numbers of each walk to the physiotherapist's dashboard.
 
 ## Proof of concept
 
-The proof of concept shows that a robot can film a walking exercise by itself, notice the moments that matter, and give the physiotherapist a short clip of each, with the numbers.
+The proof of concept shows that a small robot can accompany a walking exercise by itself: drive beside the walker, count their steps, speak when they stop, and give the physiotherapist the numbers of each walk.
 
-One healthy volunteer walks back and forth on a flat path of about 10 m. We build it in two stages:
+One healthy volunteer walks back and forth on a straight, flat path. The robot works in two ways:
 
-1. **Parked**: the robot stands beside the walking path. It measures each walk, speaks to the person, flags moments, cuts the clips, and sends everything to the dashboard.
-2. **Driving**: the robot drives beside the person, a little ahead, and keeps the legs in the picture during the whole walk.
+- **Driving**: it drives beside the person, a little ahead, with the camera on their legs. This is the final demo.
+- **Parked**: it stands beside the walking path and measures the part of each walk in front of it.
+
+In both, it measures each walk, speaks to the person, and sends the numbers to the dashboard.
 
 Later, outside the proof of concept: heart rate from a chest strap, noticing a scream or a fall, and a beat to walk to.
 
 ### Evaluation
 
 - **Step accuracy**: steps per minute compared with a step count by hand, from a video of the walk, for the LiDAR and the camera. First goal: within ±5%.
-- **Flagged moments**: in walks with planned stops and slow parts, how many are flagged, missed, or flagged wrongly.
-- **Framing** (stage 2): how much of the walking time both legs are fully in the picture.
+- **Framing**: how much of the walking time the camera sees both legs.
 - **Reaction time**: how quickly the robot notices that the person has stopped, and speaks.
+
+What we measured, what worked and what did not: [results](report.md#discussion-of-achieved-results) in the report.
 
 ### Limitations
 
@@ -60,7 +63,7 @@ Later, outside the proof of concept: heart rate from a chest strap, noticing a s
 
 ![System architecture](docs/img/architecture.svg)
 
-A webcam on the robot streams video to a laptop. The robot's LiDAR finds where the walker is and how fast they walk. The robot records the session, video included, and the laptop gets the recording at the end. The laptop counts the steps, runs the session logic, sends spoken feedback to a speaker on the robot, and cuts the clips of flagged moments. In stage 2 the robot drives beside the walker: the tracker and the follower then run on the robot, so the following does not wait for the Wi-Fi. Results and clips go to a Grafana dashboard over MQTT. See [docs/architecture.md](docs/architecture.md) for the components and interfaces, and [docs/decisions/](docs/decisions/) for the design decisions.
+A webcam on the robot streams video to a laptop. The robot's LiDAR finds where the walker is and how fast they walk. The robot records the session, video included, and the laptop gets the recording at the end. The laptop counts the steps in the video, runs the session logic, and speaks to the walker. While the robot drives beside the walker, the tracker and the follower run on the robot, so the following does not wait for the Wi-Fi. The numbers of each walk go to a Grafana dashboard over MQTT. See [docs/architecture.md](docs/architecture.md) for the components and interfaces, and [docs/decisions/](docs/decisions/) for the design decisions.
 
 ## Build and test
 
@@ -73,7 +76,7 @@ The ROS 2 packages are in [`ros2_ws/`](ros2_ws/) and need ROS 2 Jazzy on Ubuntu 
 
 Built without the camera, `gait_monitor` starts but processes no images: `No module named 'ultralytics'`.
 
-The [combined runtime guide](ros2_ws/README.md) covers camera and LiDAR processing in one environment, the camera on the robot, watching it in RViz, and recording and replaying it.
+The [workspace README](ros2_ws/README.md) covers camera and LiDAR processing in one environment, the camera on the robot, watching it in RViz, and recording and replaying it.
 
 ### Without the camera
 
@@ -118,20 +121,25 @@ A demo with the robot is one command on the laptop, `ros2_ws/robot/demo.sh left`
 
 ## Demo
 
-To be added.
+[![Video of the final demo](docs/img/demo-video.jpg)](https://youtu.be/BsxJ3i3dZbc)
+
+First the simulation, then the real robot with the live view, the robot's camera and the dashboard. [Watch it on YouTube](https://youtu.be/BsxJ3i3dZbc).
 
 ## Repository structure
 
 ```text
 .
 ├── README.md                    # This page
+├── report.md                    # Project report
+├── journal.csv                  # Who did what, and when
 ├── required-equipment.md        # Hardware we use or borrow from the lab
 ├── presentation_initial.pdf     # Initial idea presentation
 ├── presentation_midterm.pdf     # Mid-term presentation
+├── presentation_final.pdf       # Final presentation
 ├── docs/
 │   ├── architecture.md          # System architecture and interfaces
 │   ├── decisions/               # Design decision records
-│   └── img/                     # Diagrams
+│   └── img/                     # Diagrams and pictures
 ├── dashboard/                   # Physiotherapist dashboard (Docker Compose)
 ├── ros2_ws/robot/               # One command for a demo; what starts on the robot
 ├── ros2_ws/src/

@@ -1,0 +1,24 @@
+date,person,contribution
+2026-10-23,Matin Mahmoudzadeh,First step counter from video: pose tracking with MediaPipe and cadence analysis in a notebook
+2026-10-26,Leonid Pomortsev,"Project description page, initial presentation, equipment list"
+2026-11-04,Leonid Pomortsev,"System architecture with diagrams; first design decisions: sensing, positioning, what runs where, dashboard"
+2026-11-05,Leonid Pomortsev,Mid-term slides; diagrams matched to them
+2026-11-12,Matin Mahmoudzadeh,"Compared pose models (MediaPipe, YOLO, MoveNet, RTMPose); live webcam stream with logging"
+2026-11-12,Leonid Pomortsev,LiDAR tracker: the walker's position and speed from the scans; replay of recordings; first shared ROS 2 message
+2026-11-19,Leonid Pomortsev,New concept after the mid-term: the robot drives beside the walker
+2026-11-20,Leonid Pomortsev,LiDAR step count; first full session from the LiDAR to the dashboard; following the walker while the robot drives
+2026-11-21,Leonid Pomortsev,Live view of a session in RViz
+2026-11-27,Leonid Pomortsev,"First drive in the lab: top speed, a lost stop; tracker no longer takes furniture for the walker"
+2026-11-28,Leonid Pomortsev,Safety guard on the robot; first version of driving beside the walker
+2026-11-30,Matin Mahmoudzadeh,"Camera node in ROS 2, joined with the LiDAR session and the dashboard; 3D-printed camera mount"
+2026-11-30,Leonid Pomortsev,"Fixes in the session, the launch files and the dashboard; build with and without the camera"
+2026-12-01,Leonid Pomortsev,Simulation in Gazebo with a walking person; driving to a named spot with Nav2; guard stops for things too near for the LiDAR
+2026-12-02,Matin Mahmoudzadeh,Camera stream from the robot to the dashboard; instructions for starting the system; new step rule for the camera (feet furthest apart)
+2026-12-02,Leonid Pomortsev,Guard tested and first following on the robot; procedure for one person alone
+2026-12-03,Leonid Pomortsev,"New camera step count: feet furthest apart; running, watching and recording the camera with the LiDAR"
+2026-12-07,Leonid Pomortsev,Walk and stop speeds for walking beside the robot; the robot starts only after the walker stood beside it
+2026-12-08,Leonid Pomortsev,The robot holds its direction along the path
+2026-12-14,Matin Mahmoudzadeh,"Live test of the camera's step counting, with logs"
+2026-12-15,Leonid Pomortsev,"Finding the walker and driving moved onto the robot; one command for the demo, and to replay it; YOLO finds the legs"
+2026-12-16,Leonid Pomortsev,Faster YOLO model; the last walk is sent when the session ends; camera numbers from half of a walk
+2026-12-17,Leonid Pomortsev,Code and documentation cleaned up; report
