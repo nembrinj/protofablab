@@ -15,3 +15,4 @@ date;person;contribution
 2026-12-11;Andriana;Redesigned the speaker holder in Fusion 360 and added the emergency alert: a heart rate below 40 bpm for 10 s stops the session and simulates an ambulance call, spoken by the robot and shown on the dashboard.
 2026-12-14;Andriana;Mounted all the components on the robot, recorded the demo videos and cut them into a 2-minute demo, and prepared the final presentation.
 2026-12-15;Andriana;Uploaded the demo videos to YouTube, added the system and session-state diagrams, the printed-parts GIF and the STL files to the report, and simplified the code and the repository structure.
+2026-12-16;Andriana;Prepared the final presentation and finalized the report.
