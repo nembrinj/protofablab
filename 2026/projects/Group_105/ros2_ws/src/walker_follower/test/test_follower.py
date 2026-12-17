@@ -260,7 +260,7 @@ def test_stop_stands_still():
 
 @pytest.mark.parametrize('heading_rad', [0.0, 2.0, math.pi - 0.02])  # also across +-pi
 def test_holds_its_heading_against_a_drift(heading_rad):
-    path = Path(heading_rad=heading_rad, drift_deg_per_m=4.0)  # as on 2026-12-02
+    path = Path(heading_rad=heading_rad, drift_deg_per_m=4.0)  # as the real robot
     path.walk(-0.15, 30.0)
     # It stays turned by about its tolerance of 1 degree: 8 cm off its line after 4.5 m.
     assert abs(math.degrees(path.off_rad)) < 1.5

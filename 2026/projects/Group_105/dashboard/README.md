@@ -21,7 +21,7 @@ Open <http://localhost:3000>. Anyone on the network can look at the dashboard wi
 
 The ROS 2 computer sends to this computer's IP address, port 1883: `ros2 launch walk_session session.launch.py broker_host:=<IP>`. On macOS, Docker Desktop must be allowed to accept incoming connections.
 
-Stop with `docker compose down`. The stored walks stay in the `influxdb-data` volume; `docker compose down -v` deletes them.
+After a change of the configuration files: `docker compose up -d --force-recreate telegraf grafana`. Stop with `docker compose down`. The stored walks stay in the `influxdb-data` volume; `docker compose down -v` deletes them.
 
 ## What it shows
 
@@ -32,7 +32,9 @@ A walk is one way along the path; a session is one sitting, with many walks. Pic
 
 Steps per minute and speed are means over the measured walks, with stops left out. A walk appears a few seconds after it ends, and the page refreshes every 10 s. A new session appears in the Session menu after the page is reloaded.
 
-The walk table also shows camera validity, steps, cadence, coverage, model, and algorithm when the camera pipeline is enabled. The camera/LiDAR comparison chart uses only walks with both valid measurements. Camera cadence uses the part of the LiDAR's moving time in which the camera saw the legs, at least half; missing camera measurements appear as gaps. After updating this stack, recreate Telegraf and Grafana with `docker compose up -d --force-recreate telegraf grafana` to reload their configuration.
+With the camera, the table of walks also has its steps, steps per minute and coverage (the part of the walk in which it saw the legs), and a chart shows its steps per minute beside the LiDAR's. A walk in which it saw the legs less than half of the time has no camera numbers ([rules](../ros2_ws/README.md#how-the-cameras-count-becomes-part-of-a-walk)).
+
+![The dashboard with the two walks of the final demo](../docs/img/dashboard.png)
 
 Each walk is stored at the time it reaches the broker, on the clock of this computer, so a wrong clock on the robot does not move the walks in time.
 

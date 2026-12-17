@@ -79,16 +79,39 @@ def generate_launch_description():
         DeclareLaunchArgument(
             'use_sim_time', default_value='false',
             description='take the time from /clock, for a replay with ros2 bag play --clock'),
-        DeclareLaunchArgument('with_camera', default_value='false'),
-        DeclareLaunchArgument('require_camera', default_value='false'),
-        DeclareLaunchArgument('camera_min_coverage', default_value='0.5'),
-        DeclareLaunchArgument('zone_half_length_m', default_value='2.5'),
-        DeclareLaunchArgument('zone_edge_m', default_value='1.8'),
-        DeclareLaunchArgument('start_camera', default_value='false'),
-        DeclareLaunchArgument('camera_device', default_value='/dev/video0'),
-        DeclareLaunchArgument('camera_model', default_value='yolo11n'),
-        DeclareLaunchArgument('model_dir', default_value=''),
-        DeclareLaunchArgument('image_topic', default_value='/camera/image_raw/compressed'),
+        DeclareLaunchArgument(
+            'with_camera', default_value='false',
+            description="count steps in the camera's frames too (gait_monitor); needs model_dir"),
+        DeclareLaunchArgument(
+            'require_camera', default_value='false',
+            description='with the camera, pause the session while it does not see the legs'),
+        DeclareLaunchArgument(
+            'camera_min_coverage', default_value='0.5',
+            description="part of a walk's moving time the camera must have seen the legs for "
+                        'its count to be used'),
+        DeclareLaunchArgument(
+            'zone_half_length_m', default_value='2.5',
+            description='how far along the path the tracker watches, to each side of the robot; '
+                        'with on_robot:=true it is set there, with follow.launch.py'),
+        DeclareLaunchArgument(
+            'zone_edge_m', default_value='1.8',
+            description='a walker lost further from the robot than this has left the zone; '
+                        'nearer, the walk is not measured'),
+        DeclareLaunchArgument(
+            'start_camera', default_value='false',
+            description='start a USB camera plugged into this computer'),
+        DeclareLaunchArgument(
+            'camera_device', default_value='/dev/video0',
+            description='with start_camera:=true, the device of that camera'),
+        DeclareLaunchArgument(
+            'camera_model', default_value='yolo11n',
+            description='pose model that finds the legs, for example yolo11n, yolov8n or lite'),
+        DeclareLaunchArgument(
+            'model_dir', default_value='',
+            description='with the camera, the absolute path of the folder with the pose models'),
+        DeclareLaunchArgument(
+            'image_topic', default_value='/camera/image_raw/compressed',
+            description="topic of the camera's compressed frames"),
         DeclareLaunchArgument(
             'broker_host', default_value='localhost',
             description='computer that runs the dashboard and its MQTT broker'),
@@ -101,14 +124,15 @@ def generate_launch_description():
         DeclareLaunchArgument(
             'view', default_value='full', choices=list(VIEWS),
             description="RViz's view: full, to run a session; demo, for an audience, "
-                        'with the camera beside the map and only the session panel'),
+                        'with the camera beside the map, without the grid and the start box'),
         DeclareLaunchArgument(
             'rviz_camera', default_value='false',
             description="show the camera's frames in the full view too; each viewer gets "
                         'its own copy of them over the Wi-Fi'),
         DeclareLaunchArgument(
             'facing_angle_rad', default_value='0.0',
-            description='direction of the walking path in the scan, for the tracker'),
+            description='direction of the walking path in the scan, for the tracker; with '
+                        'on_robot:=true it is set there, with follow.launch.py'),
         DeclareLaunchArgument(
             'follow', default_value='false',
             description='drive the robot beside the walker; needs drive_guard on the robot '

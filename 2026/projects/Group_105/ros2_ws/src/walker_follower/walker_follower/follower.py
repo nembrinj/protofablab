@@ -1,8 +1,9 @@
 """
 Drive the robot beside the walker, a little ahead of them, from what the LiDAR tracker says.
 
-The walking path runs along the robot's side, so the robot only drives
-straight, forward or backward; it does not steer. Its speed along the path:
+The walking path runs along the robot's side, so the robot drives straight
+along it, forward or backward, and turns only to hold its heading (below).
+Its speed along the path:
 
     the walker's speed + gap_gain_per_s x (how far the walker is from where they should be)
 

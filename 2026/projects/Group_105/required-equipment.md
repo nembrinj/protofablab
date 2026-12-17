@@ -1,23 +1,10 @@
-# Required equipment
+# Equipment
 
-Hardware we use or want to borrow from the lab, in addition to the TurtleBot3 Burger.
-
-| Item | Purpose | Status |
+| Item | Purpose | From |
 | --- | --- | --- |
-| Logitech USB webcam | Filming the legs, and pose-based step detection | Borrowed |
-
-## Equipment to request
-
-| Item | Purpose | Status |
-| --- | --- | --- |
-| USB speaker | Spoken feedback to the patient, from the robot | To request |
-| USB extension cable (about 0.5 m) | Connecting the webcam on the mast to the Raspberry Pi | To request |
-
-## Later, outside the proof of concept
-
-| Item | Purpose | Status |
-| --- | --- | --- |
-| Microphone | Noticing a scream; first check whether the Logitech webcam has one built in | To check |
-| Chest heart-rate strap | Heart rate as one more reason to flag a moment | Matin's own |
-
-The camera mount is designed and 3D-printed by us.
+| TurtleBot3 Burger (Raspberry Pi, LDS-02 LiDAR) | Drives beside the walker and measures the walk | Lab |
+| Logitech Brio 105 USB webcam | Films the legs | Lab |
+| [Camera mount](3d_camera_stand/), 3D-printed in two parts | Holds the webcam low on the robot's side, pointing at the path | Designed and printed by us |
+| Laptop with Ubuntu 24.04 and ROS 2 Jazzy | Counts steps in the video, runs the session, speaks the cues through its own speaker | Ours |
+| Computer with Docker, the same laptop or another one | Runs the dashboard | Ours |
+| Wi-Fi: the lab's, or a phone's hotspot | Connects the robot and the laptop | Lab, or ours |

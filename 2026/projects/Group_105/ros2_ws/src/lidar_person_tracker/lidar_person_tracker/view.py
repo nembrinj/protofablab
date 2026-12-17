@@ -30,8 +30,8 @@ PANEL_LINE_PX = 20
 PANEL_TEXT_PT = 11
 
 # The panel says "Following" while the odometry has the robot driving faster than
-# this over the last 2 s (odometry.SPEED_OVER_S): 10 cm. The follower drives at
-# the walker's 0.2-0.4 m/s, and stands for about a second at a turn of the walk.
+# this over the last 2 s (odometry.SPEED_OVER_S): 10 cm. The follower drives at up
+# to 0.2 m/s, and stands for about a second at a turn of the walk.
 ROBOT_MOVING_MPS = 0.05
 
 

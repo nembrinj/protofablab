@@ -54,7 +54,7 @@ The session's RViz view (`rviz:=true`) shows where to stand: a box on the path, 
 | Ready | Green box | Ready: walk |
 | Driving, or waiting for anything else (the tracker to find the walker, the session) | No box | No panel |
 
-Before, only the robot's log said `Ready`, and the zone was 0.6 m to either side: on the real robot, walkers stood still 1.2–2.6 m from its middle, and it never started. Replayed with 1 m, those runs still would not have started: the box is what tells the walker where to stand. A wider zone starts the robot further from the walker, and it drives no faster than 0.2 m/s to get 0.3 m ahead of them.
+The box is there because walkers did not know where to stand: on the real robot they stood still 1.2–2.6 m from its middle, and it never started. A wider zone would start the robot further from the walker, and it drives no faster than 0.2 m/s to get 0.3 m ahead of them.
 
 The speed changes by at most 0.4 m/s per second; a stop is immediate. The follower needs the tracker in driving mode: it drives only while `PersonState.following` is true, and the tracker can only find the walker while the robot stands where it learned the empty room ([ADR 5](../../../docs/decisions/0005-follow-the-walker-with-the-odometry.md)). Once the walker is lost after the robot has driven, the tracker looks for them on their line ([tracker README](../lidar_person_tracker/README.md#modes)); once it has found them, the robot waits for them to stand beside it again.
 
@@ -75,12 +75,12 @@ Within 1° it sends no turn, so the robot does not get a tiny turn on every scan
 
 The robot drives at most 0.22 m/s (0.21 m/s measured), so getting ahead again after a turn is slow: it has to cover twice the lead, 0.6 m, at the difference between its speed and the walker's. Behind or beside the walker, the camera still sees the legs, from another angle.
 
-Limits of this first version:
+Limits:
 
 - It does not keep the side distance to the path: it holds its heading, but does not come back to its line, so it must be placed parallel to the path.
 - It does not know where the path ends.
 - It does not notice a walker who comes at the robot from the side, and `drive_guard` only looks ahead and behind: in the simulation they met.
-- While driving, the tracker cannot tell a second person right next to the walker apart (ADR 5).
+- While driving, the tracker cannot tell a second person right next to the walker apart ([ADR 5](../../../docs/decisions/0005-follow-the-walker-with-the-odometry.md)).
 
 ## Run
 
@@ -114,7 +114,7 @@ Without the profile only the first four ROS programs on the robot are found: the
 
 The log says what it does: `Waiting for the session (/session/running) before driving`, `The session runs: following the walker`, `Waiting for the walker to stand beside the robot`, `Ready: walk when you like`, `Driving beside the walker`, `Stopped: walker not seen`, `Stopped: the tracker does not follow the walker`, `Stopped: no walker state for ... s`, `Stopped: the session no longer runs`, `No odometry: not holding the heading`, `Ending: no session for 60 s (/session/running)`.
 
-To see it drive, without a robot, run it in the simulation: [`walk_simulation`](../walk_simulation/README.md). To see what it would send on a recording, replay a driving recording in a second terminal, on another `ROS_DOMAIN_ID` than the robot's: `ros2 bag play lab_driving_1 --topics /scan /odom`, and `ros2 topic echo /drive_guard/cmd_vel`.
+To see it drive, without a robot, run it in the simulation: [`walk_simulation`](../walk_simulation/README.md). To see what it would send on a recording, replay a driving recording in a second terminal, on another `ROS_DOMAIN_ID` than the robot's: `ros2 bag play <recording> --topics /scan /odom`, and `ros2 topic echo /drive_guard/cmd_vel`.
 
 ## Tests
 

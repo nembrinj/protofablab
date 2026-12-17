@@ -10,8 +10,8 @@ This module has no ROS imports, so it can be tested without ROS.
 
 import xml.etree.ElementTree as ElementTree
 
-# Measured in the recordings of 2026-11-27 and 2026-11-12: 9.3-9.6 scans per
-# second, 239-247 beams, 1-2 cm of noise within 4 m, points up to 12-16 m.
+# Measured in recordings of the lab robot: 9.3-9.6 scans per second, 239-247
+# beams, 1-2 cm of noise within 4 m, points up to 12-16 m.
 LIDAR = {
     'update_rate': '9.3',
     'lidar/scan/horizontal/samples': '245',

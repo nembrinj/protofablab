@@ -432,7 +432,7 @@ def test_a_short_gap_keeps_following():
 
 
 def test_a_gap_in_the_scans_of_1_2_s_keeps_following():
-    # As over the lab's Wi-Fi on 2026-12-09: no walker for 1.2 s, then found where they walked to.
+    # As over the lab's Wi-Fi: no walker for 1.2 s, then found where they walked to.
     robot = driving_robot()
     walk_beside(robot, start_m=-1.0, speed_mps=0.8, duration_s=2.0)
     gap = walk_beside(robot, start_m=0.6, speed_mps=0.8, duration_s=1.2, walker=False)

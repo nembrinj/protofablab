@@ -4,7 +4,7 @@
 std_msgs/Header header  # time the end of the walk was noticed (scan time)
 string session_id       # the session the walk belongs to
 uint32 walk             # number of the walk in the session, from 1
-bool measured           # false when two people were seen, or the walker was lost in the middle of the zone
+bool measured           # false when two people were seen, or the walker was lost on the way
 float32 duration_s      # from the start of the walk to its end, stops included
 uint32 steps            # steps counted during the walk
 float32 cadence_spm     # steps per minute while walking, stops left out; NaN when unknown

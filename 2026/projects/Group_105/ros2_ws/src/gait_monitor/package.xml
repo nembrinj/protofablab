@@ -2,9 +2,10 @@
 <package format="3">
   <name>gait_monitor</name>
   <version>0.1.0</version>
-  <description>Compressed camera input and streaming walking measurements</description>
-  <maintainer email="group105@example.invalid">Group 105</maintainer>
+  <description>Counts the steps of the walker in the frames of the camera</description>
+  <maintainer email="pomortu3@gmail.com">Leonid Pomortsev</maintainer>
   <license>Apache-2.0</license>
+  <!-- OpenCV, NumPy and the pose model come with walk_analysis, installed by scripts/setup_ros.sh -->
   <exec_depend>walk_analysis</exec_depend>
   <exec_depend>rclpy</exec_depend>
   <exec_depend>sensor_msgs</exec_depend>

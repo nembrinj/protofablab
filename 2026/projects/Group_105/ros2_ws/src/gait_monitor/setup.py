@@ -13,7 +13,8 @@ setup(
         ('share/gait_monitor/launch', glob('launch/*.launch.py')),
     ],
     install_requires=['setuptools'], zip_safe=True, extras_require={'test': ['pytest']},
-    maintainer='Group 105', maintainer_email='group105@example.invalid',
-    description='Camera pose and streaming gait measurements', license='Apache-2.0',
+    maintainer='Leonid Pomortsev',
+    maintainer_email='pomortu3@gmail.com',
+    description='Counts the steps of the walker in the frames of the camera', license='Apache-2.0',
     entry_points={'console_scripts': ['monitor_node = gait_monitor.monitor_node:main']},
 )

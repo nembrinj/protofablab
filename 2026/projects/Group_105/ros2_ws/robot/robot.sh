@@ -1,10 +1,11 @@
+# shellcheck shell=bash
 # Sourced by demo.sh and deploy.sh on the laptop: find the robot on the network
 # this laptop is on, run commands on it over one ssh connection, check that only
 # the guard sends to its wheels, and fetch its recordings. test_robot.sh checks
 # the last two.
 
 ROBOT_USER="${ROBOT_USER:-ubuntu}"
-ROBOT_FIXED=192.168.1.105  # the robot's own address on ProFab
+ROBOT_ON_PROFAB=192.168.1.105  # the address ProFab has given the robot so far
 # On the robot, in ~/group105_ws: what deploy.sh copies there and builds.
 ROBOT_PACKAGES=(gait_interfaces drive_guard lidar_person_tracker walker_follower)
 # Files that are made here by building or testing, not part of the code.
@@ -46,7 +47,7 @@ find_robot() {
         echo 'The robot is not known here yet: once, give its address with --robot ADDRESS.' >&2
         return 1
     fi
-    for address in "$(cat "$robot_cache" 2>/dev/null)" "$ROBOT_FIXED"; do
+    for address in "$(cat "$robot_cache" 2>/dev/null)" "$ROBOT_ON_PROFAB"; do
         if [[ -n "$address" ]] && is_robot "$address" 2>/dev/null; then
             remember_robot "$address"
             return 0

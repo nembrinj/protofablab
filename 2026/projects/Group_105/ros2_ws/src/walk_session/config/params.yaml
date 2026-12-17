@@ -22,14 +22,16 @@ walk_session:
     lost_s: 2.0
 
     state_timeout_s: 2.0        # warn when no walker state arrives for this long
-    camera_wait_s: 1.0          # accept delayed peak confirmations before finalizing a walk
-    camera_timeout_s: 2.0
+    camera_wait_s: 1.0          # wait this long after a walk for its last camera steps
+    camera_timeout_s: 2.0       # older camera messages do not count; with require_camera, the session pauses
 
     # Set with launch arguments, which would win over a value here:
     # - zone_edge_m:=1.8 (see lost_s)
-    # - with_camera:=false: compare the walks with the camera
-    # - require_camera:=false: true pauses/drops an open walk when legs are unavailable
-    # - camera_min_coverage:=0.5: fraction of moving time with usable camera legs
+    # - with_camera:=false: whether to add the camera's steps to each walk
+    # - require_camera:=false: whether to pause, and drop the walk in progress, when the
+    #   camera does not see the legs
+    # - camera_min_coverage:=0.5: the part of a walk's moving time the camera must have
+    #   seen the legs for its count to be used
 
 cue_speaker:
   ros__parameters:

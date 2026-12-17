@@ -132,7 +132,7 @@ def test_a_scan_may_start_in_any_direction():
 
 @pytest.mark.parametrize('nothing', [math.nan, math.inf, 0.0])
 def test_something_too_near_for_the_lidar_still_stops_the_robot(nothing):
-    # As in the recording of 2026-11-27: 0.33 m, 0.19 m, 0.16 m, then no readings.
+    # As in a lab recording: 0.33 m, 0.19 m, 0.16 m, then no readings.
     ranges = scan_with()
     ranges[:20] = ranges[-20:] = [nothing] * 20
     guard = guard_seeing(ranges)

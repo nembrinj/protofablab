@@ -5,7 +5,7 @@
 
 ## Context
 
-The robot should come to its spot beside the walking path by itself, and drive away again after the session. It is also what still uses the wheels if driving beside the walker does not work. The course introduces SLAM (Cartographer) and Nav2 for this.
+The robot should come to its spot beside the walking path by itself, and drive away again after the session. The course introduces SLAM (Cartographer) and Nav2 for this.
 
 The spot has to be reached well: the follower keeps the heading the robot starts with ([ADR 1](0001-robot-drives-beside-the-walker.md), [ADR 9](0009-the-follower-holds-the-heading.md)), so a robot that stands 10 degrees off the path's direction drives 0.7 m to the side over 4 m.
 
@@ -26,7 +26,7 @@ The spot has to be reached well: the follower keeps the heading the robot starts
 
 ## Alternatives considered
 
-- **Placing the robot by hand**: what we do until the lab has a map. Not what the project brief asks for: the robot has to move to a suitable position.
+- **Placing the robot by hand**: what we did in the lab, which has no finished map. The project brief asks for a robot that moves to a suitable position by itself.
 - **`turtlebot3_navigation2`**: its settings for the Burger are written for an older Nav2, and it sends the commands to `/cmd_vel`, past the guard.
 - **The complete `nav2_bringup`**: starts more than is needed (docking, routes, a collision monitor on the laptop), and the same remapping of the commands would have to be made in its settings.
 - **`slam_toolbox`**: maps as well; Cartographer is the one of the course and of the TurtleBot3 packages.

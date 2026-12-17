@@ -35,7 +35,7 @@
 <text x="250" y="762" font-size="17" fill="#636F84" font-weight="400" text-anchor="middle">stops when commands stop</text>
 <rect x="490" y="690" width="280" height="96" rx="0" fill="#E6ECFB"/>
 <text x="630" y="731" font-family="Menlo, Consolas, monospace" font-size="19" fill="#1F2328" font-weight="700" text-anchor="middle">walker_follower</text>
-<text x="630" y="762" font-size="17" fill="#636F84" font-weight="400" text-anchor="middle">stage 2 · drives beside</text>
+<text x="630" y="762" font-size="17" fill="#636F84" font-weight="400" text-anchor="middle">drives beside the walker</text>
 <rect x="910" y="210" width="280" height="96" rx="0" fill="#E6ECFB"/>
 <text x="1050" y="251" font-family="Menlo, Consolas, monospace" font-size="19" fill="#1F2328" font-weight="700" text-anchor="middle">gait_monitor</text>
 <text x="1050" y="282" font-size="17" fill="#636F84" font-weight="400" text-anchor="middle">pose → legs in view, steps</text>
@@ -48,10 +48,10 @@
 <rect x="1250" y="370" width="280" height="96" rx="0" fill="#E6ECFB"/>
 <text x="1390" y="411" font-family="Menlo, Consolas, monospace" font-size="19" fill="#1F2328" font-weight="700" text-anchor="middle">session_reporter</text>
 <text x="1390" y="442" font-size="17" fill="#636F84" font-weight="400" text-anchor="middle">ROS 2 → MQTT JSON</text>
-<rect x="910" y="690" width="280" height="96" rx="0" fill="#FFFFFF" stroke="#D5DCE8" stroke-width="2"/>
+<rect x="910" y="690" width="280" height="96" rx="0" fill="#E6ECFB" stroke="#8A9BB8" stroke-width="2" stroke-dasharray="8 8"/>
 <text x="1050" y="732" font-size="22" fill="#1F2328" font-weight="700" text-anchor="middle">Nav2 · SLAM</text>
-<text x="1050" y="762" font-size="17" fill="#636F84" font-weight="400" text-anchor="middle">drive_to_spot: map, drive there</text>
-<rect x="1680" y="210" width="280" height="96" rx="0" fill="#FFFFFF" stroke="#D5DCE8" stroke-width="2"/>
+<text x="1050" y="762" font-size="17" fill="#636F84" font-weight="400" text-anchor="middle">drive_to_spot · simulation only</text>
+<rect x="1680" y="210" width="280" height="96" rx="0" fill="#FFFFFF" stroke="#8A9BB8" stroke-width="2" stroke-dasharray="8 8"/>
 <text x="1820" y="252" font-size="22" fill="#1F2328" font-weight="700" text-anchor="middle">Web server</text>
 <text x="1820" y="282" font-size="17" fill="#636F84" font-weight="400" text-anchor="middle">clip files</text>
 <rect x="1680" y="370" width="280" height="96" rx="0" fill="#FFFFFF" stroke="#D5DCE8" stroke-width="2"/>
@@ -106,11 +106,11 @@
 <path d="M1964,258 L1990,258 L1990,1034 L1944,1034" fill="none" stroke="#8A9BB8" stroke-width="2.5" marker-end="url(#arr)"/>
 <text x="1982" y="997" font-family="Menlo, Consolas, monospace" font-size="15" fill="#636F84" font-weight="400" text-anchor="end">clips</text>
 <rect x="110" y="1022" width="26" height="26" rx="0" fill="#E6ECFB"/>
-<text x="148" y="1042" font-size="20" fill="#1F2328" font-weight="400" text-anchor="start">Leonid: LiDAR, camera steps, driving, session, dashboard</text>
-<rect x="751" y="1022" width="26" height="26" rx="0" fill="#ECE2FC"/>
-<text x="789" y="1042" font-size="20" fill="#1F2328" font-weight="400" text-anchor="start">Matin: camera mount, audio</text>
-<rect x="1108" y="1022" width="26" height="26" rx="0" fill="#FFFFFF" stroke="#8A9BB8" stroke-width="2" stroke-dasharray="8 8"/>
-<text x="1146" y="1042" font-size="20" fill="#1F2328" font-weight="400" text-anchor="start">to agree</text>
-<rect x="1278" y="1022" width="26" height="26" rx="0" fill="#FFFFFF" stroke="#D5DCE8" stroke-width="2"/>
-<text x="1316" y="1042" font-size="20" fill="#1F2328" font-weight="400" text-anchor="start">existing software</text>
+<text x="148" y="1042" font-size="20" fill="#1F2328" font-weight="400" text-anchor="start">delivered</text>
+<rect x="300" y="1022" width="26" height="26" rx="0" fill="#ECE2FC"/>
+<text x="338" y="1042" font-size="20" fill="#1F2328" font-weight="400" text-anchor="start">proven as an MVP</text>
+<rect x="580" y="1022" width="26" height="26" rx="0" fill="#FFFFFF" stroke="#8A9BB8" stroke-width="2" stroke-dasharray="8 8"/>
+<text x="618" y="1042" font-size="20" fill="#1F2328" font-weight="400" text-anchor="start">extra, if time allows</text>
+<rect x="890" y="1022" width="26" height="26" rx="0" fill="#FFFFFF" stroke="#D5DCE8" stroke-width="2"/>
+<text x="928" y="1042" font-size="20" fill="#1F2328" font-weight="400" text-anchor="start">existing software</text>
 </svg>

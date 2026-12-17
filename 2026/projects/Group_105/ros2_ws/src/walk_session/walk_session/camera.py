@@ -1,4 +1,12 @@
-"""Join delayed camera events to LiDAR walk intervals without ROS imports."""
+"""
+Count the camera's steps during each walk the LiDAR saw.
+
+The camera's results arrive later than the LiDAR's, so both are kept by the
+time they were taken, and joined once the walk has ended. The camera's count
+is used only when it saw the legs for enough of the time the walker moved.
+
+This module has no ROS imports, so it can be tested without ROS.
+"""
 
 from bisect import bisect_right
 from dataclasses import dataclass
@@ -7,19 +15,19 @@ import math
 
 @dataclass(frozen=True)
 class CameraFrame:
-    """Quality at a frame acquisition time, including its model/count epoch."""
+    """Whether the legs were seen in one frame, by which model, and in which run of it."""
 
     stamp_s: float
     run_id: str
     legs_visible: bool
     model: str
     algorithm: str
-    confirmed_steps: int = -1  # -1 for older/offline quality records without a counter
+    confirmed_steps: int = -1  # counted in this run so far; -1 when not known
 
 
 @dataclass(frozen=True)
 class CameraStep:
-    """Immutable camera event identified within its run."""
+    """One step the camera counted; run_id and event_id together are unique."""
 
     stamp_s: float
     run_id: str
@@ -39,6 +47,7 @@ class CameraMetrics:
 
 
 def _intersections(left, right):
+    """Return the times that are in both lists of (start, end), each sorted by time."""
     result = []
     i = j = 0
     while i < len(left) and j < len(right):
@@ -54,7 +63,7 @@ def _intersections(left, right):
 
 
 class CameraHistory:
-    """Bounded acquisition-time history; accept cross-topic delivery in any order."""
+    """What the LiDAR and the camera saw lately, by the time it was taken."""
 
     def __init__(self, stop_speed_mps=0.15, max_gap_s=0.25, min_coverage=0.5,
                  history_s=300.0, max_records=20000, max_context_gap_s=2.0,
@@ -77,7 +86,7 @@ class CameraHistory:
         self.reset()
 
     def reset(self):
-        """Discard all source-time history when replay/session time goes backward."""
+        """Forget everything, when the time goes back: a replay started again."""
         self.frames = []
         self.people = []
         self.events = []
@@ -92,20 +101,20 @@ class CameraHistory:
         records.insert(index, record)
         self._latest = max(self._latest, stamp)
         cutoff = self._latest - self.history_s
-        # Keep one sample before the boundary for interval interpolation.
+        # One record from before the cutoff stays: the time after it is still needed.
         first = max(0, bisect_right(records, cutoff, key=lambda item: item.stamp_s) - 1)
         del records[:max(first, len(records) - self.max_records)]
 
     def add_frame(self, frame):
-        """Store valid and invalid poses: invalid intervals count against coverage."""
+        """Store a frame, also one without the legs: it counts against the coverage."""
         self._insert(self.frames, frame)
 
     def add_person(self, seen):
-        """Store LiDAR movement context used by the session's moving-time rule."""
+        """Store what the LiDAR saw, to know when the walker moved."""
         self._insert(self.people, seen)
 
     def add_step(self, event):
-        """Deduplicate retransmissions without confusing different detector epochs."""
+        """Store a step once, even when it arrives twice."""
         key = event.run_id, event.event_id
         if key in self._ids:
             return
@@ -113,12 +122,33 @@ class CameraHistory:
         self._ids = {(item.run_id, item.event_id) for item in self.events}
 
     def summarize(self, start_s, end_s, moving_s):
-        """Use (start, end] for events so a turn never belongs to both walks."""
+        """
+        Return the camera's numbers for the walk from start_s to end_s.
+
+        A step at start_s belongs to the walk before, so that a step at the
+        turn is not counted twice.
+        """
         if end_s <= start_s or moving_s <= 0:
             return CameraMetrics()
+        legs_seen, sources = self._legs_seen(start_s, end_s)
+        counted = _intersections(self._moving(start_s, end_s), legs_seen)
+        coverage = min(1.0, sum(end - start for start, end in counted) / moving_s)
+        steps = sum(start_s < step.stamp_s <= end_s and
+                    any(start < step.stamp_s <= end for start, end in counted)
+                    for step in self.events)
+        if len(sources) != 1:  # no frames, or the model was changed or started again
+            return CameraMetrics(steps=steps, coverage=coverage)
+        _, model, algorithm = sources.pop()
+        valid = coverage + 1e-9 >= self.min_coverage and self._all_steps_arrived(start_s, end_s)
+        # Steps are counted only while the legs were seen, so they are divided by that time.
+        seen_s = coverage * moving_s
+        return CameraMetrics(valid, steps, steps / seen_s * 60 if valid else math.nan,
+                             coverage, model, algorithm)
+
+    def _moving(self, start_s, end_s):
+        """Return when the walker moved, by the same rule as the session's moving time."""
         moving = []
         for before, now in zip(self.people, self.people[1:]):
-            # The same rule as the session's moving time, also while following.
             stop_speed_mps = (self.following_stop_speed_mps if now.following
                               else self.stop_speed_mps)
             if now.people_count == 1 and math.isfinite(now.speed_mps) \
@@ -127,35 +157,32 @@ class CameraHistory:
                 right = min(end_s, now.stamp_s)
                 if right > left:
                     moving.append((left, right))
-        visible = []
-        identities = set()
+        return moving
+
+    def _legs_seen(self, start_s, end_s):
+        """Return when the legs were seen, and the runs, models and algorithms that looked."""
+        seen = []
+        sources = set()
         for i, frame in enumerate(self.frames):
             next_s = self.frames[i + 1].stamp_s if i + 1 < len(self.frames) else end_s
             left = max(start_s, frame.stamp_s)
             right = min(end_s, next_s, frame.stamp_s + self.max_gap_s)
             if right <= left:
                 continue
-            identities.add((frame.run_id, frame.model, frame.algorithm))
+            sources.add((frame.run_id, frame.model, frame.algorithm))
             if frame.legs_visible:
-                visible.append((left, right))
-        covered = _intersections(moving, visible)
-        coverage = min(1.0, sum(b - a for a, b in covered) / moving_s)
-        steps = sum(start_s < event.stamp_s <= end_s and
-                    any(a < event.stamp_s <= b for a, b in covered)
-                    for event in self.events)
-        valid = len(identities) == 1 and coverage + 1e-9 >= self.min_coverage
+                seen.append((left, right))
+        return seen, sources
+
+    def _all_steps_arrived(self, start_s, end_s):
+        """Return whether every step the frames say was counted has also arrived here."""
         counters = [frame for frame in self.frames
                     if start_s <= frame.stamp_s <= end_s and frame.confirmed_steps >= 0]
-        if len(counters) >= 2 and len(identities) == 1:
-            first, last = counters[0], counters[-1]
-            expected = last.confirmed_steps - first.confirmed_steps
-            received = sum(event.run_id == last.run_id and
-                           first.confirmed_steps < event.event_id <= last.confirmed_steps
-                           for event in self.events)
-            valid = valid and expected >= 0 and received == expected
-        model = next(iter(identities))[1] if len(identities) == 1 else ''
-        algorithm = next(iter(identities))[2] if len(identities) == 1 else ''
-        # Steps are counted only while the legs were seen, so they are divided by that time.
-        seen_s = coverage * moving_s
-        return CameraMetrics(valid, steps, steps / seen_s * 60 if valid else math.nan,
-                             coverage, model, algorithm)
+        if len(counters) < 2:
+            return True
+        first, last = counters[0], counters[-1]
+        expected = last.confirmed_steps - first.confirmed_steps
+        received = sum(step.run_id == last.run_id and
+                       first.confirmed_steps < step.event_id <= last.confirmed_steps
+                       for step in self.events)
+        return expected >= 0 and received == expected

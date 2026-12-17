@@ -1,4 +1,4 @@
-"""Compressed camera frames in; independent camera steps and gait state out."""
+"""ROS 2 node: compressed camera frames in, the walker's steps and gait out."""
 
 from dataclasses import fields
 from pathlib import Path
@@ -76,8 +76,7 @@ class MonitorNode(Node):
                 'Stale camera timestamp; synchronize clocks or replay with use_sim_time',
                 throttle_duration_sec=5)
             return
-        self._worker.submit((stamp_ns,
-                             frame.header, bytes(frame.data)))
+        self._worker.submit((stamp_ns, frame.header, bytes(frame.data)))
 
     def _publish_results(self):
         for result, error in self._worker.drain():
@@ -96,20 +95,26 @@ class MonitorNode(Node):
             self._status = 'ok' if gait.legs_visible else (
                 'legs_unavailable' if gait.pose_detected else 'no_pose')
             for step in events:
-                event = StepEvent()
-                event.header.frame_id = header.frame_id
-                sec, nanosec = divmod(round(step.stamp_s * 1e9), 1_000_000_000)
-                event.header.stamp.sec, event.header.stamp.nanosec = sec, nanosec
-                event.run_id, event.event_id = step.run_id, step.event_id
-                event.foot, event.prominence = step.foot, step.prominence
-                event.algorithm = self._pipeline.stream.algorithm
-                self._events.publish(event)
-            self._states.publish(GaitState(
-                header=header, run_id=gait.run_id, model=self._model,
-                algorithm=self._pipeline.stream.algorithm,
-                pose_detected=gait.pose_detected, legs_visible=gait.legs_visible,
-                steps=gait.steps, cadence_spm=gait.cadence_spm,
-                time_since_last_step_s=gait.time_since_last_step_s))
+                self._events.publish(self._step_message(step, header))
+            self._states.publish(self._state_message(gait, header))
+
+    def _step_message(self, step, header):
+        event = StepEvent(
+            run_id=step.run_id, event_id=step.event_id, foot=step.foot,
+            prominence=step.prominence, algorithm=self._pipeline.stream.algorithm)
+        event.header.frame_id = header.frame_id
+        # The time of the frame with the feet furthest apart, before this one.
+        event.header.stamp.sec, event.header.stamp.nanosec = divmod(
+            round(step.stamp_s * 1e9), 1_000_000_000)
+        return event
+
+    def _state_message(self, gait, header):
+        return GaitState(
+            header=header, run_id=gait.run_id, model=self._model,
+            algorithm=self._pipeline.stream.algorithm,
+            pose_detected=gait.pose_detected, legs_visible=gait.legs_visible,
+            steps=gait.steps, cadence_spm=gait.cadence_spm,
+            time_since_last_step_s=gait.time_since_last_step_s)
 
     def _check_health(self):
         if time.monotonic() - min(self._last_frame, self._last_result) > self._timeout:

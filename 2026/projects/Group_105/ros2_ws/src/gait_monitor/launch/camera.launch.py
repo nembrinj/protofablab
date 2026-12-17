@@ -15,12 +15,23 @@ def generate_launch_description():
     """Use an existing robot topic by default; start_camera enables a local webcam."""
     params = str(Path(get_package_share_directory('gait_monitor')) / 'config' / 'params.yaml')
     return LaunchDescription([
-        DeclareLaunchArgument('start_camera', default_value='false'),
-        DeclareLaunchArgument('camera_device', default_value='/dev/video0'),
-        DeclareLaunchArgument('model', default_value='yolo11n'),
-        DeclareLaunchArgument('model_dir', description='absolute path to downloaded models'),
-        DeclareLaunchArgument('image_topic', default_value='/camera/image_raw/compressed'),
-        DeclareLaunchArgument('use_sim_time', default_value='false'),
+        DeclareLaunchArgument(
+            'start_camera', default_value='false',
+            description='start a USB camera plugged into this computer'),
+        DeclareLaunchArgument(
+            'camera_device', default_value='/dev/video0',
+            description='with start_camera:=true, the device of that camera'),
+        DeclareLaunchArgument(
+            'model', default_value='yolo11n',
+            description='pose model that finds the legs, for example yolo11n, yolov8n or lite'),
+        DeclareLaunchArgument(
+            'model_dir', description='absolute path of the folder with the pose models'),
+        DeclareLaunchArgument(
+            'image_topic', default_value='/camera/image_raw/compressed',
+            description="topic of the camera's compressed frames"),
+        DeclareLaunchArgument(
+            'use_sim_time', default_value='false',
+            description='take the time from /clock, for a replay with ros2 bag play --clock'),
         Node(
             package='usb_cam', executable='usb_cam_node_exe', name='usb_cam',
             namespace='camera', parameters=[params, {

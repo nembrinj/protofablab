@@ -33,5 +33,5 @@ Every run of the robot and every manual test is written for one person, who is a
 ## Alternatives considered
 
 - **A second person at every run**: how the tests were written first. Not how the robot is used at home, and often nobody else is in the lab.
-- **A wireless stop button for the walker**: needs hardware we do not have, and a node on the robot to read it. Kept for later.
+- **A wireless stop button for the walker**: needs hardware we do not have, and a node on the robot to read it.
 - **A time limit in the TurtleBot3 driver or its board, so that a dead guard does not matter**: a change to someone else's code ([ADR 6](0006-a-guard-on-the-robot-stops-it.md)).

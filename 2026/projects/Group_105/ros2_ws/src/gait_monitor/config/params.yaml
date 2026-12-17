@@ -18,6 +18,8 @@ gait_monitor:
     cadence_window_s: 6.0
     cadence_timeout_s: 2.5
 
+# A webcam plugged into the laptop (start_camera:=true). The robot's camera has its
+# own settings, in ros2_ws/robot/camera.yaml.
 /camera/usb_cam:
   ros__parameters:
     video_device: /dev/video0

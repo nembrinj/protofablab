@@ -67,9 +67,15 @@ def generate_launch_description():
     return LaunchDescription([
         OpaqueFunction(function=check_domain),
         DeclareLaunchArgument('gui', default_value='true', description='show the Gazebo window'),
-        DeclareLaunchArgument('robot_x', default_value='-2.6'),
-        DeclareLaunchArgument('robot_y', default_value='-1.3'),
-        DeclareLaunchArgument('robot_yaw', default_value='0.0'),
+        DeclareLaunchArgument(
+            'robot_x', default_value='-2.6',
+            description='where the robot starts along the path (m); by default on its spot'),
+        DeclareLaunchArgument(
+            'robot_y', default_value='-1.3',
+            description='where the robot starts across the path (m); the path is at 0'),
+        DeclareLaunchArgument(
+            'robot_yaw', default_value='0.0',
+            description='direction the robot faces (rad); 0 is along the path'),
         DeclareLaunchArgument(
             'scenario', default_value='follow',
             description='what the walker does: a file in config/scenarios, without .yaml'),

@@ -1,6 +1,6 @@
 # drive_to_spot
 
-Drives the robot to a named spot in a room, for example its place beside the walking path, with Nav2 on a map made beforehand ([ADR 7](../../../docs/decisions/0007-drive-to-the-spot-with-nav2.md)). It runs on the laptop. The speed commands go to [`drive_guard`](../drive_guard/README.md) on the robot.
+Drives the robot to a named spot in a room, for example its place beside the walking path, with Nav2 on a map made beforehand ([ADR 7](../../../docs/decisions/0007-drive-to-the-spot-with-nav2.md)). It runs on the laptop, and was used in the simulation only: the real robot was placed by hand. The speed commands go to [`drive_guard`](../drive_guard/README.md) on the robot.
 
 | | Name | Type |
 | --- | --- | --- |
@@ -64,7 +64,7 @@ So before a drive, check the difference on the laptop, with the robot's drivers 
 
 ## How we know it works
 
-In the simulation: a map from a recording of the simulated room has its walls within 5 cm; five drives of 6.5 m ended 0.1–0.4 degrees and at most 0.17 m from the spot; a person standing on the way was driven around, 0.75 m between the middles; with Nav2 killed while driving at 0.18 m/s, the guard stopped the robot within 1 s. A map from a lab recording shows the room, with some walls doubled. Not yet run on the real robot.
+In the simulation: a map from a recording of the simulated room has its walls within 5 cm; five drives of 6.5 m ended 0.1–0.4 degrees and at most 0.17 m from the spot; a person standing on the way was driven around, 0.75 m between the middles; with Nav2 killed while driving at 0.18 m/s, the guard stopped the robot within 1 s. A map from a lab recording shows the room, with some walls doubled. It was not run on the real robot; the test below is for that.
 
 ## Manual test on the real robot
 

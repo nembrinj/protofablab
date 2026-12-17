@@ -46,7 +46,7 @@ class PosePipeline:
         if self._detector is None:
             self._detector = self._factory()
         points = self._detector.detect(frame, timestamp_ms)
-        height, width = getattr(frame, 'shape', (1, 1))[:2]
+        height, width = frame.shape[:2]
         gait, events = self.stream.update(stamp_ns * 1e-9, points, width / height)
         self._last_ns, self._last_ms = stamp_ns, timestamp_ms
         return gait, events, header

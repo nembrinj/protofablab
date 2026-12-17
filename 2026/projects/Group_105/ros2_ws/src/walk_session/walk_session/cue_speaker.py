@@ -1,8 +1,8 @@
 """
 ROS 2 node: speaks the session's cues on the laptop.
 
-A stand-in until audio_cues speaks them on the robot's speaker. It hands each
-text to a speech command, by default spd-say, which comes with Ubuntu Desktop.
+It hands each text to a speech command, by default spd-say, which comes with
+Ubuntu Desktop.
 """
 
 import shlex
