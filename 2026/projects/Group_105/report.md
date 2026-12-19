@@ -134,15 +134,15 @@ It is printed in two parts: the anchor plate and the holder. The full list of ha
 | | Walk 1 | Walk 2 |
 | --- | --- | --- |
 | Duration | 27.7 s | 17.3 s |
-| Steps, LiDAR | 13 | 8 |
-| Steps, counted by hand | 13 | 8 |
+| Steps, LiDAR | 13: 4 into the start box, 9 beside the robot | 8 |
+| Steps, counted by hand | 9 beside the robot | 8, or 7: a wheel broke at the last one |
 | Steps, camera | 9 | 4 |
 | Part of the walk in which the camera saw the legs | 78 % | 58 % |
 | Steps per minute, LiDAR / camera | 46 / 40 | 44 / 38 |
 | Speed | 0.27 m/s | 0.26 m/s |
 | Stops | 1 | 0 |
 
-The LiDAR's count matches the count by hand in both walks. The camera counts fewer steps because it saw only a part of each walk, and its step rate is 6 per minute lower.
+Beside the robot, the LiDAR's count matches the count by hand in both walks. Walk 1 began too early, when the walker walked into the start box; the 4 steps there were not counted by hand. The camera counts fewer steps because it saw only a part of each walk, and its step rate is 6 per minute lower.
 
 We stopped the demo before walk 2 had ended, and the session did not send unfinished walks at that time. We changed this the same evening; the numbers of walk 2 come from replaying the recording with the new version.
 
@@ -151,7 +151,7 @@ We stopped the demo before walk 2 had ended, and the session did not send unfini
 | | Worked | Did not work, or only partly |
 | --- | --- | --- |
 | **Follows** | Drove beside the walker in both directions, and stopped about 0.3 m ahead when they stood still | It is too slow for a normal walk: people walk at 0.6–0.95 m/s, the robot drives at 0.2 m/s. Even in the final demo the walker was a little faster, so the robot drove level with them, not ahead. It does not correct its distance to the side. On our day with the most runs, it followed in 7 of 15: in most of the others, the walker did not stand where the robot expected them |
-| **Measures** | LiDAR steps correct in both walks of the final demo | Only two walks were compared with a count by hand, so our goal of ±5 % is not shown in general. On an earlier recording, the camera counted twice as many steps as the LiDAR, and we do not know which was right |
+| **Measures** | LiDAR steps beside the robot correct in both walks of the final demo | Only two walks were compared with a count by hand, so our goal of ±5 % is not shown in general. On an earlier recording, the camera counted twice as many steps as the LiDAR, and we do not know which was right |
 | **Speaks** | The cue came 3–4 s after the walker stood still | Only one sentence, from the laptop and not from the robot. On one lab day the laptop's sound was off, and the walker heard nothing. In the final demo, the wait in the start box counted as a stop, so the cue came before the walk had really begun |
 | **Reports** | Each walk on the dashboard, seconds after it ended | The trend over many sessions is built, but was not used with real sessions |
 | **Gets to its place** | In the simulation, the robot drives to its place by itself, with a map (Nav2) | Not on the real robot: we placed it by hand |

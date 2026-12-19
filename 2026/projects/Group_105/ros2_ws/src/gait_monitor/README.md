@@ -62,7 +62,7 @@ The settings suit small steps, from about 0.2 m. For healthy walkers only, `spre
 | --- | --- |
 | Made-up ankle tracks (`walk_analysis_with_camera/tests/test_streaming.py`) | Every step counted once; none while standing |
 | Looped frames of a side-view walk of known rhythm, 100 steps per minute, with MediaPipe Lite | 96–101 steps per minute |
-| The final demo on the robot, two walks | The legs seen in 78 % and 58 % of the moving time, 9 and 4 steps counted there; the LiDAR's 13 and 8 for the whole walks match a count by hand |
+| The final demo on the robot, two walks | The legs seen in 78 % and 58 % of the moving time, 9 and 4 steps counted there; the LiDAR has 13 and 8 for the whole walks; beside the robot these are 9 and 8, as counted by hand |
 | Three earlier walks beside the robot | The legs seen in 48–79 % of the frames. Over 49 s without a break, 51 steps per minute against the LiDAR's 23: the two do not agree, and these walks were not counted by hand |
 
 So the camera's count is a second opinion, shown beside the LiDAR's, not the main number. Live, with RViz on the same laptop, the model judged 67 % of the frames.
