@@ -5,7 +5,8 @@ string run_id
 string model
 string algorithm
 bool pose_detected
-bool legs_visible         # both knees and ankles usable and inside the image
+bool legs_visible         # enough of the legs inside the image for the algorithm to count:
+                          # foot_motion one ankle, ankle_spread both knees and both ankles
 uint32 steps              # confirmed candidates since run_id began; includes pauses
 float32 cadence_spm       # rolling interval cadence; NaN until known or after a gap
-float32 time_since_last_step_s  # NaN before a candidate or after tracking loss
+float32 time_since_last_step_s  # NaN before a candidate; with ankle_spread also after tracking loss

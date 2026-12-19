@@ -7,6 +7,7 @@ import time
 import cv2
 from gait_interfaces.msg import GaitState, StepEvent
 from gait_monitor.pipeline import PosePipeline
+from gait_monitor.step_rules import STEP_RULES
 from gait_monitor.worker import LatestFrameWorker
 import numpy as np
 import rclpy
@@ -16,7 +17,6 @@ from rclpy.qos import qos_profile_sensor_data
 from sensor_msgs.msg import CompressedImage
 from std_msgs.msg import String
 from walk_analysis.pose_models import MODEL_SPECS, PoseDetector
-from walk_analysis.streaming import StreamConfig
 
 
 class MonitorNode(Node):
@@ -24,9 +24,13 @@ class MonitorNode(Node):
 
     def __init__(self):
         super().__init__('gait_monitor')
-        config = StreamConfig(**{
-            field.name: self.declare_parameter(field.name, field.default).value
-            for field in fields(StreamConfig)
+        algorithm = self.declare_parameter('algorithm', 'foot_motion').value
+        if algorithm not in STEP_RULES:
+            raise ValueError(f'unknown algorithm {algorithm!r}; choose from {list(STEP_RULES)}')
+        rule, settings = STEP_RULES[algorithm]
+        config = settings(**{
+            field.name: self.declare_parameter(f'{algorithm}.{field.name}', field.default).value
+            for field in fields(settings)
         })
         model = self.declare_parameter('model', 'yolo11n').value
         model_dir = Path(self.declare_parameter('model_dir', '').value).expanduser()
@@ -51,7 +55,7 @@ class MonitorNode(Node):
         self._pipeline = PosePipeline(
             lambda: PoseDetector(model, model_dir),
             lambda data: cv2.imdecode(np.frombuffer(data, np.uint8), cv2.IMREAD_COLOR),
-            config,
+            rule(config),
         )
         self._worker = LatestFrameWorker(self._pipeline, self._pipeline.close)
         self.create_subscription(
@@ -59,7 +63,7 @@ class MonitorNode(Node):
         self.create_timer(0.02, self._publish_results)
         self.create_timer(0.5, self._check_health)
         self.get_logger().info(
-            f'Camera {image_topic}, model {model}, algorithm {self._pipeline.stream.algorithm}')
+            f'Camera {image_topic}, model {model}, algorithm {self._pipeline.rule.algorithm}')
 
     def _on_frame(self, frame):
         if not 0 < len(frame.data) <= 5_000_000:
@@ -101,9 +105,9 @@ class MonitorNode(Node):
     def _step_message(self, step, header):
         event = StepEvent(
             run_id=step.run_id, event_id=step.event_id, foot=step.foot,
-            prominence=step.prominence, algorithm=self._pipeline.stream.algorithm)
+            prominence=step.prominence, algorithm=self._pipeline.rule.algorithm)
         event.header.frame_id = header.frame_id
-        # The time of the frame with the feet furthest apart, before this one.
+        # The time of the step, in a frame before this one.
         event.header.stamp.sec, event.header.stamp.nanosec = divmod(
             round(step.stamp_s * 1e9), 1_000_000_000)
         return event
@@ -111,7 +115,7 @@ class MonitorNode(Node):
     def _state_message(self, gait, header):
         return GaitState(
             header=header, run_id=gait.run_id, model=self._model,
-            algorithm=self._pipeline.stream.algorithm,
+            algorithm=self._pipeline.rule.algorithm,
             pose_detected=gait.pose_detected, legs_visible=gait.legs_visible,
             steps=gait.steps, cadence_spm=gait.cadence_spm,
             time_since_last_step_s=gait.time_since_last_step_s)

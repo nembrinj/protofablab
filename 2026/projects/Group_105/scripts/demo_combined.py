@@ -2,6 +2,8 @@
 
 No ROS, camera, model downloads, or broker required. This checks wiring and units,
 not real-world sensor accuracy. The real runtime uses the same measurement code.
+The camera's steps are counted with the older rule (ankle_spread): foot_motion, the
+default with the robot, needs real pictures.
 """
 
 import math
@@ -39,12 +41,10 @@ def run_demo():
         if index % 3 == 0:
             seen = Seen(stamp, 1, -2.2 + 0.8 * stamp, 0.8, int(stamp * 2))
             session.update(seen)
-            camera.add_person(seen)
     walk = None
     for index in range(1, 24):
         seen = Seen(6 + index / 10, 0, math.nan, math.nan, 12)
         result = session.update(seen)
-        camera.add_person(seen)
         if result.ended:
             walk = result.ended
     if walk is None:

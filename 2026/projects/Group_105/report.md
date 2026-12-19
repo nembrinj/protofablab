@@ -117,7 +117,7 @@ It is printed in two parts: the anchor plate and the holder. The full list of ha
 - *Follow:* once the robot drives, the whole room moves in its scans. It then keeps to the points near the walker's last position and uses its wheel odometry to take out its own movement.
 - *Count:* the legs open and close with each step. One step counts when they close by 12 cm and the walker has moved on by 15 cm, so shifting weight on the spot does not count.
 
-**Counting steps with the camera** ([`gait_monitor`](ros2_ws/src/gait_monitor/README.md)). The pose model YOLO11n finds hips, knees and ankles in each frame. One step counts when the ankles open wide and close again, measured in leg lengths, so the distance to the camera does not matter. The camera counts only while the legs are in its picture. The LiDAR sees the whole walk, so its count is the main one and the camera's is a second opinion.
+**Counting steps with the camera** ([`gait_monitor`](ros2_ws/src/gait_monitor/README.md)). The pose model YOLO11n finds the ankles in each frame, and the program measures how the picture moves around them, compared with the floor. One step counts when a foot has swung and stands again. In the final demo an older rule still counted: one step when the ankles opened wide and closed again. The camera counts only while the legs are in its picture. The LiDAR sees the whole walk, so its count is the main one and the camera's is a second opinion.
 
 **Driving beside the walker** ([`walker_follower`](ros2_ws/src/walker_follower/README.md)). The robot drives at the walker's speed, plus a correction that keeps it 0.3 m ahead. It turns only to hold its direction along the path.
 
@@ -125,7 +125,7 @@ It is printed in two parts: the anchor plate and the holder. The full list of ha
 
 **The session** ([`walk_session`](ros2_ws/src/walk_session/README.md), [`session_reporter`](ros2_ws/src/session_reporter/README.md)). It decides when a walk starts and ends and when the walker has stopped, has the cue spoken, and sends the numbers of each walk to the [dashboard](dashboard/README.md). If the dashboard cannot be reached, the walks wait and are sent later.
 
-**How we worked.** Each feature went through three stages: tests with made-up data, then a [simulation](ros2_ws/src/walk_simulation/README.md) with a walking person and replays of lab recordings, and only then the real robot. The logic is kept apart from ROS, so more than 400 automatic tests run in a second on any computer.
+**How we worked.** Each feature went through three stages: tests with made-up data, then a [simulation](ros2_ws/src/walk_simulation/README.md) with a walking person and replays of lab recordings, and only then the real robot. The logic is kept apart from ROS, so more than 400 automatic tests run in seconds on any computer.
 
 ### Discussion of achieved results
 
@@ -136,13 +136,23 @@ It is printed in two parts: the anchor plate and the holder. The full list of ha
 | Duration | 27.7 s | 17.3 s |
 | Steps, LiDAR | 13: 4 into the start box, 9 beside the robot | 8 |
 | Steps, counted by hand | 9 beside the robot | 8, or 7: a wheel broke at the last one |
-| Steps, camera | 9 | 4 |
-| Part of the walk in which the camera saw the legs | 78 % | 58 % |
+| Steps, camera (older rule) | 9 | 4 |
+| Part of the walking time in which the camera saw the legs | 78 % | 58 % |
 | Steps per minute, LiDAR / camera | 46 / 40 | 44 / 38 |
 | Speed | 0.27 m/s | 0.26 m/s |
 | Stops | 1 | 0 |
 
 Beside the robot, the LiDAR's count matches the count by hand in both walks. Walk 1 began too early, when the walker walked into the start box; the 4 steps there were not counted by hand. The camera counts fewer steps because it saw only a part of each walk, and its step rate is 6 per minute lower.
+
+**The camera's new rule.** After the demo we compared both rules with a count by hand, on the frames that the laptop had processed live ([ADR 12](docs/decisions/0012-the-camera-counts-steps-by-foot-motion.md)):
+
+| Steps | By hand | LiDAR | Camera, older rule | Camera, new rule |
+| --- | --- | --- | --- | --- |
+| Earlier recording, four walks | 27, without the turns | 31 | 68 | 27 |
+| Final demo, walk there beside the robot | 9 | 9 | 9 | 8 |
+| Final demo, walk back | 8, or 7 | 8 | 4 | 8 |
+
+The older rule also counted while the walker stood, because the pose model's ankle points jump from one foot to the other. The new rule hardly does, so we switched to it. It is not better everywhere: it misses steps when the laptop skips frames, and in replays of the demo through the whole system it counted 6 of the 9 steps on the walk there, and 9 or 10 instead of 8 on the walk back, the turn included.
 
 We stopped the demo before walk 2 had ended, and the session did not send unfinished walks at that time. We changed this the same evening; the numbers of walk 2 come from replaying the recording with the new version.
 
@@ -151,7 +161,7 @@ We stopped the demo before walk 2 had ended, and the session did not send unfini
 | | Worked | Did not work, or only partly |
 | --- | --- | --- |
 | **Follows** | Drove beside the walker in both directions, and stopped about 0.3 m ahead when they stood still | It is too slow for a normal walk: people walk at 0.6–0.95 m/s, the robot drives at 0.2 m/s. Even in the final demo the walker was a little faster, so the robot drove level with them, not ahead. It does not correct its distance to the side. On our day with the most runs, it followed in 7 of 15: in most of the others, the walker did not stand where the robot expected them |
-| **Measures** | LiDAR steps beside the robot correct in both walks of the final demo | Only two walks were compared with a count by hand, so our goal of ±5 % is not shown in general. On an earlier recording, the camera counted twice as many steps as the LiDAR, and we do not know which was right |
+| **Measures** | LiDAR steps beside the robot correct in both walks of the final demo | Only a few walks were compared with a count by hand, so our goal of ±5 % is not shown in general. The camera's older rule counted more than twice the real steps on an earlier recording, so we replaced it |
 | **Speaks** | The cue came 3–4 s after the walker stood still | Only one sentence, from the laptop and not from the robot. On one lab day the laptop's sound was off, and the walker heard nothing. In the final demo, the wait in the start box counted as a stop, so the cue came before the walk had really begun |
 | **Reports** | Each walk on the dashboard, seconds after it ended | The trend over many sessions is built, but was not used with real sessions |
 | **Gets to its place** | In the simulation, the robot drives to its place by itself, with a map (Nav2) | Not on the real robot: we placed it by hand |
@@ -168,13 +178,13 @@ We stopped the demo before walk 2 had ended, and the session did not send unfini
 
 **Limits.** We tested with healthy people, not with patients, and only on flat indoor floors. The robot looks ahead and behind, but does not stop for someone who steps into it from the side. The other limits are listed under [Safety](docs/architecture.md#safety).
 
-**Next steps.** First, compare many more walks with a count by hand, and find out which sensor was wrong on the earlier recording. Then a faster robot, a speaker on the robot itself, and driving to its place by itself in a real room.
+**Next steps.** First, compare many more walks with a count by hand. Then a faster robot, a speaker on the robot itself, and driving to its place by itself in a real room.
 
 **Who did what:**
 
 | Leonid Pomortsev | Matin Mahmoudzadeh |
 | --- | --- |
-| Finding the walker and counting steps with the LiDAR, the camera's step count in its final form, driving, the safety guard, the session, the dashboard, the simulation, the demo command | The camera mount, the camera on the robot, the first step counter from video with its pose models, the first version of the camera's ROS 2 node |
+| Finding the walker and counting steps with the LiDAR, the camera's ROS 2 node since December, with YOLO as its pose model, driving, the safety guard, the session, the dashboard, the simulation, the demo command | The camera mount, the camera on the robot, the first step counter from video with its pose models, the first version of the camera's ROS 2 node, both rules by which the camera counts steps: the final demo's and the new one |
 
 The [journal](journal.csv) lists who did what and when.
 

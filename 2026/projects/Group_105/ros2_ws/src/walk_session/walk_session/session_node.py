@@ -52,9 +52,6 @@ class SessionNode(Node):
                    (self._camera_wait_s, self._camera_timeout_s)):
             raise ValueError('camera wait and timeout must be finite and positive')
         self._camera = CameraHistory(
-            stop_speed_mps=config.stop_speed_mps,
-            following_stop_speed_mps=config.following_stop_speed_mps,
-            max_context_gap_s=config.lost_s,
             min_coverage=self.declare_parameter('camera_min_coverage', 0.5).value)
         self._last_person_stamp = None
         self._last_header = None  # of the last walker state
@@ -107,8 +104,6 @@ class SessionNode(Node):
             self._pending.clear()
             self.get_logger().error(f'Walk in progress dropped: {error}')
             return
-        if self._camera_enabled:
-            self._camera.add_person(seen)
         if update.ended:
             if self._camera_enabled:
                 self._pending.append((update.ended, state.header,

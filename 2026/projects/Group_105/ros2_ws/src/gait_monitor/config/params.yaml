@@ -4,19 +4,43 @@ gait_monitor:
     model_dir: ""  # required: absolute directory containing downloaded model files
     image_topic: /camera/image_raw/compressed
     camera_timeout_s: 2.0
-    min_visibility: 0.5
-    # Steps: the feet open wide, then close again (fractions of the leg length).
+    algorithm: foot_motion  # the rule that counts the steps, or ankle_spread (ADR 12)
+
+    # A step is one swing of a foot: it moves against the floor, then stands again.
+    # Motion is in shank lengths (knee to ankle) per second.
+    foot_motion:
+      min_score: 0.3       # of an ankle or knee, to find the feet with
+      flow_width: 320      # the frames are made this wide to measure the motion
+      region_side: 0.7     # around the ankles, in shank lengths: this far to each side,
+      region_up: 0.3       # up
+      region_down: 0.4     # and down
+      person_pad: 0.3      # around the person, left out of the camera's own motion
+      percentile: 90.0     # the fastest 10 % around the feet
+      motion_on: 1.0       # a foot moves
+      motion_off: 0.6      # and stands again
+      min_peak: 1.2        # a step gets at least this fast
+      settle_s: 0.5        # it has ended once the feet stand this long
+      dip_ratio: 0.4       # or slow to this part of its fastest (the next foot lifts)
+      min_step_s: 0.5      # nearer together than this is the same step,
+      min_step_ratio: 0.4  # or than this part of the usual time between steps
+      max_dt_s: 0.5        # frames further apart are not compared
+      cadence_window_s: 12.0
+      cadence_timeout_s: 6.0
+
+    # A step is the feet opening wide, then closing again (fractions of the leg length).
     # Set for patients with small steps (from about 0.2 m). Healthy walkers
     # only: 0.25 and 0.15, which ignore more keypoint jitter while standing.
-    spread_open: 0.18
-    min_rise: 0.10
-    smoothing_s: 0.08
-    peak_drop: 0.6
-    hold_s: 0.6
-    min_step_s: 0.25
-    max_gap_s: 0.5
-    cadence_window_s: 6.0
-    cadence_timeout_s: 2.5
+    ankle_spread:
+      min_visibility: 0.5
+      spread_open: 0.18
+      min_rise: 0.10
+      smoothing_s: 0.08
+      peak_drop: 0.6
+      hold_s: 0.6
+      min_step_s: 0.25
+      max_gap_s: 0.5
+      cadence_window_s: 6.0
+      cadence_timeout_s: 2.5
 
 # A webcam plugged into the laptop (start_camera:=true). The robot's camera has its
 # own settings, in ros2_ws/robot/camera.yaml.

@@ -30,8 +30,8 @@ walk_session:
     # - with_camera:=false: whether to add the camera's steps to each walk
     # - require_camera:=false: whether to pause, and drop the walk in progress, when the
     #   camera does not see the legs
-    # - camera_min_coverage:=0.5: the part of a walk's moving time the camera must have
-    #   seen the legs for its count to be used
+    # - camera_min_coverage:=0.5: the part of a walk in which the camera must have seen
+    #   the legs for its count to be used
 
 cue_speaker:
   ros__parameters:

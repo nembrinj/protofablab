@@ -104,18 +104,19 @@ To see the picture, tick **Camera** in RViz. In `rqt_image_view`, pick `/camera/
 
 ### How the camera's count becomes part of a walk
 
-The LiDAR decides when a walk starts and ends, and when the walker stands. `walk_session` then adds up what the camera saw in that time:
+The LiDAR decides when a walk starts and ends. `walk_session` then adds up what the camera saw in that time:
 
 | Question | Rule |
 | --- | --- |
-| When did the camera see the legs? | Both knees and ankles in the picture, with a good enough score; gaps up to 0.25 s are bridged |
-| Coverage | The part of the LiDAR's moving time in which the camera saw the legs |
-| Camera steps, and steps per minute | Counted only in that time, and per minute of it |
+| When did the camera see the legs? | At least one ankle in the picture, with a good enough score (`ankle_spread`: both knees and both ankles); gaps up to 0.25 s are bridged |
+| Coverage | The part of the walk in which the camera saw the legs |
+| Camera steps | Every step it counted from the start of the walk to its end |
+| Camera steps per minute | Per minute of the LiDAR's walking time, times the coverage |
 | Is the count used? (`camera_valid`) | Coverage of at least 50 % (`camera_min_coverage`), and the same model from the start of the walk to its end |
 | Which steps belong to the walk? | By the time of the frame, not of its arrival. The session waits 1 s (`camera_wait_s`) after a walk for late frames |
 | No count | Left out of the message to the dashboard, not sent as zero |
 
-`camera_valid` says nothing about the LiDAR's numbers; those have their own flag, `measured`.
+`camera_valid` does not notice skipped frames: with every second one judged, the coverage can still be 100 %, while `foot_motion` misses most steps ([ADR 12](../docs/decisions/0012-the-camera-counts-steps-by-foot-motion.md)). It says nothing about the LiDAR's numbers either; those have their own flag, `measured`.
 
 ## Record and replay
 
@@ -133,7 +134,7 @@ ros2 launch walk_session session.launch.py use_sim_time:=true \
 ros2 bag play <name> --clock    # in a second terminal
 ```
 
-The LiDAR gives the same walks as when recorded. The camera's count can differ by about a step, because `gait_monitor` skips frames while it is busy.
+The LiDAR gives the same walks as when recorded. The camera's count can differ by several steps: `gait_monitor` skips frames while it is busy, and `foot_motion` then misses steps.
 
 ## Tests
 
@@ -157,7 +158,7 @@ python scripts/check_logic.py      # all logic tests; skips those whose librarie
 python scripts/demo_combined.py    # made-up LiDAR and camera data → the JSON message of one walk
 ```
 
-The camera's step count on a webcam or a video, with the pose model's libraries installed:
+The older step rule (`ankle_spread`) on a webcam or a video, with the pose model's libraries installed:
 
 ```bash
 python -m walk_analysis.live --source /absolute/path/to/walk.mp4 \

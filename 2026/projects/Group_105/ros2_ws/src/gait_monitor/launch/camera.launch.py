@@ -25,6 +25,9 @@ def generate_launch_description():
             'model', default_value='yolo11n',
             description='pose model that finds the legs, for example yolo11n, yolov8n or lite'),
         DeclareLaunchArgument(
+            'algorithm', default_value='foot_motion',
+            description='rule that counts the steps: foot_motion or ankle_spread'),
+        DeclareLaunchArgument(
             'model_dir', description='absolute path of the folder with the pose models'),
         DeclareLaunchArgument(
             'image_topic', default_value='/camera/image_raw/compressed',
@@ -42,6 +45,7 @@ def generate_launch_description():
             package='gait_monitor', executable='monitor_node', name='gait_monitor',
             parameters=[params, {
                 'model': LaunchConfiguration('model'),
+                'algorithm': LaunchConfiguration('algorithm'),
                 'model_dir': LaunchConfiguration('model_dir'),
                 'image_topic': LaunchConfiguration('image_topic'),
                 'use_sim_time': ParameterValue(

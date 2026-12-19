@@ -50,7 +50,7 @@ Both see the legs equally well: two replays of the same recording with the same 
 
 - The laptop needs PyTorch for the CPU and Ultralytics (`scripts/setup_ros.sh` installs them, about 700 MB) and the `yolo11n-pose.pt` weights (`download-model --model yolo11n`).
 - YOLO11n takes about the whole 100 ms a frame has: in the VM it judged 98 % of the frames of a replay, but 67 % in the live demo of 2026-12-16, with RViz on the same CPU. Frames it has no time for are skipped, not queued.
-- YOLO's confidence is not MediaPipe's visibility; `min_visibility` (0.5) is kept for both.
+- YOLO's confidence is not MediaPipe's visibility; `min_visibility` (0.5), the limit of the rule used then, is kept for both. `foot_motion` ([ADR 12](0012-the-camera-counts-steps-by-foot-motion.md)) uses 0.3.
 - In the demo of 2026-12-16 the LiDAR counted 13 and 8 steps in the two walks. Beside the robot these are 9 and 8, the same as a count by hand; the other 4 are from walking into the start box. The camera saw the legs in 78 % and 58 % of the moving time and counted 9 and 4 steps there, about one fewer per walk than the LiDAR's rate gives for that time. The LiDAR stays the main count.
-- The camera's count is not always right: on the recording in the tables above, YOLO11n counted 51 steps per minute while it saw the legs, and the LiDAR 23 over the same time. Those walks were not counted by hand, so which of the two is wrong there is open.
+- Finding the legs is not yet counting the steps: on the recording in the tables above, the camera counted 51 steps per minute while it saw the legs, and the LiDAR 23 over the same time. A count by hand has since shown that the LiDAR was right; the rule that counted the camera's steps is replaced ([ADR 12](0012-the-camera-counts-steps-by-foot-motion.md)).
 - The other models stay selectable: `model:=yolov8n` or `model:=lite` (MediaPipe), or `camera_model:=...` in the session.

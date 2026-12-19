@@ -15,10 +15,12 @@ date,person,contribution
 2026-12-01,Leonid Pomortsev,Simulation in Gazebo with a walking person; driving to a named spot with Nav2; guard stops for things too near for the LiDAR
 2026-12-02,Matin Mahmoudzadeh,Camera stream from the robot to the dashboard; instructions for starting the system; new step rule for the camera (feet furthest apart)
 2026-12-02,Leonid Pomortsev,Guard tested and first following on the robot; procedure for one person alone
-2026-12-03,Leonid Pomortsev,"New camera step count: feet furthest apart; running, watching and recording the camera with the LiDAR"
+2026-12-03,Leonid Pomortsev,"Matin's new step rule for the camera (feet furthest apart) built in; running, watching and recording the camera with the LiDAR"
 2026-12-07,Leonid Pomortsev,Walk and stop speeds for walking beside the robot; the robot starts only after the walker stood beside it
 2026-12-08,Leonid Pomortsev,The robot holds its direction along the path
 2026-12-14,Matin Mahmoudzadeh,"Live test of the camera's step counting, with logs"
 2026-12-15,Leonid Pomortsev,"Finding the walker and driving moved onto the robot; one command for the demo, and to replay it; YOLO finds the legs"
+2026-12-16,Matin Mahmoudzadeh,"New step rule for the camera: how the feet move against the floor; video of a recording with the steps drawn in; steps of a recording counted by hand"
 2026-12-16,Leonid Pomortsev,Faster YOLO model; the last walk is sent when the session ends; camera numbers from half of a walk
 2026-12-17,Leonid Pomortsev,Code and documentation cleaned up; report
+2026-12-19,Leonid Pomortsev,"Matin's new step rule built in and compared with the older one; camera and LiDAR counts made independent"

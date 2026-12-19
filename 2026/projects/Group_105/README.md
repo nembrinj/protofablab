@@ -6,8 +6,8 @@ Group 105 project for the Prototyping and Fabrication course. **[Project report]
 
 ## Team
 
-- Leonid Pomortsev: LiDAR, camera step count, navigation, session logic, and dashboard
-- Matin Mahmoudzadeh: camera mount, the camera on the robot, and the first step counter from video
+- Leonid Pomortsev: LiDAR, camera node, navigation, session logic, and dashboard
+- Matin Mahmoudzadeh: camera mount, the camera on the robot, and the camera's step counting
 
 ## Presentations
 
@@ -46,7 +46,7 @@ Later, outside the proof of concept: heart rate from a chest strap, noticing a s
 ### Evaluation
 
 - **Step accuracy**: steps per minute compared with a step count by hand, from a video of the walk, for the LiDAR and the camera. First goal: within ±5%.
-- **Framing**: how much of the walking time the camera sees both legs.
+- **Framing**: the part of each walk in which the camera sees the legs.
 - **Reaction time**: how quickly the robot notices that the person has stopped, and speaks.
 
 What we measured, what worked and what did not: [results](report.md#discussion-of-achieved-results) in the report.

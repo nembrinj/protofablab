@@ -87,8 +87,8 @@ def generate_launch_description():
             description='with the camera, pause the session while it does not see the legs'),
         DeclareLaunchArgument(
             'camera_min_coverage', default_value='0.5',
-            description="part of a walk's moving time the camera must have seen the legs for "
-                        'its count to be used'),
+            description='part of a walk in which the camera must have seen the legs for its '
+                        'count to be used'),
         DeclareLaunchArgument(
             'zone_half_length_m', default_value='2.5',
             description='how far along the path the tracker watches, to each side of the robot; '
@@ -106,6 +106,9 @@ def generate_launch_description():
         DeclareLaunchArgument(
             'camera_model', default_value='yolo11n',
             description='pose model that finds the legs, for example yolo11n, yolov8n or lite'),
+        DeclareLaunchArgument(
+            'camera_algorithm', default_value='foot_motion',
+            description="rule that counts the camera's steps: foot_motion or ankle_spread"),
         DeclareLaunchArgument(
             'model_dir', default_value='',
             description='with the camera, the absolute path of the folder with the pose models'),
@@ -158,6 +161,7 @@ def generate_launch_description():
                 'start_camera': LaunchConfiguration('start_camera'),
                 'camera_device': LaunchConfiguration('camera_device'),
                 'model': LaunchConfiguration('camera_model'),
+                'algorithm': LaunchConfiguration('camera_algorithm'),
                 'model_dir': LaunchConfiguration('model_dir'),
                 'image_topic': LaunchConfiguration('image_topic'),
                 'use_sim_time': LaunchConfiguration('use_sim_time'),

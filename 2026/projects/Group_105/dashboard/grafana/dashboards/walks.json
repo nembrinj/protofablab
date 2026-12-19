@@ -910,7 +910,7 @@
       "id": 14,
       "type": "barchart",
       "title": "Camera and LiDAR cadence, each walk",
-      "description": "The camera over the part of the moving time in which it saw the legs. Only measured walks where it saw them at least half of that time.",
+      "description": "The camera over the part of the walk in which it saw the legs. Only measured walks where it saw them at least half of the time.",
       "datasource": {
         "type": "influxdb",
         "uid": "rehab-influxdb"

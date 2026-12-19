@@ -87,7 +87,7 @@ The messages our nodes send each other are in `gait_interfaces`. The logic of ea
 | `/drive_guard/cmd_vel` | `geometry_msgs/TwistStamped` | `walker_follower`, teleop or Nav2 → `drive_guard` | Speed commands for the robot, one sender at a time |
 | `/cmd_vel` | `geometry_msgs/TwistStamped` | `drive_guard` → `turtlebot3_bringup` | The same commands, guarded |
 | `/camera/image_raw/compressed` | `sensor_msgs/CompressedImage` | `usb_cam` → `gait_monitor`, RViz | JPEG frames with the camera's time |
-| `/gait/steps` | `gait_interfaces/StepEvent` | `gait_monitor` → `walk_session` | One message per step: when the feet were furthest apart, and how far |
+| `/gait/steps` | `gait_interfaces/StepEvent` | `gait_monitor` → `walk_session` | One message per step: when the foot landed, and how fast it moved |
 | `/gait/state` | `gait_interfaces/GaitState` | `gait_monitor` → `walk_session` | For each frame: whether the legs were seen, steps so far, model |
 | `/gait/health` | `std_msgs/String` | `gait_monitor` → for diagnosis | `ok`, `no_pose`, `legs_unavailable`, `stale_timestamp`, `camera_timeout` or `error` |
 | `/session/running` | `std_msgs/Bool` | `walk_session` → `walker_follower` | True 5 times a second while the session runs; the robot drives only while it hears it |
@@ -116,8 +116,8 @@ The broker is Mosquitto, on port 1883, on the local network only. `session_repor
 | `measured` | `false` when two people were seen, or the walker was lost on the way |
 | `duration_s` | From the start of the walk to its end, stops included |
 | `steps`, `cadence_spm`, `speed_mps`, `stops` | From the LiDAR. Steps per minute and speed leave the stops out |
-| `camera_valid`, `camera_coverage` | Whether the camera's count is used, and the part of the moving time in which it saw the legs |
-| `camera_steps`, `camera_cadence_spm` | Only when `camera_valid`: the steps while the legs were seen, and per minute of that time |
+| `camera_valid`, `camera_coverage` | Whether the camera's count is used, and the part of the walk in which it saw the legs |
+| `camera_steps`, `camera_cadence_spm` | Only when `camera_valid`: the steps from the start of the walk to its end, and per minute of the LiDAR's walking time, times the coverage |
 | `camera_model`, `camera_algorithm` | What counted the camera's steps |
 
 A number that is not known is left out of the message, not sent as zero. Each walk is stored at the time it reaches the broker, on the laptop's clock.
@@ -129,10 +129,10 @@ A number that is not known is left out of the message, not sent as zero. Each wa
 | Position along the path | LiDAR, odometry | The middle of the walker's points. Parked: the points nearer than the empty room. Driving: the points within 0.6 m of where the walker should be that are not part of the room |
 | Walking speed | LiDAR, odometry | The slope of a line through the positions of the last second, over the floor |
 | Steps | LiDAR | One step each time the walker's points close up by at least 12 cm (one leg passes the other) and the walker has moved on by at least 15 cm since they were last apart |
-| Steps, second count | Camera | One step each time the ankles open wide and close again, measured in leg lengths |
+| Steps, second count | Camera | One step each time a foot moves against the floor and stands again ([ADR 12](decisions/0012-the-camera-counts-steps-by-foot-motion.md)) |
 | Stop | LiDAR | During a walk, slower than 0.08 m/s (0.15 m/s with the robot parked) and no new step for 3 s |
 
-The LiDAR's count is the main one, because the LiDAR sees the whole walk. The camera counts only while the legs are in its picture, and its count is used when that was at least half of the time the walker moved.
+The LiDAR's count is the main one, because the LiDAR sees the whole walk. The camera counts only while the legs are in its picture, and its count is used when that was at least half of the walk. The two counts do not depend on each other: the LiDAR only says when a walk starts and ends, and how long the walker walked, for the camera's steps per minute.
 
 Speed and steps are independent: the speed is how fast the position changes, not the number of steps. How well each number was checked, and where it fails, is in the package READMEs and in the [results](../report.md#discussion-of-achieved-results).
 
@@ -167,5 +167,5 @@ The `gait_interfaces` messages and the topics above are the contract between the
 | Part | Built by |
 | --- | --- |
 | `lidar_person_tracker`, `walker_follower`, `drive_guard`, `walk_session`, `session_reporter`, `drive_to_spot`, `walk_simulation`, the one-command demo, the dashboard | Leonid Pomortsev |
-| The 3D-printed camera mount, the camera on the robot, the video prototype in [`walk_analysis_with_camera/`](../walk_analysis_with_camera/README.md) with its pose models, the first versions of `gait_monitor`, of the camera's comparison with the LiDAR in `walk_session`, and of the camera's part of the dashboard | Matin Mahmoudzadeh |
-| `gait_monitor` and the camera's step count since December | Leonid Pomortsev |
+| The 3D-printed camera mount, the camera on the robot, the video prototype in [`walk_analysis_with_camera/`](../walk_analysis_with_camera/README.md) with its pose models, the first versions of `gait_monitor`, of the camera's comparison with the LiDAR in `walk_session`, and of the camera's part of the dashboard; both rules by which the camera counts steps | Matin Mahmoudzadeh |
+| `gait_monitor` since December, without the step rules | Leonid Pomortsev |

@@ -101,7 +101,7 @@ It runs on `ROS_DOMAIN_ID` 79, on the laptop only, so nothing reaches the robot,
 | Situation | Result |
 | --- | --- |
 | The recording's walks | The same as in the demo: duration, steps, speed, stops |
-| The camera's steps | Can differ by a step: the pose model skips frames while it is busy |
+| The camera's steps | Can differ by several steps: the pose model skips frames while it is busy, and `foot_motion` then misses steps. The final demo was counted with the older rule, `-- camera_algorithm:=ankle_spread`, and a filter that is gone ([ADR 12](../../docs/decisions/0012-the-camera-counts-steps-by-foot-motion.md)) |
 | A recording without the tracker's and the follower's drawings | The laptop draws them from the recorded scans, with today's settings. The walker's position and steps still come from the recording |
 | A recording without the camera | Runs without it: "Camera not in the recording" |
 | A walk still going when the recording ends | Sent, as at Ctrl+C in a demo |

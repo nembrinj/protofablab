@@ -21,11 +21,14 @@ def main():
         raise SystemExit('Install test dependencies: python -m pip install numpy pytest')
     tests = [str(camera / 'tests' / 'test_cadence.py'),
              str(camera / 'tests' / 'test_streaming.py')]
+    if importlib.util.find_spec('cv2') is not None:
+        tests += [str(camera / 'tests' / name) for name in
+                  ('test_foot_motion.py', 'test_video_steps.py')]
     if all(importlib.util.find_spec(name) is not None for name in ('cv2', 'mediapipe')):
         tests += [str(camera / 'tests' / name) for name in
                   ('test_pose_models.py', 'test_tracking.py')]
     else:
-        print('Skipping model/decoder tests: OpenCV and/or MediaPipe are not installed.',
+        print('Skipping some camera tests: OpenCV and/or MediaPipe are not installed.',
               flush=True)
     tests += [str(path) for path in sorted(src.glob('*/test/test_*.py'))
               if path.name not in ('test_flake8.py', 'test_pep257.py')]
