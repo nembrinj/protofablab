@@ -4,6 +4,10 @@ ROS 2 camera adapter around the existing `walk_analysis` library. See the
 [workspace guide](../../README.md) for installation, a combined session launch,
 local webcam configuration, and tests without ROS.
 
+
+https://github.com/user-attachments/assets/10e81bf6-b2a9-4e99-9794-53b5382889be
+
+
 | Direction | Topic | Type |
 | --- | --- | --- |
 | Input | `/camera/image_raw/compressed` (configurable) | `sensor_msgs/CompressedImage` |
