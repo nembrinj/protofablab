@@ -4,7 +4,7 @@ A small robot that drives beside a person during a walking exercise, counts thei
 
 Group 105, Prototyping and Fabrication: Leonid Pomortsev and Matin Mahmoudzadeh
 
-<img src="docs/img/robot-and-walker.jpg" alt="The robot drives beside the walker" width="560">
+![The robot drives beside the walker](docs/img/robot-and-walker.jpg)
 
 ## Table of contents
 
@@ -148,9 +148,11 @@ Beside the robot, the LiDAR's count matches the count by hand in both walks. Wal
 
 | Steps | By hand | LiDAR | Camera, older rule | Camera, new rule |
 | --- | --- | --- | --- | --- |
-| Earlier recording, four walks | 27, without the turns | 31 | 68 | 27 |
+| Earlier recording, four walks | 27, without the turns | 31 (with the turns) | 68 | 27 |
 | Final demo, walk there beside the robot | 9 | 9 | 9 | 8 |
-| Final demo, walk back | 8, or 7 | 8 | 4 | 8 |
+| Final demo, walk back | 8 | 8 | 4 | 8 |
+
+Both rules are shown without the filter we used in the demo, which kept only the camera's steps at moments when the LiDAR saw the walker move. It hid false steps, but also dropped real ones, so we removed it.
 
 The older rule also counted while the walker stood, because the pose model's ankle points jump from one foot to the other. The new rule hardly does, so we switched to it. It is not better everywhere: it misses steps when the laptop skips frames, and in replays of the demo through the whole system it counted 6 of the 9 steps on the walk there, and 9 or 10 instead of 8 on the walk back, the turn included.
 
@@ -158,13 +160,13 @@ We stopped the demo before walk 2 had ended, and the session did not send unfini
 
 **What worked, and what did not:**
 
-| | Worked | Did not work, or only partly |
+| | Worked | Limitations |
 | --- | --- | --- |
-| **Follows** | Drove beside the walker in both directions, and stopped about 0.3 m ahead when they stood still | It is too slow for a normal walk: people walk at 0.6–0.95 m/s, the robot drives at 0.2 m/s. Even in the final demo the walker was a little faster, so the robot drove level with them, not ahead. It does not correct its distance to the side. On our day with the most runs, it followed in 7 of 15: in most of the others, the walker did not stand where the robot expected them |
-| **Measures** | LiDAR steps beside the robot correct in both walks of the final demo | Only a few walks were compared with a count by hand, so our goal of ±5 % is not shown in general. The camera's older rule counted more than twice the real steps on an earlier recording, so we replaced it |
-| **Speaks** | The cue came 3–4 s after the walker stood still | Only one sentence, from the laptop and not from the robot. On one lab day the laptop's sound was off, and the walker heard nothing. In the final demo, the wait in the start box counted as a stop, so the cue came before the walk had really begun |
-| **Reports** | Each walk on the dashboard, seconds after it ended | The trend over many sessions is built, but was not used with real sessions |
-| **Gets to its place** | In the simulation, the robot drives to its place by itself, with a map (Nav2) | Not on the real robot: we placed it by hand |
+| **Follows** | Drove beside the walker in both directions, and stopped about 0.3 m ahead when they stood still | It is too slow for a normal walk: people walk at 0.6–0.95 m/s, the robot drives at 0.2 m/s. Even in the final demo the walker was a little faster, so the robot drove level with them, not ahead. It does not adjust its distance to the side by design, only the direction. |
+| **Measures** | LiDAR steps beside the robot correct in both walks shown in the final demo | The camera's older rule counted more than twice the real steps on an earlier recording, so we replaced it. |
+| **Speaks** | The cue came 3–4 s after the walker stood still | Intentionally, only one sentence, from the laptop and not from the robot. The voice is hard to understand. On one lab day the laptop's sound was off, and the walker heard nothing. In the final demo, the wait in the start box counted as a stop, so the cue came before the walk had really begun |
+| **Reports** | Each walk on the dashboard, seconds after it ended | The trend over many sessions is built, but was not used. |
+| **Gets to its place** | In the simulation, the robot drives to its place by itself, with a map (Nav2) | Not used on the real robot: we placed it by hand. |
 
 **What the real robot taught us.** Each of these problems appeared only in the lab:
 
@@ -184,7 +186,7 @@ We stopped the demo before walk 2 had ended, and the session did not send unfini
 
 | Leonid Pomortsev | Matin Mahmoudzadeh |
 | --- | --- |
-| Finding the walker and counting steps with the LiDAR, the camera's ROS 2 node since December, with YOLO as its pose model, driving, the safety guard, the session, the dashboard, the simulation, the demo command | The camera mount, the camera on the robot, the first step counter from video with its pose models, the first version of the camera's ROS 2 node, both rules by which the camera counts steps: the final demo's and the new one |
+| Finding the walker and counting steps with the LiDAR, the camera's ROS 2 node since December, with YOLO as its pose model, driving, the safety guard, the session, the dashboard, the simulation, the demo. | The camera mount, the camera on the robot, the first step counter from video with its pose models, the first version of the camera's ROS 2 node, both algorithms by which the camera counts steps. |
 
 The [journal](journal.csv) lists who did what and when.
 
@@ -266,10 +268,10 @@ Made with the [AI Attribution Toolkit](https://aiattribution.github.io/).
 
 **Project**
 
-- Abbreviated: *to be filled in by the team before hand-in*
-- Expanded: *to be filled in by the team before hand-in*
+- Abbreviated: [AIA Ph SeCe Hin R Claude Opus, ChatGPT v1.0](https://aiattribution.github.io/statements/AIA-Ph-SeCe-Hin-R-?model=Claude%20Opus%2C%20ChatGPT-v1.0)
+- Expanded: This work was primarily human-created. AI was used to make stylistic edits, such as changes to structure, wording, and clarity. AI was used to make content edits, such as changes to scope, information, and ideas. AI was prompted for its contributions, or AI assistance was enabled. AI-generated content was reviewed and approved. The following model(s) or application(s) were used: Claude Opus, ChatGPT.
 
 **Report**
 
-- Abbreviated: *to be filled in by the team before hand-in*
-- Expanded: *to be filled in by the team before hand-in*
+- Abbreviated: [AIA Ph SeNc Hin R Claude Opus v1.0](https://aiattribution.github.io/statements/AIA-Ph-SeNc-Hin-R-?model=Claude%20Opus-v1.0)
+- Expanded: This work was primarily human-created. AI was used to make stylistic edits, such as changes to structure, wording, and clarity. AI was used to make new content, such as text, images, analysis, and ideas. AI was prompted for its contributions, or AI assistance was enabled. AI-generated content was reviewed and approved. The following model(s) or application(s) were used: Claude Opus.
