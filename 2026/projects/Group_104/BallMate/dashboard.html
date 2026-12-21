@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BallMate</title>
+<style>
+:root{color-scheme:light;--navy:#182d46;--muted:#5c6b7b;--line:#dce4ed;--green:#14764b;--amber:#956314;--red:#b52e36}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,sans-serif;background:#f4f7fa;color:var(--navy)}main{max-width:1000px;margin:auto;padding:34px 22px}header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}h1{margin:0;font-size:32px;letter-spacing:-1px}h2{font-size:17px;margin:0 0 12px}p{margin:0;color:var(--muted)}.tag{background:#e4edf7;color:#295478;padding:6px 12px;border-radius:6px;font-size:13px;font-weight:600}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:14px 0}.card{background:white;border:1px solid var(--line);border-radius:10px;padding:18px}.value{font-size:22px;font-weight:650;overflow-wrap:anywhere}.small{font-size:13px;color:var(--muted);margin-top:5px}.good{color:var(--green)}.warn{color:var(--amber)}.bad{color:var(--red)}.neutral{color:var(--muted)}dl{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;margin:12px 0 0}dt{color:var(--muted)}dd{margin:0;text-align:right;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}pre{font:12px/1.6 Consolas,monospace;background:#f4f7fa;border:1px solid var(--line);padding:12px;border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:230px;overflow:auto;margin:0}.foot{margin-top:15px;font-size:12px;color:var(--muted)}#banner{margin-bottom:14px;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:white}#banner[hidden]{display:none}
+
+body{background:#eef3f7}main{max-width:1100px;padding:30px 24px 40px}header{background:#172d46;color:#fff;border-radius:16px;padding:25px 28px;margin-bottom:16px}header p{color:#c3d3e2;margin-top:3px}h1{font-size:34px;letter-spacing:-1.4px}.tag{background:#274561;color:#f0f7ff}.card{border-radius:14px;box-shadow:0 3px 10px #1d354608}.tabs{display:flex;gap:7px;background:#e0e8f0;border-radius:12px;padding:5px;margin-bottom:20px}.tabs button{flex:1;background:transparent;color:#4a6077;border:none;border-radius:8px;padding:12px 10px;font-weight:650}.tabs button[aria-selected=true]{background:white;color:#173d61;box-shadow:0 2px 5px #173d6118}button{font:inherit;cursor:pointer}button:disabled{cursor:not-allowed;opacity:.45}.primary,.stop{border:0;border-radius:9px;padding:12px 18px;font-weight:650;color:white;background:#20649c}.stop{background:#ad343b}.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:20px}.settings label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:13px}.settings input,.settings select{width:100%;border:1px solid #c9d5e0;border-radius:8px;padding:10px;font:inherit;color:var(--navy)}.settings input:invalid{border-color:#b86d40}.confirm{display:flex;align-items:flex-start;gap:9px;margin-top:18px;font-size:13px;color:#44576b}.confirm input{margin-top:4px;accent-color:#20649c}.hint{font-size:13px;margin-top:8px}.error{color:#a52d37;font-size:14px;margin-top:10px;white-space:pre-wrap}.status-strip{display:flex;align-items:center;justify-content:space-between;gap:15px;background:white;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:14px}.status-strip strong{font-size:15px}.step-title{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.step-title h2{font-size:21px;margin-bottom:4px}.step-status{background:#edf4f9;border-radius:9px;padding:15px;margin-top:16px}.step-status .value{font-size:21px}.pill{font-size:12px;font-weight:650;color:#2b5575;background:#e4edf6;padding:5px 10px;border-radius:20px;white-space:nowrap}.disabled-note{max-width:600px}.pane[hidden]{display:none}button:focus-visible,input:focus-visible{outline:3px solid #77b2e3;outline-offset:2px}@media(max-width:550px){main{padding:15px}header{padding:18px}.tabs button{padding:10px 5px;font-size:13px}.step-title{flex-wrap:wrap}}
+
+.map-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,235px);gap:20px;align-items:start;margin-top:12px}.map-canvas{width:100%;max-width:560px;display:block;margin:0 auto;background:#e5eaf0;border-radius:10px}.map-legend{border:1px solid var(--line);border-radius:10px;padding:14px;background:#f8fafc}.map-legend h4{margin:0 0 10px;font-size:14px}.map-legend ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}.map-legend li{display:flex;align-items:center;gap:10px;font-size:13px;line-height:1.35}.map-key{width:15px;height:15px;flex:none;border:1px solid #a3afba;border-radius:3px;background:var(--key)}.map-key.dot{border-radius:50%;border:none}.map-key.radius{border:2px dashed #64748b;background:transparent;border-radius:50%}.map-key.robot{width:22px;background:#2466a4;position:relative;border:none}.map-key.robot:after{content:"";position:absolute;left:50%;right:0;top:6px;border-top:2px solid white}@media(max-width:700px){.map-layout{grid-template-columns:1fr}.map-legend ul{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}}
+.camera-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(210px,1fr);gap:18px;align-items:start}.camera-view{width:100%;aspect-ratio:4/3;background:#172d46;border-radius:10px;display:block}.camera-data{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:14px}.camera-data dl{margin-top:8px}.camera-data dd{overflow-wrap:anywhere}.camera-info{margin:8px 0}@media(max-width:700px){.camera-layout{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+<header><div><h1>BallMate</h1><p>Robot operation &middot; TurtleBot3 Burger</p></div><span class="tag" id="header-status">Connecting</span></header>
+<nav class="tabs" aria-label="Dashboard views">
+<button type="button" data-tab="connection" aria-selected="true">Connection</button>
+<button type="button" data-tab="steps" aria-selected="false">Steps</button>
+<button type="button" data-tab="full" aria-selected="false">Full mission</button>
+</nav>
+<div id="banner" hidden></div>
+<div class="pane" id="connection">
+<div class="grid">
+<section class="card"><h2>SSH connection</h2><div class="value neutral" id="ssh">Starting</div><p id="phase" class="small">—</p><dl><dt>Robot IP</dt><dd id="ip">—</dd><dt>Heartbeat RTT</dt><dd id="rtt">—</dd><dt>Last heartbeat</dt><dd id="pong">—</dd><dt>Connection attempts</dt><dd id="attempts">—</dd></dl></section>
+<section class="card"><h2>ROS 2 / Bringup</h2><div class="value neutral" id="bringup">Not started</div><dl><dt>ROS domain</dt><dd id="domain">—</dd><dt>LiDAR model</dt><dd id="lidar">—</dd><dt>Last status report</dt><dd id="report">—</dd></dl></section>
+<section class="card"><h2>Clock synchronization</h2><div class="value neutral" id="clock">Not checked</div><dl><dt>Robot − PC offset</dt><dd id="offset">—</dd><dt>Robot NTP synchronized</dt><dd id="ntp">—</dd><dt>Clock sample RTT</dt><dd id="clock-rtt">—</dd><dt>Action</dt><dd id="action">—</dd></dl></section>
+</div>
+<div class="grid">
+<section class="card"><h2>LiDAR / scan</h2><div class="value neutral" id="scan-status">Unknown</div><dl><dt>Messages / s</dt><dd id="scan-hz">—</dd><dt>Last message age</dt><dd id="scan-age">—</dd><dt>ROS header age</dt><dd id="scan-header">—</dd><dt>Publishers</dt><dd id="scan-pub">—</dd><dt>Total messages</dt><dd id="scan-count">—</dd></dl></section>
+<section class="card"><h2>Odometry / odom</h2><div class="value neutral" id="odom-status">Unknown</div><dl><dt>Messages / s</dt><dd id="odom-hz">—</dd><dt>Last message age</dt><dd id="odom-age">—</dd><dt>ROS header age</dt><dd id="odom-header">—</dd><dt>Publishers</dt><dd id="odom-pub">—</dd><dt>Total messages</dt><dd id="odom-count">—</dd></dl></section>
+</div>
+<section class="card"><h2>HS-81 initialization</h2>
+<p class="hint">Set the closed starting position before fitting the gates. Robot stationary, gates and linkage detached, hands clear. PWM detaches after the command; the actual position is not measured.</p>
+<div class="step-status" role="status"><div class="value neutral" id="servo-state">Not initialized</div><p id="servo-detail">Waiting for robot.</p></div>
+<form id="servo-form"><div class="settings"><label>Initial angle (°)<input id="servo-angle" type="number" step="0.5" required disabled></label></div>
+<label class="confirm"><input id="servo-confirmed" type="checkbox" required> Gates detached, robot stationary, hands clear, power-off access checked.</label>
+<div class="controls"><button type="submit" class="primary" id="servo-start" disabled>Set initial angle</button><button type="button" class="stop" id="servo-stop" disabled>Stop</button></div>
+<div class="error" id="servo-error" role="alert"></div></form></section>
+<section class="card"><h2>Camera settings</h2>
+<p class="hint">Brightness applies at the next camera start (all steps and Full mission). Stop the current operation before changing it.</p>
+<form id="brightness-form"><div class="settings"><label>Camera brightness (0–255)<input id="camera-brightness" type="number" min="0" max="255" step="1" required disabled></label></div>
+<div class="controls"><button type="submit" class="primary" id="brightness-save" disabled>Save brightness</button></div>
+<p id="brightness-status" class="small" role="status">Loading saved brightness…</p><div id="brightness-error" class="error" role="alert"></div></form></section>
+<section class="card"><h2>Green ball calibration</h2>
+<p class="hint">Place one green ball in front of the stationary robot, centered horizontally. Measure from camera lens to ball center. The selected profile is saved on this computer only after successful calibration.</p>
+<div class="step-status" role="status"><div class="value neutral" id="ball-phase">Idle</div><p id="ball-detail">Choose a profile.</p></div>
+<form id="ball-form"><div class="settings"><label>Ball profile<select id="ball-slot" required></select></label><label>Measured distance (m)<input id="ball-distance" type="number" step="0.01" required></label></div>
+<label class="confirm"><input id="ball-confirmed" type="checkbox" required> Robot stationary, one ball visible, measured distance confirmed.</label>
+<div class="controls"><button type="submit" class="primary" id="ball-start" disabled>Calibrate selected profile</button><button type="button" class="stop" id="ball-stop" disabled>Stop</button></div><div class="error" id="ball-error" role="alert"></div></form>
+<div class="camera-layout"><canvas id="ball-canvas" class="camera-view" width="640" height="480" aria-label="Ball calibration ROS camera"></canvas><aside class="camera-data"><h4>Saved ball profile</h4><dl><dt>Distance</dt><dd id="ball-saved-distance">—</dd><dt>Center (px)</dt><dd id="ball-center">—</dd><dt>Radius (px)</dt><dd id="ball-radius">—</dd><dt>HSV median</dt><dd id="ball-hsv">—</dd><dt>HSV range</dt><dd id="ball-range">—</dd><dt>Frames</dt><dd id="ball-frames">—</dd></dl></aside></div></section>
+<section class="card"><h2>Connection and robot log</h2><pre id="logs">Waiting for connection…</pre></section>
+<p class="foot">Sensor ages are measured on the robot with a monotonic clock at the last status report. SSH heartbeat RTT is application round-trip time, not sensor latency.</p>
+</div>
+<div class="pane" id="steps" hidden>
+<div class="status-strip"><strong>Robot connection</strong><strong id="steps-connection" class="neutral">Unknown</strong></div>
+<section class="card">
+<div class="step-title"><div><h2>Explore &amp; find space</h2><p>Remember the user's position, explore, select a clear location and face the user.</p></div><span class="pill">Exploration</span></div>
+<div class="step-status" role="status"><div id="mission-phase" class="value neutral">Idle</div><p id="mission-detail">Waiting for robot.</p><p class="small" id="mission-travel"></p></div>
+<form id="motion-form">
+<div class="settings" id="settings"></div>
+<p class="hint">Measure from the robot's center to the stationary user directly behind it, and measure front, rear and half-width from the turning center with closed gates. The prefilled dimensions are estimates; verify them. The exploration radius is a virtual wall: outside cells are occupied, including for the swept robot and gates.</p>
+<label class="confirm"><input type="checkbox" id="confirmed" required> User stays at the saved position. Measured dimensions, closed gates, clear starting area and physical power-off access have been checked. Test with wheels raised first.</label>
+<div class="controls"><button class="primary" type="submit" id="start-motion" disabled>Start exploration</button><button class="stop" type="button" id="stop-motion" disabled>Stop</button></div>
+<div class="error" id="motion-error" role="alert"></div>
+</form>
+<div style="border-top:1px solid #dce4ec;margin-top:20px;padding-top:16px">
+<h3>Local map</h3><p id="map-info" class="hint">Start exploration to build a map.</p>
+<div class="map-layout">
+<canvas id="local-map" width="650" height="650" class="map-canvas" aria-label="Local occupancy grid"></canvas>
+<aside class="map-legend" aria-label="Map legend"><h4>Map legend</h4><ul>
+<li><span class="map-key" style="--key:#fff" aria-hidden="true"></span>Observed free space</li>
+<li><span class="map-key" style="--key:#d8e1ea" aria-hidden="true"></span>Unknown area</li>
+<li><span class="map-key" style="--key:#b91c1c" aria-hidden="true"></span>Virtual wall</li>
+<li><span class="map-key" style="--key:#d94646" aria-hidden="true"></span>Latest LiDAR hit</li>
+<li><span class="map-key" style="--key:#e89999" aria-hidden="true"></span>Remembered obstacle (still blocked)</li>
+<li><span class="map-key" style="--key:#8c1725" aria-hidden="true"></span>Obstacle in rejected motion</li>
+<li><span class="map-key" style="--key:#e9b44b" aria-hidden="true"></span>Unknown cell in rejected motion</li>
+<li><span class="map-key robot" aria-hidden="true"></span>Robot (white line: front)</li>
+<li><span class="map-key dot" style="--key:#b77913" aria-hidden="true"></span>Saved user position</li>
+<li><span class="map-key dot" style="--key:#168650" aria-hidden="true"></span>Selected target</li>
+<li><span class="map-key" style="--key:#7c3aed" aria-hidden="true"></span>Estimated deployed gates</li>
+<li><span class="map-key radius" aria-hidden="true"></span>Virtual wall / active radius</li>
+</ul></aside>
+</div>
+<p class="hint">Last snapshot is not a live safety display.</p>
+</div>
+</section>
+<section class="card">
+<div class="step-title"><div><h2>Deploy &amp; calibrate gates</h2><p>Align the gates, open HS-81, reverse and learn the orange funnel.</p></div><span class="pill">Deployment</span></div>
+<div class="step-status" role="status"><div id="deploy-phase" class="value neutral">Idle</div><p id="deploy-detail">Waiting for robot readiness.</p><p id="deploy-progress" class="small"></p></div>
+<form id="deploy-form"><div class="settings" id="deploy-settings"></div>
+<p class="hint" id="servo-info"></p>
+<label class="confirm"><input type="checkbox" id="deploy-confirmed" required> Gates are closed and attached; actual servo starting angle confirmed. Opening and reverse areas are clear, no hands or people in the test area. Power-off access checked. For a standalone test, manually position the robot before starting.</label>
+<div class="controls"><button class="primary" id="start-deploy" type="submit" disabled>Deploy &amp; calibrate</button><button class="stop" id="stop-deploy" type="button" disabled>Stop</button></div>
+<div class="error" id="deploy-error" role="alert"></div></form>
+<div style="border-top:1px solid #dce4ec;margin-top:20px;padding-top:16px"><h3>ROS camera &amp; funnel reference</h3><p class="hint camera-info" id="camera-state">Camera off.</p>
+<div class="camera-layout"><canvas id="camera-canvas" class="camera-view" width="640" height="480" aria-label="ROS camera preview"></canvas>
+<aside class="camera-data"><h4>Funnel calibration</h4><dl><dt>Center (px)</dt><dd id="funnel-center">—</dd><dt>Radius (px)</dt><dd id="funnel-radius">—</dd><dt>Contour area (px²)</dt><dd id="funnel-area">—</dd><dt>HSV median</dt><dd id="funnel-hsv">—</dd><dt>HSV range</dt><dd id="funnel-range">—</dd><dt>Reverse distance</dt><dd id="reverse-measured">—</dd><dt>Robot heading</dt><dd id="reference-heading">—</dd><dt>Gate center (odom)</dt><dd id="gate-center">—</dd></dl><p class="hint">Camera is right of the adapter. Current reference is learned at the measured reverse pose; adapter extrinsics are not yet calibrated.</p></aside></div>
+</div></section>
+<section class="card"><div class="step-title"><div><h2>Observe user &amp; ball</h2><p>Move to a checked side position, face the saved user, confirm a stationary ball, play a sound and watch for its disappearance.</p></div><span class="pill">Observation</span></div>
+<div class="step-status" role="status"><div id="observe-phase" class="value neutral">Idle</div><p id="observe-detail">Select a calibrated profile.</p></div>
+<form id="observe-form"><div class="settings"><label>Ball profile<select id="observe-slot" required></select></label><div id="observe-settings" style="display:contents"></div></div>
+<p class="hint">The saved user position is available only after exploration and deployment in this session. For an independent test, put a stationary dummy target directly ahead and enter its measured center distance. Gates must be detached. The selected viewing position is an estimate, not leg tracking.</p>
+<label class="confirm"><input type="checkbox" id="observe-manual"> Standalone test — use the measured dummy user position instead of the saved one.</label>
+<label class="confirm"><input type="checkbox" id="observe-confirmed" required> Gates detached, camera unobstructed, test area clear, no people in the travel area; physical stop available.</label>
+<div class="controls"><button class="primary" id="observe-start" type="submit" disabled>Move &amp; observe</button><button class="stop" id="observe-stop" type="button" disabled>Stop</button></div><div class="error" id="observe-error" role="alert"></div></form>
+<div class="camera-layout"><canvas id="observe-canvas" class="camera-view" width="640" height="480" aria-label="Observation ROS camera"></canvas><aside class="camera-data"><h4>Observation</h4><dl><dt>Target distance</dt><dd id="observe-target">—</dd><dt>Measured distance</dt><dd id="observe-distance">—</dd><dt>Sound cue</dt><dd id="observe-sound">—</dd><dt>Ball</dt><dd id="observe-ball">—</dd><dt>Possible shot</dt><dd id="observe-shot">—</dd><dt>Ball center (px)</dt><dd id="observe-center">—</dd><dt>Ball radius (px)</dt><dd id="observe-ball-radius">—</dd><dt>Frames</dt><dd id="observe-frames">—</dd></dl><p class="hint">Ball disappearance may mean occlusion, movement or a missed detection. After a possible shot, start Search &amp; locate ball below.</p></aside></div></section>
+<section class="card"><div class="step-title"><div><h2>Search &amp; locate ball</h2><p>Check saved gates, scan in stationary sectors, then move to less observed areas.</p></div><span class="pill">Search</span></div>
+<div class="step-status" role="status"><div id="search-phase" class="value neutral">Idle</div><p id="search-detail">Select a saved ball profile.</p></div>
+<form id="search-form"><div class="settings"><label>Ball profile<select id="search-slot" required></select></label><div id="search-settings" style="display:contents"></div></div>
+<label class="confirm"><input type="checkbox" id="search-manual"> Standalone test — use a measured dummy user directly ahead; no saved gates.</label>
+<label class="confirm"><input type="checkbox" id="search-confirmed" required> Gates detached, test area clear, no people in travel area; physical stop available.</label>
+<div class="controls"><button class="primary" id="search-start" type="submit" disabled>Search ball</button><button class="stop" id="search-stop" type="button" disabled>Stop</button></div><div class="error" id="search-error" role="alert"></div></form>
+<div class="camera-layout"><canvas id="search-canvas" class="camera-view" width="640" height="480" aria-label="Search ROS camera"></canvas><aside class="camera-data"><h4>Search results</h4><dl><dt>Stationary scans</dt><dd id="search-sectors">—</dd><dt>Viewpoints</dt><dd id="search-viewpoints">—</dd><dt>Sector</dt><dd id="search-sector">—</dd><dt>Ball distance (estimated)</dt><dd id="search-distance">—</dd><dt>Ball position (odom, estimated)</dt><dd id="search-position">—</dd><dt>Sound service</dt><dd id="search-sound">—</dd><dt>Confirmed frames</dt><dd id="search-frames">—</dd></dl><p class="hint">Green map dot: estimated ball position. Blue lines: sampled viewing directions (not proof of complete coverage). No docking or pickup yet.</p></aside></div></section>
+<section class="card"><div class="step-title"><div><h2>Return &amp; dock gates</h2><p>Return to the saved funnel reference, estimate direction, then approach using odometry and LiDAR. Gates remain open.</p></div><span class="pill">Docking</span></div>
+<div class="step-status" role="status"><div id="dock-phase" class="value neutral">Idle</div><p id="dock-detail">For a standalone test, initialize the servo and fit closed gates first.</p></div>
+<form id="dock-form"><label class="confirm"><input type="checkbox" id="dock-manual" checked> Standalone: deploy gates, move 10–25 cm in a safe direction, return and dock. If a saved retry is available, reuse the deployed gates.</label>
+<label class="confirm"><input type="checkbox" id="dock-confirmed" required> Correct gate/adapter setup and servo range verified; standalone new test: closed gates attached after initialization; saved retry: gates and robot not moved manually; opening, reverse and return areas clear; no people or hands in the travel area; physical stop available.</label>
+<div class="controls"><button class="primary" id="dock-start" type="submit" disabled>Return &amp; dock</button><button class="stop" id="dock-stop" type="button" disabled>Stop</button></div><div class="error" id="dock-error" role="alert"></div></form>
+<div class="camera-layout"><canvas id="dock-canvas" class="camera-view" width="640" height="480" aria-label="Docking ROS camera"></canvas><aside class="camera-data"><h4>Docking reference</h4><dl><dt>Saved pose (odom)</dt><dd id="dock-reference">—</dd><dt>Funnel center difference (px)</dt><dd id="dock-offset">—</dd><dt>Radius ratio</dt><dd id="dock-ratio">—</dd><dt>HSV hue difference</dt><dd id="dock-hue">—</dd><dt>Direction confirmation</dt><dd id="dock-match">—</dd><dt>Target heading (°)</dt><dd id="dock-target-heading">—</dd><dt>Residual / allowed angle (°)</dt><dd id="dock-heading-error">—</dd><dt>Corrections / stable windows</dt><dd id="dock-aim-count">—</dd><dt>Final lateral error (odom, cm)</dt><dd id="dock-final-lateral">—</dd><dt>Approach distance (m)</dt><dd id="dock-progress">—</dd><dt>Servo target (°)</dt><dd id="dock-servo">—</dd><dt>Opening ramp progress (odometry)</dt><dd id="dock-ramp">—</dd><dt>Mechanical engagement</dt><dd id="dock-verified">Manual verification required</dd></dl><p class="hint">No closure or pickup. Stop if contact is not aligned; never push through a LiDAR obstacle.</p></aside></div></section>
+<section class="card"><div class="step-title"><div><h2>Retrieve ball — independent floor test</h2><p>Find and save ball, dock, approach the ball, confirm once, turn and collect with camera off.</p></div><span class="pill">Experimental</span></div>
+<div class="step-status"><div id="retrieve-phase" class="value neutral">Idle</div><p id="retrieve-detail">Use calibrated profile from Ball search. No person in the test area.</p></div>
+<p class="hint">Gate dimensions are stored in config.toml. Verify the complete envelope, including protrusions, before the test. Return target is the original robot pose, not a person. Deployment uses the settings above. Inspect attachment and ball placement before continuing.</p>
+<label class="confirm"><input id="retrieve-confirm" type="checkbox"> Correct measured envelope (rear within configured rear extent), saved profile selected, closed gates fitted after servo initialization, empty travel area, physical stop available.</label>
+<div class="controls"><button class="primary" id="retrieve-start" disabled>Deploy, search &amp; dock</button><button class="stop" id="retrieve-stop" disabled>Stop</button></div>
+<label class="confirm"><input id="collect-confirm" type="checkbox"> Docking inspected: gates securely attached and open, robot and gates not moved, closed travel and pickup opening ranges checked, area clear.</label>
+<div class="controls"><button class="primary" id="collect-start" disabled>Close gates, return to saved ball &amp; collect</button></div>
+<label class="confirm"><input id="deliver-confirm" type="checkbox"> Ball is inside the gates; closure linkage clear, robot and ball not moved, no person in the travel area.</label>
+<div class="controls"><button class="primary" id="deliver-start" disabled>Close gates &amp; return to start</button></div>
+<div class="error" id="retrieve-error" role="alert"></div>
+<div class="camera-layout"><canvas id="retrieve-canvas" class="camera-view" width="640" height="480" aria-label="Pickup camera"></canvas><aside class="camera-data"><h4>Test coordinates</h4><dl><dt>Saved ball</dt><dd id="retrieve-ball">—</dd><dt>Pickup pose</dt><dd id="retrieve-pickup">—</dd><dt>Return position</dt><dd id="retrieve-home">—</dd></dl></aside></div></section>
+</div>
+<div class="pane" id="full" hidden>
+<section class="card"><div class="step-title"><div><h2>Full mission — one exercise</h2><p>Explore, deploy, observe, find the ball, dock, collect and return near the saved user.</p></div><span class="pill">Experimental integration</span></div>
+<div class="step-status" role="status"><div id="full-phase" class="value neutral">Idle</div><p id="full-detail">Initialize the servo, attach closed gates and choose a calibrated ball.</p><p id="full-position" class="small"></p></div>
+<ol id="full-progress" class="small"><li>Remember user &amp; explore</li><li>Deploy &amp; calibrate gates</li><li>Observe &amp; signal user</li><li>Find &amp; remember ball</li><li>Return &amp; dock</li><li>Travel closed, confirm ball, turn once &amp; collect</li><li>Close gates &amp; return safely</li></ol>
+<div class="settings"><label>Saved ball profile<select id="full-slot"></select></label><label>Measured user distance behind robot axle (m)<input type="number" id="full-distance" step="any" required></label><label>Mission radius (m)<input type="number" id="full-radius" step="any" required></label></div>
+<p class="hint">Radius applies to every mission stage; no separate exploration run is needed. Other settings use saved defaults. User remains seated at the measured position; exercise only after the sound cue. Keep hands, feet and all other people out of the robot path. Supervised prototype; stop available at all times.</p>
+<label class="confirm"><input id="full-confirm" type="checkbox"> Closed gates attached after initialization; user position measured; gate travel range (including 0°) checked, clear route and physical stop available.</label>
+<div class="controls"><button class="primary" id="full-start" disabled>Start full mission</button><button class="stop" id="full-stop" disabled>Stop</button></div>
+<div id="full-error" class="error" role="alert"></div>
+<p class="hint">The robot stops at a checked delivery pose, not at the user's feet. Automatic continuation uses completed motion and the estimated pickup pose, not measured mechanical attachment or ball retention. Supervised floor test only.</p></section>
+<div class="grid"><section class="card"><h2>Mission camera</h2><canvas id="full-canvas" class="camera-view" width="640" height="480"></canvas></section><section class="card"><h2>Mission map</h2><p id="full-map-info" class="hint">Start exploration to build a map.</p><p class="hint">Dark red: virtual wall · red: latest scan hits · light red: remembered obstacles (still blocked).</p><canvas id="full-map" class="map-canvas" width="560" height="560"></canvas></section></div>
+</div>
+</main>
+<script>
+const el = id => document.getElementById(id);
+const show = (id, value) => { el(id).textContent = value ?? '—'; };
+const unit = (value, suffix) => value == null ? '—' : `${value} ${suffix}`;
+function status(id, value, color){show(id,value);el(id).className='value '+color;}
+let servoFormReady=false,ballFormReady=false,observeFormReady=false,savedUserReady=false,profileReady=false,profiles={};
+let retrievalStage=null,collectReady=false,deliverReady=false,fullStage=null,fullActive=false,fullFormReady=false;
+let searchFormReady=false,searchSavedReady=false,dockSavedReady=false,dockTestRunning=false,dockRetryReady=false;
+const searchFields={radius:'Search radius (m)',speed:'Travel speed (m/s)',turn_speed:'Turning speed (rad/s)',rotation_step:'Rotation step (°)',settle_seconds:'Pause after turning (s)',timeout:'Search timeout (s)',manual_user_distance:'Standalone user distance (m)'};
+const observeFields={distance:'Target user distance (m)',side_angle:'Side angle (°)',speed:'Travel speed (m/s)',turn_speed:'Turning speed (rad/s)',manual_user_distance:'Standalone user distance (m)',observe_seconds:'Observation time (s)'};
+let token=null,ready=false,busy=false,pending=false,formReady=false,deployReady=false,deployFormReady=false,currentStep='explore',cameraLive=false,previewWanted=false,previewRun=null,previewLast=null,previewFps=5,previewFinal=false,previewLoadedFinal=false;
+const fields={radius:['Exploration radius (m)',0.05],travel:['Exploration travel (m)',0.05],speed:['Forward speed (m/s)',0.01],turn_speed:['Turning speed (rad/s)',0.05],user_distance:['User distance behind robot (m)',0.01],front_extent:['Front incl. closed gates (m)',0.01],rear_extent:['Rear extent (m)',0.01],half_width:['Max half-width (m)',0.01],clearance:['Front / turn clearance (m)',0.01]};
+const deployFields={push_distance:'Align distance (m)',push_speed:'Align speed (m/s)',reverse_distance:'Reverse distance (m)',reverse_speed:'Reverse speed (m/s)'};
+const activePhases=new Set(['Starting','Preparing','Exploring','Finding space','Driving to space','Facing user','Stopping','Preparing deployment','Aligning gates','Settling gates','Opening gates','Starting camera','Reversing','Settling camera','Calibrating funnel','Finishing deployment','Initializing servo','Starting ball camera','Calibrating ball','Finishing ball calibration','Preparing observation','Turning to observation','Moving to observation','Replanning observation','Facing observation user','Settling observation pose','Starting observation camera','Waiting for stable ball','Signalling user','Observing ball','Finishing observation','Preparing search','Starting search camera','Turning search','Scanning sector','Choosing search viewpoint','Moving search','Search signal','Finishing search','Preparing docking','Planning docking route','Turning docking','Settling docking turn','Moving docking','Settling docking leg','Recovering docking travel','Starting docking camera','Checking docking reference','Docking approach','Settling docking insertion','Finishing docking','Retrieval transition','Preparing retrieval','Turning with gates','Settling gate turn','Moving with gates','Preparing gate backoff','Backing off with gates','Settling gate backoff','Settling gate travel','Checking ball for pickup','Stopping pickup camera','Checking pickup corridor','Partially closing gates','Closing gates for travel','Opening pickup gates','Closing capture gates','Finishing retrieval']);
+let brightnessReady=false;
+function buttons(){
+ const brightnessLocked=!brightnessReady||!token||busy||pending||fullActive;
+ el('camera-brightness').disabled=brightnessLocked;
+ el('brightness-save').disabled=brightnessLocked||!el('brightness-form').checkValidity();el('start-motion').disabled=!(ready&&!busy&&!pending&&el('confirmed').checked&&formReady&&el('motion-form').checkValidity());el('stop-motion').disabled=!(token&&busy&&currentStep==='explore');el('start-deploy').disabled=!(deployReady&&!busy&&!pending&&el('deploy-confirmed').checked&&deployFormReady&&el('deploy-form').checkValidity());el('stop-deploy').disabled=!(token&&busy&&currentStep==='deploy');el('servo-start').disabled=!(ready&&!busy&&!pending&&servoFormReady&&el('servo-form').checkValidity());el('servo-stop').disabled=!(token&&busy&&currentStep==='servo');el('servo-angle').disabled=!servoFormReady||busy||pending;el('servo-confirmed').disabled=busy||pending;
+ el('ball-start').disabled=!(ready&&!busy&&!pending&&ballFormReady&&el('ball-form').checkValidity());
+ el('ball-stop').disabled=!(token&&busy&&currentStep==='ball');
+ el('observe-start').disabled=!(ready&&!busy&&!pending&&observeFormReady&&profileReady&&(savedUserReady||el('observe-manual').checked)&&el('observe-form').checkValidity());
+ el('observe-stop').disabled=!(token&&busy&&currentStep==='observe');
+ el('search-start').disabled=!(ready&&!busy&&!pending&&searchFormReady&&Boolean(profiles[el('search-slot').value])&&(searchSavedReady||el('search-manual').checked)&&el('search-form').checkValidity());
+ el('search-stop').disabled=!(token&&busy&&currentStep==='search');
+ el('dock-start').disabled=!(ready&&!busy&&!pending&&el('dock-form').checkValidity()&&(el('dock-manual').checked?(dockRetryReady||(deployReady&&deployFormReady&&Array.from(el('deploy-settings').querySelectorAll('input')).every(inp=>inp.checkValidity()))):dockSavedReady));
+ el('dock-stop').disabled=!(token&&busy&&(currentStep==='dock'||dockTestRunning));
+ el('retrieve-start').disabled=!(ready&&!busy&&!pending&&deployReady&&deployFormReady&&Boolean(profiles[el('search-slot').value])&&el('retrieve-confirm').checked&&Array.from(el('deploy-settings').querySelectorAll('input')).every(inp=>inp.checkValidity()));
+ el('collect-start').disabled=!(ready&&!busy&&!pending&&!fullActive&&collectReady&&el('collect-confirm').checked);
+ el('deliver-start').disabled=!(ready&&!busy&&!pending&&!fullActive&&deliverReady&&el('deliver-confirm').checked);
+ el('retrieve-stop').disabled=!(token&&(busy&&(retrievalStage||currentStep==='retrieve')||collectReady||deliverReady));
+ if(fullActive)for(const id of ['start-motion','start-deploy','servo-start','ball-start','observe-start','search-start','dock-start','retrieve-start'])el(id).disabled=true;
+ el('full-start').disabled=!(ready&&!busy&&!pending&&!fullActive&&deployReady&&fullFormReady&&Boolean(profiles[el('full-slot').value])&&el('full-confirm').checked&&el('full-distance').checkValidity()&&el('full-radius').checkValidity());
+ el('full-stop').disabled=!(token&&(fullActive||busy));
+ for(const id of ['full-slot','full-distance','full-radius','full-confirm'])el(id).disabled=busy||pending||fullActive;
+ for(const id of ['retrieve-confirm','collect-confirm','deliver-confirm'])el(id).disabled=busy||pending;
+ for(const inp of el('dock-form').querySelectorAll('input'))inp.disabled=busy||pending;
+ for(const form of ['ball-form','observe-form','search-form'])for(const inp of el(form).querySelectorAll('input,select'))inp.disabled=busy||pending;
+}
+function renderMotion(d){
+ token=d.control_token;
+ if(Number.isInteger(d.camera_brightness)){if(!brightnessReady){el('camera-brightness').value=d.camera_brightness;brightnessReady=true;}show('brightness-status',`Saved: ${d.camera_brightness}. Applies at next camera start.`);}
+ const live=d.ssh==='Connected'&&d.phase==='Monitoring'&&d.last_pong_age!=null&&d.last_pong_age<d.link_timeout&&d.last_report_age!=null&&d.last_report_age<d.link_timeout;
+ show('header-status',live?'Robot online':d.ssh||'Unknown');show('steps-connection',live?'Connected':'Not ready');el('steps-connection').className=live?'good':'warn';
+ const m=d.mission||{};currentStep=m.step||'explore';busy=activePhases.has(m.phase)||m.stopping===true;ready=live&&m.ready===true&&d.sensors.scan?.status==='Receiving'&&d.sensors.odom?.status==='Receiving';
+ const exploring=currentStep!=='deploy', standalone=m.standalone_deploy===true;status('mission-phase',exploring?(m.phase||'Unknown'):standalone?'Not required':'Complete',!exploring?(standalone?'neutral':'good'):m.phase==='Complete'?'good':m.phase==='Stopped'?'warn':busy?'good':'neutral');show('mission-detail',exploring?m.detail:standalone?'Standalone deployment test; exploration was not required.':'Exploration completed; deployment is the next step.');show('mission-travel',m.travel==null?'':`Explored: ${m.travel.toFixed(2)} m`);
+ if(currentStep==='ball'||currentStep==='observe'||currentStep==='search'||currentStep==='dock'){status('mission-phase','Idle','neutral');show('mission-detail','Another step is selected.');show('mission-travel','');}
+ if(currentStep==='servo'){status('mission-phase','Idle','neutral');show('mission-detail','Servo setup is separate from exploration.');show('mission-travel','');}
+ if(!formReady&&d.settings&&d.limits){
+  for(const [key,[label,step]] of Object.entries(fields)){
+   const wrapper=document.createElement('label');wrapper.textContent=label;
+   const inp=document.createElement('input');inp.type='number';inp.name=key;inp.required=true;inp.step='any';inp.min=d.limits[key][0];inp.max=d.limits[key][1];inp.value=d.settings[key]>0?d.settings[key]:'';inp.placeholder='Measure first';wrapper.append(inp);el('settings').append(wrapper);
+  }formReady=true;
+ }
+ for(const inp of el('settings').querySelectorAll('input'))inp.disabled=busy||pending;
+ el('confirmed').disabled=busy||pending;renderDeploy(d,live);renderServo(d,live);renderBall(d,live);renderObservation(d,live);renderSearch(d,live);renderDock(d,live);renderRetrieval(d,live);renderFull(d,live);renderCameraRoute(d,live);buttons();
+}
+for(const btn of document.querySelectorAll('[data-tab]'))btn.addEventListener('click',()=>{for(const b of document.querySelectorAll('[data-tab]')){b.setAttribute('aria-selected',String(b===btn));el(b.dataset.tab).hidden=b!==btn;}});
+el('servo-form').addEventListener('input',buttons);el('servo-form').addEventListener('submit',e=>{e.preventDefault();if(ready&&!busy&&!pending&&el('servo-form').checkValidity())control('servo_init');});el('servo-stop').addEventListener('click',()=>control('cancel'));
+el('motion-form').addEventListener('input',buttons);el('deploy-form').addEventListener('input',buttons);
+el('brightness-form').addEventListener('input',buttons);
+el('brightness-form').addEventListener('submit',async e=>{
+ e.preventDefault();if(el('brightness-save').disabled)return;
+ const brightness=el('camera-brightness').valueAsNumber;
+ pending=true;buttons();show('brightness-error','');
+ try{
+  const res=await fetch('/api/motion',{method:'POST',headers:{'Content-Type':'application/json','X-BallMate-Token':token},body:JSON.stringify({action:'camera_brightness',settings:{brightness}}),signal:AbortSignal.timeout(4000)});
+  const data=await res.json();if(!res.ok)throw Error(data.error||'Brightness not saved');
+  show('brightness-status',`Saved: ${brightness}. Applies at next camera start.`);
+ }catch(e){show('brightness-error',String(e.message||e));}
+ finally{pending=false;buttons();}
+});
+async function control(action,fromFull=false){
+ if(!token)return;
+ pending=true;buttons();const errorId=fromFull||action==='full'?'full-error':['retrieve','collect','deliver'].includes(action)||(action==='cancel'&&(retrievalStage||currentStep==='retrieve'))?'retrieve-error':action==='dock'||(action==='cancel'&&(currentStep==='dock'||dockTestRunning))?'dock-error':action==='search'||(action==='cancel'&&currentStep==='search')?'search-error':action==='ball_calibrate'||(action==='cancel'&&currentStep==='ball')?'ball-error':action==='observe'||(action==='cancel'&&currentStep==='observe')?'observe-error':action==='servo_init'||(action==='cancel'&&currentStep==='servo')?'servo-error':action==='deploy'||currentStep==='deploy'?'deploy-error':'motion-error';show(errorId,'');
+ try{
+  const payload={action};
+  if(action==='start'||action==='deploy'){const deploy=action==='deploy';payload.confirmed=el(deploy?'deploy-confirmed':'confirmed').checked;payload.settings={};for(const k of Object.keys(deploy?deployFields:fields))payload.settings[k]=el(deploy?'deploy-form':'motion-form').elements[k].valueAsNumber;}
+  if(action==='servo_init'){payload.confirmed=el('servo-confirmed').checked;payload.settings={angle:el('servo-angle').valueAsNumber};}
+  if(action==='ball_calibrate'){payload.confirmed=el('ball-confirmed').checked;payload.settings={slot:el('ball-slot').value,distance:el('ball-distance').valueAsNumber};}
+  if(action==='observe'){payload.confirmed=el('observe-confirmed').checked;const motion={manual:el('observe-manual').checked};for(const k of Object.keys(observeFields))motion[k]=el('observe-form').elements[k].valueAsNumber;payload.settings={slot:el('observe-slot').value,motion};}
+  if(action==='dock'){payload.confirmed=el('dock-confirmed').checked;const manual=el('dock-manual').checked;const deployment={};if(manual&&!dockRetryReady)for(const k of Object.keys(deployFields))deployment[k]=el('deploy-form').elements[k].valueAsNumber;payload.settings={manual,deployment};}
+  if(action==='retrieve'){const deployment={};for(const k of Object.keys(deployFields))deployment[k]=el('deploy-form').elements[k].valueAsNumber;payload.confirmed=el('retrieve-confirm').checked;payload.settings={slot:el('search-slot').value,deployment};}
+  if(action==='full'){payload.confirmed=el('full-confirm').checked;payload.settings={slot:el('full-slot').value,user_distance:el('full-distance').valueAsNumber,radius:el('full-radius').valueAsNumber};}
+  if(action==='collect'||action==='deliver'){payload.confirmed=el(action+'-confirm').checked;payload.settings={};}
+  if(action==='search'){payload.confirmed=el('search-confirmed').checked;const motion={manual:el('search-manual').checked};for(const k of Object.keys(searchFields))motion[k]=el('search-form').elements[k].valueAsNumber;payload.settings={slot:el('search-slot').value,motion};}
+  const res=await fetch('/api/motion',{method:'POST',headers:{'Content-Type':'application/json','X-BallMate-Token':token},body:JSON.stringify(payload),signal:AbortSignal.timeout(4000)});
+  const data=await res.json();if(!res.ok)throw Error(data.error||'Request rejected');
+  if(action==='start'||action==='deploy'){currentStep=action==='deploy'?'deploy':'explore';ready=false;deployReady=false;busy=true;el(action==='deploy'?'deploy-confirmed':'confirmed').checked=false;status(action==='deploy'?'deploy-phase':'mission-phase','Starting','good');}
+  else if(action==='servo_init'){currentStep='servo';ready=false;deployReady=false;busy=true;el('servo-confirmed').checked=false;status('servo-state','Initializing','neutral');}
+  else if(action==='full'){ready=false;busy=true;fullActive=true;for(const id of ['full-confirm'])el(id).checked=false;status('full-phase','Starting','neutral');}
+  else if(['retrieve','collect','deliver'].includes(action)){currentStep='retrieve';ready=false;busy=true;for(const id of ['retrieve-confirm','collect-confirm','deliver-confirm'])el(id).checked=false;status('retrieve-phase','Starting','neutral');}
+  else if(action==='dock'){currentStep='dock';ready=false;busy=true;el('dock-confirmed').checked=false;el('deploy-confirmed').checked=false;status('dock-phase','Starting','neutral');}
+  else if(action==='search'){currentStep='search';ready=false;busy=true;el('search-confirmed').checked=false;status('search-phase','Starting','neutral');}
+  else if(action==='ball_calibrate'||action==='observe'){currentStep=action==='observe'?'observe':'ball';ready=false;busy=true;el(currentStep==='ball'?'ball-confirmed':'observe-confirmed').checked=false;status(currentStep==='ball'?'ball-phase':'observe-phase','Starting','neutral');}
+  else if(fromFull)status('full-phase','Stopping','warn');
+  else status(currentStep==='dock'||dockTestRunning?'dock-phase':currentStep==='search'?'search-phase':currentStep==='ball'?'ball-phase':currentStep==='observe'?'observe-phase':currentStep==='servo'?'servo-state':currentStep==='deploy'?'deploy-phase':'mission-phase','Stopping','warn');
+ }catch(e){show(errorId,String(e.message||e));}
+ finally{pending=false;buttons();}
+}
+el('motion-form').addEventListener('submit',e=>{e.preventDefault();if(ready&&!busy&&!pending&&el('motion-form').checkValidity())control('start');});
+el('stop-motion').addEventListener('click',()=>control('cancel'));
+el('deploy-form').addEventListener('submit',e=>{e.preventDefault();if(deployReady&&!busy&&!pending&&el('deploy-form').checkValidity())control('deploy');});
+el('stop-deploy').addEventListener('click',()=>control('cancel'));
+function renderServo(d,live){
+ const m=d.mission||{}, angle=m.servo_initialized_angle;
+ if(!servoFormReady&&d.servo_init_limits&&d.servo_angles){const inp=el('servo-angle');inp.min=d.servo_init_limits[0];inp.max=d.servo_init_limits[1];inp.value=d.servo_angles[0];servoFormReady=true;}
+ const working=m.step==='servo'&&busy;
+ status('servo-state',!live?'Not ready':working?'Initializing':angle!=null?`Commanded ${angle}°`:'Not initialized',!live?'neutral':working?'neutral':angle!=null?'good':'warn');
+ show('servo-detail',!live?'Waiting for a live connection.':m.servo_detail||'Set the initial angle with gates detached.');
+}
+function renderDeploy(d,live){
+ const m=d.mission||{}, isDeploy=m.step==='deploy';
+ deployReady=live&&m.deploy_ready===true&&m.ready===true;
+ const phase=isDeploy?m.phase:m.calibration?'Complete':'Idle';
+ status('deploy-phase',phase,phase==='Complete'?'good':phase==='Stopped'?'warn':isDeploy&&busy?'good':'neutral');
+ show('deploy-detail',isDeploy?m.detail:m.calibration?'Saved funnel reference retained; a new placement requires servo initialization.':(m.detail||'').startsWith('Deployment rejected:')?m.detail:deployReady?(m.deploy_uses_exploration?'Ready to deploy.':'Ready for standalone test; a new local map will be built.'):m.servo_initialized_angle==null?'Initialize HS-81 in Connection first.':m.servo_initialized_angle===d.servo_angles?.[1]?'Initial angle equals the opening angle; adjust it in Connection.':'Waiting for robot readiness.');
+ show('deploy-progress',isDeploy&&m.deploy_progress!=null?`Measured movement: ${m.deploy_progress.toFixed(3)} m`:'');
+ if(!deployFormReady&&d.deploy_settings&&d.deploy_limits){for(const [key,label] of Object.entries(deployFields)){
+   const wrapper=document.createElement('label');wrapper.textContent=label;const inp=document.createElement('input');inp.type='number';inp.name=key;inp.required=true;inp.step='any';inp.min=d.deploy_limits[key][0];inp.max=d.deploy_limits[key][1];inp.value=d.deploy_settings[key];wrapper.append(inp);el('deploy-settings').append(wrapper);
+ }deployFormReady=true;}
+ for(const inp of el('deploy-settings').querySelectorAll('input'))inp.disabled=busy||pending;
+ el('deploy-confirmed').disabled=busy||pending;
+ show('servo-info',d.servo_angles?`HS-81: ${m.servo_initialized_angle??d.servo_angles[0]}° → ${d.servo_angles[1]}° (absolute command angles). Initialize before deployment. PWM stops after opening. Hook is not controlled.`:'');
+ show('camera-state',live&&isDeploy&&m.camera_live?'ROS camera active — latest frame only':m.calibration?'Camera off — saved funnel reference':isDeploy&&m.frame?'Camera off — last image (not live)':'Camera off.');
+ const c=m.calibration, f=c?.funnel||(isDeploy?m.frame?.detection:null);
+ show('funnel-center',f?`${f.x.toFixed(1)}, ${f.y.toFixed(1)}`:'—');show('funnel-radius',f?f.radius.toFixed(1):'—');show('funnel-area',f?Math.round(f.area):'—');show('funnel-hsv',f?f.hsv_median.map(Math.round).join(', '):'—');show('funnel-range',f?`${f.hsv_low.map(Math.round).join(', ')} – ${f.hsv_high.map(Math.round).join(', ')}`:'—');
+ show('reverse-measured',c?`${c.reverse_distance.toFixed(3)} m`:'—');show('reference-heading',c?`${(c.reference_robot_pose[2]*180/Math.PI).toFixed(1)}°`:'—');show('gate-center',m.gate?m.gate.pose.slice(0,2).map(x=>x.toFixed(3)).join(', ')+' m (estimated)':'—');
+}
+let previewCanvas='camera-canvas',previewPane='steps';
+function renderCameraRoute(d,live){
+ const m=d.mission||{}, step=m.step, supported=['deploy','ball','observe','search','dock','retrieve'].includes(step);
+ const run=supported?m.id:null;
+ const fullView=Boolean(m.full_active&&!el('full').hidden);
+ const canvas=fullView?'full-canvas':step==='retrieve'?'retrieve-canvas':step==='dock'?'dock-canvas':step==='search'?'search-canvas':step==='ball'?'ball-canvas':step==='observe'?'observe-canvas':'camera-canvas';
+ if(run!==previewRun||canvas!==previewCanvas){previewRun=run;previewCanvas=canvas;previewLast=null;previewLoadedFinal=false;if(supported)el(canvas).getContext('2d').clearRect(0,0,640,480);}
+ previewPane=fullView?'full':step==='ball'?'connection':'steps';
+ cameraLive=Boolean(live&&supported&&m.camera_live);previewFinal=Boolean(step==='deploy'&&m.calibration);
+ previewWanted=Boolean(live&&supported&&(m.camera_live||previewFinal||m.frame));previewFps=d.preview_fps||5;
+}
+function displayProfile(){
+ const p=profiles[el('ball-slot').value];
+ show('ball-saved-distance',p?`${p.distance.toFixed(2)} m`:'—');show('ball-center',p?`${p.x.toFixed(1)}, ${p.y.toFixed(1)}`:'—');show('ball-radius',p?p.radius.toFixed(1):'—');show('ball-hsv',p?p.hsv_median.map(Math.round).join(', '):'—');show('ball-range',p?`${p.hsv_low.map(Math.round).join(', ')} – ${p.hsv_high.map(Math.round).join(', ')}`:'—');show('ball-frames',p?p.samples:'—');
+ profileReady=Boolean(profiles[el('observe-slot').value]);
+}
+function renderBall(d,live){
+ const m=d.mission||{};profiles=d.ball_profiles||{};
+ if(!ballFormReady&&d.ball_slots){for(const slot of d.ball_slots)for(const id of ['ball-slot','observe-slot','search-slot','full-slot']){const opt=document.createElement('option');opt.value=slot;opt.textContent=slot;el(id).append(opt);}el('ball-distance').value=d.ball_distance;el('ball-distance').min=d.ball_distance_limits[0];el('ball-distance').max=d.ball_distance_limits[1];ballFormReady=true;}
+ const active=m.step==='ball';status('ball-phase',active?m.phase:'Idle',active&&m.phase==='Complete'?'good':active&&m.phase==='Stopped'?'warn':'neutral');show('ball-detail',active?m.detail:'Choose and calibrate a profile.');displayProfile();
+}
+function renderFull(d,live){
+ const m=d.mission||{}, stage=m.full_stage||null;
+ fullStage=stage;fullActive=Boolean(m.full_active);
+ const inp=el('full-distance');if(!fullFormReady&&d.settings&&d.limits){inp.value=d.settings.user_distance;inp.min=d.limits.user_distance[0];inp.max=d.limits.user_distance[1];const radius=el('full-radius');radius.value=d.settings.radius;radius.min=d.limits.radius[0];radius.max=d.limits.radius[1];fullFormReady=true;}
+ const labels={explore:0,to_deploy:1,deploy:1,to_observe:2,observe:2,to_search:3,search:3,to_dock:4,dock:4,docked:4,to_collect:5,collect:5,positioned:5,to_deliver:6,deliver:6,done:7};
+ const index=labels[stage]??-1;
+ Array.from(el('full-progress').children).forEach((li,i)=>{li.className=i<index?'good':i===index?'warn':'neutral';li.style.fontWeight=i===index?'700':'400';});
+ status('full-phase',stage?(live?m.phase:'Connection unavailable'):'Idle',stage==='stopped'||!live?'warn':stage==='done'?'good':'neutral');
+ show('full-detail',stage?m.detail:'Initialize servo, attach closed gates and choose a calibrated ball.');
+ show('full-position',m.full_user?'Saved user: '+m.full_user.map(x=>x.toFixed(3)).join(', ')+' m'+(m.full_delivery?' · Delivery: '+m.full_delivery.slice(0,2).map(x=>x.toFixed(3)).join(', ')+' m':''):'');
+}
+for(const id of ['full-confirm','full-distance','full-radius','full-slot'])el(id).addEventListener('input',buttons);
+for(const [id,action] of [['full-start','full'],['full-stop','cancel']])el(id).addEventListener('click',()=>{if(!el(id).disabled)control(action,true);});
+function renderRetrieval(d,live){
+ const m=d.mission||{},stage=m.retrieval_stage||null;
+ if(stage!==retrievalStage){el('collect-confirm').checked=false;el('deliver-confirm').checked=false;}
+ retrievalStage=stage;collectReady=Boolean(live&&m.retrieval_collect_ready);deliverReady=Boolean(live&&m.retrieval_deliver_ready);
+ const active=Boolean(stage||m.step==='retrieve');
+ status('retrieve-phase',active?m.phase:'Idle',m.phase==='Stopped'?'warn':active?'good':'neutral');
+ show('retrieve-detail',active?m.detail:'Use calibrated profile from Ball search. No person in the test area.');
+ for(const [id,v] of [['retrieve-ball',m.retrieval_ball],['retrieve-home',m.retrieval_home],['retrieve-pickup',m.retrieval_pickup]])show(id,v?v.map(x=>x.toFixed(3)).join(', '):'—');
+}
+for(const id of ['retrieve-confirm','collect-confirm','deliver-confirm'])el(id).addEventListener('input',buttons);
+for(const [id,action] of [['retrieve-start','retrieve'],['collect-start','collect'],['deliver-start','deliver'],['retrieve-stop','cancel']])el(id).addEventListener('click',()=>{if(!el(id).disabled)control(action);});
+function renderDock(d,live){
+ const m=d.mission||{},r=m.dock_result,v=r?.visual;
+ dockTestRunning=Boolean(m.dock_test&&m.step==='deploy');dockSavedReady=Boolean(live&&m.dock_ready);dockRetryReady=Boolean(live&&m.dock_retry_ready);
+ el('dock-start').textContent=dockRetryReady&&el('dock-manual').checked?'Retry saved docking':'Return & dock';
+ const active=m.step==='dock'||dockTestRunning;
+ status('dock-phase',active?m.phase:'Idle',active&&m.phase==='Complete'?'good':active&&m.phase==='Stopped'?'warn':'neutral');
+ show('dock-detail',active?m.detail:dockSavedReady?'Saved gates and successful ball search available.':'Standalone: initialize servo, fit closed gates, confirm clear area.');
+ show('dock-reference',r?.reference?.map(x=>x.toFixed(3)).join(', '));show('dock-offset',v?`${v.dx.toFixed(1)}, ${v.dy.toFixed(1)}`:'—');show('dock-ratio',v?.radius_ratio?.toFixed(3));show('dock-hue',v?.hue_delta?.toFixed(1));show('dock-match',v?(v.direction_confirmed?'Confirmed; camera off':'Checking direction'):'—');show('dock-target-heading',v?.target_heading_deg?.toFixed(2));show('dock-heading-error',v?.heading_error_deg!=null?`${v.heading_error_deg.toFixed(2)} / ${v.accepted_tolerance_deg?.toFixed(2)??'—'}`:'—');show('dock-aim-count',v?.correction_count!=null?`${v.correction_count} / ${v.confirmation_windows}`:'—');show('dock-final-lateral',r?.final_error?.lateral_m!=null?(100*r.final_error.lateral_m).toFixed(2):'—');show('dock-progress',r?.progress?.toFixed(3));show('dock-servo',r?.servo_angle);show('dock-ramp',r?.servo_ramp_progress!=null?`${Math.round(r.servo_ramp_progress*100)}%`:'—');show('dock-verified','Manual verification required');
+}
+el('dock-form').addEventListener('input',()=>{el('dock-start').textContent=dockRetryReady&&el('dock-manual').checked?'Retry saved docking':'Return & dock';buttons();});el('dock-form').addEventListener('submit',e=>{e.preventDefault();if(!el('dock-start').disabled)control('dock');});el('dock-stop').addEventListener('click',()=>control('cancel'));
+function renderSearch(d,live){
+ const m=d.mission||{},active=m.step==='search',r=active?m.search_result:null,t=active?m.search_stats:null;
+ searchSavedReady=live&&m.search_uses_saved===true;
+ if(!searchFormReady&&d.search_settings){for(const [k,label] of Object.entries(searchFields)){const wrapper=document.createElement('label');wrapper.textContent=label;const inp=document.createElement('input');inp.type='number';inp.name=k;inp.required=true;inp.step='any';inp.min=d.search_limits[k][0];inp.max=d.search_limits[k][1];inp.value=d.search_settings[k];wrapper.append(inp);el('search-settings').append(wrapper);}searchFormReady=true;}
+ status('search-phase',active?m.phase:'Idle',active&&m.phase==='Complete'?(r?'good':'warn'):active&&m.phase==='Stopped'?'warn':active?'good':'neutral');
+ show('search-detail',active?m.detail:searchSavedReady?'Ready: saved observation position available.':'Standalone test: enter measured dummy user position.');
+ show('search-sectors',t?.sectors);show('search-viewpoints',t?.viewpoints);show('search-sector',t?`${Math.min(t.sector+1,t.total)} / ${t.total}`:'—');show('search-distance',r?`${r.distance.toFixed(2)} m`:'—');show('search-position',r?r.position.map(x=>x.toFixed(2)).join(', '):'—');show('search-sound',t?.sound==null?'—':t.sound?'Sent':'Failed');show('search-frames',r?.confirmed_frames);
+}
+function renderObservation(d,live){
+ const m=d.mission||{}, active=m.step==='observe',r=m.observation,t=m.observation_target;
+ savedUserReady=live&&m.observation_uses_saved===true;
+ if(!observeFormReady&&d.observation_settings){for(const [k,label] of Object.entries(observeFields)){const wrapper=document.createElement('label');wrapper.textContent=label;const inp=document.createElement('input');inp.type='number';inp.name=k;inp.required=true;inp.step='any';inp.min=d.observation_limits[k][0];inp.max=d.observation_limits[k][1];inp.value=d.observation_settings[k];wrapper.append(inp);el('observe-settings').append(wrapper);}observeFormReady=true;}
+ status('observe-phase',active?m.phase:'Idle',active&&m.phase==='Complete'?'good':active&&m.phase==='Stopped'?'warn':active?'good':'neutral');
+ show('observe-detail',active?m.detail:!profileReady?'Calibrate the selected ball profile first.':savedUserReady?'Ready: saved user pose available.':'Standalone test: enter measured dummy user position.');
+ show('observe-target',t?`${t.distance.toFixed(2)} m / ${t.side_angle}°`:'—');show('observe-distance',r?`${r.distance.toFixed(2)} m`:'—');show('observe-sound',r?.cue_sent?'Sent':'—');show('observe-ball',r?(r.ball_visible==null?'Unknown — camera delayed':r.ball_visible?'Visible':'Not visible'):'—');show('observe-shot',r?(r.possible_shot?'Possible, not confirmed':'No'):'—');show('observe-frames',r?.frames);const b=r?.ball_visible?r.detection:null;show('observe-center',b?`${b.x.toFixed(1)}, ${b.y.toFixed(1)}`:'—');show('observe-ball-radius',b?b.radius.toFixed(1):'—');
+}
+for(const id of ['ball-slot','observe-slot','search-slot','full-slot'])el(id).addEventListener('change',()=>{for(const other of ['ball-slot','observe-slot','search-slot','full-slot'])el(other).value=el(id).value;displayProfile();buttons();});
+for(const [form,action] of [['ball-form','ball_calibrate'],['observe-form','observe'],['search-form','search']]){el(form).addEventListener('input',buttons);el(form).addEventListener('submit',e=>{e.preventDefault();if(ready&&!busy&&!pending&&el(form).checkValidity())control(action);});}
+el('ball-stop').addEventListener('click',()=>control('cancel'));el('observe-stop').addEventListener('click',()=>control('cancel'));el('search-stop').addEventListener('click',()=>control('cancel'));
+async function updatePreview(){
+ try{if(previewWanted&&!el(previewPane).hidden&&(cameraLive||!previewLoadedFinal)){const run=previewRun;const r=await fetch('/api/preview.jpg',{cache:'no-store',signal:AbortSignal.timeout(1500)});if(r.ok&&run===previewRun){const seq=r.headers.get('X-BallMate-Frame');const detection=JSON.parse(r.headers.get('X-BallMate-Funnel')||'null');const isFinal=r.headers.get('X-BallMate-Reference')==='yes';const key=run+':'+seq+':'+cameraLive+':'+isFinal;
+ if(key!==previewLast){const bitmap=await createImageBitmap(await r.blob());if(run===previewRun){const canvas=el(previewCanvas),ctx=canvas.getContext('2d');ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);if(detection){ctx.beginPath();ctx.arc(detection.x,detection.y,detection.radius,0,Math.PI*2);ctx.strokeStyle='#32e080';ctx.lineWidth=2;ctx.stroke();ctx.beginPath();ctx.moveTo(detection.x-8,detection.y);ctx.lineTo(detection.x+8,detection.y);ctx.moveTo(detection.x,detection.y-8);ctx.lineTo(detection.x,detection.y+8);ctx.stroke();}previewLast=key;if(!cameraLive&&(!previewFinal||isFinal))previewLoadedFinal=true;}bitmap.close();}
+ }} }catch(e){}finally{setTimeout(updatePreview,Math.max(100,1000/previewFps));}
+}
+updatePreview();
+let mapKey=null;
+function renderMap(d){
+ const m=d.map, canvas=el('local-map'), ctx=canvas.getContext('2d');
+ if(!m||!m.rows?.length){if(mapKey!==null){ctx.clearRect(0,0,canvas.width,canvas.height);el('full-map').getContext('2d').clearRect(0,0,560,560);}mapKey=null;show('map-info','Start exploration to build a map.');show('full-map-info','Start exploration to build a map.');return;}
+ const live=d.ssh==='Connected'&&d.phase==='Monitoring'&&d.map_age!=null&&d.map_age<=2*d.map_interval&&activePhases.has(d.mission?.phase);
+ const info=`${live?'Map snapshot':'Last snapshot (not live)'} · ${d.map_age??'—'} s since received · ${m.phase} · ${m.detail}`;
+ show('map-info',info);show('full-map-info',info);
+ const key=m.id+':'+m.version;
+ if(key===mapKey)return;mapKey=key;
+ const n=m.rows.length, w=m.rows[0].length, scale=canvas.width/Math.max(n,w), res=m.resolution;
+ const colors={'?':'#d8e1ea','.':'#fff','#':'#b91c1c','H':'#d94646','M':'#e89999','X':'#8c1725','!':'#e9b44b'};
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ for(let y=0;y<n;y++)for(let x=0;x<w;x++){ctx.fillStyle=colors[m.rows[y][x]]||colors['?'];ctx.fillRect(Math.floor(x*scale),Math.floor(y*scale),Math.ceil(scale),Math.ceil(scale));}
+ const point=p=>[( (p[0]-m.user[0])/res-m.origin[0])*scale, (m.origin[1]+1-(p[1]-m.user[1])/res)*scale];
+ if(!m.standalone_deploy){const u=point(m.user);ctx.beginPath();ctx.arc(...u,m.radius/res*scale,0,Math.PI*2);ctx.strokeStyle='#64748b';ctx.lineWidth=2;ctx.setLineDash([5,5]);ctx.stroke();ctx.setLineDash([]);}
+ function dot(p,color){if(!p)return;ctx.beginPath();ctx.arc(...point(p),5,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();}
+ if(!m.standalone_deploy)dot(m.user,'#b77913');dot(m.goal,'#168650');if(m.search_sectors){ctx.strokeStyle='#397bbd80';ctx.lineWidth=2;for(const p of m.search_sectors){const [x,y]=point(p);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+14*Math.cos(p[2]),y-14*Math.sin(p[2]));ctx.stroke();}}dot(m.ball,'#168650');if(m.gate){ctx.save();ctx.translate(...point(m.gate.pose));ctx.rotate(-m.gate.pose[2]);ctx.strokeStyle='#7c3aed';ctx.lineWidth=2;ctx.fillStyle='#7c3aed55';ctx.fillRect(-m.gate.depth/res*scale/2,-m.gate.width/res*scale/2,m.gate.depth/res*scale,m.gate.width/res*scale);ctx.strokeRect(-m.gate.depth/res*scale/2,-m.gate.width/res*scale/2,m.gate.depth/res*scale,m.gate.width/res*scale);ctx.restore();}
+ if(m.pose){const r=point(m.pose);ctx.save();ctx.translate(...r);ctx.rotate(-m.pose[2]);ctx.fillStyle='#2466a4';ctx.fillRect(-m.rear/res*scale,-m.width/res*scale,(m.front+m.rear)/res*scale,2*m.width/res*scale);ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(m.front/res*scale,0);ctx.stroke();ctx.restore();}
+ el('full-map').getContext('2d').drawImage(canvas,0,0,560,560);
+}
+function render(d){
+ renderMotion(d);renderMap(d);
+ const connected = d.ssh === 'Connected';
+ status('ssh',d.ssh,connected?'good':d.ssh==='Connecting'?'warn':'bad');
+ show('ip',d.ip);show('phase',d.phase);show('attempts',d.attempts);
+ show('rtt',unit(d.rtt_ms,'ms'));show('pong',unit(d.last_pong_age,'s'));show('report',unit(d.last_report_age,'s'));
+ const b=d.bringup||'Unknown';
+ status('bringup',b,b.startsWith('Bringup exited')?'bad':b.startsWith('Bringup launched')||b.startsWith('Existing')?'good':'neutral');
+ show('domain',d.domain);show('lidar',d.lidar);
+ const c=d.clock||{},cs=c.status||'Not checked';
+ status('clock',cs,cs==='Within tolerance'||cs==='Corrected; verified'?'good':cs==='Checking'||cs==='Not checked'?'neutral':'warn');
+ show('offset',unit(c.offset_s,'s'));show('ntp',c.ntp);show('clock-rtt',unit(c.rtt_ms,'ms'));show('action',c.action);
+ for(const k of ['scan','odom']){
+  const s=connected?(d.sensors[k]||{}):{}, label=s.status||'Unknown';
+  status(k+'-status',label,label==='Receiving'?'good':label==='Waiting'?'warn':label==='No data'||label==='Stale'?'bad':'neutral');
+  show(k+'-hz',s.hz);show(k+'-age',unit(s.age,'s'));show(k+'-header',unit(s.header_age,'s'));show(k+'-pub',s.publishers);show(k+'-count',s.count);
+ }
+ show('logs',(d.logs||[]).join('\n')||'Waiting for connection…');
+}
+async function update(){
+ try{
+  const r=await fetch('/api/status',{cache:'no-store',signal:AbortSignal.timeout(4000)});
+  if(!r.ok)throw Error('HTTP '+r.status);
+  render(await r.json());el('banner').hidden=true;
+ }catch(e){
+  el('banner').hidden=false;show('banner','Dashboard server unreachable. Last robot readings are not live.');
+  ready=false;deployReady=false;savedUserReady=false;searchSavedReady=false;dockSavedReady=false;dockRetryReady=false;previewWanted=false;cameraLive=false;show('camera-state','Live status unavailable.');show('map-info','Last snapshot (not live) — dashboard server unreachable.');show('full-map-info','Last snapshot (not live) — dashboard server unreachable.');show('header-status','Unknown');show('steps-connection','Unknown');show('mission-detail','Live status unavailable. Do not start another operation.');buttons();
+  status('ssh','Unknown','neutral');status('scan-status','Unknown','neutral');status('odom-status','Unknown','neutral');status('bringup','Unknown','neutral');status('clock','Unknown','neutral');
+ }finally{setTimeout(update,__REFRESH_MS__);}
+}
+update();
+</script></body></html>
